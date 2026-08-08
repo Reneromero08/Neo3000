@@ -10,6 +10,7 @@
 #include <array>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
@@ -135,8 +136,13 @@ void test_atomic_result_boundary() {
         std::to_string(
             std::chrono::steady_clock::now()
                 .time_since_epoch().count());
+    const char * requested_directory =
+        std::getenv("NEO3000_EVIDENCE_SELFTEST_DIR");
+    const auto base_directory = requested_directory
+        ? std::filesystem::path(requested_directory)
+        : std::filesystem::temp_directory_path();
     const auto path =
-        std::filesystem::temp_directory_path() /
+        base_directory /
         ("neo3000-evidence-selftest-" + nonce + ".json");
     const std::string payload = "{\"status\":\"verified\"}\n";
     const auto receipt =
@@ -146,8 +152,15 @@ void test_atomic_result_boundary() {
             receipt.sha256 ==
                 neo3000::evidence::sha256_hex(
                     payload.data(), payload.size()) &&
+            (receipt.commit_method == "renameat2_noreplace" ||
+             receipt.commit_method == "exclusive_claim_then_rename") &&
             std::filesystem::exists(path),
         "atomic result success receipt invalid");
+    if (std::getenv("NEO3000_EXPECT_PORTABLE_ATOMIC_RENAME")) {
+        require(
+            receipt.commit_method == "exclusive_claim_then_rename",
+            "portable atomic result fallback was not exercised");
+    }
     bool overwrite_rejected = false;
     try {
         neo3000::evidence::atomic_write_text(

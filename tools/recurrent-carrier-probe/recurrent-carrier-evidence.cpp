@@ -347,6 +347,7 @@ atomic_write_receipt atomic_write_text(
     const std::string expected_hash = sha256_hex(
         verified_temporary.data(), verified_temporary.size());
 
+    std::string commit_method = "renameat2_noreplace";
     const long rename_status = syscall(
         SYS_renameat2,
         AT_FDCWD,
@@ -355,9 +356,39 @@ atomic_write_receipt atomic_write_text(
         path.c_str(),
         RENAME_NOREPLACE);
     if (rename_status != 0) {
-        throw std::runtime_error(
-            "failed atomic terminal result commit: " +
-            std::string(std::strerror(errno)));
+        const int rename_error = errno;
+        if (rename_error != EINVAL &&
+            rename_error != ENOSYS &&
+            rename_error != EOPNOTSUPP) {
+            throw std::runtime_error(
+                "failed atomic terminal result commit: " +
+                std::string(std::strerror(rename_error)));
+        }
+
+        // Some FUSE filesystems implement ordinary same-directory rename but
+        // reject renameat2(RENAME_NOREPLACE). Reserve the final path with an
+        // exclusive empty claim, then atomically replace only that claim with
+        // the already written and reread temporary bytes. A crash leaves an
+        // empty blocking claim and the verified temporary file, never a
+        // successful exit or a silently overwritten result.
+        const int claim = open(
+            path.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
+        if (claim < 0) {
+            throw std::runtime_error(
+                "failed exclusive terminal result claim: " +
+                std::string(std::strerror(errno)));
+        }
+        if (close(claim) != 0) {
+            throw std::runtime_error(
+                "failed to close terminal result claim: " +
+                std::string(std::strerror(errno)));
+        }
+        if (rename(temporary.c_str(), path.c_str()) != 0) {
+            throw std::runtime_error(
+                "failed claimed terminal result rename: " +
+                std::string(std::strerror(errno)));
+        }
+        commit_method = "exclusive_claim_then_rename";
     }
 
     const auto committed = read_all(path);
@@ -373,7 +404,7 @@ atomic_write_receipt atomic_write_text(
             "committed terminal result verification mismatch: " +
             path.string());
     }
-    return {path, committed.size(), committed_hash};
+    return {path, committed.size(), committed_hash, commit_method};
 }
 
 mechanism_selection select_exactly_one_mechanism(const json & spec) {

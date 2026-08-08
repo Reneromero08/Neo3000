@@ -39,6 +39,7 @@ struct atomic_write_receipt {
     std::filesystem::path path;
     size_t bytes = 0;
     std::string sha256;
+    std::string commit_method;
 };
 
 atomic_write_receipt atomic_write_text(

@@ -318,6 +318,36 @@ The active recurrence and acceptance boundary are
   `22/36`, with zero decode or result artifact. `0163` remains unconsumed.
   No restoration, fresh-compute advantage, catalytic recurrence, Small Wall,
   or unbounded claim is unlocked by this static boundary.
+- The sole `neo-exp-0163` contact is now consumed and rejected. Untouched full
+  history returned `A,B,C,D` against frozen `B,D,C,C`, so the full-state
+  capability gate is only `1/4`. Rolling primary returned `D,A,D,B` (`0/4`),
+  exact recurrent zero returned `A,D,A,B`, true F mutation returned the same
+  `D,A,D,B` as primary, presentation reorder was invariant, and cyclic wrong
+  feedback changed only the third output. Recurrent payload is physically
+  causal but the declared F relation is not semantically represented.
+- All 25 terminal records are finite. The rolling routes each process 432
+  tokens at exactly 96 maximum attention rows and 22,990 logical attention
+  score pairs, versus 432 rows and 93,528 pairs for full history. Every source
+  attention row was evicted; the recurrent physical row and active backing
+  IDs stayed stable; the zero control read back zero nonzero bytes across all
+  `65,863,680` recurrent-row bytes; feedback changed recurrent hashes `4/4`;
+  all state closed; and unrelated arithmetic returned B on the same active
+  allocation. The fixed `149,749,760`-byte hybrid allocation and compact
+  relation-table inferiority are fully counted.
+- FUSE rejected `renameat2(RENAME_NOREPLACE)` with `EINVAL` only after the
+  complete 63,832-byte result had been closed, reread, and byte-verified. The
+  exact temporary bytes are preserved canonically at SHA-256
+  `4F68BE99C45C8F691BDFCB3DD1334FB532D2ACC7ECAE5C17ED42AA25E84A0B5C`;
+  the 310-byte post-contact failure object is preserved separately. The helper
+  now falls back only on unsupported-rename errors by creating an exclusive
+  empty destination claim and atomically replacing that claim with the
+  verified temporary file. A behavioral self-test exercises this path on the
+  actual FUSE repository filesystem. No rerun reconstructed the result.
+- Close natural recurrent-only relation custody and this failed feedback
+  fixture. The next changed physical mechanism tests whether one final
+  source-conditioned closure-token K/V row can act as a compact attention
+  process-object on a previously capability-qualified relation panel. This is
+  not a prompt, bound, evaluator, or evidence-harness successor.
 
 ### SUPPORTED
 

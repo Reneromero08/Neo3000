@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "experiment_id": "neo-exp-0163",
+  "spec_id": "rolling-recurrent-fixed-attention-v1",
+  "verdict": "invalid",
+  "classification": "POST_CONTACT_EXECUTION_FAILURE",
+  "failure_stage": "post_close_unrelated_reuse",
+  "error": "failed atomic terminal result commit: Invalid argument"
+}

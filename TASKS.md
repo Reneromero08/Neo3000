@@ -809,7 +809,7 @@ constructively unbounded local Agents-A1 inference.
   finite, so the candidate-level `4/16` rejection remains supported; complete
   full-logit finiteness and zero-readback factor closure were not recorded and
   are not retroactively claimed. No model contact occurred during this repair.
-- [ ] Build one bounded rolling Agents-A1 recurrent carrier that lawfully
+- [x] Build one bounded rolling Agents-A1 recurrent carrier that lawfully
   advances the actual recurrent backing while keeping a fixed maximum
   attention window. Use a prospectively fixed stream of useful state-update
   and tool/decision queries whose full-history baseline grows with depth.
@@ -838,6 +838,30 @@ constructively unbounded local Agents-A1 inference.
   One tokenizer-only model load made zero decode calls and left `0163`
   unconsumed. The next action is its single frozen contact, not a harness,
   prompt, attention-bound, or fixture revision.
+  The sole contact is rejected. Untouched full history solved only `1/4` of
+  the prospectively frozen feedback task (`ABCD` versus `BDCC`), so the task
+  capability gate failed before a useful recurrence claim. Rolling primary
+  was `0/4` (`DADB`); exact 65,863,680-byte recurrent-row zeroing changed three
+  boundaries, but a true F mutation produced the identical `DADB` output.
+  Cyclic wrong feedback changed only one later boundary. Every one of 25
+  terminal records was finite. All F-source attention rows were removed,
+  the rolling maximum was exactly 96 rows, the physical recurrent row and
+  both active backings stayed stable, every route closed, and unrelated
+  arithmetic returned B on the same allocation. These physical facts do not
+  establish inference-bearing relational state. The complete verified
+  63,832-byte temporary result survived a FUSE `renameat2` rejection and was
+  promoted byte-exactly; the 310-byte persistence failure is also preserved.
+  `0163` is consumed and must not be retried or prompt-tuned.
+- [ ] Test one source-conditioned closure-summary carrier on an already proven
+  full-state capability panel. Decode the complete relation once, retain only
+  a prospectively fixed final closure token's layer-local attention K/V plus
+  the live recurrent row, evict every other source row, and ask later queries
+  without source replay or snapshot reload. Require a source-relation mutation
+  to change the useful boundary, a closure-row ablation to change it, a
+  presentation reorder not to change it, fixed active backing, explicit
+  closure, unrelated reuse, and comparison with the exact compact relation
+  table. If this one-token process-object is not useful, close closure-summary
+  compression without row-count, prompt, layer, fixture, or evidence variants.
 - [ ] Close same-backing restoration/advance and unrelated useful reuse for the
   first dynamic state that passes carrier necessity, then test a bounded
   recurrence before any unbounded claim.
