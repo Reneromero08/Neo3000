@@ -296,6 +296,28 @@ The active recurrence and acceptance boundary are
   `SET_ROWS` and `CLAMP` autodiff/view admissions left by the closed learned
   writer path. Behavioral self-tests, exact oracle, probe build, full Release
   server build, and `139/139` CUDA object closure pass.
+- `neo-exp-0163` is the distinct active precontact substrate. A dedicated
+  rolling probe—not another Boolean mode in the historical interpreter—keeps
+  one live Agents-A1 hybrid sequence and fixed backend allocation. It decodes
+  F, evicts all F-source attention rows, then performs four current-G queries
+  with a maximum 96-row attention window. Each actual projected label is
+  decoded back into the same sequence and selects the next queried item.
+- The prospective controls compare untouched full history, rolling primary,
+  exact recurrent-row zero with byte readback, true F mutation, F presentation
+  reorder, cyclic wrong-output feedback, and unrelated post-closure arithmetic
+  on the same active backing. Required non-finite terminal rows invalidate the
+  run; post-contact exceptions commit an atomic terminal failure object. The
+  strongest compact baseline retains eight relation pairs and the last label
+  and is smaller than the candidate.
+- The isolated probe compiles and links against the unchanged July 30 runtime
+  binaries, so the unrelated August 5 local `llama-context.cpp` and
+  `llama-graph.cpp` edits are neither rebuilt nor included. Precontact
+  admission and predecessor verification pass; unknown fields reject before
+  model load. One tokenizer-only load verified exact batch geometry
+  `73/24/24/24/24`, phase prompts `56/81/81/81`, feedback `3`, and unrelated
+  `22/36`, with zero decode or result artifact. `0163` remains unconsumed.
+  No restoration, fresh-compute advantage, catalytic recurrence, Small Wall,
+  or unbounded claim is unlocked by this static boundary.
 
 ### SUPPORTED
 

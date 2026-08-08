@@ -821,6 +821,23 @@ constructively unbounded local Agents-A1 inference.
   attention-row closure, and unrelated useful inference on the same active
   backing. This is a new state substrate, not a continuation of the rejected
   lifting fixture and not an evaluator/evidence-harness series.
+  `neo-exp-0163` is now frozen precontact in
+  `lab/rolling-recurrent-fixed-attention-v1.json`. Its isolated probe keeps
+  one live hybrid sequence, removes every F-source attention row, retains F
+  only through the model's recurrent state, applies four sequential current-G
+  updates, and feeds each actual A/B/C/D projection back before the next
+  query. The prior actual answer selects the next queried item, so feedback is
+  causal by task law rather than ceremonial. Frozen controls are untouched
+  full history, exact recurrent-row zeroing with readback, F-relation
+  mutation, F presentation reorder, cyclic wrong-output feedback, and an
+  unrelated arithmetic boundary after declared closure on the same active
+  backing. The compact eight-pair classical recurrence is explicitly stronger
+  in representation. The isolated Release probe builds against the clean
+  July 30 runtime libraries; exact token geometry is
+  `73/24/24/24/24`, phase prompts `56/81/81/81`, and feedback batches `3`.
+  One tokenizer-only model load made zero decode calls and left `0163`
+  unconsumed. The next action is its single frozen contact, not a harness,
+  prompt, attention-bound, or fixture revision.
 - [ ] Close same-backing restoration/advance and unrelated useful reuse for the
   first dynamic state that passes carrier necessity, then test a bounded
   recurrence before any unbounded claim.

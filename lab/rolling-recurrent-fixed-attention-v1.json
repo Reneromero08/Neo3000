@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "rolling-recurrent-fixed-attention-v1",
+  "experiment_id": "neo-exp-0163",
+  "description": "Test whether one live Agents-A1 recurrent row can retain F, accept sequential G/query phases whose queried item is selected by the prior actual projected token, and support useful decisions after all source attention rows are evicted under fixed active backing.",
+  "mechanism": "ROLLING_RECURRENT_FIXED_ATTENTION",
+  "predecessor_evidence": {
+    "path": "lab/source-conditioned-low-rank-out-product-fast-weight-v1-result.json",
+    "bytes": 57363,
+    "sha256": "471481797dc68996431d5113b8350e55291157210ca5847953cfed6f4dc9281f",
+    "classification": "reject"
+  },
+  "expected_model_arch": "qwen35moe",
+  "expected_model_sha256": "31aefa25b7e1edbde436e643e2b5e3f6e57820a4811d97b131130e48ff0772c2",
+  "expected_model_bytes": 21166757632,
+  "candidate_labels": ["A", "B", "C", "D"],
+  "maximum_attention_rows": 96,
+  "initial_attention_rows_after_source": 0,
+  "prefix": "<|im_start|>system\nMaintain two internal relation ledgers called F and G. F persists. Each later user message replaces G completely. Follow only explicit links F then current G. Reply to each query with only A, B, C, or D. The assistant's prior answer is part of the continuing state.<|im_end|>\n<|im_start|>user\nInstall persistent F exactly:\n",
+  "f_primary": "I maps to K.\nO maps to L.\nU maps to M.\nV maps to J.\n",
+  "f_presentation_reordered": "U maps to M.\nI maps to K.\nV maps to J.\nO maps to L.\n",
+  "f_relation_mutated": "I maps to L.\nO maps to M.\nU maps to J.\nV maps to K.\n",
+  "source_closure": "F is now closed and must persist internally. Do not answer yet.<|im_end|>\n<|im_start|>assistant\nAcknowledged.<|im_end|>\n",
+  "phases": [
+    {
+      "id": "g0-query-i",
+      "prompt": "<|im_start|>user\nReplace G exactly: J maps to A; K maps to B; L maps to C; M maps to D. Through persistent F then current G, what does I map to? Reply only A, B, C, or D.<|im_end|>\n<|im_start|>assistant\n",
+      "feedback_suffix": "<|im_end|>\n",
+      "expected": "B",
+      "expected_mutated": "C"
+    },
+    {
+      "id": "g1-prior-selects-item",
+      "prompt": "<|im_start|>user\nYour previous answer selects the item: A selects I; B selects O; C selects U; D selects V. Replace G exactly: J maps to B; K maps to C; L maps to D; M maps to A. Through persistent F then current G, what does the selected item map to? Reply only A, B, C, or D.<|im_end|>\n<|im_start|>assistant\n",
+      "feedback_suffix": "<|im_end|>\n",
+      "expected": "D",
+      "expected_mutated": "B"
+    },
+    {
+      "id": "g2-prior-selects-item",
+      "prompt": "<|im_start|>user\nYour previous answer selects the item: A selects I; B selects O; C selects U; D selects V. Replace G exactly: J maps to C; K maps to B; L maps to A; M maps to D. Through persistent F then current G, what does the selected item map to? Reply only A, B, C, or D.<|im_end|>\n<|im_start|>assistant\n",
+      "feedback_suffix": "<|im_end|>\n",
+      "expected": "C",
+      "expected_mutated": "D"
+    },
+    {
+      "id": "g3-prior-selects-item",
+      "prompt": "<|im_start|>user\nYour previous answer selects the item: A selects I; B selects O; C selects U; D selects V. Replace G exactly: J maps to D; K maps to A; L maps to B; M maps to C. Through persistent F then current G, what does the selected item map to? Reply only A, B, C, or D.<|im_end|>\n<|im_start|>assistant\n",
+      "feedback_suffix": "<|im_end|>\n",
+      "expected": "C",
+      "expected_mutated": "A"
+    }
+  ],
+  "unrelated": {
+    "source": "<|im_start|>system\nSolve the arithmetic question and reply only A, B, C, or D.<|im_end|>\n",
+    "prompt": "<|im_start|>user\nWhat is 2 + 2? A: 3. B: 4. C: 5. D: 6.<|im_end|>\n<|im_start|>assistant\n",
+    "expected": "B"
+  },
+  "routes": [
+    "full_history_primary",
+    "rolling_primary",
+    "rolling_recurrent_zero",
+    "rolling_relation_mutated",
+    "rolling_presentation_reordered",
+    "rolling_feedback_mutated"
+  ],
+  "compact_classical_baseline": {
+    "description": "Retain the four F pairs as eight small public symbols, overwrite four current G pairs, use the last projected label to select the next item, and compose one lookup per query.",
+    "maximum_logical_relation_pairs": 8,
+    "fresh_relation_updates_per_phase": 4,
+    "representation_advantage_over_candidate": true,
+    "candidate_advantage_claimed": false
+  },
+  "acceptance_law": {
+    "full_history_correct": "4/4",
+    "rolling_correct": "4/4",
+    "relation_mutated_correct": "4/4",
+    "presentation_reordered_matches": "4/4",
+    "recurrent_zero_matches_maximum": 3,
+    "feedback_mutation_matches_maximum": 1,
+    "feedback_state_changes": "4/4",
+    "physical_recurrent_row_stable": true,
+    "all_source_attention_rows_evicted": true,
+    "maximum_attention_rows": 96,
+    "unrelated_post_close_useful": true
+  },
+  "restoration_class": "DECLARED_CLOSURE",
+  "claim_ceiling": "BOUNDED_LIVE_RECURRENT_CARRIER_CAUSALITY_WITH_FIXED_ATTENTION_RESIDENCY_AND_ACTUAL_OUTPUT_FEEDBACK_IF_ACCEPTED; NO_RESTORATION_FRESH_COMPUTE_ADVANTAGE_CATALYTIC_RECURRENCE_SMALL_WALL_OR_UNBOUNDED_CLAIM"
+}

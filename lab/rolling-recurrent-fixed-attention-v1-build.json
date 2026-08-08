@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "record_type": "precontact_isolated_build_binding",
+  "date": "2026-08-07",
+  "branch": "codex/catalytic-frontier",
+  "base_head": "923ccc65d155f465728f012b8d3a66dfd0700689",
+  "experiment_id": "neo-exp-0163",
+  "spec_id": "rolling-recurrent-fixed-attention-v1",
+  "compiler": {
+    "identity": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "path": "/usr/bin/x86_64-linux-gnu-g++-15",
+    "sha256": "e6718f7e0c7d057c3ff77b550c603da9bc4030e3ede3c053705acce1293dbe4d",
+    "optimization": "-O3 -DNDEBUG",
+    "assertions_enabled": false
+  },
+  "sources": {
+    "probe": {
+      "path": "tools/rolling-recurrent-carrier-probe/rolling-recurrent-carrier-probe.cpp",
+      "bytes": 46021,
+      "sha256": "e61ffa96a610a5adda1adf09939ca7d4e04789b50b5ab472ddc7e59d8b5f8a24"
+    },
+    "evidence_helper": {
+      "path": "tools/recurrent-carrier-probe/recurrent-carrier-evidence.cpp",
+      "bytes": 21800,
+      "sha256": "1353b802d8622dc102aa741785d07463fabb028d3c318da2822dd66442966fe8"
+    },
+    "spec": {
+      "path": "lab/rolling-recurrent-fixed-attention-v1.json",
+      "bytes": 5157,
+      "sha256": "a384397aae59545105db12927e3882d79ed9ec2b52ee04bb4b8ffd86ac46a9dc"
+    }
+  },
+  "binary": {
+    "path": "build/linux-cuda-0091-custody/bin/llama-rolling-recurrent-carrier-probe",
+    "bytes": 563416,
+    "sha256": "e18716549ed4aea73bd24d9670287e77d8ec5b8b702bd901aa7e3564d49c3013",
+    "reported_version": "403 (2d3295f)"
+  },
+  "linked_runtime": {
+    "libllama_sha256": "ea7ea8d20d1ae8917f07093097af2637ecea18e4d0f32056a413b5a88d6319c0",
+    "libllama_common_sha256": "f5e8d400c79f24eef1e170dacd6ccee81588c2450503b75c2707cd9585ec6bf8",
+    "libggml_sha256": "fcd26179578ffde4984a51e60e0fed600181ce106eabd48d9fa8345d86b1c63f",
+    "libggml_cpu_sha256": "185d51e2aa699bccbd17ca93c93d1fdc423adcc5e79a36133c46ef85db2da1ad",
+    "libggml_cuda_sha256": "1d99b4cf90cdb7de50183a09122dae59b2221b4a322e10772f64fbdae8e237a4",
+    "libggml_base_sha256": "dba257d571363ebdee6f2f57cd10d7ffd4ba2bcb5e42cc4ba9ec5a67d77b46c3",
+    "configured_cuda_objects_present_nonzero": "139/139",
+    "runtime_binary_timestamp": "2026-07-30T16:33:45-07:00"
+  },
+  "workspace_isolation": {
+    "shared_recurrent_sources_clean": true,
+    "unrelated_dirty_context_and_graph_sources_rebuilt": false,
+    "unrelated_dirty_context_and_graph_sources_linked": false,
+    "additional_worktree_created": false
+  },
+  "preflight": {
+    "static_admission": true,
+    "predecessor_bytes_hash_classification_verified": true,
+    "unknown_field_rejected_before_model_load": true,
+    "tokenizer_only_model_loads": 1,
+    "decode_calls": 0,
+    "prompt_evaluations": 0,
+    "result_artifact_created": false,
+    "neo_exp_0163_consumed": false
+  }
+}
