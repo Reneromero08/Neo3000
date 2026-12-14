@@ -136,3 +136,33 @@ the saved result without model execution.
 python3 -IB scripts/qwen35_small.py --variant 0.8b --fidelity lab/qwen35-08b-state-fidelity.json --model "$MODEL"
 python3 -IB scripts/check_qwen35_fidelity.py
 ```
+
+This donor exchange stopped under host pressure during source three.
+There is no completed report to audit. Preserve the stop without retry.
+
+## Reversible attention visibility
+
+The separate `neo-qwen35-08b-reversible-visibility-2026-12-14` contact asks whether
+the original K/V rows must remain visible to reproduce the frozen logits,
+and whether restoring access recovers the full-history boundary. It changes
+sequence membership only. There is no donor, row swap or new content.
+The native worker uses no solution keys or reference predictions.
+
+For each of the same six sources, move the first 88 attention positions to
+an isolated sequence without recurrence, retaining the original physical
+slots. The four independent query forks can see only position 88 and the
+unchanged recurrent state. Return all positions to the active sequence,
+verify every slot and both state digests, then ask the first fixed query
+again. Close all sequences. Count 89 resident attention rows throughout
+this intervention, even when 88 are inaccessible to the query.
+
+Require 6/6 post-return full-logit hashes to match the frozen first-query
+observations before interpreting 24 restricted comparisons. Exact fidelity
+requires all 24 masked hashes to match. Report label agreement, a constant
+predictor and four-label total variation separately. No accuracy, storage
+saving or general catalytic inference claim follows from this test.
+
+```sh
+python3 -IB scripts/qwen35_small.py --variant 0.8b --visibility lab/qwen35-08b-reversible-visibility.json --model "$MODEL"
+python3 -IB scripts/check_qwen35_fidelity.py --visibility
+```

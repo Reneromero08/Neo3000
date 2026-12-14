@@ -868,6 +868,8 @@ constructively unbounded local Agents-A1 inference.
   once on the unchanged panel. Full history scored 7/16. The capability
   gate stopped the pilot before K/V eviction or ablation. Preserve this
   result as a failed qualification for this model and readout.
+- [x] Preserve the interrupted 0.8B donor-row exchange. Two source groups
+  closed before the pressure stop. There are no terminal scores to compare.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus

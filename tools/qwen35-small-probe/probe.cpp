@@ -593,13 +593,97 @@ json fidelity(const reader & probe, const std::map<std::string, tokens> & source
                 std::chrono::steady_clock::now() - start).count()}};
 }
 
+// Move only sequence membership. A prefix parked on sequence 0 keeps its
+// original slots and bytes. Sequence 2 can inherit only sequence 1's view.
+std::vector<uint32_t> slots(const reader & probe, int seq, int first, int end) {
+    require(probe.kv->seq_pos_min(seq) == first && probe.kv->seq_pos_max(seq) == end - 1,
+            "unexpected visible positions");
+    std::vector<uint32_t> result(end - first);
+    for (int i = first; i < end; ++i) {
+        require(probe.kv->seq_attention_cell_identity(seq, i, &result[i - first]), "missing physical row");
+    }
+    return result;
+}
+
+json restrict_prefix(const reader & probe, int last, const std::vector<uint32_t> & original) {
+    probe.closed(0);
+    probe.closed(2);
+    probe.kv->seq_cp(1, 0, 0, last);
+    require(probe.kv->seq_rm(1, 0, last), "prefix visibility removal failed");
+    const auto parked = slots(probe, 0, 0, last);
+    require(std::equal(parked.begin(), parked.end(), original.begin()) &&
+            slots(probe, 1, last, last+1).front() == original.back() &&
+            probe.rec->seq_pos_max(0) == -1, "prefix parking changed backing or recurrence");
+    return probe.receipt(last, 1);
+}
+
+json return_prefix(const reader & probe, int last, const std::vector<uint32_t> & original) {
+    probe.closed(2);
+    probe.kv->seq_cp(0, 1, 0, last);
+    probe.close(0);
+    require(slots(probe, 1, 0, last+1) == original, "physical positions changed on return");
+    return probe.receipt(last, last+1);
+}
+
+json visibility(const reader & probe, const std::map<std::string, tokens> & sources,
+                const std::vector<std::string> & order) {
+    const size_t count = llama_vocab_n_tokens(probe.vocab);
+    require(count == 248320 && order.size() == 6 && sources.size() == 6, "unexpected geometry");
+    json cases = json::object();
+    size_t query_tokens = 0;
+    for (const auto & name : order) {
+        const auto & ids = sources.at(name);
+        const int n = int(ids.size()), last = n - 1;
+        require(n == 89 && ids.back() == 198, "unexpected source geometry");
+        llama_memory_clear(probe.memory, true);
+        decode(probe.ctx, ids, 0, 0, false);
+        json original;
+        probe.retain(n, retention::full, original);
+        const auto physical = slots(probe, 1, 0, n);
+        const auto restricted = restrict_prefix(probe, last, physical);
+        require(restricted.at("recurrent_sha256") == original.at("recurrent_sha256") &&
+                restricted.at("recurrent_row") == original.at("recurrent_row"), "recurrence changed");
+        auto observe = [&](const tokens & query, const json & state, int first) {
+            probe.closed(2);
+            llama_memory_seq_cp(probe.memory, 1, 2, -1, -1);
+            const auto visible = slots(probe, 2, first, n);
+            require(std::equal(visible.begin(), visible.end(), physical.begin() + first),
+                    "query inherited unexpected rows");
+            decode(probe.ctx, query, n, 2, true);
+            query_tokens += query.size();
+            const auto record = fingerprint(llama_get_logits_ith(probe.ctx, -1), count, probe.labels);
+            probe.close(2);
+            require(probe.receipt(last, n - first) == state, "query changed source");
+            return record;
+        };
+        json records = json::array();
+        for (const auto & query : probe.questions) records.push_back(observe(query, restricted, last));
+        const auto restored = return_prefix(probe, last, physical);
+        require(restored == original, "restored source differs");
+        const auto anchor = observe(probe.questions.front(), restored, 0);
+        probe.close(1);
+        require(probe.backing() == probe.buffers, "backing changed");
+        cases[name] = {{"original", original}, {"restricted", restricted}, {"restored", restored},
+                       {"physical_slots_sha256", evidence::sha256_hex(
+                           physical.data(), physical.size() * sizeof(uint32_t))},
+                       {"records", records}, {"anchor", anchor}};
+        std::cerr << "closed visibility/" << name << " anchor=" << anchor.at("full_sha256") << '\n';
+    }
+    return {{"schema", "neo.qwen35.visibility.v1"}, {"variant", pilot.name}, {"model_sha256", pilot.sha},
+            {"model_bytes", pilot.bytes}, {"backend", "CPU"}, {"threads", threads},
+            {"status", "observations_complete"}, {"source_length", 89}, {"last_token", 198},
+            {"vocab_size", count}, {"source_prefills", 6}, {"query_count", 30}, {"anchor_index", 0},
+            {"source_tokens", 534}, {"query_tokens", query_tokens}, {"copies", 36},
+            {"kv_only_copies", 12}, {"closes", 48}, {"cases", cases}};
+}
+
 void cpu_only() {
     require(ggml_backend_dev_count() == 1 &&
             ggml_backend_dev_type(ggml_backend_dev_get(0)) == GGML_BACKEND_DEVICE_TYPE_CPU,
             "expected exactly one CPU backend");
 }
 
-json run(FILE * file, const profile & spec, bool blind) {
+json run(FILE * file, const profile & spec, const std::string & mode) {
     cpu_only();
     llama_backend_init();
     struct shutdown { ~shutdown() { llama_backend_free(); } } backend;
@@ -638,7 +722,9 @@ json run(FILE * file, const profile & spec, bool blind) {
         sources.emplace(name, ids);
         order.push_back(name);
     });
-    auto result = blind ? fidelity(probe, sources, order) : calibrate(spec, [&](const example & ex, retention mode) {
+    auto result = mode == "--visibility" ? visibility(probe, sources, order) :
+                  mode == "--fidelity" ? fidelity(probe, sources, order) :
+                  calibrate(spec, [&](const example & ex, retention mode) {
         const char * arm = mode == retention::full ? "full" : mode == retention::last ? "last" :
                            mode == retention::zero ? "zero" : "none";
         std::cerr << "starting " << arm << "/" << ex.name << '\n';
@@ -705,6 +791,18 @@ void memory_test() {
                 "synthetic byte accounting failed");
         hashes.insert(before.at("kv_sha256").get<std::string>());
         rec_hashes.insert(before.at("recurrent_sha256").get<std::string>());
+        if (mode == retention::full) {
+            const auto positions = slots(view, 1, 0, 4);
+            const auto masked = restrict_prefix(view, 3, positions);
+            for (int j = 0; j < 4; ++j) {
+                memory.seq_cp(1, 2, -1, -1);
+                require(slots(view, 2, 3, 4).front() == positions.back(), "visibility leak");
+                occupy(2, 4, 2);
+                view.close(2);
+                require(view.receipt(3, 1) == masked, "changed visible bytes");
+            }
+            require(return_prefix(view, 3, positions) == before, "prefix failed to return");
+        }
         if (mode == retention::last) {
             std::vector<uint8_t> loan(before.at("kv_bytes").get<size_t>(), 23);
             const auto saved = loan;
@@ -809,10 +907,11 @@ int main(int argc, char ** argv) try {
                           {"model_loaded", false}} << '\n';
         return 0;
     }
-    require((mode == "--check" || mode == "--run" || mode == "--fidelity") && (argc == 3 || argc == 4),
+    const bool diagnostic = mode == "--fidelity" || mode == "--visibility";
+    require((mode == "--check" || mode == "--run" || diagnostic) && (argc == 3 || argc == 4),
             "use scripts/qwen35_small.py or --self-test");
     const auto & spec = select_profile(argc == 4 ? argv[3] : "2b");
-    require(mode != "--fidelity" || &spec == &pilot, "fidelity requires the 0.8b pilot");
+    require(!diagnostic || &spec == &pilot, "diagnostic requires the 0.8b pilot");
     verify_group(spec);
     auto file = verified_file(argv[2], spec);
     if (mode == "--check") {
@@ -822,7 +921,7 @@ int main(int argc, char ** argv) try {
     }
     // Provisional data only. The outer launcher owns publication after the
     // supervisor, its final resource sample and the transient unit all pass.
-    std::cout << run(file.get(), spec, mode == "--fidelity").dump() << '\n';
+    std::cout << run(file.get(), spec, mode).dump() << '\n';
     return 0;
 } catch (const std::exception & err) {
     std::cerr << "neo-qwen35-small: " << err.what() << '\n';

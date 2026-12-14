@@ -450,6 +450,16 @@ under a 3 GiB cap, zero swap and zero OOM events. The GPU and server stayed
 unused. The smaller model's peak cannot establish savings from compression.
 The separate Agents-A1 frontier remains pending.
 
+### Answer-free 0.8B probes
+
+On 2026-12-14 the donor exchange at `2dfea38` closed the original and
+changed-F cases after their inverse byte checks. During changed G, host
+full memory pressure reached 2.19% and the guard terminated the worker
+after 31.571 seconds. Peak job memory was 1,703,763,968 bytes with zero
+swap. Without a terminal report the output comparison is inconclusive.
+The [separate visibility protocol](../tools/qwen35-small-probe/README.md#reversible-attention-visibility)
+tests causal access to the original attention positions and their return.
+
 ### SUPPORTED
 
 - `neo-exp-0103` moves the tested carrier before terminal logits. A fixed

@@ -1,6 +1,7 @@
 """Compare frozen full-history observations after the answer-free job exits."""
 
 from collections import Counter
+import argparse
 import hashlib
 import json
 import math
@@ -12,6 +13,7 @@ from qwen35_small import BASELINE, BASELINE_SHA256, PILOT, ROOT, require
 
 
 REPORT = ROOT / "lab/qwen35-08b-state-fidelity.json"
+VISIBILITY = ROOT / "lab/qwen35-08b-reversible-visibility.json"
 ORDER = ("joint", "changed_f", "changed_g", "reordered", "missing_f", "missing_g")
 ARMS = ("own", "donor", "restored", "recurrent_only")
 EMPTY = hashlib.sha256(b"").hexdigest()
@@ -49,8 +51,8 @@ def tv(x, y):
     return sum(abs(a - b) for a, b in zip(probabilities(x), probabilities(y))) / 2
 
 
-def compare(xs, ys):
-    require(len(xs) == len(ys) == 24, "incomplete comparison")
+def compare(xs, ys, count=24):
+    require(len(xs) == len(ys) == count, "incomplete comparison")
     distances = []
     exact = same = ties = 0
     for (left, lh), (right, rh) in zip(xs, ys):
@@ -64,11 +66,42 @@ def compare(xs, ys):
             "mean_four_way_tv": mean(distances), "max_four_way_tv": max(distances)}
 
 
+def evaluate_visibility(trial, full):
+    for key, expected in {"source_prefills": 6, "source_tokens": 534, "query_count": 30,
+                          "query_tokens": 900, "copies": 36, "kv_only_copies": 12, "closes": 48,
+                          "anchor_index": 0}.items():
+        require(trial[key] == expected, f"incorrect {key}")
+    references, restricted, anchors = [], [], []
+    for name in ORDER:
+        case, base = trial["cases"][name], full["full"][name]
+        original, reduced = case["original"], case["restricted"]
+        require(original == case["restored"] == base["retained"] == base["original"] and
+                trial["source_length"] == base["source_tokens"] and trial["last_token"] == base["last_token"],
+                "original or returned state mismatch")
+        require(re.fullmatch("[0-9a-f]{64}", case["physical_slots_sha256"]) and
+                re.fullmatch("[0-9a-f]{64}", reduced["kv_sha256"]) and
+                reduced == dict(original, kv_rows=1, kv_bytes=12288, kv_sha256=reduced["kv_sha256"]),
+                "invalid visibility intervention")
+        require(len(case["records"]) == len(base["records"]) == 4, "query count mismatch")
+        for old, new in zip(base["records"], case["records"]):
+            references.append((scores(old, historical=True), old["full_sha256"]))
+            restricted.append((scores(new), new["full_sha256"]))
+        anchor = case["anchor"]
+        anchors.append((scores(anchor), anchor["full_sha256"]))
+    masked = compare(references, restricted)
+    control = compare(references[::4], anchors, 6)
+    matched = control["full_hash_matches"] == 6
+    return {"restricted": masked, "restored": control, "anchors_valid": matched,
+            "exact_visible_row_fidelity": matched and masked["full_hash_matches"] == 24,
+            "best_constant_matches": max(Counter(choice(x) for x, _ in references).values())}
+
+
 def evaluate(packet):
     full = baseline()
     trial, guard = packet["result"], packet["guard"]
-    require(packet["reference_sha256"] == BASELINE_SHA256 and packet["mode"] == "--fidelity" and
-            trial["schema"] == "neo.qwen35.fidelity.v1" and trial["status"] == "observations_complete",
+    schema = {"--fidelity": "neo.qwen35.fidelity.v1", "--visibility": "neo.qwen35.visibility.v1"}
+    require(packet["reference_sha256"] == BASELINE_SHA256 and packet["mode"] in schema and
+            trial["schema"] == schema[packet["mode"]] and trial["status"] == "observations_complete",
             "incorrect experiment")
     require(guard["limits"] == PILOT.limits and 0 < guard["peak_bytes"] < PILOT.stop and
             all(guard["events"][event] == 0 for event in ("max", "oom", "oom_kill")),
@@ -77,6 +110,8 @@ def evaluate(packet):
         require(trial[key] == full[key], f"unmatched {key}")
     require(trial["all_sequences_closed"] is True and trial["vocab_size"] == 248320 and
             set(trial["cases"]) == set(ORDER), "incomplete contact")
+    if packet["mode"] == "--visibility":
+        return evaluate_visibility(trial, full)
     for key, expected in {"source_prefills": 7, "source_tokens": 623, "query_count": 96,
                           "query_tokens": 2880, "copies": 103, "closes": 110, "loan_bytes": 12288}.items():
         require(trial[key] == expected, f"incorrect {key}")
@@ -123,4 +158,7 @@ def evaluate(packet):
 
 
 if __name__ == "__main__":
-    print(json.dumps(evaluate(json.loads(REPORT.read_bytes())), indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--visibility", action="store_true", help="audit the visibility control")
+    path = VISIBILITY if parser.parse_args().visibility else REPORT
+    print(json.dumps(evaluate(json.loads(path.read_bytes())), indent=2, allow_nan=False))

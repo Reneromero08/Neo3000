@@ -100,6 +100,26 @@ class Fidelity(unittest.TestCase):
         self.assertAlmostEqual(audit.tv([1, 2, 3, 4], [101, 102, 103, 104]), 0)
         self.assertAlmostEqual(audit.tv([1000, -1000, 0, 0], [-1000, 1000, 0, 0]), 1)
 
+    def test_visibility_needs_restored_anchors_and_exact_vectors(self):
+        packet = self.packet
+        packet["mode"] = "--visibility"
+        trial = packet["result"]
+        trial.update(schema="neo.qwen35.visibility.v1", source_prefills=6, source_tokens=534,
+                     query_count=30, query_tokens=900, copies=36, kv_only_copies=12, closes=48, anchor_index=0)
+        for case in trial["cases"].values():
+            case.update(restored=copy.deepcopy(case["original"]), restricted=case["states"]["own"],
+                        physical_slots_sha256="0" * 64, records=case["records"]["own"],
+                        anchor=copy.deepcopy(case["records"]["own"][0]))
+        self.assertTrue(audit.evaluate(packet)["exact_visible_row_fidelity"])
+        self.first["anchor"]["full_sha256"] = "0" * 64
+        self.assertFalse(audit.evaluate(packet)["anchors_valid"])
+        self.first["anchor"] = copy.deepcopy(self.first["records"][0])
+        self.first["records"][0]["full_sha256"] = "0" * 64
+        self.assertFalse(audit.evaluate(packet)["exact_visible_row_fidelity"])
+        self.first["restored"]["kv_rows"] = 1
+        with self.assertRaisesRegex(RuntimeError, "returned state"):
+            audit.evaluate(packet)
+
 
 if __name__ == "__main__":
     unittest.main()
