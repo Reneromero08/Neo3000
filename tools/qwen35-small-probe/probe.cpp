@@ -1,0 +1,619 @@
+// Standalone Linux CPU calibration for the pinned dense Qwen3.5-2B text GGUF.
+#include "llama.h"
+#include "llama-context.h"
+#include "llama-memory-hybrid.h"
+#include "llama-model.h"
+#include "recurrent-carrier-evidence.h"
+
+#include <openssl/evp.h>
+#include <fcntl.h>
+#include <signal.h>
+#include <sys/prctl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cmath>
+#include <cstring>
+#include <cstdio>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <memory>
+#include <set>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace {
+namespace evidence = neo3000::evidence;
+using json = evidence::json;
+using tokens = std::vector<llama_token>;
+
+void require(bool ok, const std::string & why) {
+    if (!ok) {
+        throw std::runtime_error(why);
+    }
+}
+
+struct digest {
+    std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> ctx{EVP_MD_CTX_new(), EVP_MD_CTX_free};
+    digest() {
+        require(ctx && EVP_DigestInit_ex(ctx.get(), EVP_sha256(), nullptr) == 1, "SHA-256 init failed");
+    }
+    void update(const void * p, size_t bytes) {
+        require(EVP_DigestUpdate(ctx.get(), p, bytes) == 1, "SHA-256 update failed");
+    }
+    std::string finish() {
+        unsigned char bytes[32];
+        require(EVP_DigestFinal_ex(ctx.get(), bytes, nullptr) == 1, "SHA-256 final failed");
+        std::string hex;
+        for (auto b : bytes) {
+            hex += "0123456789abcdef"[b >> 4];
+            hex += "0123456789abcdef"[b & 15];
+        }
+        return hex;
+    }
+};
+
+constexpr uint64_t model_bytes = 3775709216;
+constexpr char model_sha[] = "dc11be2ca4519954a3e4b013ef59497b5522209987d67891851113eda89619f1";
+constexpr int max_tokens = 256;
+constexpr int threads = 2;
+
+// Refuse a bare model invocation, including a direct invocation of this binary.
+void verify_group() {
+    std::string group;
+    std::getline(std::ifstream("/proc/self/cgroup"), group);
+    require(group.rfind("0::/", 0) == 0 && group.find("..") == std::string::npos,
+            "expected unified cgroup v2");
+    const std::filesystem::path path("/sys/fs/cgroup" + group.substr(3));
+    const std::string name = path.filename().string();
+    require(name.size() == 48 && name.rfind("neo-q35-", 0) == 0 && path.extension() == ".service" &&
+            name.find_first_not_of("0123456789abcdef", 8) == 40,
+            "run via scripts/qwen35_small.py");
+    auto check = [&](const char * name, const std::string & expected) {
+        std::string actual;
+        std::getline(std::ifstream(path / name), actual);
+        require(actual == expected, std::string("missing or unexpected cgroup limit: ") + name);
+    };
+    check("memory.max", "6442450944");
+    check("memory.high", "5368709120");
+    check("memory.swap.max", "0");
+    check("memory.oom.group", "1");
+    check("pids.max", "48");
+    check("cpu.max", "200000 100000");
+    const auto parent = getppid();
+    require(parent > 1 && prctl(PR_SET_PDEATHSIG, SIGKILL) == 0 && getppid() == parent,
+            "cannot bind to supervisor lifetime");
+    std::string supervisor;
+    std::getline(std::ifstream("/proc/" + std::to_string(parent) + "/cgroup"), supervisor);
+    require(supervisor == group, "missing in-group supervisor");
+}
+
+// The older evidence helper builds two whole-file buffers. Here verification
+// and the future model load share one open regular file, with bounded reads.
+using file_ptr = std::unique_ptr<FILE, int (*)(FILE *)>;
+file_ptr verified_file(const char * path) {
+    int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+    require(fd >= 0, "cannot open model");
+    file_ptr file(fdopen(fd, "rb"), fclose);
+    if (!file) {
+        close(fd);
+        throw std::runtime_error("fdopen failed");
+    }
+    struct stat st{};
+    require(!fstat(fd, &st) && S_ISREG(st.st_mode) && st.st_size == int64_t(model_bytes),
+            "wrong GGUF size or type");
+    digest sha;
+    std::vector<uint8_t> block(1024 * 1024);
+    uint64_t left = model_bytes;
+    while (left) {
+        const size_t n = std::min<uint64_t>(block.size(), left);
+        require(fread(block.data(), 1, n, file.get()) == n, "short GGUF read");
+        sha.update(block.data(), n);
+        left -= n;
+    }
+    require(sha.finish() == model_sha && fgetc(file.get()) == EOF && feof(file.get()),
+            "GGUF digest mismatch");
+    require(fseek(file.get(), 0, SEEK_SET) == 0, "cannot rewind GGUF");
+    return file;
+}
+
+struct example {
+    std::string name;
+    std::string source;
+    std::string answer;
+    bool incomplete;
+};
+
+// Generated without answer labels in the query. Only the scorer receives
+// answer. Each mutation changes one link table and preserves its alphabet.
+std::vector<example> panel() {
+    std::vector<example> result;
+    auto add = [&](const std::string & name, const std::string & f, const std::string & g,
+                   bool reverse = false, bool hide_f = false, bool hide_g = false) {
+        const std::string items = hide_f ? "PQRS" : "EFGH";
+        const std::string vaults = hide_g ? "TUVN" : "JKLM";
+        std::string source = "<|im_start|>system\nFollow only the explicit links.<|im_end|>\n"
+                             "<|im_start|>user\nF:";
+        std::string answer;
+        for (int i = 0; i < 4; ++i) {
+            const int j = reverse ? 3 - i : i;
+            source += " Item " + items.substr(j, 1) + " maps to vault " + f.substr(j, 1) + ".";
+            answer += g.at(f.at(i) - 'J');
+        }
+        source += "\nG:";
+        for (int i = 0; i < 4; ++i) {
+            const int j = reverse ? 3 - i : i;
+            source += " Vault " + vaults.substr(j, 1) + " has code " + g.substr(j, 1) + ".";
+        }
+        source += "\nThe evidence source is now closed.<|im_end|>\n"
+                  "<|im_start|>assistant\nAcknowledged.<|im_end|>\n";
+        result.push_back({name, source, answer, hide_f || hide_g});
+    };
+    add("joint",      "LJMK", "BCAD");
+    add("changed_f",  "KMJL", "BCAD");
+    add("changed_g",  "LJMK", "CDBA");
+    add("reordered",  "LJMK", "BCAD", true);
+    add("missing_f",  "LJMK", "BCAD", false, true);
+    add("missing_g",  "LJMK", "BCAD", false, false, true);
+    return result;
+}
+
+int matches(const std::string & lhs, const std::string & rhs) {
+    require(lhs.size() == 4 && rhs.size() == 4, "incomplete panel");
+    int count = 0;
+    for (int i = 0; i < 4; ++i) count += lhs[i] == rhs[i];
+    return count;
+}
+
+bool passes(const std::vector<example> & cases, const json & routes) {
+    for (const auto & ex : cases) {
+        const int n = matches(ex.answer, routes.at(ex.name).at("answers").get<std::string>());
+        if (ex.incomplete ? n > 1 : n != 4) return false;
+    }
+    return true;
+}
+
+tokens tokenize(const llama_vocab * vocab, const std::string & text, bool source, bool special = true) {
+    tokens out(max_tokens);
+    const int n = llama_tokenize(vocab, text.c_str(), int32_t(text.size()), out.data(),
+                                 int32_t(out.size()), source, special);
+    require(n > 0 && n <= max_tokens, "token budget or tokenizer failure");
+    out.resize(n);
+    return out;
+}
+
+void decode(llama_context * ctx, const tokens & ids, int start, int seq, bool final) {
+    const int n = int(ids.size());
+    require(n > 0 && n <= max_tokens && start + n <= 512, "sequence exceeds calibration budget");
+    llama_batch batch = llama_batch_init(n, 0, 1);
+    batch.n_tokens = n;
+    for (int i = 0; i < n; ++i) {
+        batch.token[i] = ids[i];
+        batch.pos[i] = start + i;
+        batch.n_seq_id[i] = 1;
+        batch.seq_id[i][0] = seq;
+        batch.logits[i] = final && i + 1 == n;
+    }
+    const int status = llama_decode(ctx, batch);
+    llama_batch_free(batch);
+    require(status == 0, "decode failed");
+    llama_synchronize(ctx);
+}
+
+enum class retention { full, last, zero, none };
+
+struct reader {
+    llama_context * ctx = nullptr;
+    llama_memory_t memory;
+    llama_kv_cache * kv;
+    llama_memory_recurrent * rec;
+    const llama_vocab * vocab = nullptr;
+    tokens labels;
+    std::array<tokens, 4> questions;
+    std::set<ggml_backend_buffer_t> buffers;
+
+    explicit reader(llama_memory_t mem) : memory(mem) {
+        auto * hybrid = dynamic_cast<llama_memory_hybrid *>(memory);
+        require(hybrid != nullptr, "require hybrid KV");
+        kv = hybrid->get_mem_attn();
+        rec = hybrid->get_mem_recr();
+        require(rec->n_rs_seq == 0 && rec->size && kv->get_n_stream() == 1 &&
+                kv->get_layer_ids().size() == 6, "unexpected dense hybrid geometry");
+        buffers = backing();
+    }
+
+    reader(llama_context * context, const llama_vocab * vocabulary) : reader(llama_get_memory(context)) {
+        ctx = context;
+        vocab = vocabulary;
+        require(ctx->get_cparams().flash_attn, "require non-transposed hybrid KV");
+        for (int i = 0; i < 4; ++i) {
+            auto id = tokenize(vocab, std::string(1, char('A' + i)), false, false);
+            require(id.size() == 1, "label is not one token");
+            labels.push_back(id.front());
+            questions[i] = tokenize(vocab, std::string("<|im_start|>user\nWhich code belongs to Item ") +
+                    char('E' + i) + " through the explicit links? Reply only A, B, C, or D.<|im_end|>\n"
+                    "<|im_start|>assistant\n", false);
+        }
+        require(std::set<int>(labels.begin(), labels.end()).size() == 4, "aliased labels");
+    }
+
+    std::set<ggml_backend_buffer_t> backing() const {
+        std::set<ggml_backend_buffer_t> result;
+        auto add = [&](ggml_tensor * t) {
+            if (!t) return;
+            require(t->buffer && ggml_backend_buffer_is_host(t->buffer) && t->data, "non-host memory");
+            result.insert(t->buffer);
+        };
+        for (auto layer : kv->get_layer_ids()) {
+            add(kv->get_k_storage(layer));
+            add(kv->get_v_storage(layer));
+        }
+        for (auto * t : rec->r_l) add(t);
+        for (auto * t : rec->s_l) add(t);
+        require(!result.empty(), "no active memory");
+        return result;
+    }
+
+    void closed(int seq) const {
+        require(kv->seq_pos_max(seq) == -1 && rec->seq_pos_max(seq) == -1, "sequence still owned");
+    }
+
+    void close(int seq) const {
+        require(llama_memory_seq_rm(memory, seq, -1, -1), "sequence close failed");
+        if (ctx) llama_synchronize(ctx);
+        closed(seq);
+    }
+
+    // Hash actual CPU storage, excluding evicted cells. A zero-content control
+    // keeps the token position, ownership, recurrent bytes and row count fixed.
+    json receipt(int last, int rows, bool erase = false) const {
+        if (ctx) llama_synchronize(ctx);
+        require(backing() == buffers, "hybrid allocation changed");
+        const auto tail = rec->cells.at(1).tail;
+        require(tail >= 0, "missing recurrent state");
+        const auto & cell = rec->cells.at(tail);
+        const int row = cell.src < 0 ? tail : cell.src;
+        require(cell.has_seq_id(1) && cell.pos == last && uint32_t(row) < rec->size, "bad recurrent row");
+        digest recurrent, attention;
+        size_t rec_bytes = 0, kv_bytes = 0;
+        auto read = [&](ggml_tensor * t) {
+            if (!t) return;
+            require(ggml_is_contiguous(t) && ggml_nbytes(t) % rec->size == 0, "bad recurrent stride");
+            const size_t n = ggml_nbytes(t) / rec->size;
+            recurrent.update(static_cast<uint8_t *>(t->data) + row * n, n);
+            rec_bytes += n;
+        };
+        for (auto * t : rec->r_l) read(t);
+        for (auto * t : rec->s_l) read(t);
+        require(rec_bytes > 0, "empty recurrence");
+        require(kv->seq_pos_max(1) == (rows ? last : -1), "bad KV tail");
+        for (int pos = 0; pos <= last; ++pos) {
+            uint32_t slot = 0;
+            const bool retained = kv->seq_attention_cell_identity(1, pos, &slot);
+            require(retained == (pos > last - rows), "wrong retained position");
+            if (!retained) continue;
+            for (auto layer : kv->get_layer_ids()) {
+                for (auto * t : {kv->get_k_storage(layer), kv->get_v_storage(layer)}) {
+                    require(t && ggml_is_contiguous(t) && slot < t->ne[1] && t->ne[2] == 1,
+                            "unsupported KV layout");
+                    uint8_t * data = static_cast<uint8_t *>(t->data) + slot * t->nb[1];
+                    if (erase) std::memset(data, 0, t->nb[1]);
+                    attention.update(data, t->nb[1]);
+                    kv_bytes += t->nb[1];
+                }
+            }
+        }
+        return {{"kv_rows", rows}, {"kv_bytes", kv_bytes}, {"kv_sha256", attention.finish()},
+                {"recurrent_row", row}, {"recurrent_bytes", rec_bytes},
+                {"recurrent_sha256", recurrent.finish()}};
+    }
+
+    json retain(int n, retention mode, json & original) const {
+        require(kv->seq_pos_max(0) == n - 1 && rec->seq_pos_max(0) == n - 1,
+                "missing source tail");
+        llama_memory_seq_cp(memory, 0, 1, -1, -1);
+        close(0);
+        original = receipt(n - 1, n);
+        if (mode == retention::full) return original;
+        const int rows = mode == retention::none ? 0 : 1;
+        require(kv->seq_rm(1, 0, n - rows), "eviction failed");
+        const auto retained = receipt(n - 1, rows, mode == retention::zero);
+        require(original.at("recurrent_sha256") == retained.at("recurrent_sha256"),
+                "KV intervention changed recurrent bytes");
+        return retained;
+    }
+
+    json project(const tokens & source, retention mode) const;
+};
+
+json terminal(const float * logits, size_t count, const tokens & labels) {
+    const auto result = evidence::analyze_terminal_logits(logits, count, labels);
+    require(result.valid() && result.argmax_index.has_value(), "invalid full terminal distribution");
+    const auto & scores = result.candidate_logits;
+    require(std::count(scores.begin(), scores.end(), scores.at(*result.argmax_index)) == 1,
+            "ambiguous terminal decision");
+    return {{"label", std::string(1, char('A' + *result.argmax_index))},
+            {"candidate_logits", result.candidate_logits},
+            {"full_sha256", evidence::sha256_hex(logits, count * sizeof(float))}};
+}
+
+json reader::project(const tokens & source, retention mode) const {
+    const auto started = std::chrono::steady_clock::now();
+    llama_memory_clear(memory, true);
+    const int n = int(source.size());
+    decode(ctx, source, 0, 0, false);
+    // Identical ownership and query scratch paths on every arm.
+    json original;
+    const auto before = retain(n, mode, original);
+    const int rows = before.at("kv_rows");
+    std::string answers;
+    json records = json::array();
+    size_t query_tokens = 0;
+    for (int i : {0, 1, 2, 3, 0}) {
+        closed(2);
+        llama_memory_seq_cp(memory, 1, 2, -1, -1);
+        decode(ctx, questions[i], n, 2, true);
+        query_tokens += questions[i].size();
+        const auto record = terminal(llama_get_logits_ith(ctx, -1), llama_vocab_n_tokens(vocab), labels);
+        close(2);
+        require(receipt(n - 1, rows) == before, "retained state changed across a query");
+        if (records.size() == 4) {
+            require(record == records.at(0), "repeat projection changed");
+        } else {
+            answers += record.at("label").get<std::string>();
+            records.push_back(record);
+        }
+    }
+    close(1);
+    require(backing() == buffers, "allocation changed after closure");
+    return {{"answers", answers}, {"records", records}, {"retained", before}, {"original", original},
+            {"source_tokens", n}, {"last_token", source.back()}, {"last_position", n - 1},
+            {"query_tokens_with_repeat", query_tokens}, {"copies", 6}, {"closes", 7},
+            {"elapsed_ms", std::chrono::duration<double, std::milli>(
+                std::chrono::steady_clock::now() - started).count()}};
+}
+
+// The full-source qualification is a hard stop. Matching four decisions and
+// matching the complete distribution are deliberately different measurements.
+template<class Project>
+json calibrate(Project project) {
+    const auto cases = panel();
+    json result = {{"schema", "neo.qwen35.small.v1"}, {"model_sha256", model_sha},
+                   {"model_bytes", model_bytes}, {"backend", "CPU"}, {"threads", threads},
+                   {"status", "capability_failed"}, {"full", json::object()}};
+    auto & full = result.at("full");
+    for (const auto & ex : cases) full[ex.name] = project(ex, retention::full);
+    if (!passes(cases, full)) return result;
+
+    json last = json::object();
+    bool decisions = true, exact = true;
+    for (const auto & ex : cases) {
+        auto & row = last[ex.name];
+        row = project(ex, retention::last);
+        const auto & reference = full.at(ex.name);
+        require(row.at("original") == reference.at("original"), "source state differs across arms");
+        decisions &= row.at("answers") == reference.at("answers");
+        for (int i = 0; i < 4; ++i) {
+            exact &= row.at("records").at(i).at("full_sha256") ==
+                     reference.at("records").at(i).at("full_sha256");
+        }
+    }
+
+    const auto & joint = cases.front();
+    const auto & active = last.at(joint.name).at("retained");
+    bool specific = true;
+    for (const auto mode : {retention::zero, retention::none}) {
+        const json control = project(joint, mode);
+        const auto & state = control.at("retained");
+        require(control.at("original") == full.at(joint.name).at("original"),
+                "source state differs before ablation");
+        require(state.at("recurrent_sha256") == active.at("recurrent_sha256"),
+                "ablation changed recurrent state");
+        require(state.at("kv_sha256") != active.at("kv_sha256"), "ineffective ablation");
+        specific &= matches(joint.answer, control.at("answers").get<std::string>()) <= 1;
+        result[mode == retention::zero ? "zero_joint" : "no_kv_joint"] = control;
+    }
+    const bool eligible = passes(cases, last) && specific;
+    result["status"] = eligible ? "last_row_signal" : "last_row_failed";
+    result["decision_parity"] = decisions;
+    result["full_logit_bit_parity"] = exact;
+    result["joint_ablations_pass"] = specific;
+    result["last"] = std::move(last);
+    return result;
+}
+
+void cpu_only() {
+    require(ggml_backend_dev_count() == 1 &&
+            ggml_backend_dev_type(ggml_backend_dev_get(0)) == GGML_BACKEND_DEVICE_TYPE_CPU,
+            "expected exactly one CPU backend");
+}
+
+json run(FILE * file) {
+    cpu_only();
+    llama_backend_init();
+    struct shutdown { ~shutdown() { llama_backend_free(); } } backend;
+    auto mp = llama_model_default_params();
+    mp.n_gpu_layers = 0;
+    mp.split_mode = LLAMA_SPLIT_MODE_NONE;
+    mp.use_mmap = true;
+    mp.use_mlock = false;
+    mp.use_extra_bufts = false;
+    const std::unique_ptr<llama_model, decltype(&llama_model_free)> model(
+            llama_model_load_from_file_ptr(file, mp), llama_model_free);
+    require(model && model->arch == LLM_ARCH_QWEN35 && llama_model_n_layer(model.get()) == 24 &&
+            llama_model_n_embd(model.get()) == 2048, "unexpected model or load failed");
+    auto cp = llama_context_default_params();
+    cp.n_ctx = 1536;
+    cp.n_seq_max = 3;
+    cp.n_rs_seq = 0;
+    cp.n_batch = cp.n_ubatch = max_tokens;
+    cp.n_threads = cp.n_threads_batch = threads;
+    cp.offload_kqv = cp.op_offload = false;
+    cp.type_k = cp.type_v = GGML_TYPE_F16;
+    cp.kv_unified = true;
+    cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
+    const std::unique_ptr<llama_context, decltype(&llama_free)> ctx(
+            llama_init_from_model(model.get(), cp), llama_free);
+    require(bool(ctx), "context creation failed");
+    const reader probe(ctx.get(), llama_model_get_vocab(model.get()));
+    std::map<std::string, tokens> sources;
+    for (const auto & ex : panel()) {
+        const auto ids = tokenize(probe.vocab, ex.source, true);
+        if (!sources.empty()) {
+            const auto & first = sources.begin()->second;
+            require(ids.size() == first.size() && ids.back() == first.back(), "unmatched source boundary");
+        }
+        sources.emplace(ex.name, ids);
+    }
+    auto result = calibrate([&](const example & ex, retention mode) {
+        return probe.project(sources.at(ex.name), mode);
+    });
+    llama_memory_clear(probe.memory, true);
+    for (int i = 0; i < 3; ++i) probe.closed(i);
+    result["label_ids"] = probe.labels;
+    result["all_sequences_closed"] = true;
+    return result;
+}
+
+// Empty metadata only. The test never opens a GGUF, initializes a tokenizer,
+// constructs an inference context or evaluates a graph.
+struct test_geometry final : llama_model_base {
+    test_geometry() : llama_model_base(llama_model_params{}) {
+        hparams.n_layer_all = 24;
+        hparams.set_recr_pattern(4);
+        hparams.n_head_arr.fill(1);
+        hparams.n_head_kv_arr.fill(1);
+        hparams.n_embd_head_k_full = hparams.n_embd_head_v_full = 8;
+        hparams.ssm_d_inner = 8;
+        hparams.ssm_d_state = 4;
+        hparams.ssm_d_conv = 2;
+    }
+    void load_arch_hparams(llama_model_loader &) override { throw std::logic_error("test fixture"); }
+    void load_arch_tensors(llama_model_loader &) override { throw std::logic_error("test fixture"); }
+    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params &) const override {
+        throw std::logic_error("test fixture");
+    }
+};
+
+void memory_test() {
+    test_geometry geometry;
+    llama_memory_hybrid memory(geometry, GGML_TYPE_F16, GGML_TYPE_F16, false, 32, 8,
+                               0, LLAMA_SWA_TYPE_NONE, GGML_TYPE_F32, GGML_TYPE_F32,
+                               3, 3, 0, false, true);
+    reader view(&memory);
+    auto occupy = [&](int sequence, int start, int n) {
+        llama_batch_allocr allocator(1);
+        auto batch = allocator.ubatch_reserve(n, 1);
+        batch.seq_id_unq[0] = sequence;
+        for (int i = 0; i < n; ++i) {
+            batch.pos[i] = start + i;
+            batch.n_seq_id[i] = 1;
+            batch.seq_id[i] = batch.seq_id_unq;
+        }
+        const auto slot = view.kv->find_slot(batch, false);
+        require(!slot.empty() && view.rec->find_slot(batch), "synthetic placement failed");
+        view.kv->apply_ubatch(slot, batch);
+    };
+    std::set<std::string> hashes, rec_hashes, source_hashes;
+    for (auto mode : {retention::full, retention::last, retention::zero, retention::none}) {
+        memory.clear(true);
+        occupy(0, 0, 4);
+        for (auto buffer : view.buffers) ggml_backend_buffer_clear(buffer, 7);
+        json original;
+        auto before = view.retain(4, mode, original);
+        source_hashes.insert(original.at("kv_sha256").get<std::string>());
+        const int rows = mode == retention::full ? 4 : mode == retention::none ? 0 : 1;
+        require(before.at("kv_rows") == rows && before.at("kv_bytes") == rows * 6 * 2 * 8 * 2,
+                "synthetic byte accounting failed");
+        hashes.insert(before.at("kv_sha256").get<std::string>());
+        rec_hashes.insert(before.at("recurrent_sha256").get<std::string>());
+        for (int i = 0; i < 5; ++i) {
+            memory.seq_cp(1, 2, -1, -1);
+            occupy(2, 4, 2);
+            require(memory.seq_pos_max(2) == 5, "synthetic query tail failed");
+            view.close(2);
+            require(view.receipt(3, rows) == before, "synthetic query changed retained bytes");
+        }
+        view.close(1);
+        view.closed(0);
+    }
+    require(hashes.size() == 4 && rec_hashes.size() == 1 && source_hashes.size() == 1,
+            "synthetic ablation control failed");
+}
+
+void self_test() {
+    cpu_only();
+    memory_test();
+    const auto cases = panel();
+    require(cases.size() == 6 && cases[0].answer == "ABDC" &&
+            matches(cases[0].answer, cases[1].answer) == 0 &&
+            matches(cases[0].answer, cases[2].answer) == 0 &&
+            cases[0].answer == cases[3].answer, "invalid panel");
+    const tokens labels{1, 2, 3, 4};
+    float values[] = {5, 3, 6, 2, 1};
+    require(terminal(values, 5, labels).at("label") == "B", "wrong label");
+    for (auto bad : {std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::infinity(),
+                     -std::numeric_limits<float>::infinity(), 6.0f}) {
+        values[0] = bad;
+        if (bad == 6.0f) values[1] = bad;
+        bool rejected = false;
+        try { terminal(values, 5, labels); } catch (const std::runtime_error &) { rejected = true; }
+        require(rejected, "accepted non-finite or ambiguous logits");
+    }
+
+    for (int test = 0; test < 6; ++test) {
+        int calls = 0;
+        const auto outcome = calibrate([&](const example & ex, retention mode) -> json {
+            ++calls;
+            const bool control = mode == retention::none || mode == retention::zero;
+            std::string answer = ex.incomplete || control ? "AAAA" : ex.answer;
+            if (test == 0 && ex.name == "changed_g") answer = "AAAA";
+            if (test == 1 && ex.incomplete) answer = ex.answer;
+            if (test == 2 && mode == retention::zero) answer = ex.answer;
+            if (test == 3 && mode == retention::last && ex.name == "joint") answer = "AAAA";
+            const auto hash = test == 4 && mode == retention::last ? "different" : "same";
+            return {{"answers", answer}, {"original", "identical"},
+                    {"records", json::array_t(4, json{{"full_sha256", hash}})},
+                    {"retained", {{"recurrent_sha256", "same"}, {"kv_sha256", int(mode)}}}};
+        });
+        const auto status = test < 2 ? "capability_failed" : test < 4 ? "last_row_failed" : "last_row_signal";
+        require(outcome.at("status") == status && calls == (test < 2 ? 6 : 14), "invalid gate");
+        if (test >= 4) require(outcome.at("decision_parity") == true &&
+                outcome.at("full_logit_bit_parity") == (test == 5), "confused decision and bit parity");
+    }
+}
+} // namespace
+
+int main(int argc, char ** argv) try {
+    llama_log_set([](ggml_log_level level, const char * message, void *) {
+        if (level == GGML_LOG_LEVEL_ERROR || level == GGML_LOG_LEVEL_WARN) std::fputs(message, stderr);
+    }, nullptr);
+    const std::string mode = argc > 1 ? argv[1] : "";
+    if (argc == 2 && (mode == "--self-test" || mode == "--guard-test")) {
+        if (mode == "--guard-test") verify_group();
+        self_test();
+        std::cout << json{{"mode", mode}, {"self_test", "passed"}, {"model_loaded", false}} << '\n';
+        return 0;
+    }
+    require((mode == "--check" || mode == "--run") && argc == 3,
+            "use scripts/qwen35_small.py or --self-test");
+    verify_group();
+    auto file = verified_file(argv[2]);
+    if (mode == "--check") {
+        std::cout << json{{"model_sha256", model_sha}, {"bytes", model_bytes}, {"model_loaded", false}} << '\n';
+        return 0;
+    }
+    // Provisional data only. The outer launcher owns publication after the
+    // supervisor, its final resource sample and the transient unit all pass.
+    std::cout << run(file.get()).dump() << '\n';
+    return 0;
+} catch (const std::exception & err) {
+    std::cerr << "neo-qwen35-small: " << err.what() << '\n';
+    return 1;
+}

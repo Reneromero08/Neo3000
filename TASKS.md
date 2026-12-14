@@ -857,6 +857,10 @@ constructively unbounded local Agents-A1 inference.
   cached lookup cost fewer logical accesses. See the [calibration and
   reproduction commands](lab/CHECKPOINT.md#offline-symbolic-calibration).
   No model ran and the next physical experiment is unchanged.
+- [x] Prepare the [dense Qwen3.5-2B CPU calibration](tools/qwen35-small-probe/README.md).
+  Verified the pinned BF16 file and live resource limits. Synthetic hybrid
+  cache tests and all 15 launcher tests passed. Tokenization, inference and
+  precision remain unmeasured. The Agents-A1 experiment is still pending.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus

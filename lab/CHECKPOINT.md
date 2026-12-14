@@ -384,6 +384,29 @@ reads. These counts exclude parsing, validation, scoring and diagnostics.
 The relay costs more logical work. This gives a control for future tests.
 It establishes no neural inference, physical memory saving or speedup.
 
+### Dense Qwen3.5-2B preparation
+
+On 2026-12-14 the separate [CPU probe and launcher](../tools/qwen35-small-probe/README.md)
+passed offline checks. The 3,775,709,216-byte BF16 text GGUF matched the
+pinned SHA-256. No tokenizer, inference, GPU or server ran. The existing
+Agents-A1 closure-summary experiment and its attempt budget are unchanged.
+
+The native test used tiny synthetic tensors with six attention layers and
+18 recurrent layers. Across full, final-row, zeroed-row and empty attention
+conditions it closed 20 query forks, kept the recurrent bytes fixed and
+observed four distinct K/V digests. The scoring tests stopped before the
+candidate on failed full history and separated label parity from logit
+parity. The Python suite passed 148 tests including 15 new guard tests.
+Two legacy provenance checks were skipped.
+
+The live guard enforced a 6 GiB cap and zero swap. It refused direct
+execution, wrong membership, a wrong cap and an undersized file. The final
+file verification peaked at 3,420,401,664 cgroup bytes with sampled maxima
+of 3,405,570,048 file bytes and 12,238,848 anonymous bytes. No limit or OOM
+event occurred. The probe still needs a guarded full-history qualification
+before any reduced-state measurement. Inference peak, accuracy and savings
+remain unknown.
+
 ### SUPPORTED
 
 - `neo-exp-0103` moves the tested carrier before terminal logits. A fixed
