@@ -8,7 +8,9 @@ import math
 from pathlib import Path
 import re
 from statistics import mean
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from qwen35_small import BASELINE, BASELINE_SHA256, PILOT, ROOT, require
 
 
@@ -91,9 +93,15 @@ def evaluate_visibility(trial, full):
     masked = compare(references, restricted)
     control = compare(references[::4], anchors, 6)
     matched = control["full_hash_matches"] == 6
+    def counts(rows):
+        labels = [choice(x) for x, _ in rows]
+        return {letter: labels.count(i) for i, letter in enumerate("ABCD")}
+
+    original_counts = counts(references)
     return {"restricted": masked, "restored": control, "anchors_valid": matched,
             "exact_visible_row_fidelity": matched and masked["full_hash_matches"] == 24,
-            "best_constant_matches": max(Counter(choice(x) for x, _ in references).values())}
+            "full_choices": original_counts, "restricted_choices": counts(restricted),
+            "best_constant_matches": max(original_counts.values())}
 
 
 def evaluate(packet):

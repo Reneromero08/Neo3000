@@ -460,6 +460,38 @@ swap. Without a terminal report the output comparison is inconclusive.
 The [separate visibility protocol](../tools/qwen35-small-probe/README.md#reversible-attention-visibility)
 tests causal access to the original attention positions and their return.
 
+The separate visibility test at `d3ea9f1` completed once on 2026-12-14.
+The native job saw the same six sources and four queries, without a
+solution key or prior predictions. The offline audit compared its
+[observations](qwen35-08b-reversible-visibility.json) with the
+[sealed full-history observations](qwen35-08b-calibration.json).
+
+| Query access | Identical full-logit hashes | Same four-way choices |
+|---|---:|---:|
+| Last K/V row and unchanged recurrence | 0/24 | 20/24 |
+| All rows returned, first query of each source | 6/6 | 6/6 |
+
+The restricted model chose A all 24 times. Full history chose A 20 times,
+C once and D three times. The apparent choice agreement equals the best
+constant predictor. Mean total variation between the two distributions
+over A through D was 0.248. The 24 restricted vectors had distinct hashes.
+The model lost decision diversity even though the logits still varied.
+
+The probe checked physical slots, retained bytes and the full recurrent
+row through each fork. After returning the hidden positions, all six
+state digests and all six first-query output fingerprints matched the
+originals. The other 18 questions were not repeated after restoration.
+All sequences closed. The 88 hidden rows remained allocated on an isolated
+sequence, so this is a reversible access result with no storage saving.
+It rejects exact one-row fidelity on this panel. Correctness and general
+catalytic inference remain outside this test.
+
+The CPU job took 25.842 seconds with zero swap. The process reached
+1,659,588 KiB resident and the service accounted for 839,458,816 peak
+bytes. File cache charged outside the service can make these differ.
+Recheck the stored evidence offline with
+`python3 -IB scripts/check_qwen35_fidelity.py --visibility`.
+
 ### SUPPORTED
 
 - `neo-exp-0103` moves the tested carrier before terminal logits. A fixed

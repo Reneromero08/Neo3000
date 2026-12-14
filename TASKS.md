@@ -870,6 +870,10 @@ constructively unbounded local Agents-A1 inference.
   result as a failed qualification for this model and readout.
 - [x] Preserve the interrupted 0.8B donor-row exchange. Two source groups
   closed before the pressure stop. There are no terminal scores to compare.
+- [x] Test [attention visibility without answer keys](lab/CHECKPOINT.md#answer-free-08b-probes).
+  One visible row plus recurrence matched 0/24 full-logit hashes and chose A
+  throughout. Returning all original rows recovered 6/6 first-query hashes.
+  Reject exact one-row fidelity here. No physical memory saving was tested.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus

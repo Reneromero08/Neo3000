@@ -111,6 +111,14 @@ class Fidelity(unittest.TestCase):
                         physical_slots_sha256="0" * 64, records=case["records"]["own"],
                         anchor=copy.deepcopy(case["records"]["own"][0]))
         self.assertTrue(audit.evaluate(packet)["exact_visible_row_fidelity"])
+        constant = copy.deepcopy(packet)
+        for case in constant["result"]["cases"].values():
+            for record in case["records"]:
+                record.update(candidate_logits=[1, 0, 0, 0], full_sha256="3" * 64)
+        report = audit.evaluate(constant)
+        self.assertEqual(report["restricted_choices"]["A"], 24)
+        self.assertEqual(report["restricted"]["choice_matches"], report["best_constant_matches"])
+        self.assertFalse(report["exact_visible_row_fidelity"])
         self.first["anchor"]["full_sha256"] = "0" * 64
         self.assertFalse(audit.evaluate(packet)["anchors_valid"])
         self.first["anchor"] = copy.deepcopy(self.first["records"][0])
