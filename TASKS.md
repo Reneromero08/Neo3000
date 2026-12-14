@@ -864,6 +864,10 @@ constructively unbounded local Agents-A1 inference.
   once. Host memory pressure stopped the job after 61.443 seconds. Peak
   memory was 3.71 GiB with zero swap. No scores were published. Preserve
   the interruption and leave the Agents-A1 experiment pending.
+- [x] Run the [0.8B BF16 pilot](lab/CHECKPOINT.md#dense-08b-cpu-pilot)
+  once on the unchanged panel. Full history scored 7/16. The capability
+  gate stopped the pilot before K/V eviction or ablation. Preserve this
+  result as a failed qualification for this model and readout.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus

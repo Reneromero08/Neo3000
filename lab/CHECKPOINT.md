@@ -423,6 +423,33 @@ and restoration remain unverified. Preserve this contact without retry.
 The [result ledger](results.jsonl) records the interruption separately
 from the pending Agents-A1 experiment.
 
+### Dense 0.8B CPU pilot
+
+On 2026-12-14 the [pinned 0.8B BF16 pilot](../tools/qwen35-small-probe/README.md)
+at `b873360` completed once. The [raw result](qwen35-08b-calibration.json)
+records the full-history cases. Recomputing the best of A through D from
+each saved logit vector reproduced all 24 decisions.
+
+| Full history | Expected | Observed | Matches |
+|---|---|---|---:|
+| Original | ABDC | AADA | 2/4 |
+| Changed F | CDBA | AAAA | 1/4 |
+| Changed G | BCAD | AAAA | 1/4 |
+| Reordered | ABDC | AADC | 3/4 |
+
+The model chose A on 13 of 16 questions and scored 7/16. Each incomplete
+control matched one of four original answers, within its allowed maximum.
+The four complete cases required 16/16. The probe therefore skipped every
+reduced-state arm. This result leaves the closure-row hypothesis untested.
+
+All six sources ended at position 88 with token 198. Each retained 89 K/V
+rows and one recurrent row. The repeated first query matched and the
+retained bytes remained stable in each case. The probe closed all sequences.
+The CPU service finished in 28.572 seconds with a 1,721,753,600-byte peak
+under a 3 GiB cap, zero swap and zero OOM events. The GPU and server stayed
+unused. The smaller model's peak cannot establish savings from compression.
+The separate Agents-A1 frontier remains pending.
+
 ### SUPPORTED
 
 - `neo-exp-0103` moves the tested carrier before terminal logits. A fixed
