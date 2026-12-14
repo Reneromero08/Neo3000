@@ -859,8 +859,11 @@ constructively unbounded local Agents-A1 inference.
   No model ran and the next physical experiment is unchanged.
 - [x] Prepare the [dense Qwen3.5-2B CPU calibration](tools/qwen35-small-probe/README.md).
   Verified the pinned BF16 file and live resource limits. Synthetic hybrid
-  cache tests and all 15 launcher tests passed. Tokenization, inference and
-  precision remain unmeasured. The Agents-A1 experiment is still pending.
+  cache tests and all 15 launcher tests passed.
+- [x] Attempt the [guarded 2B CPU calibration](lab/CHECKPOINT.md#guarded-2b-cpu-attempt)
+  once. Host memory pressure stopped the job after 61.443 seconds. Peak
+  memory was 3.71 GiB with zero swap. No scores were published. Preserve
+  the interruption and leave the Agents-A1 experiment pending.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus

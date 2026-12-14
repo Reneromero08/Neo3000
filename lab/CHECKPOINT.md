@@ -403,9 +403,25 @@ The live guard enforced a 6 GiB cap and zero swap. It refused direct
 execution, wrong membership, a wrong cap and an undersized file. The final
 file verification peaked at 3,420,401,664 cgroup bytes with sampled maxima
 of 3,405,570,048 file bytes and 12,238,848 anonymous bytes. No limit or OOM
-event occurred. The probe still needs a guarded full-history qualification
-before any reduced-state measurement. Inference peak, accuracy and savings
-remain unknown.
+event occurred during preparation.
+
+### Guarded 2B CPU attempt
+
+On 2026-12-14 the standalone CPU calibration at `911734d` loaded the pinned
+BF16 file under the verified 6 GiB limit. The launcher stopped the job after
+61.443 seconds when the host's 10-second full memory pressure average reached
+2.37%, exceeding the 1% threshold. Host available RAM started at 20.24 GiB
+and the lowest half-second sample was 19.35 GiB. Those measurements do not
+identify what caused the pressure.
+
+The service recorded 3,978,477,568 peak memory bytes and zero swap bytes.
+The host OOM kill counter stayed unchanged. The process and cgroup exited
+and no terminal or staged result remained. No server or GPU was used.
+The launcher emits the scores only at completion, so the last completed
+route is unknown. Full-history accuracy, reduced-state parity, savings
+and restoration remain unverified. Preserve this contact without retry.
+The [result ledger](results.jsonl) records the interruption separately
+from the pending Agents-A1 experiment.
 
 ### SUPPORTED
 
