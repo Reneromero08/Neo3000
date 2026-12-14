@@ -147,21 +147,19 @@ struct example {
     bool incomplete;
 };
 
-// Generated without answer labels in the query. Only the scorer receives
-// answer. Each mutation changes one link table and preserves its alphabet.
-std::vector<example> panel() {
-    std::vector<example> result;
+// Input construction is shared, but the fidelity experiment never invokes
+// the composition scorer or reads the previous model's predictions.
+template<class Emit>
+void visit_inputs(Emit emit) {
     auto add = [&](const std::string & name, const std::string & f, const std::string & g,
                    bool reverse = false, bool hide_f = false, bool hide_g = false) {
         const std::string items = hide_f ? "PQRS" : "EFGH";
         const std::string vaults = hide_g ? "TUVN" : "JKLM";
         std::string source = "<|im_start|>system\nFollow only the explicit links.<|im_end|>\n"
                              "<|im_start|>user\nF:";
-        std::string answer;
         for (int i = 0; i < 4; ++i) {
             const int j = reverse ? 3 - i : i;
             source += " Item " + items.substr(j, 1) + " maps to vault " + f.substr(j, 1) + ".";
-            answer += g.at(f.at(i) - 'J');
         }
         source += "\nG:";
         for (int i = 0; i < 4; ++i) {
@@ -170,7 +168,7 @@ std::vector<example> panel() {
         }
         source += "\nThe evidence source is now closed.<|im_end|>\n"
                   "<|im_start|>assistant\nAcknowledged.<|im_end|>\n";
-        result.push_back({name, source, answer, hide_f || hide_g});
+        emit(name, source, f, g, hide_f || hide_g);
     };
     add("joint",      "LJMK", "BCAD");
     add("changed_f",  "KMJL", "BCAD");
@@ -178,6 +176,16 @@ std::vector<example> panel() {
     add("reordered",  "LJMK", "BCAD", true);
     add("missing_f",  "LJMK", "BCAD", false, true);
     add("missing_g",  "LJMK", "BCAD", false, false, true);
+}
+
+std::vector<example> panel() {
+    std::vector<example> result;
+    visit_inputs([&](const std::string & name, const std::string & source,
+                     const std::string & f, const std::string & g, bool incomplete) {
+        std::string answer;
+        for (const char vault : f) answer += g.at(vault - 'J');
+        result.push_back({name, source, answer, incomplete});
+    });
     return result;
 }
 
@@ -287,6 +295,38 @@ struct reader {
         closed(seq);
     }
 
+    template<class Visit>
+    void visit_kv(uint32_t slot, Visit visit) const {
+        for (auto layer : kv->get_layer_ids()) {
+            for (auto * t : {kv->get_k_storage(layer), kv->get_v_storage(layer)}) {
+                require(t && ggml_is_contiguous(t) && slot < t->ne[1] && t->ne[2] == 1,
+                        "unsupported KV layout");
+                visit(static_cast<uint8_t *>(t->data) + slot * t->nb[1], t->nb[1]);
+            }
+        }
+    }
+
+    // After eviction only the last row of sequence 1 is eligible. An exchange
+    // is its own inverse. No imports, K/V allocation or pointer replacement.
+    uint32_t transfer(int last, std::vector<uint8_t> & loan, bool exchange) const {
+        if (ctx) llama_synchronize(ctx);
+        closed(0);
+        closed(2);
+        uint32_t slot = 0;
+        require(backing() == buffers && kv->seq_pos_min(1) == last && kv->seq_pos_max(1) == last &&
+                kv->seq_attention_cell_identity(1, last, &slot), "expected one owned final row");
+        size_t total = 0;
+        visit_kv(slot, [&](uint8_t *, size_t length) { total += length; });
+        require(total > 0 && loan.size() == total, "wrong loan size");
+        size_t offset = 0;
+        visit_kv(slot, [&](uint8_t * data, size_t length) {
+            if (exchange) std::swap_ranges(data, data + length, loan.data() + offset);
+            else std::memcpy(loan.data() + offset, data, length);
+            offset += length;
+        });
+        return slot;
+    }
+
     // Hash actual CPU storage, excluding evicted cells. A zero-content control
     // keeps the token position, ownership, recurrent bytes and row count fixed.
     json receipt(int last, int rows, bool erase = false) const {
@@ -315,16 +355,11 @@ struct reader {
             const bool retained = kv->seq_attention_cell_identity(1, pos, &slot);
             require(retained == (pos > last - rows), "wrong retained position");
             if (!retained) continue;
-            for (auto layer : kv->get_layer_ids()) {
-                for (auto * t : {kv->get_k_storage(layer), kv->get_v_storage(layer)}) {
-                    require(t && ggml_is_contiguous(t) && slot < t->ne[1] && t->ne[2] == 1,
-                            "unsupported KV layout");
-                    uint8_t * data = static_cast<uint8_t *>(t->data) + slot * t->nb[1];
-                    if (erase) std::memset(data, 0, t->nb[1]);
-                    attention.update(data, t->nb[1]);
-                    kv_bytes += t->nb[1];
-                }
-            }
+            visit_kv(slot, [&](uint8_t * data, size_t length) {
+                if (erase) std::memset(data, 0, length);
+                attention.update(data, length);
+                kv_bytes += length;
+            });
         }
         return {{"kv_rows", rows}, {"kv_bytes", kv_bytes}, {"kv_sha256", attention.finish()},
                 {"recurrent_row", row}, {"recurrent_bytes", rec_bytes},
@@ -446,13 +481,125 @@ json calibrate(const profile & spec, Project project) {
     return result;
 }
 
+// No label choice, key, or reference read on this path. The four scores
+// and the digest of the complete float vector are evaluated after exit.
+json fingerprint(const float * logits, size_t count, const tokens & labels) {
+    require(logits && count && labels.size() == 4, "invalid blind terminal buffer");
+    require(std::all_of(logits, logits + count, [](float x) { return std::isfinite(x); }),
+            "nonfinite blind terminal");
+    std::vector<float> scores;
+    for (int id : labels) {
+        require(id >= 0 && size_t(id) < count, "bad readout index");
+        scores.push_back(logits[id]);
+    }
+    return {{"candidate_logits", scores}, {"full_sha256", evidence::sha256_hex(logits, count * sizeof(float))}};
+}
+
+json fidelity(const reader & probe, const std::map<std::string, tokens> & sources,
+              const std::vector<std::string> & order) {
+    require(order.size() == 6 && sources.size() == order.size(), "unexpected input set");
+    const auto & seed = sources.at(order.back());
+    const int n = int(seed.size());
+    const int last = n - 1;
+    const size_t vocab_size = llama_vocab_n_tokens(probe.vocab);
+    require(n == 89 && seed.back() == 198 && vocab_size == 248320, "input geometry mismatch");
+    const auto start = std::chrono::steady_clock::now();
+    auto prepare = [&](const tokens & input, json & original) {
+        llama_memory_clear(probe.memory, true);
+        decode(probe.ctx, input, 0, 0, false);
+        return probe.retain(n, retention::last, original);
+    };
+
+    // Prime the fixed cycle with one extra prefill, never with model output.
+    json primer;
+    const auto initial = prepare(seed, primer);
+    std::vector<uint8_t> loan(initial.at("kv_bytes").get<size_t>());
+    require(loan.size() == 12288, "unexpected terminal row size");
+    const auto * loan_base = loan.data();
+    auto hash = [&]() { return evidence::sha256_hex(loan.data(), loan.size()); };
+    probe.transfer(last, loan, false);
+    require(hash() == initial.at("kv_sha256"), "seed readback mismatch");
+    probe.close(1);
+
+    size_t queries = 0, query_tokens = 0;
+    json cases = json::object();
+    std::string donor = order.back();
+    for (const auto & name : order) {
+        std::cerr << "starting fidelity/" << name << '\n';
+        json original;
+        const auto primary = prepare(sources.at(name), original);
+        const auto borrowed = hash();
+        require(borrowed != primary.at("kv_sha256"), "identical donor row");
+        auto observe = [&](const json & before) {
+            json records = json::array();
+            for (const auto & q : probe.questions) {
+                probe.closed(2);
+                llama_memory_seq_cp(probe.memory, 1, 2, -1, -1);
+                decode(probe.ctx, q, n, 2, true);
+                query_tokens += q.size();
+                ++queries;
+                records.push_back(fingerprint(llama_get_logits_ith(probe.ctx, -1), vocab_size, probe.labels));
+                probe.close(2);
+                require(probe.receipt(last, before.at("kv_rows").get<int>()) == before,
+                        "a query changed retained state");
+            }
+            return records;
+        };
+
+        const auto own = observe(primary);
+        const auto slot = probe.transfer(last, loan, true);
+        const auto swapped = probe.receipt(last, 1);
+        auto expected = primary;
+        expected["kv_sha256"] = borrowed;
+        require(swapped == expected && hash() == primary.at("kv_sha256"), "wrong donor exchange");
+        const auto foreign = observe(swapped);
+
+        require(probe.transfer(last, loan, true) == slot, "changed physical slot");
+        const auto restored = probe.receipt(last, 1);
+        require(restored == primary && loan.data() == loan_base && hash() == borrowed,
+                "inverse failed to return both rows");
+        const auto repeat = observe(restored);
+
+        // Only after the restoration measurement, save the next donor and
+        // remove the final attention row, leaving the recurrent row intact.
+        require(probe.transfer(last, loan, false) == slot && hash() == primary.at("kv_sha256"),
+                "next donor mismatch");
+        require(probe.kv->seq_rm(1, 0, n), "last row removal failed");
+        const auto absent = probe.receipt(last, 0);
+        require(absent.at("recurrent_sha256") == primary.at("recurrent_sha256") &&
+                absent.at("recurrent_row") == primary.at("recurrent_row"), "recurrence changed");
+        const auto recurrence = observe(absent);
+        probe.close(1);
+        require(probe.backing() == probe.buffers, "backing changed after projection");
+        cases[name] = {{"donor", donor}, {"slot", slot}, {"original", original},
+                       {"states", {{"own", primary}, {"donor", swapped}, {"restored", restored},
+                                   {"recurrent_only", absent}}},
+                       {"loan_returned_sha256", borrowed},
+                       {"records", {{"own", own}, {"donor", foreign}, {"restored", repeat},
+                                    {"recurrent_only", recurrence}}}};
+        donor = name;
+        std::cerr << "closed fidelity/" << name << '\n';
+    }
+    require(hash() == initial.at("kv_sha256") && cases.at(order.back()).at("original") == primer,
+            "donor cycle failed to close");
+    return {{"schema", "neo.qwen35.fidelity.v1"}, {"variant", pilot.name}, {"model_sha256", pilot.sha},
+            {"model_bytes", pilot.bytes}, {"backend", "CPU"}, {"threads", threads},
+            {"status", "observations_complete"}, {"source_length", n}, {"last_token", seed.back()},
+            {"vocab_size", vocab_size}, {"loan_bytes", loan.size()}, {"primer_sha256", hash()},
+            {"cases", cases}, {"source_prefills", order.size() + 1}, {"query_count", queries},
+            {"source_tokens", n * (order.size() + 1)}, {"query_tokens", query_tokens},
+            {"copies", queries + order.size() + 1}, {"closes", queries + 2 * (order.size() + 1)},
+            {"elapsed_ms", std::chrono::duration<double, std::milli>(
+                std::chrono::steady_clock::now() - start).count()}};
+}
+
 void cpu_only() {
     require(ggml_backend_dev_count() == 1 &&
             ggml_backend_dev_type(ggml_backend_dev_get(0)) == GGML_BACKEND_DEVICE_TYPE_CPU,
             "expected exactly one CPU backend");
 }
 
-json run(FILE * file, const profile & spec) {
+json run(FILE * file, const profile & spec, bool blind) {
     cpu_only();
     llama_backend_init();
     struct shutdown { ~shutdown() { llama_backend_free(); } } backend;
@@ -481,15 +628,17 @@ json run(FILE * file, const profile & spec) {
     require(bool(ctx), "context creation failed");
     const reader probe(ctx.get(), llama_model_get_vocab(model.get()));
     std::map<std::string, tokens> sources;
-    for (const auto & ex : panel()) {
-        const auto ids = tokenize(probe.vocab, ex.source, true);
+    std::vector<std::string> order;
+    visit_inputs([&](const std::string & name, const std::string & text, const auto &, const auto &, bool) {
+        const auto ids = tokenize(probe.vocab, text, true);
         if (!sources.empty()) {
             const auto & first = sources.begin()->second;
             require(ids.size() == first.size() && ids.back() == first.back(), "unmatched source boundary");
         }
-        sources.emplace(ex.name, ids);
-    }
-    auto result = calibrate(spec, [&](const example & ex, retention mode) {
+        sources.emplace(name, ids);
+        order.push_back(name);
+    });
+    auto result = blind ? fidelity(probe, sources, order) : calibrate(spec, [&](const example & ex, retention mode) {
         const char * arm = mode == retention::full ? "full" : mode == retention::last ? "last" :
                            mode == retention::zero ? "zero" : "none";
         std::cerr << "starting " << arm << "/" << ex.name << '\n';
@@ -556,6 +705,28 @@ void memory_test() {
                 "synthetic byte accounting failed");
         hashes.insert(before.at("kv_sha256").get<std::string>());
         rec_hashes.insert(before.at("recurrent_sha256").get<std::string>());
+        if (mode == retention::last) {
+            std::vector<uint8_t> loan(before.at("kv_bytes").get<size_t>(), 23);
+            const auto saved = loan;
+            const auto slot = view.transfer(3, loan, true);
+            const auto swapped = view.receipt(3, 1);
+            require(swapped.at("kv_sha256") == evidence::sha256_hex(saved.data(), saved.size()) &&
+                    swapped.at("recurrent_sha256") == before.at("recurrent_sha256") &&
+                    evidence::sha256_hex(loan.data(), loan.size()) == before.at("kv_sha256"),
+                    "synthetic exchange mismatch");
+            memory.seq_cp(1, 2, -1, -1);
+            occupy(2, 4, 2);
+            view.close(2);
+            require(view.receipt(3, 1) == swapped && view.transfer(3, loan, true) == slot &&
+                    loan == saved && view.receipt(3, 1) == before, "synthetic inverse mismatch");
+            view.transfer(3, loan, false);
+            require(evidence::sha256_hex(loan.data(), loan.size()) == before.at("kv_sha256"),
+                    "synthetic donor read mismatch");
+            loan.pop_back();
+            bool rejected = false;
+            try { view.transfer(3, loan, true); } catch (const std::runtime_error &) { rejected = true; }
+            require(rejected && view.receipt(3, 1) == before, "short loan mutated primary");
+        }
         for (int i = 0; i < 5; ++i) {
             memory.seq_cp(1, 2, -1, -1);
             occupy(2, 4, 2);
@@ -580,10 +751,19 @@ void self_test() {
             cases[0].answer == cases[3].answer, "invalid panel");
     const tokens labels{1, 2, 3, 4};
     float values[] = {5, 3, 6, 2, 1};
+    const auto observed = fingerprint(values, 5, labels);
+    require(observed.size() == 2 && !observed.contains("label") &&
+            observed.at("full_sha256") == terminal(values, 5, labels).at("full_sha256"),
+            "blind fingerprint changed the interface");
     require(terminal(values, 5, labels).at("label") == "B", "wrong label");
     for (auto bad : {std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::infinity(),
                      -std::numeric_limits<float>::infinity(), 6.0f}) {
         values[0] = bad;
+        if (!std::isfinite(bad)) {
+            bool refused = false;
+            try { fingerprint(values, 5, labels); } catch (const std::runtime_error &) { refused = true; }
+            require(refused, "accepted nonfinite blind logits");
+        }
         if (bad == 6.0f) values[1] = bad;
         bool rejected = false;
         try { terminal(values, 5, labels); } catch (const std::runtime_error &) { rejected = true; }
@@ -629,9 +809,10 @@ int main(int argc, char ** argv) try {
                           {"model_loaded", false}} << '\n';
         return 0;
     }
-    require((mode == "--check" || mode == "--run") && (argc == 3 || argc == 4),
+    require((mode == "--check" || mode == "--run" || mode == "--fidelity") && (argc == 3 || argc == 4),
             "use scripts/qwen35_small.py or --self-test");
     const auto & spec = select_profile(argc == 4 ? argv[3] : "2b");
+    require(mode != "--fidelity" || &spec == &pilot, "fidelity requires the 0.8b pilot");
     verify_group(spec);
     auto file = verified_file(argv[2], spec);
     if (mode == "--check") {
@@ -641,7 +822,7 @@ int main(int argc, char ** argv) try {
     }
     // Provisional data only. The outer launcher owns publication after the
     // supervisor, its final resource sample and the transient unit all pass.
-    std::cout << run(file.get(), spec).dump() << '\n';
+    std::cout << run(file.get(), spec, mode == "--fidelity").dump() << '\n';
     return 0;
 } catch (const std::exception & err) {
     std::cerr << "neo-qwen35-small: " << err.what() << '\n';

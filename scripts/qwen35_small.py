@@ -18,6 +18,8 @@ import uuid
 SCRIPT = Path(__file__).resolve()
 ROOT = SCRIPT.parents[1]
 PROBE = ROOT / "build/qwen35-small-cpu/neo-qwen35-small"
+BASELINE = ROOT / "lab/qwen35-08b-calibration.json"
+BASELINE_SHA256 = "97cf4bae2c6f6084c393b80d64e2b49d0edd625339473036b492a83e2c671f3a"
 CGROOT = Path("/sys/fs/cgroup")
 GIB = 1 << 30
 START = 14 * GIB
@@ -181,8 +183,15 @@ def supervise(group, native, profile=REFERENCE):
 
 def publish(receipt, out):
     result = receipt["result"]
-    require(result["schema"] == "neo.qwen35.small.v1" and result["all_sequences_closed"] is True,
+    blind = receipt.get("mode") == "--fidelity"
+    schema = "neo.qwen35.fidelity.v1" if blind else "neo.qwen35.small.v1"
+    require(result["schema"] == schema and result["all_sequences_closed"] is True,
             "incomplete probe report")
+    if blind:
+        require(result["variant"] == PILOT.variant and result["status"] == "observations_complete" and
+                len(result["cases"]) == 6 and result["query_count"] == 96,
+                "incomplete fidelity experiment")
+        receipt["reference_sha256"] = BASELINE_SHA256
     data = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode()
     # Match the evidence helper's same-directory FUSE path. Verify the
     # complete bytes before replacing only our own exclusive empty claim.
@@ -209,6 +218,8 @@ def main(argv):
     actions.add_argument("--guard-test", action="store_true", help="verify live limits with synthetic data")
     actions.add_argument("--check", action="store_true", help="verify the GGUF hash without inference")
     actions.add_argument("--run", type=Path, metavar="OUTPUT", help="load the model and write a new lab result")
+    actions.add_argument("--fidelity", type=Path, metavar="OUTPUT",
+                         help="0.8b only, observe reversible row exchange without scoring answers")
     parser.add_argument("--variant", choices=PROFILES, default="2b", help="pinned BF16 model (default 2b)")
     parser.add_argument("--model", type=Path, help="absolute path to the selected BF16 GGUF")
     parser.add_argument("--_inside", help=argparse.SUPPRESS)
@@ -220,12 +231,21 @@ def main(argv):
     else:
         require(args.model is not None and args.model.is_absolute(), "supply an absolute --model path")
         model = str(args.model)
-        if args.run:
-            out = args.run.absolute()
+        if args.run or args.fidelity:
+            action = "--fidelity" if args.fidelity else "--run"
+            if args.fidelity:
+                require(profile == PILOT, "fidelity requires --variant 0.8b")
+                if args._inside is None:
+                    # Only the parent hashes the sealed observations. Neither
+                    # their path nor their content enters the inference job.
+                    with BASELINE.open("rb") as stream:
+                        require(hashlib.file_digest(stream, "sha256").hexdigest() == BASELINE_SHA256,
+                                "full-history evidence changed")
+            out = (args.fidelity or args.run).absolute()
             require(out.parent.resolve(strict=True) == ROOT / "lab" and out.suffix == ".json" and
                     not os.path.lexists(out), "output must be a new JSON file directly under Neo's lab/")
-            native = ["--run", model]
-            flags = ["--run", str(out), "--model", model]
+            native = [action, model]
+            flags = [action, str(out), "--model", model]
         else:
             native = ["--check", model]
             flags = ["--check", "--model", model]
@@ -241,7 +261,7 @@ def main(argv):
                 "unexpected service response")
         require(receipt["guard"]["limits"] == profile.limits and receipt["result"]["variant"] == profile.variant,
                 "unexpected model or resource profile")
-        if args.run:
+        if args.run or args.fidelity:
             publish(receipt, out)
         else:
             print(json.dumps(receipt))

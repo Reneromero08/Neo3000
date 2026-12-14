@@ -96,3 +96,43 @@ decisions. It does not test free generation or chat quality.
 The outer launcher writes a new result only after successful supervision
 and service exit. A zero process exit means the measurement completed.
 Check the recorded status for its scientific outcome.
+
+## Answer-free state fidelity
+
+The separate contact `neo-qwen35-08b-state-fidelity-2026-12-14` asks whether
+keeping just the final attention row and recurrent state reproduces the
+0.8B model's own full-history logits. It measures fidelity, including
+reproduction of mistakes. It cannot pass the failed reasoning test.
+
+The parent verifies the SHA-256 of the [previous observations](../../lab/qwen35-08b-calibration.json)
+before starting. The native job receives the original six inputs and four
+queries per input. It never computes a solution key or sees the previous
+predictions. It records full-vocabulary SHA-256 fingerprints after a finite
+scan and the four raw label scores. Only the offline comparison selects
+labels. There is no fresh full-history query run.
+
+For each source, retain the last row, fork four queries and close each fork.
+Exchange the row in place with the preceding source's last row, preserving
+position and recurrence. Ask all four again. Invert the exchange, verify
+both byte strings, repeat all four, then remove the row and query recurrence
+alone. Use the original six-source order with wraparound. One extra prefill
+of the final source starts the donor cycle. Charge the 12,288-byte host
+loan, seven prefills and 96 queries. Record output evidence outside the
+model. The full KV allocation stays in place throughout.
+
+Require original state hashes to match the earlier source states, fixed
+backing, stable retained bytes on all queries and complete sequence closure.
+Exact reuse requires 24/24 full-vocabulary hash matches against the sealed
+reference, 24/24 after inverse exchange against the intact row, and a
+changed fingerprint under each control on at least one query. Report
+four-choice agreement, best constant agreement and total variation between
+the four-way softmax distributions separately. Any effect from row content
+alone is insufficient to establish correctness or inference savings.
+
+The first command identifies the single pilot contact. The second audits
+the saved result without model execution.
+
+```sh
+python3 -IB scripts/qwen35_small.py --variant 0.8b --fidelity lab/qwen35-08b-state-fidelity.json --model "$MODEL"
+python3 -IB scripts/check_qwen35_fidelity.py
+```
