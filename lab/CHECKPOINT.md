@@ -349,6 +349,41 @@ The active recurrence and acceptance boundary are
   process-object on a previously capability-qualified relation panel. This is
   not a prompt, bound, evaluator, or evidence-harness successor.
 
+### Offline symbolic calibration
+
+On 2026-12-13 we checked a reversible classical lookup on the pinned
+`neo-exp-0115` sources and recorded answers. No model or server ran.
+The closure-summary experiment remains pending. Reproduce from the repo root
+with the Python standard library.
+
+```sh
+python3 -B scripts/check_catalytic_bridge.py
+python3 -B -m unittest scripts.test_catalytic_bridge
+```
+
+The compiler resolves bounded CAT_CHAT-style links such as `@F/U` against a
+hashed section before seeing a question. An independent check with AGS's
+`SliceResolver` (Git blob `db95a60cec4b8a44bab096ed38ffa180d3964dcd`)
+agreed on all 32 links and rejected 32 altered sections. The implementation
+retains both source maps. The caller lends one byte, of which the relay
+uses two bits for affine G or three for arbitrary G on four symbols.
+
+All 16 questions passed on each of four initial states. Each loan returned
+byte-exactly, including under injected read and accounting failures.
+Zeroing either map separately left 16 correct answers in 64 trials.
+With F hidden and no task ID or order, identical questions about U and V
+conflict across histories. A fixed answer per visible input can score at
+most 14/16. For permutation sources there are 24 answer vectors now,
+24 after a common injective G replacement, and 576 distinguishable pairs
+of current and later vectors. Caching only current answers loses history.
+
+Across the same 64 calls the relay read 512 table entries plus 256 byte
+reads and 128 byte writes. Direct composition read 128 entries. A separate
+current-only cache needed 32 setup reads, 16 cache writes and 64 cache
+reads. These counts exclude parsing, validation, scoring and diagnostics.
+The relay costs more logical work. This gives a control for future tests.
+It establishes no neural inference, physical memory saving or speedup.
+
 ### SUPPORTED
 
 - `neo-exp-0103` moves the tested carrier before terminal logits. A fixed

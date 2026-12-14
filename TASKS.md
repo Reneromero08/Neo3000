@@ -852,6 +852,11 @@ constructively unbounded local Agents-A1 inference.
   63,832-byte temporary result survived a FUSE `renameat2` rejection and was
   promoted byte-exactly; the 310-byte persistence failure is also preserved.
   `0163` is consumed and must not be retried or prompt-tuned.
+- [x] Calibrate reversible symbolic lookup offline on the frozen `0115`
+  panel. All 16 questions passed on four initial loan states. Direct and
+  cached lookup cost fewer logical accesses. See the [calibration and
+  reproduction commands](lab/CHECKPOINT.md#offline-symbolic-calibration).
+  No model ran and the next physical experiment is unchanged.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus
