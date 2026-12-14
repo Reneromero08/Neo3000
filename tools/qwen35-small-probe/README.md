@@ -1,15 +1,20 @@
-# Dense Qwen3.5-2B calibration
+# Dense Qwen3.5 CPU calibration
 
 This Linux target tests whether a final attention row and the recurrent state
 preserve a two-step lookup. It runs once on the CPU and exits. It shares
 Neo's hybrid memory implementation. It has no server or GPU backend.
 The Agents-A1 experiment, evidence locks and attempt ledger stay separate.
 
-Use the [pinned BF16 text GGUF](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/blob/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-BF16.gguf)
-from Unsloth. Its exact size is 3,775,709,216 bytes and its SHA-256 is
-`dc11be2ca4519954a3e4b013ef59497b5522209987d67891851113eda89619f1`.
-The executable hashes it in 1 MiB blocks and keeps the same descriptor for
-loading. Set `MODEL` to the absolute path of the regular file.
+The launcher selects one pinned BF16 text GGUF. Each profile binds the
+file size, SHA-256, embedding width and effective memory limits.
+
+| Variant | GGUF | Bytes | Width | SHA-256 |
+|---|---|---:|---:|---|
+| `0.8b` | [Pilot](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/blob/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-BF16.gguf) | 1,516,744,736 | 1,024 | `cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5` |
+| `2b` (default) | [Reference](https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/blob/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-BF16.gguf) | 3,775,709,216 | 2,048 | `dc11be2ca4519954a3e4b013ef59497b5522209987d67891851113eda89619f1` |
+
+The executable hashes the file in 1 MiB blocks and keeps the same descriptor
+for loading. Set `MODEL` to the absolute path of the 0.8B file below.
 
 ## Offline checks
 
@@ -24,8 +29,8 @@ cmake -S tools/qwen35-small-probe -B build/qwen35-small-cpu -G Ninja \
 cmake --build build/qwen35-small-cpu --target neo-qwen35-small -j 2
 python3 -IB scripts/test_qwen35_small.py
 build/qwen35-small-cpu/neo-qwen35-small --self-test
-python3 -IB scripts/qwen35_small.py --guard-test
-python3 -IB scripts/qwen35_small.py --check --model "$MODEL"
+python3 -IB scripts/qwen35_small.py --variant 0.8b --guard-test
+python3 -IB scripts/qwen35_small.py --variant 0.8b --check --model "$MODEL"
 ```
 
 The self-test exercises tiny synthetic CPU tensors through Neo's actual
@@ -41,8 +46,9 @@ It verifies the effective limits and monitors the child every 200 ms.
 - Start with at least 14 GiB available. Stop below 8 GiB, at 3% memory
   pressure for some tasks or 1% for all tasks over 10 seconds, or if an
   ancestor lacks budget for the remaining allocation.
-- Throttle at 5 GiB, request termination at a recorded 5.5 GiB peak, cap
-  the entire job at 6 GiB and allow zero swap. Missing counters, a limit
+- The pilot throttles at 2.5 GiB, requests termination at a recorded 2.75 GiB
+  peak and caps the job at 3 GiB. The 2B thresholds are 5, 5.5 and 6 GiB.
+  Both profiles allow zero swap. Missing counters, a limit
   hit or an OOM event invalidate the run. A sudden allocation can still
   trigger a cgroup kill between samples. These limits govern this job only.
 - Allow two CPU threads, 200% CPU quota, 48 tasks, a supervisor timeout of
@@ -54,13 +60,16 @@ It verifies the effective limits and monitors the child every 200 ms.
   Retained tensor bytes describe logical storage. The cache allocation stays
   live through all arms.
 
-## Later model run
+## Model run
 
-Only this command loads the model. Choose a fresh JSON filename directly
-under `lab/` for the authorized calibration.
+The single 0.8B pilot `neo-calibration-qwen35-08b-cpu-2026-12-14` tests whether the
+smaller model can qualify on the unchanged full-history panel and then
+preserve its decisions using only the final row and recurrent state.
+The prior 2B run stopped without scores. Neither model can qualify the
+other. The following command identifies this pilot's one contact.
 
 ```sh
-python3 -IB scripts/qwen35_small.py --run lab/qwen35-2b-calibration.json --model "$MODEL"
+python3 -IB scripts/qwen35_small.py --variant 0.8b --run lab/qwen35-08b-calibration.json --model "$MODEL"
 ```
 
 The run uses the original BF16/F32 weights, F16 K/V, a unified 1,536-token

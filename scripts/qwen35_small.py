@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""One-shot launcher for the CPU-only Neo Qwen3.5-2B calibration."""
+"""One-shot launcher for the CPU-only Neo dense Qwen3.5 calibration."""
 
 import argparse
+from dataclasses import dataclass
 import hashlib
 import json
 import math
@@ -19,16 +20,31 @@ ROOT = SCRIPT.parents[1]
 PROBE = ROOT / "build/qwen35-small-cpu/neo-qwen35-small"
 CGROOT = Path("/sys/fs/cgroup")
 GIB = 1 << 30
-MAX = 6 * GIB
+START = 14 * GIB
 RESERVE = 8 * GIB
-STOP = MAX - GIB // 2
-LIMITS = {
-    "memory.max": str(MAX), "memory.high": str(5 * GIB),
-    "memory.swap.max": "0", "memory.oom.group": "1",
-    "pids.max": "48", "cpu.max": "200000 100000",
-}
+
+
+@dataclass(frozen=True)
+class Profile:
+    variant: str
+    maximum: int
+    high: int
+    stop: int
+
+    @property
+    def limits(self):
+        return {
+            "memory.max": str(self.maximum), "memory.high": str(self.high),
+            "memory.swap.max": "0", "memory.oom.group": "1",
+            "pids.max": "48", "cpu.max": "200000 100000",
+        }
+
+
+REFERENCE = Profile("2b", 6 * GIB, 5 * GIB, 11 * GIB // 2)
+PILOT = Profile("0.8b", 3 * GIB, 5 * GIB // 2, 11 * GIB // 4)
+PROFILES = {p.variant: p for p in (REFERENCE, PILOT)}
 PROPERTIES = (
-    "MemoryMax=6144M", "MemoryHigh=5120M", "MemorySwapMax=0", "OOMPolicy=kill",
+    "MemorySwapMax=0", "OOMPolicy=kill",
     "CPUQuota=200%", "CPUQuotaPeriodSec=100ms", "TasksMax=48", "RuntimeMaxSec=900s", "KillMode=control-group",
     "TimeoutStopSec=3s", "NoNewPrivileges=true", "LimitCORE=0", "Nice=12",
 )
@@ -73,14 +89,14 @@ def natural(raw):
     return int(raw)
 
 
-def verify_group(unit):
+def verify_group(unit, profile=REFERENCE):
     require(re.fullmatch(r"neo-q35-[0-9a-f]{32}\.service", unit), "unknown service")
     membership = Path("/proc/self/cgroup").read_text().splitlines()
     require(len(membership) == 1 and membership[0].startswith("0::/"), "need unified cgroup v2")
     group = CGROOT / membership[0][4:]
     require(group.name == unit and CGROOT in group.parents and ".." not in group.parts,
             "wrong service cgroup")
-    for name, expected in LIMITS.items():
+    for name, expected in profile.limits.items():
         require(read(group, name) == expected, f"missing or incorrect limit {name}")
     return group
 
@@ -96,44 +112,45 @@ def parent_budget(group, remaining):
                 require(spare >= remaining, f"insufficient {key} budget in {parent.name}")
 
 
-def sample(group, check_host):
+def sample(group, check_host, profile=REFERENCE):
     current = natural(read(group, "memory.current"))
     peak = natural(read(group, "memory.peak"))
-    require(max(current, peak) < STOP, "approaching hard memory limit")
+    require(max(current, peak) < profile.stop, "approaching hard memory limit")
     events = dict(line.split() for line in read(group, "memory.events").splitlines())
     for name in ("max", "oom", "oom_kill"):
         require(natural(events.get(name, "")) == 0, f"cgroup reported {name}")
     if check_host:
         host_check(RESERVE)
-        parent_budget(group, MAX - current)
+        parent_budget(group, profile.maximum - current)
     stats = dict(line.split() for line in read(group, "memory.stat").splitlines())
     return {"peak_bytes": peak, "events": {key: natural(value) for key, value in events.items()},
             "anon": natural(stats.get("anon", "")), "file": natural(stats.get("file", ""))}
 
 
-def command(unit, flags):
+def command(unit, flags, profile=REFERENCE):
     return [
         "/usr/bin/systemd-run", "--user", "--wait", "--collect", "--quiet", "--pipe",
         "--expand-environment=no", "--service-type=exec", "--unit=" + unit,
+        f"--property=MemoryMax={profile.maximum >> 20}M", f"--property=MemoryHigh={profile.high >> 20}M",
         *["--property=" + prop for prop in PROPERTIES], "--",
         "/usr/bin/env", "-i", *[k + "=" + v for k, v in ENV.items()],
-        "/usr/bin/python3", "-IB", str(SCRIPT), "--_inside", unit, *flags,
+        "/usr/bin/python3", "-IB", str(SCRIPT), "--_inside", unit, "--variant", profile.variant, *flags,
     ]
 
 
-def supervise(group, native):
+def supervise(group, native, profile=REFERENCE):
     check_host = native[0] != "--guard-test"
     maxima = {"anon": 0, "file": 0}
 
     def observe():
-        snapshot = sample(group, check_host)
+        snapshot = sample(group, check_host, profile)
         for key in maxima:
             maxima[key] = max(maxima[key], snapshot.pop(key))
         return snapshot
 
     observe()
     start = time.monotonic()
-    child = subprocess.Popen([str(PROBE), *native], cwd=ROOT, env=ENV, stdin=subprocess.DEVNULL,
+    child = subprocess.Popen([str(PROBE), *native, profile.variant], cwd=ROOT, env=ENV, stdin=subprocess.DEVNULL,
                              stdout=subprocess.PIPE)
     try:
         while True:
@@ -146,8 +163,10 @@ def supervise(group, native):
                 pass
         final = observe()
         require(child.returncode == 0, f"probe exited with {child.returncode}")
-        return {"result": json.loads(raw), "mode": native[0],
-                "guard": {**final, "sampled_max_bytes": maxima, "unit": group.name, "limits": LIMITS,
+        result = json.loads(raw)
+        require(result["variant"] == profile.variant, "wrong native model variant")
+        return {"result": result, "mode": native[0],
+                "guard": {**final, "sampled_max_bytes": maxima, "unit": group.name, "limits": profile.limits,
                           "wall_seconds": round(time.monotonic() - start, 3)}}
     finally:
         if child.poll() is None:
@@ -165,15 +184,23 @@ def publish(receipt, out):
     require(result["schema"] == "neo.qwen35.small.v1" and result["all_sequences_closed"] is True,
             "incomplete probe report")
     data = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode()
-    # Exclusive creation preserves every existing result, including a symlink
-    # or a competing run which finished while the service was active.
-    with out.open("xb") as stream:
+    # Match the evidence helper's same-directory FUSE path. Verify the
+    # complete bytes before replacing only our own exclusive empty claim.
+    digest = hashlib.sha256(data).hexdigest()
+    stage = out.with_name(f".{out.name}.{uuid.uuid4().hex}.pending")
+    with stage.open("xb") as stream:
         stream.write(data)
         stream.flush()
         os.fsync(stream.fileno())
-    require(out.read_bytes() == data, "result readback mismatch")
+    require(hashlib.sha256(stage.read_bytes()).hexdigest() == digest, "staged result mismatch")
+    with out.open("xb") as claim:
+        identity = os.fstat(claim.fileno())
+    current = out.lstat()
+    require(os.path.samestat(identity, current) and current.st_size == 0, "output claim changed")
+    os.rename(stage, out)
+    require(out.read_bytes() == data, "committed result mismatch")
     print(json.dumps({"status": result["status"], "output": str(out),
-                      "evidence_sha256": hashlib.sha256(data).hexdigest(), "guard": receipt["guard"]}))
+                      "evidence_sha256": digest, "guard": receipt["guard"]}))
 
 
 def main(argv):
@@ -182,9 +209,11 @@ def main(argv):
     actions.add_argument("--guard-test", action="store_true", help="verify live limits with synthetic data")
     actions.add_argument("--check", action="store_true", help="verify the GGUF hash without inference")
     actions.add_argument("--run", type=Path, metavar="OUTPUT", help="load the model and write a new lab result")
-    parser.add_argument("--model", type=Path, help="path to pinned Qwen3.5-2B-BF16.gguf")
+    parser.add_argument("--variant", choices=PROFILES, default="2b", help="pinned BF16 model (default 2b)")
+    parser.add_argument("--model", type=Path, help="absolute path to the selected BF16 GGUF")
     parser.add_argument("--_inside", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    profile = PROFILES[args.variant]
     if args.guard_test:
         require(args.model is None, "--guard-test takes no model")
         native = flags = ["--guard-test"]
@@ -200,23 +229,25 @@ def main(argv):
         else:
             native = ["--check", model]
             flags = ["--check", "--model", model]
-        host_check(RESERVE + MAX)
+        host_check(START)
     require(PROBE.is_file() and os.access(PROBE, os.X_OK), "build neo-qwen35-small first")
     if args._inside is None:
         unit = "neo-q35-" + uuid.uuid4().hex + ".service"
-        job = subprocess.run(command(unit, flags), cwd=ROOT, stdin=subprocess.DEVNULL,
+        job = subprocess.run(command(unit, flags, profile), cwd=ROOT, stdin=subprocess.DEVNULL,
                              stdout=subprocess.PIPE)
         require(job.returncode == 0, f"guarded service exited with {job.returncode}")
         receipt = json.loads(job.stdout)
         require(receipt["guard"]["unit"] == unit and receipt["mode"] == native[0],
                 "unexpected service response")
+        require(receipt["guard"]["limits"] == profile.limits and receipt["result"]["variant"] == profile.variant,
+                "unexpected model or resource profile")
         if args.run:
             publish(receipt, out)
         else:
             print(json.dumps(receipt))
         return 0
-    group = verify_group(args._inside)
-    print(json.dumps(supervise(group, native), allow_nan=False))
+    group = verify_group(args._inside, profile)
+    print(json.dumps(supervise(group, native, profile), allow_nan=False))
     return 0
 
 

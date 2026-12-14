@@ -1,4 +1,4 @@
-// Standalone Linux CPU calibration for the pinned dense Qwen3.5-2B text GGUF.
+// Standalone Linux CPU calibration for pinned dense Qwen3.5 text GGUFs.
 #include "llama.h"
 #include "llama-context.h"
 #include "llama-memory-hybrid.h"
@@ -59,13 +59,30 @@ struct digest {
     }
 };
 
-constexpr uint64_t model_bytes = 3775709216;
-constexpr char model_sha[] = "dc11be2ca4519954a3e4b013ef59497b5522209987d67891851113eda89619f1";
+struct profile {
+    const char * name;
+    uint64_t bytes;
+    const char * sha;
+    int32_t width;
+    uint32_t max_mib;
+    uint32_t high_mib;
+};
+
+constexpr profile pilot{"0.8b", 1516744736, "cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5",
+                        1024, 3072, 2560};
+constexpr profile reference{"2b", 3775709216, "dc11be2ca4519954a3e4b013ef59497b5522209987d67891851113eda89619f1",
+                            2048, 6144, 5120};
+
+const profile & select_profile(const std::string & name) {
+    if (name == pilot.name) return pilot;
+    if (name == reference.name) return reference;
+    throw std::runtime_error("unsupported model variant");
+}
 constexpr int max_tokens = 256;
 constexpr int threads = 2;
 
 // Refuse a bare model invocation, including a direct invocation of this binary.
-void verify_group() {
+void verify_group(const profile & spec) {
     std::string group;
     std::getline(std::ifstream("/proc/self/cgroup"), group);
     require(group.rfind("0::/", 0) == 0 && group.find("..") == std::string::npos,
@@ -80,8 +97,8 @@ void verify_group() {
         std::getline(std::ifstream(path / name), actual);
         require(actual == expected, std::string("missing or unexpected cgroup limit: ") + name);
     };
-    check("memory.max", "6442450944");
-    check("memory.high", "5368709120");
+    check("memory.max", std::to_string(uint64_t(spec.max_mib) << 20));
+    check("memory.high", std::to_string(uint64_t(spec.high_mib) << 20));
     check("memory.swap.max", "0");
     check("memory.oom.group", "1");
     check("pids.max", "48");
@@ -97,7 +114,7 @@ void verify_group() {
 // The older evidence helper builds two whole-file buffers. Here verification
 // and the future model load share one open regular file, with bounded reads.
 using file_ptr = std::unique_ptr<FILE, int (*)(FILE *)>;
-file_ptr verified_file(const char * path) {
+file_ptr verified_file(const char * path, const profile & spec) {
     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
     require(fd >= 0, "cannot open model");
     file_ptr file(fdopen(fd, "rb"), fclose);
@@ -106,18 +123,18 @@ file_ptr verified_file(const char * path) {
         throw std::runtime_error("fdopen failed");
     }
     struct stat st{};
-    require(!fstat(fd, &st) && S_ISREG(st.st_mode) && st.st_size == int64_t(model_bytes),
+    require(!fstat(fd, &st) && S_ISREG(st.st_mode) && st.st_size == int64_t(spec.bytes),
             "wrong GGUF size or type");
     digest sha;
     std::vector<uint8_t> block(1024 * 1024);
-    uint64_t left = model_bytes;
+    uint64_t left = spec.bytes;
     while (left) {
         const size_t n = std::min<uint64_t>(block.size(), left);
         require(fread(block.data(), 1, n, file.get()) == n, "short GGUF read");
         sha.update(block.data(), n);
         left -= n;
     }
-    require(sha.finish() == model_sha && fgetc(file.get()) == EOF && feof(file.get()),
+    require(sha.finish() == spec.sha && fgetc(file.get()) == EOF && feof(file.get()),
             "GGUF digest mismatch");
     require(fseek(file.get(), 0, SEEK_SET) == 0, "cannot rewind GGUF");
     return file;
@@ -382,10 +399,11 @@ json reader::project(const tokens & source, retention mode) const {
 // The full-source qualification is a hard stop. Matching four decisions and
 // matching the complete distribution are deliberately different measurements.
 template<class Project>
-json calibrate(Project project) {
+json calibrate(const profile & spec, Project project) {
     const auto cases = panel();
-    json result = {{"schema", "neo.qwen35.small.v1"}, {"model_sha256", model_sha},
-                   {"model_bytes", model_bytes}, {"backend", "CPU"}, {"threads", threads},
+    json result = {{"schema", "neo.qwen35.small.v1"}, {"model_sha256", spec.sha},
+                   {"model_bytes", spec.bytes}, {"variant", spec.name}, {"embedding_width", spec.width},
+                   {"backend", "CPU"}, {"threads", threads},
                    {"status", "capability_failed"}, {"full", json::object()}};
     auto & full = result.at("full");
     for (const auto & ex : cases) full[ex.name] = project(ex, retention::full);
@@ -434,7 +452,7 @@ void cpu_only() {
             "expected exactly one CPU backend");
 }
 
-json run(FILE * file) {
+json run(FILE * file, const profile & spec) {
     cpu_only();
     llama_backend_init();
     struct shutdown { ~shutdown() { llama_backend_free(); } } backend;
@@ -447,7 +465,7 @@ json run(FILE * file) {
     const std::unique_ptr<llama_model, decltype(&llama_model_free)> model(
             llama_model_load_from_file_ptr(file, mp), llama_model_free);
     require(model && model->arch == LLM_ARCH_QWEN35 && llama_model_n_layer(model.get()) == 24 &&
-            llama_model_n_embd(model.get()) == 2048, "unexpected model or load failed");
+            llama_model_n_embd(model.get()) == spec.width, "unexpected model or load failed");
     auto cp = llama_context_default_params();
     cp.n_ctx = 1536;
     cp.n_seq_max = 3;
@@ -471,8 +489,13 @@ json run(FILE * file) {
         }
         sources.emplace(ex.name, ids);
     }
-    auto result = calibrate([&](const example & ex, retention mode) {
-        return probe.project(sources.at(ex.name), mode);
+    auto result = calibrate(spec, [&](const example & ex, retention mode) {
+        const char * arm = mode == retention::full ? "full" : mode == retention::last ? "last" :
+                           mode == retention::zero ? "zero" : "none";
+        std::cerr << "starting " << arm << "/" << ex.name << '\n';
+        auto route = probe.project(sources.at(ex.name), mode);
+        std::cerr << "closed " << arm << "/" << ex.name << '\n';
+        return route;
     });
     llama_memory_clear(probe.memory, true);
     for (int i = 0; i < 3; ++i) probe.closed(i);
@@ -569,7 +592,8 @@ void self_test() {
 
     for (int test = 0; test < 6; ++test) {
         int calls = 0;
-        const auto outcome = calibrate([&](const example & ex, retention mode) -> json {
+        const auto & spec = select_profile(test % 2 ? "2b" : "0.8b");
+        const auto outcome = calibrate(spec, [&](const example & ex, retention mode) -> json {
             ++calls;
             const bool control = mode == retention::none || mode == retention::zero;
             std::string answer = ex.incomplete || control ? "AAAA" : ex.answer;
@@ -584,6 +608,8 @@ void self_test() {
         });
         const auto status = test < 2 ? "capability_failed" : test < 4 ? "last_row_failed" : "last_row_signal";
         require(outcome.at("status") == status && calls == (test < 2 ? 6 : 14), "invalid gate");
+        require(outcome.at("model_sha256") == spec.sha && outcome.at("model_bytes") == spec.bytes &&
+                outcome.at("embedding_width") == (test % 2 ? 2048 : 1024), "profile mismatch");
         if (test >= 4) require(outcome.at("decision_parity") == true &&
                 outcome.at("full_logit_bit_parity") == (test == 5), "confused decision and bit parity");
     }
@@ -595,23 +621,27 @@ int main(int argc, char ** argv) try {
         if (level == GGML_LOG_LEVEL_ERROR || level == GGML_LOG_LEVEL_WARN) std::fputs(message, stderr);
     }, nullptr);
     const std::string mode = argc > 1 ? argv[1] : "";
-    if (argc == 2 && (mode == "--self-test" || mode == "--guard-test")) {
-        if (mode == "--guard-test") verify_group();
+    if ((argc == 2 || argc == 3) && (mode == "--self-test" || mode == "--guard-test")) {
+        const auto & spec = select_profile(argc == 3 ? argv[2] : "2b");
+        if (mode == "--guard-test") verify_group(spec);
         self_test();
-        std::cout << json{{"mode", mode}, {"self_test", "passed"}, {"model_loaded", false}} << '\n';
+        std::cout << json{{"mode", mode}, {"variant", spec.name}, {"self_test", "passed"},
+                          {"model_loaded", false}} << '\n';
         return 0;
     }
-    require((mode == "--check" || mode == "--run") && argc == 3,
+    require((mode == "--check" || mode == "--run") && (argc == 3 || argc == 4),
             "use scripts/qwen35_small.py or --self-test");
-    verify_group();
-    auto file = verified_file(argv[2]);
+    const auto & spec = select_profile(argc == 4 ? argv[3] : "2b");
+    verify_group(spec);
+    auto file = verified_file(argv[2], spec);
     if (mode == "--check") {
-        std::cout << json{{"model_sha256", model_sha}, {"bytes", model_bytes}, {"model_loaded", false}} << '\n';
+        std::cout << json{{"model_sha256", spec.sha}, {"bytes", spec.bytes},
+                          {"variant", spec.name}, {"model_loaded", false}} << '\n';
         return 0;
     }
     // Provisional data only. The outer launcher owns publication after the
     // supervisor, its final resource sample and the transient unit all pass.
-    std::cout << run(file.get()).dump() << '\n';
+    std::cout << run(file.get(), spec).dump() << '\n';
     return 0;
 } catch (const std::exception & err) {
     std::cerr << "neo-qwen35-small: " << err.what() << '\n';
