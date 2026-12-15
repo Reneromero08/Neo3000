@@ -1,0 +1,31 @@
+{
+  "commit": "148f03ba6ee9d201ad1c1ea5b154ebf5be9f83a4",
+  "key": "1bd9e6fa5cc1d661708c5820f5d73eb6b5fafe1ee5f88653921d4026d04503d7",
+  "locks": {
+    "lab/neo-q38-recall-20261215-opening.json": "798269199fb10e8bf26d480c45b3d5848a3a73aefee5001dffc63e11bb99f202",
+    "lab/neo-q38-recall-20261215-results.json": "ef5bdf18e3acacf53c39ed93d8d26659e57a250452be95a54b4f369613a63274",
+    "lab/neo-q38-trace-20261215-audit.json": "df46b5f08c749826218a4b89a6c9a55d45b3c4338eb77155b38747e7af2531ba",
+    "lab/neo-q38-trace-20261215-decode.json": "2a7d63d5bb6018034636cf8bb4019b9a0e241f26216ecce85749e71d88bb48db",
+    "lab/neo-q38-trace-20261215-design.json": "c2f36ef0d4514a387c9cd2351d181a11df2be5315dddc4feb7e8d8458b38289d",
+    "lab/neo-q38-trace-20261215-native.json": "6301fec175f0013d238026c0f2f555d052608bdefa81b0655175df9a1711f388",
+    "lab/neo-q38-trace-20261215-order.npz": "9eb30039b21b5d9621f833048b6d175051fc10638b98c76e6e47f886680a27ab",
+    "lab/neo-q38-trace-20261215-outputs.npz": "5393a85a6ca1c2a052e4b6f4c78da5b77c558a4c11fef78e4cf99e6b2d62d3e1",
+    "lab/neo-q38-trace-20261215-wire.npz": "2dc9f6ecbe1e4c2990f7da6dd50c75787055491ffb9b506f2d43afe6c8c1d30c",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/TRACE.md": "4943cdaa96a001e3355b0a98630cf789dc113a95a6451d0190a62f6d002042ab",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/branch_build.py": "b58a077805330966c9214763a932e7f760bf0ad95e2ecc208549234909822a54",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/build.json": "4dca8895d0d488fc3aee55dd33150904849d2ac8e9de6487fab9c1aa62a62c0e",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/contact.py": "0d1b0a8fdcc16dd5afdcb260667d6e869d85e707cde1df4e5d00df2e8eb8e606",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/design.py": "94b798ff11ca3ad93db8fecebc6f410fe8fc67bc340c3efd8fba4c33f8e988ec",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/engine.py": "f050d4ccd1f20a5fb9aa9db255d662522ee859ae7ac57bd9ce6425a652a169b7",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/exact.py": "6b1fdee1bbab16c984a9746b4886bf21a6a8f9c03d66422372decbe3139eaebe",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/receive.py": "97367067e47064f40fc8432cb79444be3d15e0f309f582aa30f4993686d478dc",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/review.py": "04e103f21b164e948ce7f4aa051adc70997eb9d2aa81a21ce16c493f12d80b28",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/score.py": "6394fdcb7b3ecc95dc8e61244de1cc632f076c100d8cfe62f931a52b4f9b9783",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/trace_contact.py": "59126955b19a58d5965f9fdf1f019dc426c3cc021e9947236326b47db71c5908",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/trace_design.py": "81b0726375d743a87fadd79f0d140aef4c70b1a62b42da27c1c67659a0185413",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/trace_read.py": "23d22a35d30e6e6a7f7bc598548afcd3a00dc2a4c35d3650abcbf0e77126ceca",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/trace_review.py": "5f06cb2ce44770c3e19fd5334d188cb27ca9763de967d9149bc4cd88e9ccd921",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/trace_score.py": "bc7ea554e90f61f74bd397050ef505fa5551723607df3d64d4f47b9fa239a6a5",
+    "tools/qwen35-small-probe/qtape/holo/retrieval/witness.py": "d65e58bd1a93188dfa9d73e354d56d905884750327789d4c4a5cde5cbeb6713b"
+  }
+}
