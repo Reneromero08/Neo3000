@@ -1,0 +1,22 @@
+{
+  "max_order_error": {
+    "aligned": 0.0,
+    "compact": 0.0,
+    "identity": 0.0,
+    "suppressed": 0.0,
+    "wrong": 0.0
+  },
+  "predictions": {
+    "aligned": "1c26a678b344f7e7306361e8f3b0e2b314c2b153258eb721d3425596290f12fe",
+    "compact": "dcc21fd5f9a87419b646a1e54f586d0ea7f8526b021c9d39f31f29a45880de74",
+    "identity": "76206276494fbc93004f69028c1e64832e3f868e7169554ef3939a7c7017db29",
+    "suppressed": "1fdd897359bd49d256cf153830ac28fae77036c198ef4ff50379c394dc9bd861",
+    "wrong": "b43c2cb6db761566e706a4b2e59edfedbe2c3f315f78d0cc573a13229956d1be"
+  },
+  "records": {
+    "receiver": "be8d86b41afb281dccbb55ec2e81d9a0134b466c47a27e818c4c3dd4e366b06d",
+    "sender": "37506b54529b1a82cc7f45c72e8d21606fe2312ca053206a21398ab8669b9294"
+  },
+  "seed_commitment": "649e1720229cd4ecdcfe53051e98c98e9156cdce8d39db75937412f813b02306",
+  "study": "neo-relay-images-20261215"
+}
