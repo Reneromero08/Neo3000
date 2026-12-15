@@ -631,6 +631,19 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Frozen J decoder with a new sender](GUARDED.md#12-transfer-results-and-limits).**
+The [independent alignment](neo-jdonor-20261215-alignment.json) used
+2,048 fresh pairs and no receiver access. All 43,952 stored entries
+remained fixed. The [blind result](neo-jdonor-20261215.json) passed
+ten transfer contrasts, at 81.41% versus 50.45% unaligned. Qwen
+scored 86.57% on the same objects. Noninferiority and every additional
+superiority claim failed. [Packet replay](neo-jdonor-20261215-witness.json)
+verified 512 programs and 5,120 rows. No primary decoder signs changed
+against dense J in 32,768 comparisons. A [post hoc check](neo-jdonor-20261215-inverse.json)
+recovered 98.89% with the existing donor-specific direct probe on the
+actual delivered bytes. The camera inverse reached 100%. Conditional
+transfer is supported. Added neural utility and general language remain open.
+
 **2026-12-15 · [Blind whole-object reconstruction](GUARDED.md#10-blind-reconstruction-results).**
 The [MPNet replay](neo-jtrace-20261215.json) preserved the original
 negative result. FP64 in the last four blocks eliminated 16/16

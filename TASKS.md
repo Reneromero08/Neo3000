@@ -981,9 +981,14 @@ constructively unbounded local Agents-A1 inference.
   correction gained 843 correct primary answers over matched ridge.
   [Replay](lab/GUARDED.md#replay-and-custody) includes the original
   readout, fault injection and an independent scalar scoring check.
-- [ ] Keep the J decoder frozen and test a different independently
-  aligned donor on fresh objects. Include raw-camera, unaligned,
-  scrambled and data-matched direct baselines. Both panels are spent.
+- [x] [Keep the J decoder frozen and test a new donor](lab/GUARDED.md#11-frozen-receiver-with-a-different-donor).
+  Aligned MPNet passed all ten transfer contrasts at 81.41% pooled.
+  It missed Qwen retention and every additional superiority gate.
+  [Exact margin checks](lab/neo-jdonor-20261215-inverse.json) passed for
+  all 32,768 direct-probe projections after inversion. Both panels are spent.
+- [ ] On fresh combinations, test contextual transformations of two
+  observations with one fixed across counterfactuals. Keep the decoder
+  frozen and include raw two-input and matched shallow nonlinear controls.
 - [ ] Test limb corruption and persistent reuse against a direct streaming dot.
 - [ ] Extend the supplied sequence to recurrent feedback. Compare state
   updates, path disablement and all final tensor digests.

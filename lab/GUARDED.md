@@ -2,6 +2,14 @@
 
 **Neo3000 · CatCAS · 15 December 2026 · experimental record**
 
+**The frozen Qwen-trained receiver transferred to an independently
+aligned MPNet sender.** Accuracy reached 81.41% against 50.45% without
+alignment. Qwen scored 86.57% on the same objects. A separate supervised
+probe recovered 98.89% from the delivered messages, and the raw camera
+inverse scored 100%. See [the design](#11-frozen-receiver-with-a-different-donor),
+[the blind results](#12-transfer-results-and-limits) and
+[the exact margin check](#13-where-the-lost-accuracy-went).
+
 **The new supervised receiver beat both linear baselines on fresh
 blind panels.** It answered 21,270 of 24,576 primary questions
 correctly, 843 more than the data-matched linear map. The decoder
@@ -960,3 +968,365 @@ The complete scored record is `lab/neo-jobject-20261215.json`, SHA-256
 `ecde4da3c56b32d1068bee506a7f7cce6a44bbe32b9925f54e04f42c8f1972a8`.
 Its locks identify every role. The detailed protocol, including the
 failed initial engineering launch, is in `receiver/PROTOCOL.md`.
+
+## 11. Frozen receiver with a different donor
+
+**15 December 2026 · CatCAS · neo-jdonor-20261215.** In Section 10
+the receiver was trained on Qwen messages. This experiment replaces
+the sender with all-mpnet-base-v2. The receiver has no access to the
+new sender's hidden states, labels, alignment coefficients, panel
+assignments or questions. It consumes the same 32 real numbers per
+observation as before. The signal consists of continuous vectors
+throughout, with no tokenization, pooling, vocabulary projection or
+generation.
+
+### What was frozen
+
+The starting source revision was `e9ea2a39d30b905d349d2512d60618e89c0b3a3f`.
+The fitted archive SHA-256 was
+`158be5eb943f82954065e78f01caae4a08cf984717e7a26a6a601af91d1c2ed1`.
+This binds 43,952 scalar entries, including both linear maps, whitening,
+scales, biases and all four nonlinear branches. The code and original
+prediction function are committed in `receiver/decoder.py` and
+`receiver/trial.py` under `tools/qwen35-small-probe/qtape/holo/`.
+The new experiment adds opt-in modules beside those files. The
+original experiment and its receipts are unchanged.
+
+MPNet did not contribute to the original three-view J centroid.
+Its pretrained weights were already in the lab and were held fixed.
+It appeared as a *receiver* in Section 6. Here it supplies an object
+state from its fourth block. There is one attention position, so each
+attention softmax reduces to weight one. The encoder reads its own
+768-coordinate FP32 camera signal. It uses FP64 accumulation and the
+frozen FP32 weights. This removes the need to subtract two almost
+identical query states.
+
+### Independent alignment
+
+The protocol was registered at `5829fcf`. CatCAS processed 2,048
+new public unit vectors through both observation maps. The Qwen
+reference used the same lossless BF16 archive, four-block prefix,
+centering, PCA, scaled rotation and host integer projection as Section
+10. Its 16 historical check rows and two late sentinels matched exactly.
+MPNet's two independent double implementations agreed to 3.22e-15
+on the public check rows. The largest difference versus the historical
+float32 implementation was 2.28e-6 or less.
+
+Let $H$ be the centered MPNet states and $Y$ the centered reference
+messages on the public observations. Let $B$ contain the leading 32
+orthonormal principal axes of $H$, with the largest absolute loading
+of each axis made positive. For $Z=HB$ compute
+
+$$
+Z^T Y = U\Sigma V^T, \qquad R=UV^T, \qquad
+g=\lVert Y\rVert_F/\lVert Z\rVert_F .
+$$
+
+The new sender transmits the approximation to
+$\bar j + g(h-\bar h)BR$. The rotation minimizes squared error for
+the fixed positive gain, by maximizing $\operatorname{tr}(R^T Z^T Y)$.
+The gain matches RMS radius and was 10.5678644. The maximum deviation
+of $RR^T$ from identity was 1.78e-15 or less. The relative gap to the
+optimal trace was below 4.64e-16. No receiver parameter participates
+in this fit. Paired public objects are **required**. This experiment
+does not establish spontaneous alignment or learning without pairs.
+
+The primary map was saved before computing the separate controls.
+The alignment process had neither the fitted receiver archive nor its
+training data mounted for reading. Both sender jobs were denied those
+same files. Only the supervised direct comparator was fit to the
+16 known public coordinates. It is a diagnostic probe and supplies
+no input to the receiver.
+
+### Design and possible failure modes
+
+The two fresh key commitments, exact alignment receipt, scoring code
+and blind controllers were frozen at `19c1afeec7442b2f9df6cf8576b352df2ff140fc`.
+The task distributions and question families are the ones defined
+in Section 9. Each panel contributes 512 objects in 64 scale groups.
+The 24 signal questions per object are primary. Eight additional
+questions per object include the nuisance coordinates.
+
+| Comparison | Interpretation |
+|---|---|
+| Unrotated PCA | Same MPNet axes and gain without the learned orientation |
+| Wrong pairing | Same alignment rule with target rows shifted by 127 at calibration |
+| Rotated coordinates | Cyclic shift of seven coordinates after transfer |
+| Zero message | What the decoder can supply from its fixed parameters alone |
+| Wrong subject | Prediction moved by one complete eight-object group |
+| Qwen | Original sender on the same objects, using host integer arithmetic |
+| Frozen linear | Remove the four residual corrections on the MPNet message |
+| Supervised direct | Ordinary least squares on the same 32 MPNet scores with the same 2,048 calibration examples |
+| Aligned raw camera | Bypass MPNet and align its 16-dimensional camera subspace to J |
+| Camera inverse | Apply the known observation matrix pseudoinverse to its FP32 outputs |
+
+The primary rule requires at least 70% correct and a lower 95% bound
+above 60% in each panel, with at least ten percentage points advantage
+and lower MSE against each of the first five controls. All ten paired
+contrasts must have positive interval lower bounds and one-sided Holm
+p below 0.05. Exact sign exchanges condition on the magnitudes of
+eight-object group differences under the symmetry null. Percentile
+intervals resample those same groups together across conditions 30,000
+times. They are pointwise, conditional on this calibration, donor,
+receiver and test distribution.
+
+The Qwen comparison has a separate three-point noninferiority margin
+on each panel. The last four rows form eight additional comparisons.
+For superiority over each alternative we require gains above one point
+on both panels, positive interval lower limits and Holm p below 0.05
+within that second family. None can rescue a failed primary test.
+
+### Execution and blinding
+
+The sender jobs ran in separately capped CPU services on CatCAS,
+with the same 1,024 continuous objects and different input matrices.
+The blind input SHA-256 was
+`7a318d51eb2b5d5749ba7f93eff10f339c3ee741141e19669cf36bfa38e61096`.
+The MPNet process had the Qwen model directory and the comparison
+coefficients masked. The Qwen process had the MPNet checkpoint and
+the entire new mapping masked. Neither had the frozen receiver.
+The original Qwen sender is a paired reference here, using the
+host implementation of the previously verified Q26 projection.
+It supplied no test-time data to MPNet.
+
+The MPNet sender used the guest OP57 bank to project the centered
+768-coordinate states to 32 principal coordinates and then 32 J
+coordinates. The host added back the public J mean. Both tape seeds
+agreed exactly with the integer simulation. The disabled patch
+emitted all zeros before adding the public mean. Maximum absolute
+error relative to dense J was 3.636e-8 or less. The zero-message
+accuracy control feeds zeros to the receiver, with no mean added.
+
+After the two sender receipts were committed at `29e2e98`, the
+custodian jointly shuffled both panels and released only the
+262,144-byte J matrix to the primary decoder. The receiver job
+used a fresh packet store. It denied access to 14 paths including
+the inputs, hidden states, both donors, training set, direct and
+alignment maps, reference messages, packets and sender receipts.
+A separate preflight verified the masks and fitted package identity.
+No one-time keys, labels or questions were passed to CatCAS.
+
+The unchanged OP55 and receiver function committed its predictions
+at `041c38e`. After this lock a separate CatCAS job reconstructed
+the permutation from unique messages, replayed packets with Python
+integers, checked the PCA eigen-equations and Procrustes polar factor,
+and applied a second decoder implementation using BLAS and tanh.
+It also produced the comparator and dense vectors. Those vectors
+were committed at `2c6174d33e8fc94948e71f41ac38f98a69a5d4d3`
+before key disclosure. Only then did the custodian generate the
+questions. The score and opening were committed at `7d768a2`.
+Both panels are now spent. The blind separates jobs and artifacts
+under one researcher's control. It has no external custodian.
+
+## 12. Transfer results and limits
+
+**The registered transfer test passed. Qwen noninferiority and all
+four superiority claims failed.** The same frozen receiver answered
+20,007 of 24,576 primary questions correctly from MPNet messages.
+Both panels passed every control contrast and the continuous-error
+requirement. All 1,024 objects were distinct from each other, the
+2,048 alignment rows and 11,072 earlier public and exposed objects.
+
+| Path | Shift | Replica | Pooled |
+|---|---:|---:|---:|
+| **MPNet → J → frozen receiver** | **82.60%** | **80.22%** | **81.41%** |
+| Unrotated PCA | 51.49% | 49.41% | 50.45% |
+| Wrong public pairing | 50.64% | 50.37% | 50.51% |
+| Rotated J | 49.19% | 47.36% | 48.27% |
+| Zero J | 49.71% | 49.05% | 49.38% |
+| Wrong object | 49.92% | 50.14% | 50.03% |
+| Qwen → J → same receiver | 87.56% | 85.58% | 86.57% |
+| MPNet → J → frozen linear branch | 82.79% | 80.62% | 81.70% |
+| MPNet → J → original 512-anchor ridge | 81.51% | 78.89% | 80.20% |
+| MPNet PCA → separate public linear probe | 99.23% | 98.54% | 98.89% |
+| Raw camera → J → same receiver | 91.82% | 90.27% | 91.04% |
+| Analytical raw-camera inverse | 100.00% | 100.00% | 100.00% |
+
+The frozen nonlinear receiver scored 10,150/12,288 on Shift
+(95% group interval 81.72–83.50%) and 9,857/12,288 on Replica
+(79.08–81.28%). No primary decision tied. Each registered comparison
+against a damaged or unaligned input favored the aligned receiver in
+all 64 groups on each panel. Each one-sided exact tail was
+$2^{-64}$ and the largest Holm-adjusted p was $5.422\times10^{-19}$
+or less. The alternative is conditional on the pairing geometry.
+This small tail does not quantify support for general communication.
+
+| Aligned receiver minus comparator, percentage points | Shift, paired 95% interval | Replica, paired 95% interval |
+|---|---:|---:|
+| Unrotated PCA | +31.11 [29.69, 32.57] | +30.80 [29.31, 32.27] |
+| Wrong public pairing | +31.96 [30.27, 33.68] | +29.84 [28.31, 31.36] |
+| Rotated coordinates | +33.41 [31.84, 35.03] | +32.86 [30.92, 34.77] |
+| Zero message | +32.89 [31.34, 34.48] | +31.17 [29.13, 33.08] |
+| Wrong object | +32.68 [31.17, 34.24] | +30.08 [28.24, 31.89] |
+| Qwen | −4.96 [−6.01, −3.87] | −5.36 [−6.68, −4.09] |
+| Frozen linear branch | −0.19 [−0.80, +0.42] | −0.40 [−1.05, +0.24] |
+| Separate supervised probe | −16.63 [−17.50, −15.73] | −18.33 [−19.43, −17.28] |
+| Aligned raw camera | −9.22 [−10.10, −8.34] | −10.05 [−11.06, −9.07] |
+| Analytical inverse | −17.40 [−18.28, −16.50] | −19.78 [−20.92, −18.72] |
+
+The two Qwen comparison intervals lie wholly below the registered
+−3-point boundary. Removing the nonlinear correction saved 72 primary
+errors on balance. Both paired intervals for that contrast include
+zero. Its effect on squared error goes the other way. Keeping the
+correction reduced 16D MSE from 0.040045 to 0.031636 on Shift and
+from 0.041360 to 0.032873 on Replica. Minimizing vector error and
+classifying projected signs are different objectives.
+
+| Frozen receiver on MPNet | One axis | Two axes | Random signal | Random full | Cosine |
+|---|---:|---:|---:|---:|---:|
+| Shift | 85.86% | 80.08% | 81.86% | 77.49% | 0.7416 |
+| Replica | 81.47% | 79.57% | 79.61% | 76.61% | 0.7290 |
+
+### Numerical and physical evidence
+
+The original parameter archive retained its exact SHA-256 before
+and after decoding. Its arrays were read-only in memory, and the
+witness independently checked every stored array hash. The largest
+absolute error against the second decoder implementation was below
+2.23e-16. The maximum diagnostic error across the separate alignment
+checks was below 4e-15. The separate direct probe satisfied its
+training normal equations to below 2.90e-15 after division by the
+number of examples.
+
+All 32,768 MPNet decisions from the nonlinear receiver agreed with
+the corresponding dense projection, including the full-space stress
+directions. Maximum score deviation was below 6.75e-8 and the
+smallest absolute live score exceeded 7.93e-6. Both linear paths
+also had zero sign changes. The older opposite-query MPNet failure
+remains recorded in Section 8.
+
+* OP57 used 384 programs and 3,072 rows, including the second tape
+  seed and disabled patch. OP55 used 128 programs and 2,048 rows,
+  including 1,024 clean and 1,024 deliberately damaged rows. All
+  injections rolled back. No clean row rolled back.
+* The witness bound and checked 50,905,088 packet bytes and 5,018,882
+  trace bytes. All 512 program returns and 5,120 row closures agreed
+  with the original tape digests. Four additional registry boots
+  brought the total to 516. Each guest terminated after its program.
+  Protected recovery used a redundant clean checkpoint. The host
+  retained the messages and evidence. This measures integrity and
+  signal dependence within a bounded experiment.
+* The encoder and decoder ran on the CPU. The guest evaluated the
+  primary projection and guarded its delivery. MPNet observations
+  were independent singletons. Qwen reset per observation. Model
+  processes closed, and the host kept the fitted artifacts. No
+  resident model, GPU, or end-to-end tape execution is claimed.
+
+| CatCAS service | Seconds | Peak cgroup bytes | Guest boots |
+|---|---:|---:|---:|
+| Public alignment and controls | 221.98 | 1,695,494,144 | 0 |
+| MPNet sender and projection | 206.24 | 458,727,424 | 386 |
+| Qwen reference | 128.86 | 1,681,895,424 | 0 |
+| Protected receiver | 49.52 | 102,195,200 | 130 |
+| Packet replay and comparator outputs | 22.62 | 192,053,248 | 0 |
+
+Summed job durations were 629.20 s. The sender jobs overlapped.
+The individual memory peaks do not represent a simultaneous host
+peak. Minimum sampled memory available on CatCAS was 31,173,111,808
+bytes. No cgroup high watermark, OOM or swap event occurred. The
+service durations omit local custody, scoring, transfer and setup.
+There is no claim of an efficiency gain.
+
+## 13. Where the lost accuracy went
+
+The direct MPNet probe scored 98.89% on native PCA scores. Could
+quantization have destroyed the information needed to do this from
+the transmitted messages? We tested that possibility **after opening**
+the results, with no further fitting. This is a diagnostic on the same
+objects. It does not replace the frozen receiver's blind score.
+
+The probe $W,b$ was already sealed before either panel was drawn.
+The known alignment has invertible linear part $gR$. For the actual
+received J bytes the diagnostic used
+
+$$
+\tilde z=(j-\bar j)R^T/g, \qquad \tilde y=\tilde z W+b .
+$$
+
+A separate CatCAS process read the shuffled, OP55-verified J byte
+stream and the pre-existing maps. Both models, inputs, hidden states,
+reference messages, previous predictions and receiver weights were
+masked. There were no new guest boots or neural forwards. The
+diagnostic service measured 0.0413 s and 20,267,008 peak cgroup
+bytes. The stored vectors preceded local scoring.
+
+| Diagnostic | Shift | Replica |
+|---|---:|---:|
+| Direct probe on native MPNet scores | 12,193/12,288 | 12,109/12,288 |
+| Same probe from received J bytes | 12,193/12,288 | 12,109/12,288 |
+| Largest output-vector L2 difference | 2.49e-7 or less | 1.71e-7 or less |
+| Smallest absolute native margin | 2.00e-5 or more | 8.35e-6 or more |
+| Strict sign certificates | 16,384/16,384 | 16,384/16,384 |
+
+For each recorded native vector $y$, recovered vector $\tilde y$ and
+question $q$, a second local calculation verified the strict inequality
+
+$$
+(q^T y)^2 > (q^Tq)\,((\tilde y-y)^T(\tilde y-y)).
+$$
+
+Cauchy–Schwarz then forces $q^T y$ and $q^T\tilde y$ to have the same
+sign. Each recorded binary64 value is a dyadic rational. By scaling
+the two output vectors to a common positive integer denominator and
+the query to its own denominator, the comparison can be evaluated
+using only arbitrary-precision integers. This succeeded for all
+32,768 instances. The guarantee covers the recorded arrays under
+exact dot products. It does not certify every possible vector, the
+accuracy of the neural layers or lossless transport of every coordinate.
+
+**The delivered J values retained enough information for 24,302
+correct primary answers.** The frozen Qwen receiver recovered 20,007
+from those same values. The observed gap therefore depends on the
+readout and its calibration. The probe had supervised MPNet-specific
+examples. Its 98.89% is a measure of recoverable signal under that
+extra supervision. It gives no credit to the frozen receiver.
+
+There is a deeper limitation in the task. The synthetic camera is
+linear and full row rank before rounding. Its known inverse got every
+primary sign right. Even an aligned raw-camera path using the original
+frozen receiver outscored both neural senders. These data establish
+conditional transfer across a new camera and pretrained encoder with
+paired public alignment. They cannot establish that the encoder adds
+value, that networks share a native language or that latent reasoning
+crosses models.
+
+A stronger next experiment would keep the receiver frozen and ask
+for a contextual transformation of two observations. Hold one input
+identical across counterfactuals while changing the other. Require
+comparison against a raw two-input decoder and an equally supervised
+shallow nonlinear baseline. Use disjoint combinations at test time.
+That would test learned composition beyond recovering the camera input.
+
+### Reproduction
+
+The experiment protocol is in
+`tools/qwen35-small-probe/qtape/holo/receiver/DONOR.md`.
+Run these commands from the Neo3000 checkout.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+r=tools/qwen35-small-probe/qtape/holo/receiver
+python3 -B "$r/cross_score.py"
+python3 -B "$r/cross_inverse.py" verify
+python3 -B -m unittest discover -s "$r"
+```
+
+The offline checks reconstruct the source and questions from the
+public opening, verify the Git locks and source identities, and
+recompute paired and per-family results. A separate scalar scorer
+and integer generating function verify the decisions and exact
+sign-exchange tails. The private physical replay requires the
+original CatCAS files. The published hashes bind those artifacts
+without distributing the weights or raw packets.
+
+| Evidence in Neo3000 | SHA-256 |
+|---|---|
+| `lab/neo-jdonor-20261215-alignment.json` | `b99071e557b1edcc1da76c5b20f08642449e310ecb1a1db352804e61cd0fc8e4` |
+| `lab/neo-jdonor-20261215-witness.json` | `2d070da925277e70db5d7c6d96e475130eb52bae0ebfe6a809f4c692408e3fdf` |
+| `lab/neo-jdonor-20261215-opening.json` | `9c7b431673d5acc25a3cd7bf835c18186a9135012c5e4bd8794909a6bedc32b2` |
+| `lab/neo-jdonor-20261215.json` | `ab78826b891fd6d920299163df72d5b7a5ac5afac547a1661a977642e5e4c697` |
+| `lab/neo-jdonor-20261215-inverse.json` | `b1e09b59bfc3637a573d326e11ac6ec844a7167aac68a4c4a317be7f0f4b9f59` |
+
+The blind result is frozen at `7d768a2`. The additional diagnostic
+was specified at `6e4c553` and committed with the integer check at
+`f082671`.

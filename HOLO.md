@@ -1,5 +1,12 @@
 # HOLO weights and model-to-model inference
 
+[**Frozen J receiver with an MPNet sender**](lab/GUARDED.md#11-frozen-receiver-with-a-different-donor)
+· [Blind transfer](lab/neo-jdonor-20261215.json) passed at 81.41%.
+Qwen retained a 5.16-point advantage. A separate public probe recovered
+98.89% from the same delivered messages. See the
+[exact sign check](lab/GUARDED.md#13-where-the-lost-accuracy-went)
+and [prespecified comparisons](tools/qwen35-small-probe/qtape/holo/receiver/DONOR.md).
+
 [**Blind J-space reconstruction**](lab/GUARDED.md#10-blind-reconstruction-results)
 · The new receiver scored 86.55% against 83.12% for matched ridge
 and 80.08% for the original readout. All 32,768 candidate decisions
