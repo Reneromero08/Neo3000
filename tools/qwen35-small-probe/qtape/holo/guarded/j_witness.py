@@ -14,6 +14,7 @@ import numpy as np
 ID = "neo-guarded-j-20261215"
 RUNTIME = "4f9a34547ba56966eb80b1649f5a653d4ec4409b66aed37ba7e6d263843961fb"
 STUDY = "6ef319a4fd7a527a88343dab0bd7fe5660c7628dbf1e1bcc400fbdc517d8b158"
+SENDER = "ce597f06e1aa141e16747034a18dfc8d2d8539b6a4c202a729dc80629dd9de4a"
 WITNESS = "f66ec7c64db6b1f4b9c758b70af53d5e5e98c149c56c1b0c3d209391cfa231f5"
 WIDTH = {"B":384,"C":384,"D":768}
 ROLES = ("calibration","shift-sender","replica-sender","shift-receiver","replica-receiver")
@@ -182,12 +183,19 @@ def main(*args):
     need(api.pin("g-j_witness",controller).resolve()==Path(__file__).resolve(), "controller")
     rig = api.Rig()
     w = api.load("v15-witness",WITNESS)
+    pos = api.load("g-position_sender",SENDER)
     records = {}
     for role,h in zip(ROLES,keys,strict=True):
         name = ID+"-"+role
         record = json.loads(checked(Path("relay")/(name+".json"),h))
+        sender = role.endswith("-sender")
+        if sender:
+            proof = checked(Path("relay")/(ID+"-positions.json"),record["positions"])
+            need(pos.proof(json.loads(proof),SENDER) and record["study"]==STUDY and
+                 record["capture"]["taps"]==pos.TAPS, "explicit positions")
         need(record["id"]==name and record["guest"]==api.MIXED and record["runtime"]==RUNTIME
-             and record["controller"]==STUDY and (role=="calibration" or record["calibration"]==keys[0]),
+             and record["controller"]==(SENDER if sender else STUDY) and
+             (role=="calibration" or record["calibration"]==keys[0]),
              "source dependencies")
         records[role]=record
     cal = records["calibration"]

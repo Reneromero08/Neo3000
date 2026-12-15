@@ -122,6 +122,9 @@ def read_seals():
     git("merge-base","--is-ancestor",rev,"HEAD")
     p.need(not git("ls-tree",rev,"--","lab/"+p.record("opening").name).strip(), "early key")
     controller = p.sha(committed(HERE/"study.py",rev))
+    proof = p.positions(rev)
+    p.need(p.sha(committed(HERE/"position_sender.py",rev))==p.SENDER and
+           controller==jw.STUDY, "sender revision")
     p.need(p.sha(committed(HERE/"mpnet.py",rev)) == study.MPNET and
            p.sha(committed(HERE/"runtime.py",rev)) == study.RUNTIME, "code dependency")
     cal = committed(p.record("calibration"),rev)
@@ -135,8 +138,9 @@ def read_seals():
             path = p.record(name+"-"+side)
             buf = committed(path,rev)
             d = json.loads(buf)
+            p.bound(d,side,p.sha(cal),proof)
             p.need(p.sha(buf)==opening["locks"][path.stem] and d["id"]==path.stem and
-                   d["controller"]==controller and d["guest"]==rt.MIXED and
+                   d["guest"]==rt.MIXED and
                    d["calibration"]==p.sha(cal) and d["runtime"]==study.RUNTIME, "seal")
             m = d["resources"]
             p.need(m["oom"]==m["swap"]==0 and m["peak"] < rt.HIGH and

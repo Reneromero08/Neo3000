@@ -171,3 +171,27 @@ transfer. Private replay starts from the sender's recorded integer inputs.
 It recovers the sender's binary scales from the emitted messages. It does
 not independently recover the original pre-quantization Qwen hidden states,
 rerun the three encoders or verify neural behavior from hashes alone.
+
+## Pre-panel instrumentation amendment · 15 December 2026
+
+The original six-step IEEE diagnostic exposed an ambiguity in the
+tokenizer-free CPU input path. For IMRoPE the embedding route consumes
+four positions per observation whereas the automatic position builder
+initializes only one. The independent J-space capture clears state before
+each observation. Make all four singleton coordinates zero explicitly.
+
+Before generating hidden inputs, run `position_sender.py positions CONTROLLER`.
+Require exact bit equality on all 2,949,120 FP32 words from the 576 historical
+calibration and validation inputs at blocks 1, 4, 8, 12 and 18. Keep the
+original reset probes, archive, CPU settings and static libraries. Record
+every discrepancy. If conformance fails, stop before creating either source.
+If it passes, commit this proof and the original calibration separately
+from both hidden predictions. Run each sender with
+`position_sender.py NAME-sender CAL POSITIONS SOURCE CONTROLLER`, where
+POSITIONS is the SHA-256 of that proof. It calls the original sender with
+the explicitly positioned capture and records both controller identities.
+
+This supersedes the sender entry point in step 2 above. The frozen study
+implementation, established maps, receiver entry points, key commitments,
+sample sizes, controls, statistics and thresholds remain unchanged. The
+proof is an additional prerequisite for accepting sender evidence.

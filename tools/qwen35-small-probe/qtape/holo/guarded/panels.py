@@ -6,12 +6,14 @@ from pathlib import Path
 import sys
 
 import numpy as np
+import position_sender as pos
 
 LAB = Path(__file__).resolve().parents[5]/"lab"
 ID = "neo-guarded-j-20261215"
 KEYS = dict(shift="53c1185cff768895404c5061934aecd18546369725cc50526057364db034eccb",
             replica="60941e1c6ed35590dcef99f3d9492ebc66a2c1d140bc83e3f0dc3ebd7ad5c186")
 N = 128
+SENDER = "ce597f06e1aa141e16747034a18dfc8d2d8539b6a4c202a729dc80629dd9de4a"
 
 
 def need(ok, msg):
@@ -75,17 +77,36 @@ def committed(role, rev="HEAD"):
     return d, sha(frozen)
 
 
+def positions(rev="HEAD"):
+    record,h=committed("positions",rev)
+    need(pos.proof(record,SENDER) and sha(Path(pos.__file__).read_bytes())==SENDER,
+         "position conformance")
+    return h
+
+
+def bound(data, role, cal, proof):
+    need(data["calibration"]==cal, "calibration binding")
+    if role=="sender":
+        need(data["controller"]==SENDER and data["study"]==pos.STUDY and
+             data["positions"]==proof and data["capture"]["taps"]==pos.TAPS,
+             "sender or position proof")
+    else:
+        need(role=="receiver" and data["controller"]==pos.STUDY, "receiver")
+
+
 def issue(folder, name, stage, output):
     # Do not create a hidden evaluation panel before committing the calibration.
     # Do not deliver questions until both sender outputs are immutable Git objects.
     need(folder.resolve()!=output.resolve() and output.is_dir(), "separate disk output")
     calibration, cal = committed("calibration")
-    need(calibration["count"]==512 and set(calibration["checks"])==set("BCD"), "calibration")
+    proof=positions()
+    need(calibration["count"]==512 and set(calibration["checks"])==set("BCD") and
+         calibration["controller"]==pos.STUDY, "calibration")
     if stage=="deliver":
         for k in KEYS:
             sender,_ = committed(k+"-sender")
-            need(sender["calibration"]==cal and sender["controller"]==calibration["controller"]
-                 and sender["tape"]["programs"]==48, "sender")
+            bound(sender,"sender",cal,proof)
+            need(sender["tape"]["programs"]==48, "sender")
     key = (folder/name).read_bytes()
     source, order, q = panel(key, name)
     if stage == "source":
@@ -109,12 +130,13 @@ def reveal(folder):
     commit = subprocess.check_output(["git","rev-parse","HEAD"], cwd=root,text=True).strip()
     locks = {}
     calibration, cal = committed("calibration",commit)
+    proof=positions(commit)
+    need(calibration["controller"]==pos.STUDY,"controller")
     for name in KEYS:
         for role in ("sender","receiver"):
             p = record(name+"-"+role)
             data,h = committed(name+"-"+role,commit)
-            need(data["calibration"]==cal and data["controller"]==calibration["controller"],
-                 "changed calibration")
+            bound(data,role,cal,proof)
             if role=="receiver":
                 check_scores(data)
             locks[p.stem] = h

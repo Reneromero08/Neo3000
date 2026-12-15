@@ -1,5 +1,6 @@
 """Small public fixtures for blinding, semantics, interventions and statistics."""
 import itertools
+import json
 from pathlib import Path
 import unittest
 from types import SimpleNamespace
@@ -13,9 +14,29 @@ import pipeline
 import runtime
 import score_study as score
 import study
+import j_witness
+import position_sender as pos
 
 
 class Controlled(unittest.TestCase):
+    def test_explicit_coordinates(self):
+        build=json.loads(Path(pos.__file__).with_name("position_taps_build.json").read_bytes())
+        self.assertEqual(build["artifacts"]["capture"],pos.TAPS)
+        self.assertEqual(p.sha(Path(pos.__file__).read_bytes()),p.SENDER)
+        self.assertEqual(p.SENDER,j_witness.SENDER)
+        self.assertEqual(pos.STUDY,p.sha(Path(study.__file__).read_bytes()))
+        r=dict(controller=p.SENDER,runtime=pos.RUNTIME,study=pos.STUDY,prior=pos.PRIOR,
+               capture=dict(hidden=pos.HIDDEN,taps=pos.TAPS,historical=True),
+               words=576*5*1024,differences=0,resources=dict(boots=0,oom=0,swap=0))
+        self.assertTrue(pos.proof(r,p.SENDER))
+        self.assertFalse(pos.proof(dict(r,differences=1),p.SENDER))
+        d=dict(controller=p.SENDER,study=pos.STUDY,positions="proof",calibration="cal",
+               capture=dict(taps=pos.TAPS))
+        p.bound(d,"sender","cal","proof")
+        for role,proof in [("receiver","proof"),("sender","different")]:
+            with self.assertRaises(ValueError):
+                p.bound(d,role,"cal",proof)
+
     def test_custody_checks(self):
         for name in p.KEYS:
             for role in ("sender","receiver"):
