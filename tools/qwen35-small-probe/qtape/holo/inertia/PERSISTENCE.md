@@ -36,3 +36,13 @@ direction may be replaced. Check nonzero contrasts at positions four
 and eight, exact old-frame exclusion, exact two-future equality through
 position four and independent distance reconstruction. No extrapolation
 to natural language, no attribution of a future effect to past inertia.
+
+### Independent engineering diagnostic
+
+Nine histories showed a pre-pulse difference after integer J projection,
+despite exact equality of native prefixes. Reproduce the original digital
+wire from sealed Qwen hidden states. Identify all changes of block
+exponent, then replace only the input scale group with one row at a time.
+Check prefix bytes, dense residual and directional effect change with
+the unchanged readout. This diagnostic on spent data cannot replace any
+original result or alter the fresh follow-up.
