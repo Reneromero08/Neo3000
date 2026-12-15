@@ -9,6 +9,8 @@ import numpy as np
 
 import blind
 import codebook as cb
+import cross_audit
+import crossfit
 import geometry
 import image_audit as audit
 import image_channel as c
@@ -87,6 +89,30 @@ class Tape(unittest.TestCase):
 
 
 class Channel(unittest.TestCase):
+    def test_native_reconstruction_and_paired_intervention(self):
+        rng = np.random.default_rng(245)
+        x = rng.integers(17, size=(1408,64), dtype=np.uint8)
+        y = rng.integers(10,size=1408)
+        p = rng.permutation(128)
+        data = x,y,np.stack([p,np.roll(p,1)])
+        class Direct:
+            def measure(self, obs, bank, disabled):
+                w = tape.floats(bank).reshape(-1,1024).astype(float)
+                return np.zeros(len(w)) if disabled else w @ obs
+        raw = np.frombuffer(audit.wire(data),dtype=np.uint8).reshape(640,64)
+        ordinary = c.send(raw,np.tanh,Direct(),vars(tape))
+        both = crossfit.send(c,geometry,raw,np.tanh,Direct(),vars(tape))
+        self.assertEqual(both["channels"]["native"]["frame"],ordinary["frame"])
+        old = c.receive(json.loads(audit.wire(data,ordinary)),np.tanh,geometry)
+        blob = cross_audit.wire(data,both)
+        results = crossfit.receive(c,geometry,json.loads(blob),np.tanh)["conditions"]
+        self.assertEqual(results["native_native"]["map_hash"],old["map_hash"])
+        self.assertEqual(results["native_native"]["predictions"]["aligned"],old["predictions"]["aligned"])
+        self.assertEqual(len(results),4)
+        y[-128:] = 0
+        x[-128:] = 16
+        self.assertEqual(blob,cross_audit.wire(data,both))
+
     def test_bypass_cannot_see_test_labels(self):
         rng = np.random.default_rng(67)
         x = rng.integers(17, size=(1408, 64), dtype=np.uint8)
