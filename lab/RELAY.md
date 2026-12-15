@@ -46,3 +46,42 @@ A sender might convey only the digit class. A classifier plus a stored average s
 ### Pre-opening stress test of the neural interpretation
 
 The image sender is in progress. Before collecting MiniLM predictions, freeze an additional destructive test of interpretation in `linear_control.py`. Use the same hidden assignments after opening. Replace all receiver encoder calls by the identity and refit only the prescribed training components. First use the unchanged observed messages. Then also replace Qwen by the identity, with host dot products using the same BF16 rule. Keep both Gaussian input maps, eight-component bottleneck, scale, paired alignment, inverse, ridge, splits, queries, reorder and four negatives. Apply the same two numeric gates and within-class check. These deterministic offline comparisons cannot promote the primary. A double bypass passing would show that a trained transformer is unnecessary for meeting these task thresholds. Its failure could not establish necessity. Neither control measures loan execution.
+
+## What happened on CatCAS, 15 December 2026
+
+### The direction signal survives the new blind test
+
+The unit is one independent goal and one private heading. Correct means absolute circular error ≤ 22.5°. Count each pair once. All 5 × 64 × 8 raw two-component predictions were unchanged after undoing the second permutation (maximum absolute difference 0). No query occupied the same slot twice. An index-only rule cannot exploit a fixed grid here. The previous 8-bearing panel is excluded.
+
+| Receiver and intervention | Hits / 64 | Exact 95% interval | Mean error | Mean cosine |
+|---|---:|---:|---:|---:|
+| Aligned, average of eight rotations | **52** | 69.54–89.92% | 16.16° | 0.9254 |
+| Same receiver, first view | 42 | 52.70–77.05% | 22.38° | 0.8671 |
+| Tape writes disabled | 8 | 5.55–23.15% | 88.84° | 0.0110 |
+| Identity map | 3 | 0.98–13.09% | 103.23° | −0.1793 |
+| Wrong pairs | 0 | 0–5.60% | 90.82° | −0.0144 |
+| Geometric decoder, same message | **56** | 76.85–94.45% | **12.87°** | **0.9461** |
+
+The transfer rule passed with a 0.9144 cosine lead over the strongest negative. Rotation averaging corrected 15 misses and lost 5 hits relative to the first view. Mean paired error changed by −6.22° (bootstrap 95% interval −11.74 to −0.77°). The two-sided discordance probability is .0414 before multiplicity correction. This is a secondary comparison. One deployed averaged action costs eight neural positions.
+
+The simpler decoder uses the same fitted map and inverse, recovers a direction by pseudoinverting the known input projection, and rotates it into the private frame. It omits the test-time receiver transformer. Neural minus geometric error was **+3.29°** (paired interval +1.37 to +5.28°). For threshold hits the neural receiver won one discordant pair and lost five (two-sided p = .219). Neither outcome supports neural superiority. Disabling writes removes the information along this implementation's chosen route. An ordinary dot product could carry the same information.
+
+#### An information bound with explicit assumptions
+
+This is a derived interpretation after opening. Let G be a fresh uniform goal, H an independent private heading, M the message, and A the output action. Hold all fitted quantities fixed. Assume a memoryless receiver with access only to (M,H) and independent randomness. Define E as a hit on direction G − H. Under the joint law P write P(E) = p. Under Q obtained by independently resampling G while keeping (M,H,A) fixed, Q(E) = 45/360 = 1/8. The likelihood ratio in the joint divergence cancels the conditional action law. Grouping its terms into E and its complement by the log-sum inequality gives
+
+```text
+I(G; M | H) = D(P || Q) ≥ p log2(8p) + (1−p) log2(8(1−p)/7).
+```
+
+The right side increases for p > 1/8. At 52/64 it is 1.777 bits. Substituting the lower binomial endpoint gives **1.258 bits per message** as a conservative lower confidence bound under those assumptions. Under an independent no-information rule the binomial upper tail from 52 is 7.48 × 10⁻³⁶. This is a model of fresh random trials. The implementation approximates them with domain-separated pseudorandom streams from one key, a 53-bit angle grid and finite arithmetic. The grid adds at most 2⁻⁵³ to 1/8 before rounding. A hidden side channel, adaptive selection, or cross-trial dependence would break the inference. The bound does not estimate channel capacity or semantic content. Eight binary64 numbers occupy 512 payload bits.
+
+The bearing controllers timed 90.50 s and 950.69 s after archive preflight. Ten Qwen loads each delivered 1,537,627,008 tensor bytes. The receiver used 608 fitting + 4,096 test positions. The sender used 96. Peak recorded service memory was 1,747,046,400 bytes. The five conditions include an analytic path with **zero** neural test positions. The generic `neural_views_per_pass` field in its score counts 512 constructed vectors. Worker counters are authoritative for physical work.
+
+| Record | NEO commit | What was fixed |
+|---|---|---|
+| Bearing design | `f6e509c` | Seed digest, request generator, gates and contact code |
+| Image design | `a8418c4` | Assignments by commitment, weights, gates, controls, V14 and bearing secondary analyses |
+| Within-class test | `c06bfd4` | Conditional null before image collection |
+| Bearing response | `bd9f3a3` | Both schedules and five conditions before opening |
+| Linear comparisons | `96d4b10` | Secondary bypass tests while the image sender ran, before image receiver contact |

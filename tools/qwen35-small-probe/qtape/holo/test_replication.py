@@ -14,6 +14,7 @@ import image_audit as audit
 import image_channel as c
 import image_contact
 import isolate
+import linear_control
 import minilm
 import packet_check
 import replication as join
@@ -86,6 +87,20 @@ class Tape(unittest.TestCase):
 
 
 class Channel(unittest.TestCase):
+    def test_bypass_cannot_see_test_labels(self):
+        rng = np.random.default_rng(67)
+        x = rng.integers(17, size=(1408, 64), dtype=np.uint8)
+        y = rng.integers(10, size=1408)
+        p = rng.permutation(128)
+        data = (x, y, np.stack([p, np.roll(p, 7)]))
+        ref = linear_control.solve(data, None)
+        y[-128:] = (y[-128:]+1) % 10
+        repeat = linear_control.solve(data, None)
+        for k, z in ref.items():
+            np.testing.assert_allclose(z, repeat[k], atol=1e-9, rtol=0)
+        self.assertLess(np.ptp(ref["suppressed"], axis=0).max(), 1e-9)
+        self.assertGreater(np.ptp(ref["aligned"], axis=0).max(), .01)
+
     def test_class_only_lookup_cannot_pass(self):
         labels = np.repeat([0, 1], 8)
         rng = np.random.default_rng(12)

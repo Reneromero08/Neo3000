@@ -1,0 +1,106 @@
+{
+  "linear_linear": {
+    "arms": {
+      "aligned": {
+        "hits": 95,
+        "skill": 0.6975544794073744
+      },
+      "identity": {
+        "hits": 2,
+        "skill": -1.5219584485396198
+      },
+      "shift": {
+        "hits": 12,
+        "skill": -0.2482978761424086
+      },
+      "suppressed": {
+        "hits": 22,
+        "skill": 0.0029779335510307092
+      },
+      "wrong": {
+        "hits": 22,
+        "skill": -0.7945548127084279
+      }
+    },
+    "conditional": {
+      "group_sizes": [
+        9,
+        15,
+        22,
+        9,
+        15,
+        12,
+        9,
+        12,
+        11,
+        14
+      ],
+      "p": 0.0001,
+      "reduction": 0.5971092619394619,
+      "sse": 1.0440565355237181,
+      "within_null": 2.5914135940420624
+    },
+    "joint": true,
+    "neural_minus_control": {
+      "loss": 64,
+      "p": 1.2596743309903347e-12,
+      "win": 7
+    },
+    "permutation": [
+      0.0001,
+      0.0001
+    ]
+  },
+  "qwen_linear": {
+    "arms": {
+      "aligned": {
+        "hits": 33,
+        "skill": 0.06549823072615424
+      },
+      "identity": {
+        "hits": 7,
+        "skill": -0.8156055588353657
+      },
+      "shift": {
+        "hits": 10,
+        "skill": -0.4113068657843888
+      },
+      "suppressed": {
+        "hits": 22,
+        "skill": 0.002977934219454692
+      },
+      "wrong": {
+        "hits": 7,
+        "skill": -0.33949240384718093
+      }
+    },
+    "conditional": {
+      "group_sizes": [
+        9,
+        15,
+        22,
+        9,
+        15,
+        12,
+        9,
+        12,
+        11,
+        14
+      ],
+      "p": 0.0031,
+      "reduction": 0.26674571835048466,
+      "sse": 3.2259452140572575,
+      "within_null": 4.399490456162398
+    },
+    "joint": false,
+    "neural_minus_control": {
+      "loss": 8,
+      "p": 0.38331031799316406,
+      "win": 13
+    },
+    "permutation": [
+      0.0001,
+      0.0001
+    ]
+  }
+}
