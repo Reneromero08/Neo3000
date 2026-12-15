@@ -80,3 +80,16 @@ class PacketReconstruction(unittest.TestCase):
             self.assertEqual(row["tape"],replay_chain.marked(seed))
             self.assertEqual(row["repairs"],int(repair))
             self.assertEqual(row["receipt_bytes"],544+8*64*8)
+
+    def test_reconstruction_custody(self):
+        import final_audit
+        data=final_audit.event(pulse.ID+"-witness")
+        self.assertEqual(final_audit.reconstruct(data),8)
+        records=data["verified"]
+        records[1]["mismatches"]=["binary"]
+        with self.assertRaises(ValueError):
+            final_audit.reconstruct(data)
+        records[1]["mismatches"]=[]
+        records[1]=records[0]
+        with self.assertRaises(ValueError):
+            final_audit.reconstruct(data)

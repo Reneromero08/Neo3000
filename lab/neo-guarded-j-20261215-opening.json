@@ -1,0 +1,13 @@
+{
+  "commit": "427fd4d36de5eb78ae2095b48435ed4ef03de460",
+  "keys": {
+    "replica": "bc18f1a1161355ba06c4fa08977b2b60c808783f5ed6a3340256b9cca26db1ee",
+    "shift": "d2e7b14fcf1254d868bba413cb9229c034d6e8ea1c59cbb225b2848c066ba315"
+  },
+  "locks": {
+    "neo-guarded-j-20261215-replica-receiver": "1e0626b53139d82a4690ff338bf9fca6e76595f1e37f90a8751b6923f8ac5e6b",
+    "neo-guarded-j-20261215-replica-sender": "56388104b6539e07a4d8a7fa92f88adb406e8b913a1c8747b2ab6f3247ba4003",
+    "neo-guarded-j-20261215-shift-receiver": "5c7ddfc760c7dcbce7755a374acd753acada03b7e40bd117fd47dbf0772ed19b",
+    "neo-guarded-j-20261215-shift-sender": "cf9e52a18c0f8068e2132acb119629a82bd8678f55e8a5e185783df9843877e5"
+  }
+}

@@ -47,3 +47,25 @@ class IndependentScore(unittest.TestCase):
         tests["0"]["ci95"][0]+=.0001
         with self.assertRaises(ValueError):
             audit.check_tests(data,tests)
+
+    def test_opened_decisions_and_rejection(self):
+        import copy
+        import json
+        import final_audit
+        final_audit.chronology()
+        report=json.loads(panels.record("report").read_bytes())
+        verdict=audit.crosscheck(report)
+        self.assertEqual(verdict,dict(contrasts=42,passed=13,dense_sign_errors=16))
+        for key in ("transfer","precision"):
+            with self.assertRaisesRegex(ValueError,"verdict"):
+                audit.crosscheck(dict(report,**{key:True}))
+        invalid=copy.deepcopy(report)
+        invalid["panels"]["shift"]["D"]["dense_sign_errors"]=0
+        with self.assertRaisesRegex(ValueError,"precision"):
+            audit.crosscheck(invalid)
+        transitions=final_audit.decision_changes()
+        for k,expected in [("shift",(6,5)),("replica",(4,1))]:
+            d=transitions[k]["D"]
+            self.assertEqual((d["from_correct"],d["to_correct"]),expected)
+            for m in "BC":
+                self.assertEqual(transitions[k][m]["flips_by_query"],[0,0])
