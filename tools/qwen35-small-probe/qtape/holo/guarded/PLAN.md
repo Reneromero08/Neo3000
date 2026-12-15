@@ -49,3 +49,29 @@ has its original contract.
 - Register each new comparison with its own identifier and terminal gates
   before first scientific contact. Publish durable receipts and update
   the Lab board as the evidence changes.
+
+## External first · neo-guarded-beta-20261215
+
+Prospective replication and extension of the V15 beta result. Intervention:
+withhold the native forward until the entire externally substituted forward
+and its disabled control have been sealed. Trial order is the old 32 inputs
+(seed 151557), then 32 previously unmeasured inputs (15120817), pooled in
+one fixed schedule. Calibration and fresh outcomes are adjudicated separately.
+Read the lossless archive's input norm parameters, derive BF16 operands from
+the camera, and substitute the complete 1024 by 16 projection. Keep the V15
+limb products, post-hoc integer verification and host recombination. Charge
+those costs separately from any future persistent chain. No tokenizer,
+vocabulary projection, model server or training. Per boot the projection
+still uses a classical 12 KiB snapshot.
+
+Require the independently normalized inputs, captured normalized inputs, gates and
+final hidden vectors to match native FP32 words exactly on every row, zero
+unmodified rollbacks, all 192 single-bit faults recovered exactly, and
+every hidden output to change with gate supply zeroed. Require the old panel
+to reproduce its published input, tap, beta and hidden digests. Failure of
+any individual check rejects the corresponding precision or causal claim.
+Preserve the prediction digest, I/O counts, separate projection and guard
+traces, memory evidence and both panels regardless of outcome. OP55 uses
+native checkpoints only after the predictions are sealed. This replication
+checks independence from the native Qwen call, not secrecy of prior results
+or absence of a mathematical verification calculation.
