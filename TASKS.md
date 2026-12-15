@@ -885,6 +885,11 @@ constructively unbounded local Agents-A1 inference.
   paired decisions and eight return decisions. This closes the bounded
   neural readout test. The tables were reconstructed before inference.
   No one-row compression, memory saving or speed advantage was established.
+- [x] Run the [CatCAS projected input study](lab/CHECKPOINT.md#catcas-projected-inputs).
+  The first F fork lost one answer. Exact equivalence failed at 27/32
+  records despite exact return against the direct control.
+- [ ] Counterbalance the first input route and an unrelated conditioning
+  fork on a new source pair in separate CatCAS processes.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus

@@ -587,6 +587,48 @@ The separate Agents-A1 contact remains unconsumed.
 
 Verify offline with `python3 -IB scripts/check_qwen35_adaptive.py`.
 
+### CatCAS projected inputs
+
+On 2026-12-14 the [frozen CatCAS test](../tools/qwen35-small-probe/CATCAS.md)
+at `7f95439` ran once. [Evidence](qwen35-08b-catcas-port.json) fails the
+precision gate. Direct Qwen achieved 16/16 at each hop. QEMU projected
+inputs achieved 15/16 at each hop, both restricted and unrestricted.
+Only 27/32 paired full-logit records matched. The first F stage differed
+on all four distributions. For E, the projected route chose K in the
+restricted vote and token 533 unrestricted. The direct vote was L.
+This changed the G key, producing C instead of A. For each G key that
+was actually used, the original G distribution matched the direct one.
+The rotated control changed four choices but inherited a duplicate key.
+
+Both edits and reversed presentation agreed exactly with their matching
+direct controls. The return agreed with only 3/8 original records but
+8/8 direct records. These observations localize the discrepancy to the
+initial F fork. They do not identify a cause. No observations were replaced.
+Use `python3 -IB scripts/check_catcas.py` to rescore the packet.
+
+Five reads with four nonzero toggles returned the K byte before inference.
+The occupied 65-row prefix, K/V digests, recurrent digest, physical slots
+and backing identity passed. The emulated guest returned the exact word,
+including the two inverse edits. All sequences closed. The host kept
+verification data. Allocator metadata and model/device state were discarded.
+The test used 559 input positions and 40 projected vectors. The emulated
+reader also matched 23,040/23,040 vectors offline. Of the 576 histories,
+the best fixed pair of follow-ups resolved 360 with the first three probes
+held fixed. The adaptive policy resolved all 576. No memory or compute
+advantage over the classical encoding is established.
+
+The service used all six cores and 1,462,618,752 bytes of discrete GPU
+tensors. The original protocol described the split incorrectly.
+`src/llama-model.cpp` counts the output among 24 offloads, so block 0
+and input embeddings stay on CPU, with blocks 1 through 23 and output on
+GPU. Both arms used the same split. Native run time was 101.56 s.
+Peak child RSS was 1,643,016,192 bytes. The service peak of 265,363,456
+bytes excludes file cache charged elsewhere and GPU memory. Swap and OOM
+events were zero. The Nouveau kernel logged PRIVRING reads during device
+discovery, with no reported device loss. The connection had dropped during
+the initial file transfer. Resume verified the prefix, then the complete
+GGUF digest before model contact.
+
 ### SUPPORTED
 
 - `neo-exp-0103` moves the tested carrier before terminal logits. A fixed
