@@ -90,8 +90,9 @@ V12 = {**CURRENT, **PLUGINS,
        ABI: "d3e389607d14253f472fa07ab81c33ab7c3a91143af5bfb9acc796ad112678ca"}
 
 
-def link(directory, out, pins, *, frozen=False, inputs=False):
+def link(directory, out, pins, *, frozen=False, inputs=False, profile=False):
     ir = pins == V12
+    lab.need(not profile or (ir and not inputs), 'profiles require the V12 projection image')
     released = ir or pins[CORE] == RELEASE
     lab.need((ir or set(pins) == set(PINS)) and pins[V10] == PINS[V10], "review registry inventory")
     lab.need(not inputs or ((pins == CURRENT or ir) and frozen), "input path requires pinned release")
@@ -125,7 +126,7 @@ def link(directory, out, pins, *, frozen=False, inputs=False):
     if ir:
         fixed.extend(compile_unit(Path(name).stem,raw[name]) for name in PLUGINS)
     plugin = compile_unit("projection", (HERE/"projection.c").read_bytes(),
-                          flags=["-DNEO_IR"] if ir else [])
+                          flags=(["-DNEO_IR"] if ir else []) + (["-DNEO_PROFILE"] if profile else []))
     if released:
         # Link against the exact same upstream object as the stock control.
         boot = compile_unit("boot", entry.replace(b"call kmain", b"call neo_boot"),
@@ -182,9 +183,10 @@ if __name__ == "__main__":
     cli.add_argument("--frozen", action="store_true", help="read release blobs directly from AGS Git")
     cli.add_argument("--input", action="store_true", help="include tokenizer and first projection")
     cli.add_argument("--v12", action="store_true", help="pin V12 with the IR routing hook")
+    cli.add_argument("--profile", action="store_true", help="return four exact projections per V12 leaf")
     a = cli.parse_args()
     pins = json.loads(a.reviewed_sources.read_text()) if a.reviewed_sources else CURRENT
     if a.v12:
         lab.need(not a.reviewed_sources,"V12 pins are fixed")
         pins=V12
-    print(json.dumps(link(a.registry, a.out, pins, frozen=a.frozen or a.v12, inputs=a.input)["images"]))
+    print(json.dumps(link(a.registry, a.out, pins, frozen=a.frozen or a.v12, inputs=a.input, profile=a.profile)["images"]))

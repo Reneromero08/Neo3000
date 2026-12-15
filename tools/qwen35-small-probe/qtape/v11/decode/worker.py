@@ -30,7 +30,9 @@ QKV_HOOK = """    ggml_tensor * qkv_mixed = nullptr;
     }"""
 
 
-def compile_worker(cpu, dest, *, inputs=False):
+def compile_worker(cpu, dest, *, inputs=False, latent=False):
+    if inputs and latent:
+        raise ValueError("choose one input mechanism")
     root = HERE.parents[4]
     raw = (root/"src/models/qwen35.cpp").read_bytes()
     if hashlib.sha256(raw).hexdigest() != PIN or raw.count(TARGET.encode()) != 1:
@@ -56,13 +58,14 @@ def compile_worker(cpu, dest, *, inputs=False):
     if inputs:
         flags.append("-DNEO_FIRST_LAYER")
     cc(["-Wall", "-Wextra", "-static-libstdc++", "-static-libgcc", "-Wl,--wrap=sqrtf",
-        HERE/"worker.cpp", obj, *libs, "-ldl", "-pthread", "-lm", "-o", exe])
+        (HERE.parents[1]/"holo/latent.cpp" if latent else HERE/"worker.cpp"), obj, *libs, "-ldl", "-pthread", "-lm", "-o", exe])
     pins = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in [obj, *libs, exe]}
     (out/"worker.json").write_text(json.dumps(pins,indent=2)+"\n")
     print(pins["worker"])
 
 
 if __name__ == "__main__":
-    if len(sys.argv)!=3 and not (len(sys.argv)==4 and sys.argv[3]=="--input"):
-        raise SystemExit("worker.py CPU OUT [--input]")
-    compile_worker(Path(sys.argv[1]),Path(sys.argv[2]),inputs=len(sys.argv)==4)
+    if len(sys.argv)!=3 and not (len(sys.argv)==4 and sys.argv[3] in ("--input","--latent")):
+        raise SystemExit("worker.py CPU OUT [--input | --latent]")
+    compile_worker(Path(sys.argv[1]),Path(sys.argv[2]),inputs=sys.argv[3:]==["--input"],
+                   latent=sys.argv[3:]==["--latent"])

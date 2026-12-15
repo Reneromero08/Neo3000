@@ -8,13 +8,21 @@
 enum { NEO_PROJECT = 0x4e454f0c };
 typedef struct {
     uint32_t abi, head, layout, hidden[NEO_WIDTH], weights[NEO_WEIGHTS];
+#ifdef NEO_PROFILE
+    uint32_t disable;
+#endif
 } operands;
 
 _Static_assert(HOLO_V11_ABI_VERSION == NEO_ABI && HOLO_OP_PIPELINE == 18 &&
                HOLO_V11_TAPE_ADDR == 0x04000000U && HOLO_V11_KILL_ADDR == 0x04100000U &&
                HOLO_V11_TAPE_BYTES == 16384 && HOLO_V11_BUS_BASE == 4000 &&
                HOLO_V11_WORK_BYTES == 16000 && HOLO_V11_BUS_WORDS == 8, "review geometry");
-_Static_assert(sizeof(operands) == 12300 && (int)WORK == (int)NEO_RULE_WORDS, "wire format");
+#ifdef NEO_PROFILE
+enum { operand_size = 12304 };
+#else
+enum { operand_size = 12300 };
+#endif
+_Static_assert(sizeof(operands) == operand_size && (int)WORK == (int)NEO_RULE_WORDS, "wire format");
 extern const neo_module *const __start_neo_modules[], *const __stop_neo_modules[];
 
 static const neo_module *select_head(const operands *p) {
@@ -44,6 +52,9 @@ static int acceptable(uint32_t op, const uint8_t *data, uint32_t n) {
     if (op != NEO_PROJECT) return 1;
     const operands *p = (const operands *)data;
     if (n != sizeof *p || !select_head(p)) return 0;
+#ifdef NEO_PROFILE
+    if (p->disable > 1 || p->head != 200 || p->layout) return 0;
+#endif
     for (unsigned i = 0; i < NEO_WIDTH; ++i)
         if (!valid_bits(p->hidden[i])) return 0;
     for (unsigned i = 0; i < NEO_WEIGHTS; ++i)
@@ -114,11 +125,15 @@ static void project(NEO_LEAF_ARGS) {
     uint32_t score[NEO_SCORES] = {0};
     neo_call c = {.loan = tape, .owner = p->weights, .input = p->hidden, .length = NEO_WIDTH,
                   .output = score, .layout = p->layout, .write_enabled = 1, .mark = mark};
+#ifdef NEO_PROFILE
+    c.write_enabled = !p->disable;
+#endif
     marks = 0;
     snapshot(before);
+    if (!c.write_enabled) snapshot(mid);
     unsigned n = head->apply(&c);
     snapshot(after);
-    if (n != NEO_SCORES || marks != 1 || !v11_sha_eq(before, after)) neo_refuse();
+    if (n != NEO_SCORES || marks != (unsigned)c.write_enabled || !v11_sha_eq(before, after)) neo_refuse();
 #ifdef NEO_IR
     if (in_ir && v11_get_in_pipeline()) publish_row(tape,score);
 #endif
@@ -129,6 +144,14 @@ static void project(NEO_LEAF_ARGS) {
     v11_serial_puts(",\"input_tape\":\""); v11_serial_put_sha(before);
     v11_serial_puts("\",\"mid\":\""); v11_serial_put_sha(mid);
     v11_serial_puts("\",\"exact\":\""); v11_serial_put_sha(result);
+#ifdef NEO_PROFILE
+    // The receiver needs the full signed dyadic measurements. Neither the
+    // winning row nor its digest can reconstruct a continuous message.
+    _Static_assert(sizeof score == 9 * 32, "profile framing");
+    v11_serial_puts("\",\"dyadic\":\"");
+    for (unsigned j = 0; j < sizeof score; j += 32)
+        v11_serial_put_sha(((const uint8_t *)score) + j);
+#endif
     v11_serial_puts("\",\"tape_restored_exact\":true}");
     v11_emit_json_end();
 }
