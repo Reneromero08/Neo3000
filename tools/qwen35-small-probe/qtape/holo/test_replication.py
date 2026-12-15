@@ -1,0 +1,131 @@
+"""Model-free protocol, numerical and adversarial fixtures."""
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+import blind
+import codebook as cb
+import geometry
+import image_audit as audit
+import image_channel as c
+import image_contact
+import isolate
+import minilm
+import replication as join
+import tape
+import uncertainty as stats
+
+
+class Coordinates(unittest.TestCase):
+    def test_schedule_and_reordered_views(self):
+        rng = np.random.default_rng(478)
+        k = bytes(range(32))
+        sender = dict(anchors=rng.normal(size=(32, 8)), on=rng.normal(size=(64, 8)),
+                      off=np.ones((64, 8)))
+        digest = c.digest(join.encode(blind.directions(k, b"goal")))
+        with patch.object(isolate, "COMMITMENT", blind.commit(k)), patch.object(isolate, "GOALS", digest):
+            wire = join.request(k, sender)
+            self.assertEqual(len(wire), 22528)
+            self.assertRaises(ValueError, isolate.unpack_request, wire+b"x", blind)
+            planes = np.zeros((2, 64, 8, 2))
+            for j, order in enumerate(blind.orders(k)):
+                planes[j] = order[:, None, None]
+            received = dict(inputs=c.digest(wire), views={n:planes.tolist() for n in isolate.ARMS})
+            records = join.rejoin(k, sender, received)
+            self.assertEqual(records["aligned"]["views"][51][1][0], 51)
+            received["views"]["wrong_pairs"][1][0][0][0] += .1
+            self.assertRaises(ValueError, join.rejoin, k, sender, received)
+            self.assertRaises(ValueError, join.request, bytes(32), sender)
+
+    def test_interval(self):
+        self.assertAlmostEqual(stats.exact_interval(64, 64)[0], .025**(1/64))
+        self.assertEqual(stats.exact_interval(0, 64)[0], 0)
+        self.assertEqual(stats.paired([.5]*64)["interval"], [.5, .5])
+        self.assertEqual(stats.discordance([1]*8, [0]*8)["p"], 2/256)
+        self.assertRaises(ValueError, stats.paired, [np.nan, 3])
+
+
+class Channel(unittest.TestCase):
+    def test_blinding(self):
+        rng = np.random.default_rng(207)
+        data = (rng.integers(17, size=(1408, 64), dtype=np.uint8),
+                rng.integers(10, size=1408), np.stack([np.arange(128), np.arange(127,-1,-1)]))
+        s = dict(frame=rng.normal(size=(512, 8)).tolist(), on=rng.normal(size=(128, 8)),
+                 off=np.zeros((128, 8)))
+        a = audit.wire(data)
+        b = audit.wire(data, s)
+        self.assertEqual(len(a), 640*64)
+        data[1][-128:] = (data[1][-128:]+1)%10
+        self.assertEqual(audit.wire(data), a)
+        self.assertEqual(audit.wire(data, s), b)
+        data[0][-128:] = 0
+        self.assertNotEqual(audit.wire(data), a)
+        self.assertEqual(audit.wire(data, s), b)
+
+    def test_synthetic_link(self):
+        rng = np.random.default_rng(1334)
+        x = rng.integers(17, size=(1408, 64), dtype=np.uint8)
+        y = rng.integers(10, size=1408)
+        schedules = np.array([np.arange(128), np.roll(np.arange(128), 1)])
+        split = (x, y, schedules)
+
+        class Rig:
+            def measure(self, h, bank, disabled):
+                return np.zeros(8) if disabled else tape.floats(bank).reshape(8, 1024) @ h
+
+        stream = np.frombuffer(audit.wire(split), np.uint8).reshape(640, 64)
+        sent = c.send(stream, np.tanh, Rig(), vars(tape))
+        self.assertEqual(np.shape(sent["frame"]), (512,8))
+        wire = json.loads(audit.wire(split, sent))
+        results = c.receive(wire, np.tanh, geometry)
+        self.assertEqual(set(results["predictions"]), set(c.ARMS))
+        for key, (a, b) in results["predictions"].items():
+            np.testing.assert_allclose(np.roll(a, 1, axis=0), b, rtol=0, atol=1e-9)
+        wire["messages"][1][0][1][3] += .3
+        self.assertRaises(ValueError, c.receive, wire, np.tanh, geometry)
+
+    def test_single_position_exact_attention(self):
+        # No learned weights. Reuse a synthetic layer six times.
+        r = np.random.default_rng(546)
+        def mat(m, n):
+            return (.01*r.standard_normal((m, n))).astype("<f4")
+        w = {"embeddings.position_embeddings.weight":mat(1,384),
+             "embeddings.token_type_embeddings.weight":mat(1,384)}
+        def ln(key):
+            w[key+".weight"] = np.ones(384, dtype="<f4")
+            w[key+".bias"] = np.zeros(384, dtype="<f4")
+        ln("embeddings.LayerNorm")
+        for depth in range(6):
+            prefix = f"encoder.layer.{depth}."
+            for k in ("attention.output.LayerNorm", "output.LayerNorm"):
+                ln(prefix+k)
+            for k in ("attention.self.query", "attention.self.key", "attention.self.value",
+                      "attention.output.dense", "intermediate.dense", "output.dense"):
+                m, n = {"intermediate.dense":(24,384), "output.dense":(384,24)}.get(k,(384,384))
+                w[prefix+k+".weight"] = mat(m, n)
+                w[prefix+k+".bias"] = np.zeros(m, dtype="<f4")
+        self.assertLess(minilm.conformance(w)["maximum"], 3e-4)
+        self.assertRaises(ValueError, minilm.encode, w, np.zeros((6, 256)))
+
+    def test_v14_integer_reference(self):
+        base = np.eye(16, 64)
+        bank = cb.books(base)
+        raw = cb.oracle(bank[0], bank[0], *cb.TRIALS[0])
+        self.assertEqual(raw["gram_max_q12"], 0)
+        self.assertEqual(raw["ret_0pct"], 16)
+        self.assertEqual(raw["bind_8"], 1)
+        self.assertRaises(ValueError, cb.check, [raw]*4, bank, *cb.TRIALS[0])
+        self.assertRaises(ValueError, cb.books, np.zeros_like(base))
+
+    def test_controller_bindings(self):
+        for module, pin in image_contact.SOURCES.items():
+            self.assertEqual(c.digest(Path(__file__).with_name(module+".py").read_bytes()), pin)
+        for module, pin in isolate.PINS.items():
+            self.assertEqual(c.digest(Path(__file__).with_name(module+".py").read_bytes()), pin)
+
+
+if __name__ == "__main__":
+    unittest.main()
