@@ -1,0 +1,43 @@
+{
+  "adapter": "c5c71a0c8dbbb0d9ca19c52cbc43d69466bf87d9fde62820de7ab0ba1922d668",
+  "focused": "0b635432deb61fe3c91aab10e0ce8cf5aa3030f1603fba6168484bab618dce11",
+  "helper": "46d75a34f2552c53f7ed4d8327ac8edf92df995a",
+  "images": {
+    "holo_vm_v15_1_modular.elf": "6e54bb182223fe59d649698416279e00aa8824dc3d9d1e0134e38a6d4909ae66",
+    "mixed.elf": "0035ccc11ce81cc8a583f5c81ee3977f2c1af10c723bfb3744c7eb7982066d33",
+    "v11_4tu_backcompat.elf": "db8511fec576954ca36ff0cc80480c46b665d0d9267d18ac186f24e71768d2bd"
+  },
+  "neo": "1d9be426b0fd09cad2814a1c1a32d56fa232b0fa",
+  "regression": "0ef1fe6766f0863b42e5c6dcfb3f131fdce13a69dd079aab44608d9a0170a5a2",
+  "sources": {
+    "guarded_feedback.py": "6157639b1cbbeb67d9d9e3e30b87d77fd4dbf9aabd6096d2bb25dcff832230b6",
+    "holo_qemu_unified_4pillar_vm_v10.c": "b6717206614077cbc2c3a525331286d839fda68f3e7bdc67878e8c220549db5f",
+    "holo_v11_abi.h": "748516f679e6a4bdd8f1e859eb77d52e56548f0bbf01c4e2c6a264b48d171117",
+    "neo_replay.py": "d175ee5b2f2bcbbb35c58b4370e417f0cea4c5e4d5d2b959e6fbcda40dd92d97",
+    "neo_v15_adapter.h": "24744c44fdeb9830487bf08ed47de1dd95fe7dec91e6942d9d34c33a3001ba94",
+    "neo_v15_link.py": "b65f1f1c89c225173bbd104f20b369e384f1ec1d2b9c90bec063ddb2aabe0852",
+    "plugin_ai_steer_bridge.c": "66bd0d18c7cde97bbbe2938a940efcfd488ef2a41c5869b60179e8e39a7c6743",
+    "plugin_catalytic_ir_router.c": "a73e3749e84aa45ba6e560093ecc4f7ccc34a735b1be33d1a591b9ffbb332169",
+    "plugin_codebook_head2head.c": "8a46ffc27664654cd8deff08565134d207ca4aeefa21cd9c71a24a0956343d2d",
+    "plugin_factored_neural_patch.c": "95355d06ca2be90ccd427a4abc68656607490dfa53e73dcf39905215c858957b",
+    "plugin_flinch_boundary_guard.c": "c0729e6bde6049b634320ff879c0aab46fd90bd4dacb34d4719a4547d6f316dc",
+    "plugin_frontier_unify.c": "d9c701fe92098ef042e1ee26236b8bf6f3193d47aad3aa9421ba012bd1f153a7",
+    "plugin_hdc_16k_sequence.c": "ab5ac1995b4127e033c0484759a0800a0ffcb245e37472f56f316f8636b810ce",
+    "plugin_hdc_tape_memory.c": "9b11d47f09a805ca6f954fe450648c7e1da3a6aafce41525d338fca0d1f91c88",
+    "plugin_kuramoto_substrate_lab.c": "9dda0fc38f8d176c881497df5f0ea628c101a70f9959a1d22f9de57e2773ad24",
+    "plugin_music_superres.c": "4fbd88c37f3720b398cd989a460575a7ab1ea575123fb596e2b5ec39f6c26eb8",
+    "plugin_resonator_cleanup.c": "143a359bd5a9255d24e22620dc53472853ea1449ae1b8da4f2c648e3861b9377",
+    "plugin_taskholo_commonsense.c": "e62c7d0add02328116d87f86f05c57f58445f37d296d4d41f297270f9ef8db5e",
+    "plugin_topo_goe_sensors.c": "966e24ef12f6f56b53a851838914ec421eb78543c513afd1f2b35ae07de89bb7",
+    "plugin_torus_fft_cavity_sieve.c": "9756558014c70efe625abeea7f5498017335598640b7420066a00ebc66f89b7c",
+    "plugin_wall1_4reg_expander.c": "7564113ba5cac457bf7c07592420d3f3dc2cb455e8a7de8b100ac3aab79461c3",
+    "plugin_wall1_turbo_512x.c": "ac4de7c3667a53d9ba862b66c90d5f71bbbf957abae9985b1c8ad89584127d5d",
+    "plugin_wall4_gf2_probsat.c": "eed97e635ce0eb62ef4b6bcd6272bfb5f7739a6dbdd215249a8ecee234c72baf",
+    "plugin_wall4_p140_strike.c": "184ff1b748595f3c76d494fc1023686c40b9006e2fc2f43faf683b1d614cc8df",
+    "regression.py": "62ee1fac16d435c9c4cba7e5a1fa72df661196f975bf20ddbcd88ef6533c4073",
+    "replay.py": "efbb4328f4ac468cb43d11928352103a6b3ff59471f04303b756df5156446ab4",
+    "unite_4pillars_grand_v15_1.py": "ad19763fb0e470361bd00e344f4b69eab198e4f2eb2fd04b46a90d6dcac459b5",
+    "v11_core_registry.c": "8b48d65dd01875d559aef2e46520dd0c1288a82aa8570187bb1c8af4b05f8840",
+    "v11_legacy_ops.c": "69b3b06adc5274b1499912e873061b90cf5dab41b162586293d4ea02070ab16c"
+  }
+}
