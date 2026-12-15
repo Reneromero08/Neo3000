@@ -51,10 +51,18 @@ static int acceptable(uint32_t op, const uint8_t *data, uint32_t n) {
     return 1;
 }
 
+#ifdef NEO_IR
+#include "ir.h"
+#endif
+
 // Run the same operand validation before any single leaf or pipeline stage.
 // Each payload in the pipeline is padded to a whole Q32 cell.
 int neo_route_ok(uint32_t op, const uint8_t *data, uint32_t n) {
     if ((uintptr_t)data % 4) return 0;
+#ifdef NEO_IR
+    in_ir=op==HOLO_OP_IR_ROUTER;
+    if (in_ir) return route_ir(data,n);
+#endif
     if (op != HOLO_OP_PIPELINE) return acceptable(op, data, n);
     if (n < 4) return 0;
     unsigned count = *(const uint32_t *)data;
@@ -111,6 +119,9 @@ static void project(NEO_LEAF_ARGS) {
     unsigned n = head->apply(&c);
     snapshot(after);
     if (n != NEO_SCORES || marks != 1 || !v11_sha_eq(before, after)) neo_refuse();
+#ifdef NEO_IR
+    if (in_ir && v11_get_in_pipeline()) publish_row(tape,score);
+#endif
     v11_sha256_bytes((const uint8_t *)score, sizeof score, result);
     v11_emit_json_begin();
     v11_serial_puts("{\"opcode\":"); v11_serial_put_u32(NEO_PROJECT);
@@ -125,6 +136,9 @@ static void project(NEO_LEAF_ARGS) {
 int neo_install(void) {
     static const HoloModuleDesc desc = {
         .opcode = NEO_PROJECT, .name = "NEO_EXACT_PROJECT",
+#ifdef NEO_IR
+        .bus_write_mask = 1U<<ROW_SLOT,
+#endif
         .range_lo = 0, .range_hi = NEO_RULE_WORDS-1, .scratch_bound = NEO_RULE_WORDS,
         .return_policy = HOLO_RET_EXACT_SHA256, .cap_policy = HOLO_CAP_POLICY_NONE, .fn = project
     };

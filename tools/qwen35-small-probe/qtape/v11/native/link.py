@@ -79,17 +79,29 @@ CURRENT = {**PINS, CORE: RELEASE,
 
 
 AGS_RELEASE = "2a3e5a4c6ddf2f590a9695688ea968c027e9bd6f"
+AGS_V12 = "1d1f3edca5928e23db2deb45a8793e10150f6f93"
+PLUGINS = {
+    "plugin_catalytic_ir_router.c": "996c315f3ad3b4ed0118d635f50e037e1a70e440e84a7fbf53e902b0d6f198c5",
+    "plugin_hdc_tape_memory.c": "96771b029c1d0b49a2bc164ec75f2d1dff2ecacf59c87f3dfd11e5b54da00616",
+    "plugin_kuramoto_substrate_lab.c": "6a93b7c3d86e1fa07f6f09a3d8d0a88a071932d4f5d8e18df4f1ba8e08802a48"
+}
+V12 = {**CURRENT, **PLUGINS,
+       CORE: "fb860406fc34aaf74e9e9277dc8276f29bd2daaa160a3d21e3f4367da6cce5bd",
+       ABI: "d3e389607d14253f472fa07ab81c33ab7c3a91143af5bfb9acc796ad112678ca"}
 
 
 def link(directory, out, pins, *, frozen=False, inputs=False):
-    released = pins[CORE] == RELEASE
-    lab.need(set(pins) == set(PINS) and pins[V10] == PINS[V10], "expected V11 sources and frozen V10")
-    lab.need(not inputs or (pins == CURRENT and frozen), "input path requires pinned V11")
+    ir = pins == V12
+    released = ir or pins[CORE] == RELEASE
+    lab.need((ir or set(pins) == set(PINS)) and pins[V10] == PINS[V10], "review registry inventory")
+    lab.need(not inputs or ((pins == CURRENT or ir) and frozen), "input path requires pinned release")
+    lab.need(not ir or frozen, "V12 requires Git blob verification")
     def source(name):
         if frozen:
-            return subprocess.check_output(["git","show",AGS_RELEASE+":./"+name],cwd=directory)
+            commit = AGS_V12 if ir else AGS_RELEASE
+            return subprocess.check_output(["git","show",commit+":./"+name],cwd=directory)
         return (directory/name).read_bytes()
-    raw = {name: source(name) for name in PINS}
+    raw = {name: source(name) for name in pins}
     for name, data in raw.items():
         lab.need(lab.digest(data).hex() == pins[name], "review Lab source " + name)
     out = build.disk_directory(out)
@@ -110,7 +122,10 @@ def link(directory, out, pins, *, frozen=False, inputs=False):
     fixed = [compile_unit("entry", entry, "assembler-with-cpp"),
              compile_unit("legacy", raw[LEGACY]), compile_unit("turbo", raw[TURBO])]
     control = compile_unit("control", raw[CORE])
-    plugin = compile_unit("projection", (HERE/"projection.c").read_bytes())
+    if ir:
+        fixed.extend(compile_unit(Path(name).stem,raw[name]) for name in PLUGINS)
+    plugin = compile_unit("projection", (HERE/"projection.c").read_bytes(),
+                          flags=["-DNEO_IR"] if ir else [])
     if released:
         # Link against the exact same upstream object as the stock control.
         boot = compile_unit("boot", entry.replace(b"call kmain", b"call neo_boot"),
@@ -166,6 +181,10 @@ if __name__ == "__main__":
     cli.add_argument("--reviewed-sources", type=Path, help="reviewed filename to SHA-256 JSON map")
     cli.add_argument("--frozen", action="store_true", help="read release blobs directly from AGS Git")
     cli.add_argument("--input", action="store_true", help="include tokenizer and first projection")
+    cli.add_argument("--v12", action="store_true", help="pin V12 with the IR routing hook")
     a = cli.parse_args()
     pins = json.loads(a.reviewed_sources.read_text()) if a.reviewed_sources else CURRENT
-    print(json.dumps(link(a.registry, a.out, pins, frozen=a.frozen, inputs=a.input)["images"]))
+    if a.v12:
+        lab.need(not a.reviewed_sources,"V12 pins are fixed")
+        pins=V12
+    print(json.dumps(link(a.registry, a.out, pins, frozen=a.frozen or a.v12, inputs=a.input)["images"]))

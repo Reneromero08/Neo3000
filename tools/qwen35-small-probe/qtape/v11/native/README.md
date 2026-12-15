@@ -1,6 +1,31 @@
-# Connecting NEO to the native AGS V11 registry
+# Connecting NEO to the native AGS registry
 
-## Released core
+## V12 conditional projection
+
+The public compatibility fixture `neo-ags-v12-ir-routing-2026-12-15`
+uses AGS `1d1f3edca5928e23db2deb45a8793e10150f6f93` from Git,
+including the unchanged router, HDC, Kuramoto, registry and compiler.
+It uses no model data or neural contact. Build with
+`python3 -IB link.py "$R" "$T/v12" --v12 --input`.
+
+The NEO route hook admits OP 44 before seeding, checks every declared
+leaf including untaken NEO operands, and intersects definite bus writes
+at equal-depth joins up to the graph's step cap. It credits predicates
+using known producers only. HDC with publication supplies slots 0, 3,
+6 and 7. The NEO projection writes slot 4 only inside OP 44, after
+checking the loan. Use signed 576-bit comparisons with the first row
+winning a tie. The unchanged router owns final bus restoration.
+
+Require the live OP 42 inventory and both OP 44 paths on CatCAS.
+Scores come from public FP32 operands and BF16 rows. Rows below 2
+choose OP 43, others choose OP 45. Check all four winners, negative
+scores, ties, physical and label invariance, both direct consumer
+digests, the complete IR trace and return hashes. Require a good
+join, bad join refusal, disabled producer refusal, malformed untaken
+leaf rejection before execution, loop cap and a dirty-node stop.
+Keep the neural V11 observation separate from these engineering checks.
+
+## Released V11 core
 
 The default target is now AGS `2a3e5a4c6`. It needs no compiler-input
 edits to the registry. Both control and joint images link the same
