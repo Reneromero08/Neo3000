@@ -1,10 +1,13 @@
 """Exercise the V11 checker with the sealed observation and in-memory negative controls."""
+import json
 from pathlib import Path
+import struct
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import verify
+from native import conformance
 
 
 class Receipt(unittest.TestCase):
@@ -54,6 +57,39 @@ class Receipt(unittest.TestCase):
         self.data["guard"]["swap_peak_bytes"] = 4096
         with self.assertRaisesRegex(ValueError, "memory guard"):
             verify.grade(self.data)
+
+
+class NativeRegistry(unittest.TestCase):
+    def test_ags_evidence(self):
+        raw = (verify.LAB/"ags-v11-registry.json").read_bytes()
+        self.assertEqual(conformance.sha(raw),
+                         "604caf11f90408263ccf0c36d8fc93843b94482e93a3f4af12f17bfcf2239277")
+        packet = json.loads(raw)
+        self.assertEqual(packet["paired_elf"], verify.BOTH)
+        self.assertEqual(packet["driver"], conformance.sha(Path(conformance.__file__).read_bytes()))
+        tests = packet["checks"]
+        for key, sha in packet["link"]["images"].items():
+            self.assertEqual(tests["files"][key][1], sha)
+        self.assertEqual(len(tests["logs"]), 22)
+        self.assertEqual(len(tests["rejected"]), 11)
+        for name in tests["rejected"] + ["dirty"]:
+            self.assertEqual(tests["logs"][name]["code"], 3)
+        self.assertTrue(tests["stopped_on_dirty"])
+        self.assertEqual(tests["legacy_chain"], verify.load()["preflight"]["frontier"]["legacy_chain"])
+        self.assertEqual(tests["expected"], conformance.reference(verify.host))
+        hidden, weights = conformance.vectors()
+        other = struct.pack("<f", 1.) + hidden[4:]
+        mutation = tests["mutation"]
+        self.assertEqual(mutation["expected"], conformance.reference(verify.host, (other, weights)))
+        self.assertNotEqual(mutation["expected"], tests["expected"])
+        self.assertEqual([x["layout"] for x in tests["observations"]], [0, 1])
+        for row in tests["observations"]:
+            self.assertEqual(row["returned"], 4)
+            self.assertEqual(len({row["tape"], *row["writes"]}), 3)
+            self.assertEqual(mutation["chain"], row["chain"])
+        logs = tests["logs"]
+        for key in ("input", "output"):
+            self.assertNotEqual(logs["different_input"][key], logs["layout_0"][key])
 
 
 if __name__ == "__main__":

@@ -102,6 +102,21 @@ family counts and rejection record. It does not re-execute those boots.
   `CAT_CAS/primitives/p03_qemu_phase_devices/PHASE_QEMU_REGISTRY.json`
   indexes the device line. Neither alone executes the V9 guest.
 
+## Native V11 registry · 2026-12-15 Arizona
+
+The new `v11_modular_core` draft sits beside the V10 source below.
+The [NEO plugin and integration guide](../tools/qwen35-small-probe/qtape/v11/native/README.md)
+show how to register a projection and verify an entire pipeline before
+dispatch. The [CatCAS record](ags-v11-registry.json) pins the draft
+and all four images. The draft's HOLO140 header displaced the length
+and seed. The NEO compatibility build corrected them in compiler input.
+
+The registry admitted both heads between legacy operations 1 and 2.
+The restored tape and bus chain stayed fixed even when one changed
+hidden value changed the correct scores. Keep result and input digests
+beside that chain. These are public numerical tests. Live Qwen ran
+separately on the V10 compatibility path.
+
 ## What V10 changes for NEO
 
 The frontier source was still being exercised when imported. The exact

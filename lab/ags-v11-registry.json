@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-15",
+  "machine": "CatCAS",
+  "qemu": "TCG 10.0.13",
+  "driver": "ac730ce6f1c69ab3d407a596f49f796f61d0c6797cdf452bf4819cfa7aae1865",
+  "link": {
+    "sources": {
+      "holo_v11_abi.h": "3ed5fc6c881b0f88311602ea5ddeb93e37bae5eca09e43dc98a69e28dfcd5d63",
+      "v11_core_registry.c": "f2c65bece18c94cc29ad3e5317c8eba17dbbc0cbd38f523ced0a60bb3d45d9bf",
+      "v11_legacy_ops.c": "5c3e75bb1dc152ddc614860344c0a2793167990233acf840db4f5f2a44e0e5e9",
+      "plugin_wall1_turbo_512x.c": "77c23e48e4db56078712a9ba3ae11d196b02ce19f684c0653c72ad64a6a7d978",
+      "../holo_qemu_unified_4pillar_vm_v10.c": "b6717206614077cbc2c3a525331286d839fda68f3e7bdc67878e8c220549db5f"
+    },
+    "header_fix": true,
+    "objects": {
+      "entry.o": "f4125d55096489a08b2ae46d1979b0d080ac5b408db321e5af6ab961fdb35f7d",
+      "legacy.o": "1888177b70321ede243e773e737a3a3eea625b5fcab4d319cbd26eed9e3e11bd",
+      "turbo.o": "26e09463fef2118c2c15391e4989f400972bcc073d2f170a1d22dbd754e4b450",
+      "control.o": "12d2c7d996ea6d682d9de7e78ba5978cc1c489b3a0a0ac4a0c4ca6b1ae2fa69f",
+      "registry.o": "c68d6f768ca9efe160a58c346e4b54304eabdba31adf3bcd68b89f5c3595473d",
+      "projection.o": "3f4c0ee10fc53ce007803c193173b282ab65a6cf511ff5dee1122839bf93d7e2",
+      "dirty.o": "9e31f68eb225d05e50e6f84cd4901a4a93216c727927cecbd7a7c5c1fc7d2100",
+      "runtime.o": "a9fb87ec96150b2d5a7f3c993a8eb92898fdb8c9b8f4619c5be7a43da39c4190",
+      "module0.o": "36f85fc230a1d5a7c00614695ae5bc7da67566fdef0c9abdce0b38cfa6fde0f6",
+      "module1.o": "848881b0b2e01f54834acb2ae1061501aa5eeb31d91e1a518b993d7d9649f819",
+      "module2.o": "847ab0df169c5dc646a3639afb83c2769a92e3aec7a9c5fcb652066df8c55ec7"
+    },
+    "images": {
+      "control": "a071263974ace154babb64cba4c2ff1ccd815e86f6cff67d94d22435ee0ab680",
+      "joint": "60a64f03a2e7dd1d54262579ec138bd3bdf630c64b3b0802605038b94fc50f6f",
+      "rows": "1635b3de24ae5c0a387e9bbb940b5c34a066552e56484182e4e83d41907c0443",
+      "fault": "df1f8fa9139d535b5f1382937faef9027381443cf51c6b23930d982633ffe757"
+    }
+  },
+  "paired_elf": "031efbf6ee601b499aa0dab7ec86ed05dd1e2494aab86a8147405ec612bef923",
+  "identical_objects": [
+    "entry.o",
+    "runtime.o",
+    "module0.o",
+    "module1.o",
+    "module2.o"
+  ],
+  "checks": {
+    "files": {
+      "runner": [
+        "bin/neo11-runner-442cecf00972cb",
+        "442cecf00972cbcda502b1cc6176d605cfbb701ad13a3a86bef9336f91f3c0b8"
+      ],
+      "transport": [
+        "bin/neo10-runner-c55329c213d354",
+        "c55329c213d3546296a64114595ab7f6e93e2e59b020ad3d644c6ac1f84f6d00"
+      ],
+      "service": [
+        "bin/neo10-service-587c0a24e7d18e",
+        "587c0a24e7d18eecd18d1196687184e8cd71165e8f189a109914f550c73ce37c"
+      ],
+      "full": [
+        "bin/neo11-full-8af85c694ed9d9",
+        "8af85c694ed9d9fa33639b13d63d4d1a8f65f0ad31216e90a6becaf39aa500bf"
+      ],
+      "joint": [
+        "bin/neo11-joint-60a64f03a2e7dd",
+        "60a64f03a2e7dd1d54262579ec138bd3bdf630c64b3b0802605038b94fc50f6f"
+      ],
+      "control": [
+        "bin/neo11-control-a071263974ace1",
+        "a071263974ace154babb64cba4c2ff1ccd815e86f6cff67d94d22435ee0ab680"
+      ],
+      "rows": [
+        "bin/neo11-rows-1635b3de24ae5c",
+        "1635b3de24ae5c0a387e9bbb940b5c34a066552e56484182e4e83d41907c0443"
+      ],
+      "fault": [
+        "bin/neo11-fault-df1f8fa9139d53",
+        "df1f8fa9139d535b5f1382937faef9027381443cf51c6b23930d982633ffe757"
+      ]
+    },
+    "registry": {
+      "op": 1313165068,
+      "name": "NEO_EXACT_PROJECT",
+      "lo": 0,
+      "hi": 1151,
+      "sc": 1152,
+      "br": 0,
+      "bw": 0,
+      "cp": 0
+    },
+    "count": 42,
+    "legacy_chain": "782eae70117a3a075c64a0a4ac8347e4afd91b63404fd5144ff8f6a35adaed8f",
+    "upstream": "short_pipeline_header",
+    "expected": "bea76d98a1f67e7f5df8390fd33c2be3f56e9d579680f374caadbb6a20ac5a76",
+    "observations": [
+      {
+        "layout": 0,
+        "tape": "587dce28027caebb07ff9501acd826bd7ff41e18d8ce6a270f48ee28f015b516",
+        "writes": [
+          "afc73d0a7ecadff5c2ddad42ebeebb1eda9bb020118b3267359b6c0715a42f85",
+          "ae46d6ae926122e2925039f33a2dc5256fd595d21a628d071630519a0863a7a0"
+        ],
+        "chain": "a9237d0d31207708580d277f86ec231458897179f20653a612de4a6c50840791",
+        "returned": 4
+      },
+      {
+        "layout": 1,
+        "tape": "587dce28027caebb07ff9501acd826bd7ff41e18d8ce6a270f48ee28f015b516",
+        "writes": [
+          "afc73d0a7ecadff5c2ddad42ebeebb1eda9bb020118b3267359b6c0715a42f85",
+          "ae46d6ae926122e2925039f33a2dc5256fd595d21a628d071630519a0863a7a0"
+        ],
+        "chain": "a9237d0d31207708580d277f86ec231458897179f20653a612de4a6c50840791",
+        "returned": 4
+      }
+    ],
+    "mutation": {
+      "expected": "a90da2f411f693164996a79689d24a913b4cfca80ab83684d549a9c74bc6360a",
+      "chain": "a9237d0d31207708580d277f86ec231458897179f20653a612de4a6c50840791"
+    },
+    "rejected": [
+      "late_missing",
+      "late_wrong_role",
+      "late_short",
+      "late_nonfinite",
+      "late_length",
+      "late_nested",
+      "trailing",
+      "missing_capsule",
+      "single_bad_input",
+      "test_leaf_absent",
+      "unlinked"
+    ],
+    "stopped_on_dirty": true,
+    "logs": {
+      "v10": {
+        "image": "full",
+        "input": "a5e472ef3a7081f05d14bbe6bac999ab041415fca3f91e374c4be1aa2a89e87e",
+        "output": "8506afa765b20d3a6e926ed11809a2fbe004ceac17868be720499710a5712979",
+        "code": 1
+      },
+      "v11": {
+        "image": "control",
+        "input": "a5e472ef3a7081f05d14bbe6bac999ab041415fca3f91e374c4be1aa2a89e87e",
+        "output": "66ca26011647ed377db32f2267dd32f0ca0d5ef63c1654d32e42da5793b4ce88",
+        "code": 1
+      },
+      "compatible": {
+        "image": "joint",
+        "input": "a5e472ef3a7081f05d14bbe6bac999ab041415fca3f91e374c4be1aa2a89e87e",
+        "output": "8801612ac23d541bb7204b38e314f8f299d2adbb2dbab3412e73d495faa0b2e2",
+        "code": 1
+      },
+      "inventory_before": {
+        "image": "control",
+        "input": "9500399350a505b10de55310b47d719f6604af33bb331e64eee85a707932e8eb",
+        "output": "4658de1eb94cf88f467f5db125bd3bbe403a36fc71497b6bfeb66cdefa5de1f5",
+        "code": 1
+      },
+      "inventory_after": {
+        "image": "joint",
+        "input": "9500399350a505b10de55310b47d719f6604af33bb331e64eee85a707932e8eb",
+        "output": "3b834a494370282b03882d169b32fbea0ecad04d68ed10800102c3267487a58d",
+        "code": 1
+      },
+      "layout_0": {
+        "image": "joint",
+        "input": "3a854a1c76f9fb08fb38747d770133dea62f00c1eb942997014e2c2c78658784",
+        "output": "ed2443e971af8b5f2138784c8ccd505c16a052964a8b5647c95e1d3d6503fb86",
+        "code": 1
+      },
+      "layout_1": {
+        "image": "joint",
+        "input": "9fa7712d3a645c48e9af0de6dcf4924a5ffbc39f8fc7ac3316f1f44122f70e85",
+        "output": "73874320132d17681ce3dd8b6a0c5f17d59fa1e664bc63bc6d6835f97ef05e4a",
+        "code": 1
+      },
+      "different_input": {
+        "image": "joint",
+        "input": "ceddf1cadb91b39f056dc8be83896c0075eb58377399dc0ac158c44eee22a13a",
+        "output": "c481abf9cdaaa28b29ea4b6cdb4397430f3a162ad174507517911e647f5871b3",
+        "code": 1
+      },
+      "single": {
+        "image": "joint",
+        "input": "2a040d06485b1a6f3e08a632382fbdc0675fea5a0e07f95ae0ee927ff6c643d5",
+        "output": "06152f5deed6829b724f6251db45f7c9c08f49759c928adca20b182f84d0427c",
+        "code": 1
+      },
+      "pruned": {
+        "image": "rows",
+        "input": "2b89dd96b530b1ec59f29e92c51176d695c2bed98deb3d68f8c19dfd950987a2",
+        "output": "197efb2e383c4f4b8433953e5e7b88aa4ed3ea4f6145590d1224d2bfab11bfac",
+        "code": 1
+      },
+      "late_missing": {
+        "image": "joint",
+        "input": "560ba77055283cf7037565f72fec50ec50fd1c3bd081a3059816abff36140b60",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "late_wrong_role": {
+        "image": "joint",
+        "input": "abe22fdc089fa5ab89a01f10a08d3c15b46b51eeb2e2c1aaca14f7d7dad1924a",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "late_short": {
+        "image": "joint",
+        "input": "46d6fdb35a1acd157c46d1c1c91b4db436908aaa02ccd83250367dab4b43c3ae",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "late_nonfinite": {
+        "image": "joint",
+        "input": "20a7a92c6c794426ef0e4c09a41b6e83e03892556454915f26dbd00ed7abe7dc",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "late_length": {
+        "image": "joint",
+        "input": "390cea08aa869ea6e34b8101099b12255a64103c2fac7fe261d5165242a1b5ff",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "late_nested": {
+        "image": "joint",
+        "input": "5a9168f9433e042363b08f2074a3f19da973465b6ae3c692b54bc1a690f1e75d",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "trailing": {
+        "image": "joint",
+        "input": "6a7ebe6c2ef51631985c9fe165483b7b9bde70c84eee28cea241a966140155c5",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "missing_capsule": {
+        "image": "joint",
+        "input": "aad59eefaae04705a14538c2236e1cd548ca1dcea6335985fec980c6f4be58f6",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "single_bad_input": {
+        "image": "joint",
+        "input": "0d0ef391b8ed2e96426aa6ad8ea0ac0964c2b3945519388f67bf263792574b11",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "test_leaf_absent": {
+        "image": "joint",
+        "input": "d65521cc62695733484526d1383fe85c54c9c9e3b67bf6a8472b17d5cf7c5962",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "unlinked": {
+        "image": "rows",
+        "input": "5bb881794a7b40ecad3b92b39b062e7e4f684fe6f0d36fbd8c6bd19f2cee4f45",
+        "output": "592db9b418102c384407a4b7210d98b2a8e3d0e9637ce8221a754467ea4c2281",
+        "code": 3
+      },
+      "dirty": {
+        "image": "fault",
+        "input": "c3f5d75ff4edde0d20db54d35f576d6074e9158b52ca6d8255d14b8ca4060ae7",
+        "output": "194428cdd0c5d5c9cbe4eda44a1cc46f4f0f6aa40f181b9d6769a4ff8da11101",
+        "code": 3
+      }
+    }
+  }
+}

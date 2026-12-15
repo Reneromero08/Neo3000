@@ -903,9 +903,13 @@ constructively unbounded local Agents-A1 inference.
   tokenizer. All 8 paired results matched with different head writes.
   Missing modules, invalid ranges and stale generations were refused.
   See [the CatCAS checkpoint](lab/CHECKPOINT.md#v11-module-substitution-on-catcas).
-- [ ] Integrate a NEO operation through the native AGS V11 registry.
-  Check V10 packet compatibility and return before another stage runs.
-  Keep the scaling and Vulkan studies separate.
+- [x] Integrate a NEO projection through the [native AGS V11 registry](tools/qwen35-small-probe/qtape/v11/native/README.md).
+  Both heads ran between two legacy operations. The compatibility build
+  preserved the V10 chain and stopped after a failed stage return.
+- [ ] When the upstream V11 interface stabilizes, verify its HOLO140
+  offsets, install and preflight hooks, and stop-on-failed-return path.
+  Repeat the public registry fixtures against that revision before
+  removing compatibility edits. Keep scaling and Vulkan work separate.
 - [ ] Isolate first-fork preparation from first-use model computation on
   a fresh pair. Compare a closed fork without a query against the
   21-position practice intervention, keeping both cold orders visible.

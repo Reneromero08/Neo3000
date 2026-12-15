@@ -68,6 +68,11 @@ The packet contains no executable code or expected vote.
 
 ## Merge with Neon's frontier
 
+For the AGS `v11_modular_core` draft, use the [native registry guide](native/README.md).
+It describes the tested plugin, the HOLO140 header correction and the
+separate output digest needed for leaves that restore all of their work.
+The following compatibility path supports the single-file V10 kernel.
+
 [bridge.py](bridge.py) reads a reviewed source by hash, inventories
 the existing 39 leaf functions and retains opcode 18 for the upstream
 pipeline. It replaces the dispatch ladder in the compiler input only.
