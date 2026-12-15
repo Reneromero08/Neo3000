@@ -931,10 +931,17 @@ constructively unbounded local Agents-A1 inference.
   live projection path borrowed seeded guest RAM, clear of model weights.
 - [x] [Audit the ordered Qwen grid and test an isolated-query harness](NEO_RELAY.md).
   The historical order allows a position-only 64/64. Offline fixtures
-  reject that shortcut. The new protocol has no model observations.
-- [ ] Test fresh, independently sampled private headings with one requested
+  reject that shortcut. This established the need for the blind panel.
+- [x] Test fresh, independently sampled private headings with one requested
   action per message. Charge all eight rotated forwards, compare the same
   compact geometry control and freeze a cross-checkpoint transfer test.
+- [x] [Test the cross-checkpoint channel and the double bypass](lab/RELAY.md)
+  on images, then cross the projection choices on a disjoint challenge.
+- [x] Freeze the half-step correction, measure every balanced question
+  and report the entire 261-image confirmation panel.
+- [ ] Freeze the sender, receiver, calibration and readouts before an
+  independently selected input family. Require a private question and
+  a matched non-neural control, with disjoint generators and new custody.
 - [ ] Move the layer-zero causal convolution and SiLU into the guest.
   Compare the complete prefill and feedback tensors, state updates,
   disabled path and all final score digests.

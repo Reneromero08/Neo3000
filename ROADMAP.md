@@ -4,8 +4,10 @@
 
 [HOLO and continuous transfer on CatCAS](HOLO.md) records the exact
 0.8B storage path, V12 projection loans, tokenizer-free observation
-test and V13 action replay. Test independent single requests and a
-different checkpoint before extending the communication claim.
+test and V13 action replay. [The blind replication](lab/RELAY.md)
+tests fresh requests, an independent receiving checkpoint and ordinary
+linear alternatives. The next generality test must freeze the interface
+before choosing a different input family and keep the strong bypasses.
 
 The [CatCAS kernel roadmap](lab/CATCAS_KERNEL.md) covers reciprocal
 tokenizer and Qwen memory loans on V10, the [tested V11 module interface](tools/qwen35-small-probe/qtape/v11/README.md),

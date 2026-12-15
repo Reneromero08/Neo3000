@@ -1,5 +1,7 @@
 # Neo3000
 
+[**NEO Relay replication and challenge data**](lab/RELAY.md) · Blinded bearings, three Qwen → MiniLM image panels, model bypasses and V14.
+
 [**NEO Relay technical report**](NEO_RELAY.md) · Frozen Qwen direction transfer, reversible arithmetic, adversarial controls and replication protocol.
 
 [**HOLO research and CatCAS results**](HOLO.md) · Archive map, weight recovery, V12 and tokenizer-free communication.

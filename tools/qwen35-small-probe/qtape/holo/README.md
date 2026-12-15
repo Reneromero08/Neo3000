@@ -1,5 +1,13 @@
 # Lossless HOLO and V12 continuous observations
 
+## Blinded experiments
+
+Read the [replication record](../../../../lab/RELAY.md). From this directory
+run `OPENBLAS_NUM_THREADS=1 python3 -B verify_relay.py "$DIGITS"` on a full
+Git history. Use the pinned compressed digits file. No weight file, server,
+GPU, guest or network is needed for this audit. The one-use CatCAS contact
+programs produced the archived records. Never rerun a consumed identity.
+
 ## NEO Relay manuscript and replication
 
 Read the [technical report](../../../../NEO_RELAY.md) before generalizing

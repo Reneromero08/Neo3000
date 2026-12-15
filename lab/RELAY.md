@@ -1,3 +1,13 @@
+# Blinded latent transfer on CatCAS
+
+**15 December 2026 · CatCAS · Qwen3.5-0.8B BF16 → MiniLM-L6-v2**
+
+**An eight-number message carried useful information about individual handwritten digits between two frozen checkpoints. General-purpose latent communication remains unproven.** On the final 261 images, the calibrated receiver recognized 120 digits versus 34 with writes disabled. Among images of the same digit, assigning the message to its own image reduced spatial error by 20.66% relative to random reassignment. The same small channel with both transformers bypassed recognized 202.
+
+The strongest evidence comes from a failure. The first alignment missed both objectives. An improved projection passed on 128 fresh images but performed worse than the training average across all balanced questions. A fixed correction then passed every predeclared criterion on the remaining 261. All three panels, including the failures, are retained below in the order the study developed.
+
+[Final results](#final-confirmation--all-six-criteria-passed) · [Offline verification](#reproducing-the-evidence-offline) · [Blind directions](#the-direction-signal-survives-the-new-blind-test) · [V14 diagnostic](#v14-diagnostic--arithmetic-and-storage-only)
+
 # NEO Relay replication
 
 ## neo-relay-blind-20261215 | frozen design
@@ -181,3 +191,73 @@ E[(qᵀe)²] = (16 ∑ eᵢ² − (∑ eᵢ)²) / 15.
 **Freeze.** Use every remaining image exactly once, 261 distinct test rows. Derive a new order, derangement and one balanced private question per row from a fresh key committed as `99c7e255f92d7b294c856d146e014504e2c7f3b047e434a3b628cde2a1210422`. Input SHA-256 `5839b104600cf8df1b461c244fd62f0e562e0306a8dd599b35b79f38ddd17a2e`. Controller `8efc48b443da75b251ef9874d3da6e450b63f17fd9e350b184279a67ee73cea4` calls the exact paired encoder functions pinned at `14cf3db`. Require both prior calibration frames, all four maps and receiver training-state hash to be identical. Same service isolation, resource and custody rules including Git seals before opening. Contact once, no retries. Count 773 Qwen observations, 522 V12 programs, 8,036 MiniLM positions plus four reference pairs. Two schedules count once.
 
 **Decision.** Recovered/recovered alone is primary. At scoring use the unchanged digit prediction and the arithmetic mean of predicted and training-average patches. Apply the same half step to all four negative arms. Require at least 107/261 hits, at least a 20-point advantage over every negative, private skill ≥ .12 with a .10 advantage, and both previous pairing tails ≤ .005 (the same 9,999 draws, seed 554929). In addition require skill ≥ .12 averaged over all 12,870 questions, .10 above every matched negative, positive lower endpoint of a paired image-level 95% percentile interval for this skill (20,000 draws, seed 672013, recompute denominator), and at least 5% within-digit error reduction with p ≤ .005 on the all-question loss (seed 84437). Require that the correction improves all-question skill over the same raw estimates, with positive lower paired endpoint. All conditions must hold. Report uncorrected scores, both single substitutions, linear receiver, both transformers bypassed and raw pixel retrieval. No claims about new domains or language follow. Retire this dataset as a source of new blind images after this test.
+
+## Reproducing the evidence offline
+
+From the NEO checkout with local Git history, set `DIGITS` to the original compressed scikit-learn `digits.csv.gz` named in the first design. The scripts check SHA-256 before accepting the dataset. The coordinator used Python 3.14 and NumPy 2.3.5. CatCAS used Python 3.13 and NumPy 2.2.4. Floating-point library changes can affect exact hashes, especially in SVD. Use a matching environment before interpreting a disagreement.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+DIGITS="$(realpath "$DIGITS")"
+cd tools/qwen35-small-probe/qtape/holo
+python3 -B -m unittest -q test_holo test_geometry test_transfer test_relay test_replication
+python3 -B audit.py
+python3 -B relay_tables.py
+python3 -B verify_relay.py "$DIGITS"
+```
+
+The aggregate audit checks Git ancestry, byte identity of the prospective designs, contact sources, initial commitments, sealed records and the absence of the opening files at seal time. It regenerates the trials, both presentation orders, receiver requests, false correspondences at scoring where applicable, numerical scores, randomizations, intervals, matched bypasses, exhaustive analyses and ledger checks. It verifies hashes of committed measurements. It does not regenerate transformer hidden states, observe a past service namespace or re-execute a VM. The original `NEO_RELAY.md` and its PDF document the pre-replication evidence only.
+
+### Evidence index
+
+All paths here are relative to Neo3000. In `lab/`, each study stem has `-sender.json`, `-receiver.json`, `-seal.json` and `-opening.json`. The opening contains the disclosed key and grades. The append-only `lab/results.jsonl` pins artifacts, measured resources and verdicts. Retain the original negative result and the exploratory analyses together.
+
+| Study stem | Additional evidence and checks |
+|---|---|
+| `neo-relay-blind-20261215` | `-packet-audit.json`, `bearing_audit.py` and both angle formulas |
+| `neo-relay-images-20261215` | `-conditional.json`, `-linear.json`, `-packet-audit.json`, `-wire-audit.json`, `-v14.json` and `-v14-sources.json` |
+| `neo-relay-recover-20261215` | `-wire-audit.json`, `cross_audit.py`, and `lab/neo-relay-all-contrasts-20261215.json` for both development panels |
+| `neo-relay-confirm-20261215` | `-wire-audit.json`, `confirm_audit.py`, raw and corrected scores for the same rows |
+
+The separate V14 source record contains every AGS input digest and the local wrapper hashes. On 15 December we compared all 16 AGS inputs to the pinned Git objects. `build_v13.py REGISTRY DISK_OUTPUT --v14` builds the guest with the NEO entry wrapper. The older V13 digest was unchanged. The guest used for the active neural projection remained V12.
+
+Private audit inputs stay on CatCAS, outside Git. From the deployment directory, `python3 -IB bin/relay-check-592c035205e06a relay/STUDY-sender.json SENDER_SHA256` verifies archived IR without inference. Substitute the study stem and the exact sender file digest from its seal. It requires the private `runs/` packets. The historical checker versions are pinned in the audit JSON. Compare counts, reconstructed digests and residuals across revisions instead of comparing the self-hash field.
+
+## Final confirmation · all six criteria passed
+
+The fixed decision rule and membership code entered Git at `6df0170`. The implementation of the numerical scoring and its gate tests followed at `30939a6` during the sender run, before receiver contact. All predictions were sealed at `8bcac81`. The local holder then opened the key. The 261 remaining images were disjoint from both development panels, alignment and readout samples. Membership was determined by exclusion and is reconstructable from the previous openings. The new key hid order and questions. The receiver was blind to held-out images and their labels. The experiment used the same data source and the same operators.
+
+Every previous calibration vector, the BF16 projection bank, receiver training-state digest and all four mapping digests matched. Every score was identical after undoing the independent reorder. The fixed half step affects only the patch estimates. The held-out question and the digit class are absent from the correction.
+
+| Condition on the same 261 images | Digit hits | Private skill | All-question skill |
+|---|---:|---:|---:|
+| **Recovered Qwen → recovered MiniLM, half step** | **120** | **0.2370** | **0.2267** |
+| Same predictions, raw | 120 | −0.0798 | −0.1528 |
+| Writes disabled, half step | 34 | −0.0256 | −0.0139 |
+| Identity, half step | 13 | −0.6196 | −0.5991 |
+| Wrong pairs, half step | 28 | −0.4103 | −0.3041 |
+| Shifted messages, half step | 28 | −0.2136 | −0.2975 |
+| Native → native, half step | 74 | 0.0694 | 0.0645 |
+| Native → recovered, half step | 73 | 0.0705 | 0.0683 |
+| Recovered → native, half step | 101 | 0.1451 | 0.1974 |
+| Same Qwen messages → linear, half step | 113 | 0.2347 | 0.2453 |
+| Both encoders bypassed, half step | 202 | 0.5403 | 0.5372 |
+| Both encoders bypassed, raw | 202 | 0.7244 | 0.6892 |
+| Pixel PCA and five neighbors, raw | 250 | 0.8340 | 0.8147 |
+
+1. **Recognition.** 45.98% with an exact binomial interval of 39.82–52.23%. The best negative reached 34, a difference of 32.95 percentage points. The observed count cleared the rule. The interval includes the design threshold, so we cannot guarantee the same pass rate on future samples.
+2. **Private measurement.** Skill 0.2370 exceeded the best negative by 0.2626. A positive skill means the fractional reduction in total squared error against the training-average patch vector under the same questions.
+3. **Pairing.** Neither the classification nor private loss was matched by any of 9,999 random reassignments. The one-sided Monte Carlo value including the observation was .0001 for each.
+4. **Every balanced question.** The ratio of summed errors gave 0.2267 skill (95% paired image bootstrap interval 0.1775–0.2736), ahead of suppression by 0.2406. The 3,359,070 image-question combinations reduce to **261** units for resampling. No generalization to other question types follows.
+5. **Within-digit information.** Holding digit membership fixed, expected SSE under reassignment was 5.6133 versus 4.4537 observed, 20.66% lower (p = .0001). This rejects a digit-only prediction rule under within-class exchangeability. It does not identify which attributes of handwriting the message encodes or establish writer independence.
+6. **Correction.** Averaging with the training prototype gained 0.3795 in exhaustive skill (paired 95% interval 0.2996–0.4670). The uncorrected system again lost to predicting the mean. Calibration is part of the successful method.
+
+The difference from the linear receiver is small. On the same Qwen messages the neural receiver corrected 30 classifications and lost 23 (two-sided discordance p = .410). Against bypassing both encoders it corrected 17 and lost 99 (p = 2.96 × 10⁻¹⁵). These are descriptive secondary comparisons. Superiority over compact alternatives is unsupported.
+
+### Aggregate cost and scope
+
+The final sender and receiver recorded 348.90 and 108.82 seconds. In total the four studies used 6,853 Qwen positions across 13 loads and 16,484 MiniLM positions plus twelve paired conformance probes. Peak recorded service residency was 1,793,777,664 bytes (1.67 GiB). Minimum sampled available memory was 28.61 GiB. No swap or OOM event was recorded. All transient workers closed.
+
+Across 581 live and 581 disabled V12 programs the private checker reconstructed 1,162 first midpoints and checked 9,781,248 live scalar products contributing to the projection sums. Every image coordinate obeyed its fixed affine rule to within 8.89 × 10⁻¹⁶. Counts exclude registry queries and V14. Calibration fit, entire networks and evaluation remain ordinary host work.
+
+**What remains open.** Input reconstruction is engineered. Both modalities use different maps. The directions use one checkpoint on both sides. The image experiment supplies 512 paired examples and 768 additional supervised examples. Neither checkpoint conversed in text, chose its own semantics or learned another agent's language autonomously. The image set is now exhausted for blind internal testing. A new study should lock both transforms, readouts and correction, then let an independent operator select a different image generator, distribution of private questions and disjoint writers. Include compact controls on the same information budget and allow abstention or failure without refitting.

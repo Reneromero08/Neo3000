@@ -631,6 +631,17 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Blind replication and verification](RELAY.md).** In 64
+random requests the eight-view path met tolerance 52 times versus 8
+with writes disabled and 56 with compact geometry. Qwen → MiniLM
+failed the original image gates. A new projected representation passed
+the second panel but missed under exhaustive questions. On the final
+261 images the fixed half step improved exhaustive skill from −0.1528 to
+0.2267. Digit hits were 120 versus 34 disabled and 202 with both
+transformers bypassed. No new images remain in this split. V14 OP 52
+was an independent calibration. The private audit matched all 1,162
+V12 first midpoints. No general communication or speed claim.
+
 **2026-12-15 · Retrospective design audit.** [NEO Relay](../NEO_RELAY.md)
 reconstructs both panels and preserves their original scores. A position-only
 rule meets tolerance on all cells. Averaging forces eight equal errors per

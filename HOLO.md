@@ -1,5 +1,9 @@
 # HOLO weights and model-to-model inference
 
+[**Follow-up experiments**](lab/RELAY.md) · The shuffled bearing test,
+three disjoint image panels, isolated receivers and V14 checks. Start here
+for the current limits of the communication claim.
+
 [NEO Relay technical report](NEO_RELAY.md) · The original order permits a
 64/64 position-only rule. See Sections 6-10 for the effective unit, the
 control results and the prospective isolated-query design.
@@ -108,11 +112,11 @@ returned and a one-bit digest change was rejected in isolation. These
 are four application scores. No vocabulary logits or live feedback were
 involved. The seal checks integrity, not authorship.
 
-**Next experiment.** Freeze new goal and heading samples that do not
-form a complete rotation grid. Compare a single query with all eight
-views, the compact solver and a second checkpoint. Count the extra
-forwards and report uncertainty by message. Keep the V13 steering test
-separate until its branch changes the next neural observation.
+**Follow-up.** [The shuffled replication](lab/RELAY.md) recovered 52/64
+directions with rotation averaging and 56/64 with compact geometry.
+The independent checkpoint study changed the task to handwritten digits.
+The V13 steering test remains separate until its branch changes the next
+neural observation.
 
 ## What survived
 
