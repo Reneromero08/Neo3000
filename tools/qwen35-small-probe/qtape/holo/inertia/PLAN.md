@@ -103,3 +103,32 @@ check a geometric computation on the tape against a compact oracle.
 Host inputs, model state and evidence are classical. No efficiency,
 exclusive custody or full-model tape claim. Implementation details and
 identities of later roles must be committed before their own contact.
+
+## Locked analysis details before opening
+
+Compute both mean signed-pulse gains (mean over the two unsigned response
+magnitudes) within each history before taking logs. Average logs within
+each frame. The two direction gates apply to the same crossing, with
+strict inequalities and ties omitted in the sign test. For recovery, use
+the mean of both transverse angles for each history before taking the
+log at each lag. For displacement and curvature also report arithmetic
+means. Shuffle by one fixed time permutation [3,0,6,2,7,1,5,4]. Divide
+turning by mean speed as a descriptive check. Report response along
+the path and across it separately, and reciprocal gain as operational
+inertia in input radians per radian response. No interpretation as force.
+
+Use the same paired resampling indices for every endpoint within a
+panel, advancing a single RNG between the two panels. Use arithmetic
+means for the clamped state norm ratios and paired differences. Use
+Pearson correlation for the across-model frame log effects. The shared
+claim requires both dedicated stages (J and residual). The linear
+readout is descriptive. Joint requirements are intersections. The
+frozen readout uses one eight-row scaling block per history and arm.
+Check exact prefix equality after projection and disallow a shared claim
+for any drift. Any undefined endpoint fails its gate.
+
+The three held-out services are community (mechanism.py), decode
+(transfer.py), and tape (tape.py). OP162 applies the group on all eight
+positions. The independent tensor test uses positions 3, 4, 5 of pulse
+slot one in Qwen J. Both operations use the same restored dirty cells.
+No model loading in decode. No tape use for the main trajectory experiment.
