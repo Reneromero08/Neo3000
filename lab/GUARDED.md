@@ -2,6 +2,14 @@
 
 **Neo3000 · CatCAS · 15 December 2026 · experimental record**
 
+**The new supervised receiver beat both linear baselines on fresh
+blind panels.** It answered 21,270 of 24,576 primary questions
+correctly, 843 more than the data-matched linear map. The decoder
+committed its 16D predictions before seeing any question. All 32,768
+candidate decisions agreed between guest-projected and dense messages.
+See [the MPNet diagnosis](#8-why-mpnet-changed-16-signs) and
+[the new comparison](#10-blind-reconstruction-results).
+
 **The block-zero beta substitution passed on all 64 inputs.** The substituted
 Qwen3.5-0.8B forward finished before the native comparison started. Every
 pre-sigmoid gate word and every final hidden word matched the native CPU
@@ -612,3 +620,343 @@ The Lab board records for the original work are `NEO-20261215153129`,
 The recovery and revised comparator are recorded in `NEO-20261215185510`
 and `NEO-20261215185918`. See `NEO-20261215191506` for the reciprocal
 interventions and `NEO-20261215192916` for the blinded negative result.
+
+## 8. Why MPNet changed 16 signs
+
+**15 December 2026 · CatCAS · retrospective, matched intervention.**
+The 11 disagreements on Shift and five on Replica in Section 6 stand.
+The diagnosis was registered in `1617d26` and executed before training a
+replacement. Files in Sections 8–10 live in
+`tools/qwen35-small-probe/qtape/holo/receiver/` unless a path is given.
+
+### What moved
+
+MPNet received two continuous positions. The decision used opposite
+versions of the second input. With the object held fixed, write the two
+final query states as $h_+$ and $h_-$. The score was
+
+$$
+s = w^T f, \qquad f = (h_+ - h_-)/2 .
+$$
+
+The old code already converted both hidden vectors to double precision
+**before subtraction**. The problem is the size of the retained signal
+relative to errors accumulated while producing those states. For signed
+changes in the feature the exact relation is $\Delta s = w^T \Delta f$,
+so $|\Delta s| \leq \lVert w\rVert_2 \lVert\Delta f\rVert_2$.
+The bound held on all measured rows. It is an upper bound, with no
+assumption that errors point along the readout.
+
+| Among historical flips | Shift | Replica |
+|---|---:|---:|
+| Rows | 11 | 5 |
+| Median dense query norm | 1.977506 | 1.977516 |
+| Median dense half-difference norm | 0.00013841 | 0.00012842 |
+| Median norm of live minus dense half-difference | 0.000002043 | 0.000002048 |
+| Maximum absolute score change, historical FP32 | 0.0217934 | 0.0209024 |
+| Maximum absolute score change, FP64 reference | 1.7692e-8 | 1.9738e-8 |
+| Smallest absolute FP64 endpoint margin | 0.0041789 | 0.0009932 |
+
+The fitted MPNet slope norm was 125,086.14. The two MiniLM slope norms
+were 1.66 and 1.96. Their output scales differ, so this cross-network
+comparison is descriptive. Within MPNet the typical residual feature
+was only about 0.007% of the query norm. Tiny differences in the object
+first reached the query in attention block one.
+
+### Counterfactuals
+
+The first 16 public calibration rows yielded one FP32 disagreement and
+none in double. Next came every historical disagreement and 16 distinct
+same-panel, same-query-type controls matched by absolute dense margin.
+The replay verified the original input digests and reproduced both FP32
+endpoint scores exactly on the selected rows. The controls had zero
+endpoint sign changes in both precisions. This selected sample estimates
+neither a new error rate nor task accuracy.
+
+| Arithmetic on the 16 historical disagreements | Remaining disagreements |
+|---|---:|
+| Original FP32 pipeline | 16 |
+| Original through block 11, last block in double | 4 |
+| Original through block 8, last four in double | 0 |
+| Original through block 4, last eight in double | 0 |
+| Double throughout from the same FP32 input bytes | 0 |
+| Double throughout, final states cast back to FP32 before scoring | 0 |
+
+The double reference retained the original FP32 weights, changed
+accumulator precision and used an equivalent erfc expression for GELU.
+An independently written head-by-head forward agreed to within 1e-15
+for the two orientations of the first item per endpoint and group.
+These interventions locate sensitivity in the network computation.
+They cannot identify a unique instruction, kernel or rounding mode.
+The final four blocks suffice in this sample. Precision requirements
+on new inputs remain open.
+
+We also changed one projection step at a time, retaining the original
+eight-row scale groups. Dense to rank-16 floating factors changed nine
+signs. Rounding operands changed another six, rounding the intermediate
+changed eleven and rounding the final projection changed eight.
+These are **transitions**. Reversals explain why they sum to 34 on
+16 examples. The two double endpoints agreed with each other but
+disagreed with the old dense answer on nine rows and the old live
+answer on seven. Neither old path supplies ground truth.
+
+The complete per-case paths are reproducible with `trace_audit.py`.
+The sealed receipt is `lab/neo-jtrace-20261215.json`, SHA-256
+`e4e9bdb97b5d2743913b9d20e9828660b049e75d528b224c0e90a8b8f8a3f708`.
+The replay took 216.94 s, peaked at 458,207,232 cgroup bytes and
+launched zero guests. See Lab card `NEO-20261215203653`.
+
+## 9. A receiver that answers after reconstruction
+
+### Experimental change
+
+The new decoder produces one 16-dimensional object estimate from
+one 32-dimensional message. It receives no query. The source camera
+maps a unit vector to 1,024 real inputs. The lossless HOLO archive
+supplies Qwen3.5-0.8B BF16 on CatCAS CPU. The sender stops at the
+fourth residual before normalization or vocabulary projection.
+For the captured residual $h$, frozen mean $\mu$, principal axes $U$
+and scaled Procrustes map $R$, the dense message is
+$j=(h-\mu)UR$. OP57 evaluates the two products using the earlier
+fixed-point representation and two rounding stages. The centering
+result is rounded once to FP32 before both paths. The Qwen weights,
+observation map, axes, radius and alignment were held fixed.
+
+The shortened graph initially omitted an output index dependency.
+The backend stopped before a public row returned. The repaired graph
+gathers the requested singleton row. All 576 historical fourth-block
+vectors matched bitwise, as did both late reset sentinels. On 9,216
+fresh public objects the maximum coordinate discrepancy of the host
+integer projection from dense was 4.677e-8 or less. Development used
+the simulated arithmetic. The prospective run requires byte equality
+with real guest emissions.
+
+The original comparator retains its 512-anchor ridge. The stronger
+comparator is an affine ridge trained on 8,192 new messages and selected
+by 16-coordinate MSE on 1,024 validation objects. Both it and the new
+receiver have the same targets, training rows and validation rows.
+
+The candidate adds a learned correction to the second comparator.
+Let $z$ be the centered message transformed by the inverse square root
+of its training covariance, and $r=\max(0.25,\lVert z\rVert_2/\sqrt{32})$.
+Two networks receive $z$ and two receive $(z/r,\log r)$. Each has
+two hidden layers of width 80 with SiLU nonlinearities and 16 linear
+outputs. With the training residual scales $D$ and the selected
+ridge $L$, the rule is
+
+$$
+\hat x(j)=L(j)+\frac D4\sum_{k=1}^{4}g_k(z_k).
+$$
+
+Removing that term exactly recovers the data-matched baseline. The
+optimizer used FP64 Adam with batches of 256. The selected mean-loss
+penalty was 0.001 and the selected checkpoint was epoch 64. A question
+$q$ is scored only later, by the sign of $q^T\hat x$. The calibrated
+MLP ensemble is a supervised decoder specific to this frame.
+
+| Development only, 1,024 objects | Single-axis accuracy | 16D MSE | Mean cosine |
+|---|---:|---:|---:|
+| Original ridge | 78.93% | 0.039524 | 0.60586 |
+| Matched ridge | 81.91% | 0.035272 | 0.68529 |
+| Matched ridge plus residual | 85.45% | 0.026032 | 0.75620 |
+
+### Separation of roles and statistical design
+
+The model and its validation path were committed at `782318b`.
+The study code, two key commitments and decision rule were locked at
+`4c9c5ae618053d7f75261311e87c47483be224fd` before drawing either
+panel. The custodian remained on the workstation. The source job
+received only continuous objects. The shuffled messages contained
+256 bytes per object. The receiver used a separate packet store with
+the model directory, source inputs, sender record, packet trace and
+dense references masked. It reconstructed all three arms before the
+custodian generated any questions. The same lab controlled custody
+and analysis. This is a procedural blind with auditable ordering.
+
+Each panel contains 512 fresh objects. One has independent random
+signs and bounded magnitudes with Gaussian nuisance. The other uses
+unequal Gaussian signal scales and uniform nuisance. Each object
+gets eight single-axis questions, eight signed two-axis combinations
+and eight random directions over the signal coordinates. A further
+eight directions include all nuisance coordinates and form a separate
+stress test. Questions share the same object and each group of eight
+objects shares one quantization scale. Therefore each panel has
+**64 independent source groups** for the registered comparison,
+irrespective of the number of decisions.
+
+The primary estimator averages the 24 signal questions per object
+with half credit for ties. After reversing the permutation, bootstrap
+whole groups in pairs across arms for 30,000 draws. Intervals are
+pointwise 95% percentile intervals. The one-sided conditional test
+counts all sign exchanges of group sums by exact integer convolution
+and assumes sign symmetry under the exchangeable null. Holm adjustment
+covers two contrasts in each of two panels. All four must improve by
+at least one percentage point with lower interval endpoint above
+zero and adjusted p below 0.05. Lower 16D MSE in both panels, the
+control thresholds, exact transport and zero dense decision changes
+across all questions and all three readouts are separate gates.
+
+## 10. Blind reconstruction results
+
+**The locked decoder passed all six gates on both panels.** It
+answered 21,270 of 24,576 primary questions correctly. The matched
+ridge answered 20,427 and the historical ridge answered 19,681.
+The residual term added 843 correct answers on balance, a gain
+of 3.43 percentage points over the same trained linear component.
+The primary comparison is paired within each panel. The pooled count
+is descriptive. None of the three arms had a primary tie.
+
+| Primary result | Shift, 12,288 questions | Replica, 12,288 questions |
+|---|---:|---:|
+| Historical ridge | 10,066 · 81.92% | 9,615 · 78.25% |
+| Matched ridge | 10,384 · 84.51% | 10,043 · 81.73% |
+| Residual receiver | **10,840 · 88.22%** | **10,430 · 84.88%** |
+| Receiver 95% group interval | 87.50–88.93% | 84.18–85.59% |
+| Zero message | 50.62% | 49.95% |
+| Cyclic coordinate shift | 50.94% | 49.39% |
+| Wrong subject | 49.81% | 49.24% |
+
+| Panel and baseline | Gain, percentage points | Paired 95% interval | Holm p | Wins / losses | Groups up / down / tied |
+|---|---:|---:|---:|---:|---:|
+| Shift, matched | +3.71 | +3.12 to +4.31 | 1.88e-16 | 813 / 357 | 60 / 3 / 1 |
+| Replica, matched | +3.15 | +2.56 to +3.74 | 5.81e-15 | 850 / 463 | 57 / 4 / 3 |
+| Shift, historical | +6.30 | +5.45 to +7.15 | 3.69e-18 | 1,229 / 455 | 63 / 1 / 0 |
+| Replica, historical | +6.63 | +5.71 to +7.54 | 1.33e-17 | 1,419 / 604 | 59 / 4 / 1 |
+
+Wins count a correct residual answer paired with a baseline miss.
+Losses count the reverse. The nonlinear term helped on both panels
+but changed some correct linear answers into errors. The stronger
+matched baseline itself recovered 746 answers over the original map.
+The matched comparison isolates the gain beyond the extra calibration.
+
+### Which information survived
+
+Each family contains 4,096 decisions per panel. The last question
+family includes nuisance coordinates and is outside the primary score.
+These are descriptive breakdowns, with no family-specific claims of
+statistical significance.
+
+| Panel and decoder | One axis | Two axes | Random 8D | Random 16D | 16D MSE | Mean cosine |
+|---|---:|---:|---:|---:|---:|---:|
+| Shift, historical | 84.84% | 80.22% | 80.69% | 76.22% | 0.033215 | 0.7130 |
+| Shift, matched | 87.52% | 82.18% | 83.81% | 78.56% | 0.029694 | 0.7694 |
+| Shift, residual | **91.16%** | **85.96%** | **87.52%** | **81.54%** | **0.019754** | **0.8281** |
+| Replica, historical | 78.66% | 78.83% | 77.25% | 74.58% | 0.036505 | 0.6725 |
+| Replica, matched | 82.10% | 82.06% | 81.03% | 77.32% | 0.031292 | 0.7536 |
+| Replica, residual | **85.25%** | **84.69%** | **84.69%** | **79.81%** | **0.022420** | **0.8016** |
+
+The average squared error across all 16 coordinates fell 33.48% on
+Shift and 28.35% on Replica relative to matched ridge. The full-space
+question results and cosines show that significant reconstruction
+error remains. The 1,024 new objects were distinct and shared no
+exact rows with 10,048 earlier public and exposed examples.
+
+### Precision, restoration and cost
+
+* Both tape seeds, the training arithmetic and the guest agreed on
+  every emitted message byte. Disabling the input produced 1,024 zero
+  messages. Maximum absolute deviation from dense J was 4.055e-8
+  or less. The Q26 approximation remains a numerical approximation.
+* OP55 passed all 1,024 clean rows without rollback. A separate pass
+  toggled a low bit in one FP32 carrier per row. All 1,024 faults
+  rolled back to their clean checkpoints. Reassembled FP64 messages
+  and all three decoded outputs were byte-identical to the clean pass.
+  The checkpoint is redundant protection. This tests a defined fault
+  model with a trusted clean copy.
+* Independent Python-integer replay checked 384 OP57 programs with
+  3,072 rows and 128 OP55 programs with 2,048 rows. It bound physical
+  packet bytes, integer operands, intermediate and final states and
+  every row and packet return to the original tape digest. A second
+  decoder using BLAS and a tanh identity agreed with the main live
+  residual predictions to within 2.23e-16.
+* There were **zero sign changes in 32,768 candidate projections** when
+  the dense projection replaced the guest projection. Both linear
+  controls also preserved all signs. The largest candidate score
+  perturbation was 1.649e-7 or less. The smallest absolute candidate
+  score was 3.341e-6 or more. These comparisons share objects and use
+  the same upstream Qwen state. They establish parity on these decisions.
+* The isolated CPU services had an 8 GiB cap, 6 GiB high watermark
+  and zero swap. Peak cgroup memory across the five jobs was
+  1,785,761,792 bytes and the lowest sampled available host memory was
+  31,302,217,728 bytes. No OOM or high-watermark events occurred.
+  There was no server, GPU workload, tokenization or vocabulary head.
+
+| CatCAS job | Elapsed seconds | Peak cgroup bytes | Guest boots |
+|---|---:|---:|---:|
+| Public data capture and conformance | 355.06 | 1,785,761,792 | 0 |
+| Fit, validation and reload | 61.04 | 44,298,240 | 0 |
+| Blind sender | 223.49 | 1,681,190,912 | 386 |
+| Isolated receiver | 49.26 | 107,552,768 | 130 |
+| Independent replay | 23.42 | 182,546,432 | 0 |
+
+The five jobs total 712.26 s including 296.17 s for the three blind
+jobs. Count the two public jobs once. The separate diagnostic and
+aborted engineering launch are excluded and accounted above and in
+`PROTOCOL.md`. Totals exclude build, transfer, local scoring and
+service setup. The 516 guest starts include four registry checks.
+The verified data-plane packets and traces occupied 66,633,728 and
+5,018,882 bytes respectively. Guest tape cells closed after each
+program. Guest allocators exited, host receipts were retained and
+Qwen state was cleared per row. There was no persistent guest across
+all objects, no restoration claim for model or host allocator state and
+no test of computational savings. The neural layers ran on the CPU.
+The guest implemented the projection and protected handoff.
+
+### What the experiment establishes
+
+A fixed 32D Qwen message carries continuous information that the
+supervised nonlinear receiver recovered more accurately than either
+tested linear readout. The controls show dependence on the correct
+subject and coordinate system. The receiver had no access to the
+questions when it produced those estimates.
+
+The experiment changes the receiver, training distribution and task
+interface relative to Section 6. It does not repair the earlier MPNet
+transfer result. No second pretrained language model had to understand
+this message. The sender uses a known linear synthetic camera with
+an FP32 output. A raw-camera decoder could exploit that map directly. We cannot
+infer that Qwen adds information, that latent language has emerged,
+or that other models share a general coordinate system.
+
+A decisive next test would freeze these decoder parameters and use an
+independently aligned donor. Compare that donor on new objects with
+raw-camera, unaligned, orthogonally scrambled and matched direct
+baselines. Charge alignment and every repeated projection explicitly.
+
+### Replay and custody
+
+The Git sequence below binds each layer of evidence before the next
+one. The HMAC keys are now public, so both panels are spent.
+
+| Commit | Frozen evidence in Neo3000 |
+|---|---|
+| `782318b` | Public data and parameter receipts |
+| `4c9c5ae` | Receiver, endpoints, code, commitments and thresholds |
+| `6012119` | All sender messages before permutation and relay |
+| `d64c1fe` | All receiver predictions before dense verification |
+| `5e56325` | Independent witness and dense vectors before key opening |
+| `63f3da9` | Key opening, scored report and independent tests |
+
+Run from the assigned Neo3000 checkout with Python and NumPy.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+r=tools/qwen35-small-probe/qtape/holo/receiver
+python3 -B "$r/trace_audit.py"
+python3 -B "$r/score.py"
+python3 -B -m unittest discover -s "$r"
+```
+
+The public score replay verifies the frozen code, regenerated objects,
+permutations and questions, predictions, dependencies, group tests and
+report. A second scalar implementation uses accurate summation for
+every signed projection and an integer generating function for every
+exact tail. These are independent calculations within the same lab.
+Raw HOLO weights, fitted matrices and original private packet bodies
+remain on CatCAS. Replaying their physical computation requires that
+environment. The local evidence alone supports a scoring audit.
+
+The complete scored record is `lab/neo-jobject-20261215.json`, SHA-256
+`ecde4da3c56b32d1068bee506a7f7cce6a44bbe32b9925f54e04f42c8f1972a8`.
+Its locks identify every role. The detailed protocol, including the
+failed initial engineering launch, is in `receiver/PROTOCOL.md`.

@@ -972,10 +972,18 @@ constructively unbounded local Agents-A1 inference.
   verified all 576 programs. The [blinded scores](lab/neo-guarded-j-20261215-report.json)
   reject transfer at 13/42 and precision at 16 MPNet sign changes.
   Reproduce both negative decisions with the [offline audit](tools/qwen35-small-probe/qtape/holo/guarded/final_audit.py).
-- [ ] On public calibration data, isolate MPNet score sensitivity to the
-  rank-16 approximation, integer transport and FP32 evaluation one at
-  a time. Compare against direct ridge on the same J messages before
-  registering a new blind panel. Keep the opened panels historical.
+- [x] [Diagnose all 16 MPNet disagreements](lab/GUARDED.md#8-why-mpnet-changed-16-signs).
+  The public probe and matched replay separated factorization, integer
+  arithmetic and network precision. Double precision in the last four
+  blocks eliminated all 16 disagreements on the selected historical rows.
+- [x] [Freeze and blind the whole-object receiver](tools/qwen35-small-probe/qtape/holo/receiver/PROTOCOL.md).
+  [Both panels passed](lab/neo-jobject-20261215.json). The nonlinear
+  correction gained 843 correct primary answers over matched ridge.
+  [Replay](lab/GUARDED.md#replay-and-custody) includes the original
+  readout, fault injection and an independent scalar scoring check.
+- [ ] Keep the J decoder frozen and test a different independently
+  aligned donor on fresh objects. Include raw-camera, unaligned,
+  scrambled and data-matched direct baselines. Both panels are spent.
 - [ ] Test limb corruption and persistent reuse against a direct streaming dot.
 - [ ] Extend the supplied sequence to recurrent feedback. Compare state
   updates, path disablement and all final tensor digests.

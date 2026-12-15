@@ -1,5 +1,12 @@
 # HOLO weights and model-to-model inference
 
+[**Blind J-space reconstruction**](lab/GUARDED.md#10-blind-reconstruction-results)
+· The new receiver scored 86.55% against 83.12% for matched ridge
+and 80.08% for the original readout. All 32,768 candidate decisions
+agreed with dense J. See [why MPNet changed 16 signs](lab/GUARDED.md#8-why-mpnet-changed-16-signs),
+the [registered design](tools/qwen35-small-probe/qtape/holo/receiver/PROTOCOL.md)
+and the [scored record](lab/neo-jobject-20261215.json).
+
 [**Guarded Qwen and shared J-space**](lab/GUARDED.md) · The eight-position
 Qwen intervention passed 56/56 checks. The blinded study verified all
 576 J programs but passed only 13/42 transfer comparisons. See the

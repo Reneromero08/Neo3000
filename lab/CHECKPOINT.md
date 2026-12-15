@@ -631,6 +631,20 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Blind whole-object reconstruction](GUARDED.md#10-blind-reconstruction-results).**
+The [MPNet replay](neo-jtrace-20261215.json) preserved the original
+negative result. FP64 in the last four blocks eliminated 16/16
+disagreements on the selected rows. A separate [supervised decoder](neo-janchors-20261215-fit.json)
+estimated 16D objects from 32D J before questions were generated.
+The [new blind comparison](neo-jobject-20261215.json) passed all
+four adjusted contrasts against matched and historical linear
+readouts. On 1,024 fresh objects the matched gains were 3.71 and
+3.15 percentage points. [Independent replay](neo-jobject-20261215-witness.json)
+verified 512 programs and 5,120 rows. OP55 recovered 1,024 injected
+faults. The candidate had zero dense sign changes in 32,768 decisions.
+This establishes a supervised reconstruction gain within one fixed
+Qwen frame. Cross-donor transfer and raw-camera advantage remain open.
+
 **2026-12-15 · [Blinded J-space verdict](GUARDED.md#6-shared-j-space).**
 [Calibration](neo-guarded-j-20261215-calibration.json) preserved the
 three existing maps. [Explicit positions](neo-guarded-j-20261215-positions.json)
