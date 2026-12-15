@@ -537,6 +537,56 @@ child each reported 23,728 KiB maximum RSS. Those peaks are separate
 measurements. The 52 focused tests, CPU self-test and an independent
 undefined-behavior sanitizer build of the probe also passed.
 
+### Adaptive state with neural lookups
+
+On 2026-12-14, `neo-qwen35-08b-adaptive-2026-12-14` completed once at
+`52fb38d`. [Sealed results](qwen35-08b-adaptive.json) and the
+[protocol](../tools/qwen35-small-probe/README.md#neural-transfer-from-adaptive-state)
+cover the 0.8B BF16 model on two CPU threads with F16 K/V. No server or
+GPU backend was used.
+
+Five adaptive reads encoded the initial links into a ten-bit host word.
+The relay temporarily changed a byte in an occupied model K tensor and
+undid the edit before any neural forward. Five captures including the
+two edits and inverses produced 25 reads, 20 nonzero toggles and an exact
+word return. Disabling the toggles produced an invalid transcript.
+The 65-token prefix retained the same 798,720 K/V bytes, physical slots
+and 20,201,472 recurrent bytes by digest and identity checks.
+
+The reader rebuilt both four-row tables from the word. Qwen predicted
+each intermediate vault from F. Its own four-option choice became the
+key for the G lookup. The unrestricted top token also matched the target
+on all 16 intermediate and 16 final decisions. Source changes and row
+reordering were fixed before the run. Items appear in EFGH order.
+
+| Source | Predicted vaults | Predicted codes | Correct final answers |
+| --- | --- | --- | ---: |
+| Original | LJMK | ABDC | 4/4 |
+| Changed F | KMJL | CDBA | 4/4 |
+| Changed G | LJMK | BCAD | 4/4 |
+| Reversed presentation | LJMK | ABDC | 4/4 |
+
+Rotating the first predictions changed all four final choices to DCBA.
+For the same vault, the G scores and hashes stayed fixed. The matched
+direct path supplied the raw tables to the same two-stage procedure and
+also scored 16/16. All 32 paired decisions and eight original decisions
+after return matched on the entire 248,320-logit fingerprint. All 76
+observations passed finite checks and every sequence closed.
+
+The single job lasted 19.566 seconds, peaked at 1,718,087,680 bytes in
+the cgroup and recorded zero high, max or OOM events. The cap was 3 GiB
+with zero job swap. The run processed 65 prefix tokens, 342 table tokens
+and 152 question tokens. These totals include all control and return arms.
+
+This is bounded neural retrieval from reconstructed symbolic state. The
+older 7/16 calibration used a different single-prompt task format. The
+new decomposition and prompt prevent attributing the improvement to
+catalysis. The compact classical table remains sufficient. No model KV
+compression, speedup or advantage over direct inference was tested here.
+The separate Agents-A1 contact remains unconsumed.
+
+Verify offline with `python3 -IB scripts/check_qwen35_adaptive.py`.
+
 ### SUPPORTED
 
 - `neo-exp-0103` moves the tested carrier before terminal logits. A fixed

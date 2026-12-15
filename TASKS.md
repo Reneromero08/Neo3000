@@ -879,6 +879,12 @@ constructively unbounded local Agents-A1 inference.
   576 histories from five replies each. All 576 walks of 24 edits closed
   with exact answers. The compact classical control tied on payload size
   and accuracy. This verifies the finite protocol only. No weights loaded.
+- [x] Execute the separate [0.8B two-hop CPU test](lab/CHECKPOINT.md#adaptive-state-with-neural-lookups).
+  Both adaptive and direct routes returned all 16 intermediate vaults
+  and 16 final codes. The complete distributions matched on all 32
+  paired decisions and eight return decisions. This closes the bounded
+  neural readout test. The tables were reconstructed before inference.
+  No one-row compression, memory saving or speed advantage was established.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus

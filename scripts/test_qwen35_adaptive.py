@@ -1,5 +1,7 @@
 """Synthetic, key-separated grading tests. Never start inference."""
 import copy
+import hashlib
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -37,6 +39,27 @@ def packet():
 
 
 class TestAdaptive(unittest.TestCase):
+    def test_sealed_cpu_observations(self):
+        raw = audit.REPORT.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "80a6e1cd2cbc128a6e3256c45a940d372fa1ad415f442eab54c5436e141993f7")
+        saved = json.loads(raw)
+        result = audit.evaluate(saved)
+        self.assertTrue(result["bounded_pass"])
+        self.assertEqual(result["adaptive"]["raw_vault_correct"], 16)
+        self.assertEqual(result["adaptive"]["raw_code_correct"], 16)
+        cases = saved["result"]["cases"]
+        self.assertEqual(cases["joint"]["f"], cases["changed_g"]["f"])
+        # Identical vault requests should yield identical G distributions,
+        # even if the F prediction or the feedback intervention reordered them.
+        def by_vault(rows):
+            return {row["query"]: row for row in rows}
+
+        original = by_vault(cases["joint"]["g"])
+        self.assertEqual(len(original), 4)
+        self.assertEqual(original, by_vault(cases["joint"]["wrong_feedback"]))
+        self.assertEqual(original, by_vault(cases["changed_f"]["g"]))
+
     def test_output_and_exactness_are_separate(self):
         data = packet()
         self.assertTrue(audit.evaluate(data)["bounded_pass"])

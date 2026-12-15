@@ -62,7 +62,9 @@ It verifies the effective limits and monitors the child every 200 ms.
 
 ## Neural transfer from adaptive state
 
-`neo-qwen35-08b-adaptive-2026-12-14` is a separate CPU-only experiment.
+`neo-qwen35-08b-adaptive-2026-12-14` completed once on CPU. The
+[observations](../../lab/qwen35-08b-adaptive.json) are sealed. Use the
+offline scorer below for verification.
 It uses the pinned 0.8B weights and the pilot guard above. The earlier
 calibration and visibility runs stay closed. The opt-in launcher action
 is `--adaptive lab/qwen35-08b-adaptive.json --variant 0.8b` with the
