@@ -192,3 +192,37 @@ stage word against the arithmetic reference. Count the three-stage
 and hidden-vector requirements independently. Both panels are exposed
 diagnostic repeats. There is no fresh-subject claim. The J calibration
 can overlap on a separate CPU and cgroup. Elapsed time is descriptive.
+
+## Fresh temporal intervention · neo-guarded-pulse-20261215
+
+The two earlier panels were diagnostic repetitions. Test the same kernel
+and protected native comparator without further tuning on new eight-step
+sequences. Seeds 167407 and 167408 each generate nine objects through
+the original Qwen camera. The first eight form A. Replace only the fourth
+input of A by the ninth object to obtain B. No other fitting or selection.
+Positions below are numbered from one.
+
+Run four guest arms per pair. A and B use tape seed 17. Repeat A with
+seed 0xdeadbeef. In another A arm flip the sign at channel seven on the
+first step with the local repair enabled. Require identical stage digests
+and exact activation bytes for A, its reseed and the repaired arm, with
+one tile recomputed only in the latter. Check all initial and returned
+tape digests. Bind all stages to a separately computed rolling-window
+reference and the native CPU. Require zero FP32 differences against native
+at each stage of A and B and on every final hidden vector for all four
+arms. Preserve the predictions before the native worker is opened.
+
+Require QKV to differ between A and B only at position 4. Convolution and
+SiLU must differ exactly at positions 4 through 7. Both branch results
+must converge byte for byte by position 8. Next hold **all** host inputs
+fixed to A and use B's actual guest activation as the only intervention.
+This crossed arm must equal A at positions 1 through 3 and differ at
+positions 4 through 8. In a reciprocal control keep B as the host input
+and use A's activation, requiring the same pattern relative to B. The
+two ordinary trajectories must also diverge at positions 4 through 8.
+Finally feed the last A input and the last A or B activation as separate
+singletons, clearing prior state each time. Require equal singleton
+outputs. The paired contrast at position 8 isolates a causal effect of
+earlier branch signals retained in the continuation. It does not locate
+that later memory in the guest. Every predicate must pass on both pairs.
+Retain exact masks and failed comparisons. No speed or scaling claim.
