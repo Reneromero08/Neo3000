@@ -949,6 +949,11 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Substitute the complete Qwen beta projection and test OP55](lab/V15.md).
   Exact limb products reproduced all 32 hidden states without correction.
   The smaller SVD failed. Keep the native checkpoint cost explicit.
+- [x] [Port V15 operations to the guarded kernel](lab/neo-guarded-port-20261215.json).
+  All 300 programs matched after address migration. Native guarded
+  feedback passed seven arithmetic fixtures and rejected two overflows.
+- [ ] Seal the source-derived beta substitution and disabled outputs
+  before the native Qwen comparator on old and fresh inputs.
 - [ ] Freeze the complete J interface before an independently selected
   distribution and a receiver from a third family. Hold reconstruction
   and scoring fixed while changing entry depth. Test a shared decision

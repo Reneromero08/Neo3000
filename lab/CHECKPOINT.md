@@ -631,6 +631,15 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Guarded port](neo-guarded-port-20261215.json).** Mixed
+image `0035ccc11ce8` retained the stock 57 modules. Re-executing 300 private
+programs on the three new addresses preserved all 4,931 rows. The two
+malformed projections remained refused. The independent N571 feedback
+fixture matched 84 step hashes and seven sequence hashes. Both overflow
+cases were refused. All 311 TCG boots returned the original tape hash.
+Each boot used a new tape. This is a kernel regression without model
+execution. [Plan and source pins](../tools/qwen35-small-probe/qtape/holo/guarded/PLAN.md).
+
 **2026-12-15 · [V15 transfer and real beta projection](V15.md).** In the
 new 128-object panel, OP57 produced the common 32D message and both
 receiver inputs. Each head matched all 256 dense signs and passed all
