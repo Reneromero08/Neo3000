@@ -170,7 +170,7 @@ class Rig:
         events = dict(line.split() for line in (self.cg/"memory.events").read_text().splitlines())
         need(events["oom"] == events["oom_kill"] == "0" and
              int((self.cg/"memory.swap.peak").read_text()) == 0, "memory")
-        return dict(guest=GUEST, archive=PACKED, codec=CODEC, worker=WORKER,
+        return dict(guest=GUEST, archive=PACKED, codec=CODEC, worker=sha(Path(self.worker).read_bytes()),
                     qkv=sha(self.qkv), boots=self.log, minimum_available=self.minimum,
                     loaded_blocks=self.reader.loads, peak=int((self.cg/"memory.peak").read_text()),
                     swap=0, oom=0)

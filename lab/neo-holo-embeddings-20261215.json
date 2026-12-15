@@ -1,0 +1,41 @@
+{
+  "workers": [
+    {
+      "mode": "dense",
+      "reads": 0,
+      "sent": 0,
+      "observations": 7,
+      "load_seconds": 1.833,
+      "seconds": 60.998
+    },
+    {
+      "mode": "holo",
+      "reads": 23464,
+      "sent": 1537627008,
+      "observations": 7,
+      "load_seconds": 26.713,
+      "seconds": 85.571
+    }
+  ],
+  "input": "aa3be261332953f07bf631bc0871186604cb75e683e100c71497a9b22a2bc06b",
+  "hidden": [
+    "f1e068779b7790684188ff39d09babd88536a92a73ef430ecfda1a3247aef70c",
+    "f1e068779b7790684188ff39d09babd88536a92a73ef430ecfda1a3247aef70c"
+  ],
+  "distinct": 6,
+  "parity": true,
+  "id": "neo-holo-embeddings-20261215",
+  "tape_client": "62dba73dd71baae01d386af833f2a88fb54941bd7e8b6dc115a819650095a080",
+  "child_peak_kib": 1597868,
+  "guest": "671eece8a3535445adde9fc72a7082b5a56154e6ccc1c435041e2b6a06e6966d",
+  "archive": "be347e453843b63d8674d81a49689db5d53bd9b5e3773940a1f2357bb57a7f9f",
+  "codec": "acfcf05cbf6057769984bad509946eefe51579d5b5bc5b12acab4e1a53b21b8c",
+  "worker": "b948608fb3602af266c2913844d8a4ed1091f43740ef2b93f07bbe40c4228235",
+  "qkv": "3729ad14f17cd377153e0e820eed801f2070326215c10e5518fd31f480f03bcc",
+  "boots": [],
+  "minimum_available": 30938296320,
+  "loaded_blocks": 3091,
+  "peak": 1664327680,
+  "swap": 0,
+  "oom": 0
+}

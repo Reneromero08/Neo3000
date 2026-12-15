@@ -43,3 +43,50 @@ every float by digest, require finite and distinct responses. Only
 the control opens the original. The archive path must supply over 1 GiB
 via checked reads and consume less than three file lengths. Both paths
 materialize normal CPU tensors. This isolates the loader and state reset.
+
+## Transfer · neo-holo-bearing-20261215
+
+Require the sealed embedding gate. Keep the graph and checkpoint fixed.
+Use one explicit six-CPU threadpool per worker to avoid scheduling six
+spinning threads on just two cores. A and B are fresh sequential processes.
+Each reads the indexed archive, clears state between observations and runs
+the 24 layers with neither a tokenizer call nor an output head. The
+supervising test harness knows the inputs, creates the private observations
+and scores after both close. The separation is an experimental information
+boundary within trusted code, not cryptographic isolation.
+
+**Task.** A sees a bearing. B alone sees a heading. Return the continuous
+two-component action in B's local frame. Sample three independent fixed
+2 × 1024 Gaussian sensory maps (seed 131215, sigma .02) for A, B and
+private heading. No words, vocabulary vectors, answer choices or shared KV.
+The goal is grounded directional transfer. A learned sensor and learned
+action head are part of this test.
+
+1. Fit each frame on 32 equally spaced bearings at zero phase. Normalize
+   centered hidden vectors. Its 36 measurements comprise similarities to
+   the 32 BF16 anchor directions and dots with four BF16 QKV rows.
+   For training only, ordinary direct products calibrate each frame. Center,
+   scale and project onto eight independent principal axes per frame.
+   Fit an orthogonal Procrustes map between paired anchors, and learn
+   the inverse sensory adapter on B only. J is a nearest-five diagnostic.
+2. On the 8 fresh bearings at phase .37 of one step, obtain those
+   measurements inside V12 under two matched conditions, with loan writes
+   enabled and suppressed. Require the sealed projection checks. Each
+   packet carries all signed values. The downstream graph reads the
+   eight coordinates derived from them. Branch selection is a diagnostic.
+   Neither the winner nor a candidate text is an input to B.
+3. Train a linear ridge readout of B's frozen nonlinear features on the
+   24 × 24 zero-phase training grid. Combine the received B embedding
+   with the independent heading embedding by addition divided by √2.
+   All fits use training statistics alone and fixed ridge 0.002 times
+   mean squared standardized row norm. Test all eight private headings
+   at phase .73 of a step for each held-out bearing. No angle overlaps
+   the anchors or the supervised grid.
+4. Require mean cosine ≥ 0.8, ≥ 48/64 within 22.5°, and a ≥ 0.4 cosine
+   lead over each of disabled writes, shifted messages, shifted private
+   headings, wrong training pairs and linear input-only ridge. Require
+   p < 0.01 against all 8! sender permutations, preserving heading blocks.
+   Report identity alignment, masked weight coordinates and an analytic
+   compact solver on the recovered message separately. Only claim a map
+   benefit if the aligned route improves over identity. No superiority
+   over geometry is predicted. This is a bounded first transfer test.

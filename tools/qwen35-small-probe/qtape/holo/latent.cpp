@@ -1,6 +1,7 @@
 // Isolated CPU probe. Forward one continuous observation at a time.
 // The graph cut compiled with this worker removes the vocabulary projection.
 #include "llama.h"
+#include "ggml-cpu.h"
 #include "llama-model.h"
 #include "llama-context.h"
 #include <algorithm>
@@ -104,16 +105,29 @@ int main(int argc, char **argv) try {
     cp.type_k=cp.type_v=GGML_TYPE_F16;
     cp.pooling_type=LLAMA_POOLING_TYPE_NONE;
     cp.flash_attn_type=LLAMA_FLASH_ATTN_TYPE_ENABLED;
+    // A dedicated pool keeps CatCAS's six workers on distinct CPUs.
+    // The default pool can put five spinning helpers on two housekeeping cores.
+    auto tp = ggml_threadpool_params_default(6);
+    std::fill_n(tp.cpumask, 6, true);
+    tp.strict_cpu = true;
+    tp.poll = 0;
+    std::unique_ptr<ggml_threadpool, decltype(&ggml_threadpool_free)> pool(
+        ggml_threadpool_new(&tp), ggml_threadpool_free);
+    require(bool(pool), "threadpool");
     std::unique_ptr<llama_context,decltype(&llama_free)> ctx(
         llama_init_from_model(model.get(),cp),llama_free);
     require(bool(ctx),"context");
+    llama_attach_threadpool(ctx.get(),pool.get(),pool.get());
     ctx->set_embeddings_nextn(true,true);
     uint32_t ready[2]={0xffffffff,width};
     require(fwrite(ready,1,8,stdout)==8 && !fflush(stdout),"ready");
     for (unsigned i=0; i<=2048; ++i) {
         uint32_t command;
         require(fread(&command,4,1,stdin)==1,"request");
-        if (command==0) return 0;
+        if (command==0) {
+            llama_detach_threadpool(ctx.get());
+            return 0;
+        }
         std::array<float,width> x;
         require(command==width && i<2048 && fread(x.data(),4,width,stdin)==width &&
                 finite(x.data()),"input");
