@@ -986,6 +986,15 @@ constructively unbounded local Agents-A1 inference.
   It missed Qwen retention and every additional superiority gate.
   [Exact margin checks](lab/neo-jdonor-20261215-inverse.json) passed for
   all 32,768 direct-probe projections after inversion. Both panels are spent.
+- [x] [Measure Q38 onset and persistence in the first Qwen state](lab/INERTIA.md).
+  The initial directional, recovery, sufficiency and shared-J gates
+  failed. On 24 new frames transverse retention reached 1.584× angular
+  and 1.474× raw. Incoming and outgoing directions each contributed.
+  OP162 passed 16 case boots with exact restoration and CPU parity.
+  A 16×16 directional memory reproduced the qualitative effect.
+- [ ] On fresh continuous queries compare useful retention against
+  directional overwrite, raw camera and matched linear controls.
+  Use per-position J scaling and freeze the existing decoder.
 - [ ] On fresh combinations, test contextual transformations of two
   observations with one fixed across counterfactuals. Keep the decoder
   frozen and include raw two-input and matched shallow nonlinear controls.

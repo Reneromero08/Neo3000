@@ -1,5 +1,12 @@
 # Lossless HOLO and V12 continuous observations
 
+## Q38 on CatCAS
+
+[Direction-dependent persistence](../../../../lab/INERTIA.md) covers
+the observed Qwen state, the fresh factorial experiment, frozen J
+readout, reversible OP162 and the small directional memory control.
+Use its [offline replay commands](../../../../lab/INERTIA.md#replay).
+
 ## Blinded experiments
 
 Read the [replication record](../../../../lab/RELAY.md). From this directory

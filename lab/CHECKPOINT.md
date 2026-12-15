@@ -631,6 +631,19 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Q38 retention and its compact control](INERTIA.md).**
+The [initial result](neo-q38-20261215-results.json) missed all four
+registered gates. On 24 new frames the [factorial test](neo-q38-cross-20261215-results.json)
+confirmed a 1.584× transverse/angular retention ratio and 1.474× raw.
+The incoming and outgoing directions each mattered. A small, unfitted
+directional update [also showed this effect](neo-q38-cross-20261215-controls.json).
+The first-block state was measured on CPU. [OP162](neo-q38-20261215-tape.json)
+provided the causal 192-channel intervention on four specified cases
+with two tape seeds, write-off and fault controls. All 16 data boots
+restored exactly. One-row scaling removed nine digital prehistory
+differences without refitting. No inference of semantic specificity,
+shared dynamics, resource advantage or full guest execution is licensed.
+
 **2026-12-15 · [Frozen J decoder with a new sender](GUARDED.md#12-transfer-results-and-limits).**
 The [independent alignment](neo-jdonor-20261215-alignment.json) used
 2,048 fresh pairs and no receiver access. All 43,952 stored entries
