@@ -22,10 +22,10 @@ import time
 import numpy as np
 
 
-CHAIN = "1e89206a2f01ef44a03a7e23d0ce38ef0908fc1c37018450e1f507545a027438"
+CHAIN = "2e0ef4c2d37f08cd36a11bee86fec35f5c5defc030369d0a6c050ba47f221356"
 WORKER = "89ca6e32ff753efd4c89e150a235ca17a1d870bad4dfe11de492f2c09fb3663b"
 EXTERNAL = "ed802439a8c2c1fcc5ef29897802a23aedd2054466a5b1844e2cc1bf9ea57bff"
-MATH = "719e5fbedcd8f565a6d5064c0d18681801da9b239856fb5d4568d62fbc2a4bd2"
+MATH = "69cfcb662e4b5cfa35cdda02017393fd7e971131db2b1e0af2d724c02c753489"
 MODES = ["live", "write_off", "history_off", "unchecked", "guarded", "silu_off", "conv_off", "refuse"]
 
 
@@ -87,8 +87,11 @@ def run(api, rig, x, w, k, mode, seed=17, lane=7):
 def emulate(x, w, k, mode, lane, activate):
     # Separate reference, used after the guest for diagnostics only.
     def expand(v):
-        return (v.astype("<u4") << 16).view("<f4").astype(float)
-    q = (expand(x) @ expand(w).T).astype("<f4")
+        return (v.astype("<u4") << 16).view("<f4")
+    q = np.empty((len(x),len(w)), "<f4")
+    for start in range(0, len(w), 128):
+        products = expand(x)[:, None, :]*expand(w[start:start+128])[None, :, :]
+        q[:, start:start+128] = np.cumsum(products, dtype=np.float64, axis=-1)[:, :, -1]
     if mode == "unchecked":
         q[0, lane] *= -1
     if mode == "write_off":

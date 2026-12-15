@@ -127,3 +127,23 @@ uses a before/after digest around storage, not the stock N571 dense check.
 A calculation error already present before sealing is outside this guard.
 Require 16 KiB restoration on success and rejection. Fail each predicate
 separately and preserve numerical negatives even when later words coincide.
+
+## Native rounding and gradual underflow · neo-guarded-ieee-20261215
+
+The three-bin proposal refused the first actual 6,144-channel sequence.
+The verified private packet contains nonzero BF16 weights with biased
+exponent 4. Even the largest input exponent 129 gives a product scale of
+4 + 129 − 268 = −135 for such a coefficient. The old lower bound was −96.
+The smallest nonzero F32 causal coefficient was about 1.18e−37.
+The failure record does not localize the first rejected instruction.
+
+Change only the arithmetic contract in the guest. Match the CatCAS
+non-AVX GGML scalar backend's products rounded to FP32, left-to-right
+binary64 sums, FP32 output cast and gradual underflow in the nonlinear path.
+The separate oracle uses NumPy binary32 products and ordered binary64
+cumulative sums. No tolerance, dropped positions, clipping, rescaling,
+quantization changes or model modifications. Repeat exactly the registered
+panels, interventions, seeds and adjudication above with this new ID.
+The same input packet and same injection worker are expected. The synthetic
+battery now includes the underflow range. Retain the previous failure at
+commit 15ac94c and the previous source at 74980f2.

@@ -23,8 +23,8 @@ import time
 
 import numpy as np
 
-PIPE = "142f3fc2799f8da40347acdd8269c061cc97f91e4f0a3873f6c47403f6be9ac3"
-ID = "neo-guarded-chain-20261215"
+PIPE = "c7f8fcddefb594ba3879df43fa8880d5b6e184695cc9626d51b3961d61fdafd9"
+ID = "neo-guarded-ieee-20261215"
 SEEDS = [161014, 161015]
 T = 6
 

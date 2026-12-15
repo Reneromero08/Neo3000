@@ -57,6 +57,8 @@ int dots(unsigned n,uint16_t *a,uint16_t *b,uint32_t *out) {
         return fn(len(a), a.ctypes.data, b.ctypes.data, out.ctypes.data)
     a, b = [np.ldexp(rng.uniform(-1, 1, 80000), rng.integers(-36, 7, 80000)).astype("<f4")
             for _ in range(2)]
+    a[8:12008] = np.ldexp(rng.uniform(-1,1,12000),rng.integers(-149,-40,12000))
+    b[8:12008] = rng.uniform(0.125,2,12000)
     a[:8] = [0, -0., 1, -1, 10, -10, 86, -86]
     b[:8] = [1, -1, 2**-24, 1, -10, -10, 2, -2]
     y = np.empty((len(a), 4), "<f4")
@@ -70,12 +72,16 @@ int dots(unsigned n,uint16_t *a,uint16_t *b,uint32_t *out) {
     a, b = [np.ldexp(rng.normal(size=(512, 1024)), rng.integers(-16, 1, (512, 1024)))
             .astype("<f4").view("<u4") for _ in range(2)]
     a, b = [(v >> 16).astype("<u2") for v in (a, b)]
+    # Cover the complete negative exponent tail, including binary32
+    # products below the minimum normal. Keep chronological accumulation.
+    b[2:402] = rng.integers(0, 127*128, b[2:402].shape, dtype=np.uint16)
+    b[402:480] = rng.integers(0, 6*128, b[402:480].shape, dtype=np.uint16)
     a[0] = 0
     a[1, 1::2] = a[1, ::2] ^ 0x8000
     b[1, 1::2] = b[1, ::2]
     def expand(v):
-        return (v.astype("<u4") << 16).view("<f4").astype(np.longdouble)
-    ref = np.sum(expand(a)*expand(b), 1).astype("<f4")
+        return (v.astype("<u4") << 16).view("<f4").astype(np.float32)
+    ref = np.cumsum(expand(a)*expand(b), axis=1, dtype=np.float64)[:,-1].astype("<f4")
     y = np.empty(len(a), "<f4")
     if run(lib.dots, a, b, y):
         raise ArithmeticError("in-range projection rejected")
