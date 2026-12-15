@@ -631,6 +631,18 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [External first](neo-guarded-beta-20261215.json).** The
+[prediction digest](neo-guarded-beta-20261215-predictions.json) preceded
+the native worker. All 1,024 gate words and 65,536 hidden words matched
+on 32 repeated and 32 fresh continuous inputs. Gate disablement changed
+all 64 outputs. OP55 recovered all 192 altered rows without rejecting
+any unchanged row. Native checkpoints were supplied only for this last
+comparison. The 80 projection and 16 guard programs were separate boots.
+Host integer verification and limb assembly remain. Peak job residency
+was 1,681,678,336 bytes with zero swap or OOM. Run
+`python3 -B tools/qwen35-small-probe/qtape/holo/guarded/verify.py`
+for the public receipt checks. Raw traces remain on CatCAS.
+
 **2026-12-15 · [Guarded port](neo-guarded-port-20261215.json).** Mixed
 image `0035ccc11ce8` retained the stock 57 modules. Re-executing 300 private
 programs on the three new addresses preserved all 4,931 rows. The two

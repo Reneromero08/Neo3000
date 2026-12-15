@@ -952,15 +952,15 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Port V15 operations to the guarded kernel](lab/neo-guarded-port-20261215.json).
   All 300 programs matched after address migration. Native guarded
   feedback passed seven arithmetic fixtures and rejected two overflows.
-- [ ] Seal the source-derived beta substitution and disabled outputs
-  before the native Qwen comparator on old and fresh inputs.
+- [x] [Seal the source-derived beta substitution](lab/neo-guarded-beta-20261215.json)
+  before the native Qwen comparator. Both 32-input panels passed exactly.
+- [ ] Chain QKV, its causal state and SiLU inside one guest. Challenge
+  prior-step dependence and recovery. Check against the full native path.
 - [ ] Freeze the complete J interface before an independently selected
   distribution and a receiver from a third family. Hold reconstruction
   and scoring fixed while changing entry depth. Test a shared decision
   rule without axis-specific centering and retain the linear controls.
-- [ ] Withhold the native gate until a new external Qwen forward is
-  sealed. Derive operands from the source sensor and RMS weights. Test
-  limb corruption and persistent reuse against a direct streaming dot.
+- [ ] Test limb corruption and persistent reuse against a direct streaming dot.
 - [ ] Move the layer-zero causal convolution and SiLU into the guest.
   Compare the complete prefill and feedback tensors, state updates,
   disabled path and all final score digests.
