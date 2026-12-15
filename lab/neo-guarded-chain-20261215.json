@@ -1,0 +1,37 @@
+{
+  "id": "neo-guarded-chain-20261215",
+  "date": "2026-12-15",
+  "controller": "2e989c6050bcfaa53f04f03863a8e587d174fd332ee73ff89093cc753771d914",
+  "guest": "1e89206a2f01ef44a03a7e23d0ce38ef0908fc1c37018450e1f507545a027438",
+  "packet": "60fd0bc3e7d53aece4c4eaf2557d67e89b6aaa74f3dfc36310043a7be0f8411f",
+  "packet_bytes": 12693600,
+  "source": "CatCAS systemd journal, exclusive attempt ticket and SHA-256 verified private packet",
+  "unit": "neo-catcas-g-chain",
+  "outcome": "rejected",
+  "stage": "first live call, seed 161014, tape seed 17",
+  "error": "ValueError: arithmetic or repair error 1",
+  "resources": {
+    "boots": 4,
+    "elapsed": null,
+    "peak": 184262656,
+    "minimum_available": null,
+    "oom": null,
+    "swap": null,
+    "service_result": "exit-code",
+    "cpu_seconds": 35.079
+  },
+  "tape": "Rig.call checked original seed and restored hash before pipeline.run raised",
+  "packet_diagnostics": {
+    "input_bf16_exponent_field": [
+      111,
+      129
+    ],
+    "weight_bf16_exponent_field": [
+      4,
+      125
+    ],
+    "kernel_min_abs_nonzero": 1.1754944e-37,
+    "unsupported_product_scaling_below": -96
+  },
+  "limitations": "Manually transcribed failure record. No guest activation, downstream model call, prediction file, or final cgroup snapshot. The precise first arithmetic location was not instrumented."
+}
