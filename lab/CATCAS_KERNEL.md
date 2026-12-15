@@ -40,7 +40,13 @@ The [module guide](../tools/qwen35-small-probe/qtape/v11/README.md)
 describes the separation between AGS operations and NEO leases.
 [Native AGS registry compatibility](../tools/qwen35-small-probe/qtape/v11/native/README.md)
 also passed with public operands after a draft-specific header correction.
-The upstream merge remains open.
+The [released V11 run](CHECKPOINT.md#v11-full-vocabulary-generation-on-catcas)
+then used the unmodified AGS core with external hooks. Qwen generated
+32 unrestricted greedy tokens through a persistent guest. All 32 IDs and
+all 32 complete score-vector hashes matched independent native inference.
+That closes the output head and feedback part of milestone 3 for this
+prompt. The tokenizer and model body stayed native. The additional GGUF
+in guest RAM remains a cost.
 
 ## Milestones and exit conditions
 
@@ -59,10 +65,10 @@ The upstream merge remains open.
 3. **Wider language path.** Expand the tokenizer to original vocabulary
    coverage, Unicode boundaries, arbitrary chunk splits, special tokens
    and detokenization. Differentially check raw IDs and output bytes.
-   Stream original output rows by tiles. Require the unrestricted winner
-   and full distribution checks against native Qwen, including close
-   scores. Move feedback into the next embedding lookup. Eliminate the
-   ordinary head on the candidate path and keep a separately costed control.
+   Retain the [full-head feedback test](../tools/qwen35-small-probe/qtape/v11/decode/README.md)
+   as the single-prompt reference. Repeat the unrestricted winner and
+   distribution checks on broader inputs, including close scores. Keep
+   the ordinary head out of the candidate graph and cost controls separately.
 4. **Inside the model.** Move one projection and its downstream nonlinear
    consumer into the guest. Then tackle MLP, full attention, DeltaNet and
    recurrent/KV state, one intervention at a time. Measure host transfers,

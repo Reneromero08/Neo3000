@@ -629,6 +629,61 @@ discovery, with no reported device loss. The connection had dropped during
 the initial file transfer. Resume verified the prefix, then the complete
 GGUF digest before model contact.
 
+### V11 full-vocabulary generation on CatCAS
+
+On 2026-12-15 Arizona, [preregistered NEO `b517057`](../tools/qwen35-small-probe/qtape/v11/decode/README.md)
+ran once against AGS `2a3e5a4c6`. [Sealed record](qwen35-08b-v11-greedy32.json)
+SHA-256 `5901c8a9f3436ec5719d60c60c8a66be3e2acaf1ba8b28fed982f9bbac221f81`.
+Run `python3 -IB tools/qwen35-small-probe/qtape/v11/decode/verify.py`
+offline. Both the generation gate and the stricter score-vector gate passed.
+
+One 41-token prompt asked for a story about a tiny brass robot. The
+experiment stopped at its planned limit of 32 greedy tokens. Both
+independent processes produced the same 153 bytes, ending mid-sentence.
+
+> In the quiet, moonlit garden, a tiny brass robot named Kael wandered through the shadows. He was a marvel of engineering, crafted from recycled metal and
+
+The guest received one hidden vector per decision, never native scores,
+a shortlist or a proposed answer. The CPU candidate graph ended before
+the output head. A single KVM guest returned IDs to one persistent Qwen
+worker for 31 feedback steps. Only after both exited did a second worker
+run the ordinary full model from the same prompt with its own feedback.
+
+| Check | Observed |
+|---|---|
+| Unrestricted greedy IDs, FP32 hidden and converted BF16 inputs | 32/32 equal on each comparison |
+| Complete binary32 score-vector SHA-256 | 32/32 equal, 248,320 entries each, 7,946,240 total |
+| Winning logit difference and minimum top-two margin | 0 maximum difference, 0.05700493 minimum margin |
+| First hidden vector with both dirty scatters disabled | All scores zero, greedy ID 0. Enabled ID 623 |
+| Intermediate writes | 32 distinct digests per loan region. Both differed from the owner digest on every token |
+| Return | Full 16 KiB digest at switches and step ends, 16,384 direct final bytes, full 485 MiB head digest before and after |
+| Synthetic and registry controls | 12 invalid routes refused, dirty stage stopped, four negative protocol controls passed |
+
+The original tied tensor began at guest address `0x01f58320`. The 16 KiB
+region at `0x04000000` covered parts of rows 16,719 through 16,727.
+Two disjoint 4 KiB ranges alternated as borrowed exponent bins. The
+projection read its answers from changes in those bins before undoing the
+writes. Each range was returned before a row occupying it was read.
+Inputs and scores were compared by digest. The live runner checked the
+request chain and actual returned bytes. The archive retains the sealed
+responses, hashes, counts and decoded pieces.
+
+Guest path 121.03 s, native reference 14.21 s, observed pair 135.54 s.
+These times include per-process setup and checks. Preflight and builds
+were separate. Peak service charge was 3,257,913,344 bytes, peak child
+RSS 3,124,629,504 bytes and minimum available RAM 29,434,859,520 bytes.
+Zero swap and OOM. Each process retained its native weights. The guest
+had another GGUF in 2 GiB RAM, plus a 993,280-byte score vector,
+factor table, folded baselines, guest stack and registry. The host
+retained a 16 KiB evidence copy. The loan region and output tensor
+passed return checks. Guest metadata, allocator state, KV, recurrent
+state and processes were closed. CUDA was unused.
+
+This establishes a causal output projection on one prompt and one CPU
+profile. Native code still handled tokenization, the 24 transformer layers,
+state management and detokenization. The cost and the duplicate model
+image preclude a memory or speed claim.
+
 ### V11 module substitution on CatCAS
 
 On 2026-12-14 Arizona, [NEO `8e67d20`](../tools/qwen35-small-probe/qtape/v11/README.md)

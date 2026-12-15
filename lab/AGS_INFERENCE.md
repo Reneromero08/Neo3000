@@ -102,7 +102,23 @@ family counts and rejection record. It does not re-execute those boots.
   `CAT_CAS/primitives/p03_qemu_phase_devices/PHASE_QEMU_REGISTRY.json`
   indexes the device line. Neither alone executes the V9 guest.
 
-## Native V11 registry · 2026-12-15 Arizona
+## Released V11 · 2026-12-15 Arizona
+
+AGS `2a3e5a4c6` fixed the HOLO140 offsets, added registration and
+preflight hooks, reserved the NEO UART opcode and stopped execution on
+a dirty return. The current [NEO link driver](../tools/qwen35-small-probe/qtape/v11/native/link.py)
+uses the same upstream registry object for the control and joint images.
+The NEO Multiboot entry checks the exact length and handles the reserved
+top-level application before AGS seeds the tape. This preserves the
+original BF16 rows in the model-backed range.
+
+The [full-vocabulary run](CHECKPOINT.md#v11-full-vocabulary-generation-on-catcas)
+used the reserved application. The registered four-row projection remains
+a separate pipeline fixture. AGS graph speed and training scale describe
+a different workload. Retain the full result digests alongside its
+work-and-bus chain.
+
+## Draft V11 registry · 2026-12-15 Arizona
 
 The new `v11_modular_core` draft sits beside the V10 source below.
 The [NEO plugin and integration guide](../tools/qwen35-small-probe/qtape/v11/native/README.md)

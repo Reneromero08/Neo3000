@@ -4,6 +4,7 @@
 
 The [CatCAS kernel roadmap](lab/CATCAS_KERNEL.md) covers reciprocal
 tokenizer and Qwen memory loans on V10, the [tested V11 module interface](tools/qwen35-small-probe/qtape/v11/README.md),
+the [full-vocabulary V11 generation result](lab/CHECKPOINT.md#v11-full-vocabulary-generation-on-catcas),
 and the longer path to a native catalytic kernel.
 
 Use the existing checkout on `main` by default. Isolate candidate build

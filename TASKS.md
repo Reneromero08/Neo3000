@@ -906,10 +906,17 @@ constructively unbounded local Agents-A1 inference.
 - [x] Integrate a NEO projection through the [native AGS V11 registry](tools/qwen35-small-probe/qtape/v11/native/README.md).
   Both heads ran between two legacy operations. The compatibility build
   preserved the V10 chain and stopped after a failed stage return.
-- [ ] When the upstream V11 interface stabilizes, verify its HOLO140
-  offsets, install and preflight hooks, and stop-on-failed-return path.
-  Repeat the public registry fixtures against that revision before
-  removing compatibility edits. Keep scaling and Vulkan work separate.
+- [x] Use the released AGS V11 core `2a3e5a4c6` unchanged. Stock and
+  integrated images share a registry object. Verified HOLO140 framing,
+  strong installation and route hooks, and immediate dirty-stage stop.
+- [x] [Generate 32 unrestricted tokens on CatCAS](lab/CHECKPOINT.md#v11-full-vocabulary-generation-on-catcas).
+  The native output head was absent on the candidate path. All 32 token
+  IDs and all 32 full score-vector digests matched the independent run.
+  Suppressing writes changed the first token. The full tape returned.
+- [ ] On the CatCAS lane, test full original-vocabulary input tokenization
+  on occupied tape, including split Unicode and special tokens. Require
+  native ID and byte parity and a live no-write ablation. Track the extra
+  model copy separately from any subsequent residency intervention.
 - [ ] Isolate first-fork preparation from first-use model computation on
   a fresh pair. Compare a closed fork without a query against the
   21-position practice intervention, keeping both cold orders visible.

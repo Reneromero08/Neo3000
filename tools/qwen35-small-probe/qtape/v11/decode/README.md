@@ -103,3 +103,24 @@ paths and SHA-256 hashes inside the private installation. Preflight
 uses public fixture operands. Live contact claims a unique path before
 opening the model worker, checks all files in the child again, and
 seals the result even on a worker error.
+
+## Outcome and offline review
+
+Both gates passed. The [sealed record](../../../../../lab/qwen35-08b-v11-greedy32.json)
+contains the full prompt, generated pieces, per-position score hashes,
+loan witnesses, controls and process measurements. See [the checkpoint](../../../../../lab/CHECKPOINT.md#v11-full-vocabulary-generation-on-catcas)
+for the generated text, costs and scope. The ID has been consumed.
+For offline review from this directory use
+
+```sh
+python3 -IB verify.py
+python3 -IB test_record.py
+python3 -IB verify.py --rebuild "$OUT"
+```
+
+The last command also compares the four rebuilt ELFs and worker with
+the deployed bytes. The verifier checks the observation hash, guest
+seals, feedback sequence and native comparisons. Request checks, raw
+score scans, the full tensor rehash and the direct tape comparison ran
+live. The record contains digests of those large inputs and outputs.
+Replaying their arithmetic from the archived hashes alone is impossible.

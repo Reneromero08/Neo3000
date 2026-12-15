@@ -1,5 +1,18 @@
 # Connecting NEO to the native AGS V11 registry
 
+## Released core
+
+The default target is now AGS `2a3e5a4c6`. It needs no compiler-input
+edits to the registry. Both control and joint images link the same
+released core object. [The new entry point](../decode/guest.c) implements
+the strong registration and preflight hooks and routes the reserved UART
+application before tape seeding. The [generation experiment](../decode/README.md)
+used that image. The build command below uses `CURRENT` by default.
+To reproduce the historical draft on its own reviewed input files,
+pass its recorded source map with `--reviewed-sources`.
+
+## Historical draft
+
 This is an integration build in Neo3000. The AGS working directory stays
 read-only. The [live Qwen substitution study](../README.md) used the
 V10 compatibility build. This later test uses the native V11 registry

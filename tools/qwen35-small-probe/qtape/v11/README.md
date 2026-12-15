@@ -1,5 +1,10 @@
 # V11 modular kernel for NEO
 
+The [released V11 decode](decode/README.md) exercised a 32-token
+continuation across all 248,320 rows. It uses the native AGS link
+hooks and the original model weights at the tape address. The
+four-row substitution test below remains the compatibility baseline.
+
 Keep the inference modules in NEO and the scaling work in AGS. A single
 guest can run a normal Lab program or accept a NEO plan. It can run the
 same tokenizer with either of two separately compiled output heads.
