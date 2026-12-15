@@ -2,6 +2,11 @@
 
 ## Q38 on CatCAS
 
+[Blind delayed retrieval](../../../../lab/RETRIEVAL.md) compares the
+frozen receiver with two small memory rules and isolates a single
+recurrent matrix on an unrelated history. The [offline checks](../../../../lab/RETRIEVAL.md#offline-verification)
+use the same pinned digits file as the Lab relay study.
+
 [Direction-dependent persistence](../../../../lab/INERTIA.md) covers
 the observed Qwen state, the fresh factorial experiment, frozen J
 readout, reversible OP162 and the small directional memory control.

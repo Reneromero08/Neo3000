@@ -631,6 +631,16 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Blind addressed retrieval from Q38 state](RETRIEVAL.md).**
+[Direct retrieval](neo-q38-recall-20261215-results.json) failed at
+52.34% for polarity and 48.05% for images. The state intervention
+changed all 1,536 terminal hidden vectors. The old overwrite memory
+loses the polarity bit. An explicit signed key–value rule of the
+same size reached 100% with known write boundaries. The
+[isolated-state follow-up](neo-q38-trace-20261215-results.json)
+gave 48/96 with the designated head and 59/96 with the exploratory
+linear one. Both samples are spent. No neural advantage established.
+
 **2026-12-15 · [Q38 retention and its compact control](INERTIA.md).**
 The [initial result](neo-q38-20261215-results.json) missed all four
 registered gates. On 24 new frames the [factorial test](neo-q38-cross-20261215-results.json)

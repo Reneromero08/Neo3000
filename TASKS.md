@@ -992,9 +992,14 @@ constructively unbounded local Agents-A1 inference.
   and 1.474× raw. Incoming and outgoing directions each contributed.
   OP162 passed 16 case boots with exact restoration and CPU parity.
   A 16×16 directional memory reproduced the qualitative effect.
-- [ ] On fresh continuous queries compare useful retention against
-  directional overwrite, raw camera and matched linear controls.
-  Use per-position J scaling and freeze the existing decoder.
+- [x] [Test blind retrieval through Q38 memory](lab/RETRIEVAL.md).
+  Frozen Qwen missed both gates at 268/512 polarity and 246/512
+  image choices. Signed 16×16 memory solved all 1,024. Isolated
+  matching on new material gave 48/96 for the designated readout
+  and 59/96 for the exploratory linear head.
+- [ ] Test an explicit read/write protocol on fresh single queries
+  against the frozen receiver and signed 16×16 memory. Keep the
+  spent material out of the confirmation.
 - [ ] On fresh combinations, test contextual transformations of two
   observations with one fixed across counterfactuals. Keep the decoder
   frozen and include raw two-input and matched shallow nonlinear controls.
