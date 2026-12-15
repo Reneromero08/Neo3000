@@ -1,0 +1,47 @@
+{
+  "controller": "5419db1c781a5d2063f55989f2fb5227512a5d0ec5303b08a837559fac33636c",
+  "id": "neo-jdonor-20261215-inverse",
+  "panels": {
+    "replica": {
+      "certified": 16384,
+      "correct": 12109.0,
+      "diff_l2_max": 1.7088523285340735e-07,
+      "minimum_margin": 8.357441083975403e-06,
+      "mse": 0.00031602547554622517,
+      "native": 12109.0,
+      "sign_changes": 0,
+      "total": 16384
+    },
+    "shift": {
+      "certified": 16384,
+      "correct": 12193.0,
+      "diff_l2_max": 2.4884539467412676e-07,
+      "minimum_margin": 2.004842361627568e-05,
+      "mse": 0.0003335330878538943,
+      "native": 12193.0,
+      "sign_changes": 0,
+      "total": 16384
+    }
+  },
+  "primary": "ab78826b891fd6d920299163df72d5b7a5ac5afac547a1661a977642e5e4c697",
+  "receipt": "d556e31aec486dcc461553a4de20814f4384c356ac1093ab9d6cfb02f331ebec",
+  "resources": {
+    "boots": 0,
+    "elapsed": 0.04127363299994613,
+    "high_bytes": 6442450944,
+    "max_bytes": 8589934592,
+    "memory_events": {
+      "high": "0",
+      "low": "0",
+      "max": "0",
+      "oom": "0",
+      "oom_group_kill": "0",
+      "oom_kill": "0"
+    },
+    "minimum_available": 33038852096,
+    "oom": 0,
+    "peak": 20267008,
+    "swap": 0
+  },
+  "wire": "3754a9d7cb5126573c7e4056202ac355b926c736d248d560ce1fc7d6c28b2ee9"
+}
