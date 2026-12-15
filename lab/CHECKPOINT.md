@@ -629,6 +629,55 @@ discovery, with no reported device loss. The connection had dropped during
 the initial file transfer. Resume verified the prefix, then the complete
 GGUF digest before model contact.
 
+### CatCAS startup and route order
+
+On 2026-12-14, four fresh worker processes ran the [counterbalanced
+study](../tools/qwen35-small-probe/CATCAS.md#frozen-startup-intervention)
+at `968aa2a`. The [sealed observations](qwen35-08b-catcas-startup.json)
+support a first-fork effect for this new pair. The earlier rejection stands.
+The table counts correct final decisions out of 16 per route, full-logit
+matches out of 32 paired records and first-stage matches out of four
+between the first route and the returned state.
+
+| First scored route | Practice | Native | Projected | Exact pairs | First F vs return |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Native | No | 15 | 16 | 27 | 0 |
+| Projected | Yes | 16 | 16 | 32 | 4 |
+| Projected | No | 16 | 15 | 27 | 0 |
+| Native | Yes | 16 | 16 | 32 | 4 |
+
+The two cold first routes produced identical records for both stages.
+They chose J for E instead of M in the restricted vote. The top token
+outside that restriction was 533 in both cases. Both projected and
+native first routes produced DDAB instead of CDAB. In both cold
+processes the other route agreed with the return on all eight records.
+
+A single 21-position disjoint practice fork preceded acquisition in the
+other two processes. Their 76 scored records matched across execution
+orders, including both edits, reversed presentation and rotated feedback.
+Each route scored 16/16 at both stages in both processes, also with the
+unrestricted top token. All eight post-return records matched per
+practice process. Practice is an observed workaround on a four-item
+fixture. A cache, initialization or driver cause remains unresolved.
+The trial contains four processes on one fresh source pair. Repeated
+observations are dependent. No throughput or memory advantage follows.
+
+Each process paid 559 positions for the full scored panel. Practice
+added 42 across the study, for 2,278 positions, 304 scored observations
+and two practice observations. The workers took 412.62 s in total,
+including model verification and loading. All six pinned CPUs were
+observed in each process. GPU tensors occupied 1,462,618,752 bytes
+per worker. Maximum child RSS was 1,642,881,024 bytes. The cumulative
+service peak was 263,020,544 bytes, with zero swap and OOM events.
+System available RAM stayed above 29.7 GiB in the samples.
+
+Across processes the 65-row prefix digests matched. All four word
+returns, byte restoration, allocation identity and sequence closure
+checks passed. Verification data stayed classical. Model, allocator and
+device state ended with each process. No physical tape claim is made.
+Recheck with `python3 -IB scripts/check_catcas.py --startup` and
+`python3 -IB scripts/test_catcas.py`.
+
 ### SUPPORTED
 
 - `neo-exp-0103` moves the tested carrier before terminal logits. A fixed

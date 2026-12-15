@@ -10,7 +10,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catcas_job import EXPERIMENT, STARTUP, ARMS
-from check_catcas import PREDECESSOR, evaluate, NEW_PAIR
+from check_catcas import PREDECESSOR, REPORT, STARTUP_REPORT, evaluate, NEW_PAIR, sha
 
 
 def words():
@@ -81,6 +81,25 @@ def example():
 
 
 class TestPort(unittest.TestCase):
+    def test_sealed_cold_and_practice_evidence(self):
+        self.assertEqual(sha(STARTUP_REPORT), "3cd740de16faa896ee5e5b7528ead3d4df590b02bf98accbbd614ad971c57bed")
+        self.assertFalse(evaluate(json.loads(REPORT.read_bytes()))["exact_pass"])
+        packet = json.loads(STARTUP_REPORT.read_bytes())
+        grade = evaluate(packet)
+        self.assertTrue(grade["startup_supported"])
+        arms = packet["arms"]
+        initial = arms["cold_native"]["result"]["prefix_before"]
+        for trial in arms.values():
+            self.assertEqual(trial["result"]["prefix_before"], initial)
+            self.assertEqual(trial["guard"]["pinned_cpus_seen"], list(range(6)))
+            self.assertEqual(trial["guard"]["swap_peak_bytes"], 0)
+        for stage in ("f", "g"):
+            self.assertEqual(arms["cold_native"]["result"]["cases"]["direct_joint"][stage],
+                             arms["cold_projected"]["result"]["cases"]["joint"][stage])
+        self.assertEqual(arms["practice_native"]["result"]["practice"],
+                         arms["practice_projected"]["result"]["practice"])
+        self.assertEqual([x["exact_rows"] for x in grade["arms"].values()], [27, 32, 27, 32])
+
     def test_startup_requires_both_cold_first_stages(self):
         data = example()
         data.update(id=STARTUP, arms={})

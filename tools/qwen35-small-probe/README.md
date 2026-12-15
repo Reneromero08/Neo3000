@@ -3,6 +3,10 @@
 The [CatCAS vector input study](CATCAS.md) has a separate opt-in target,
 emulated transducer, service and offline scorer. The normal executable
 continues to require the original CPU-only profile and memory limits.
+On the CatCAS fixture the first scored fork could miss a decision.
+An unrelated 21-position practice fork preserved all 32 matched records
+in both orders on a fresh pair. See [the four-process results](../../lab/CHECKPOINT.md#catcas-startup-and-route-order)
+and the original cold failure before drawing conclusions.
 
 This Linux target tests whether a final attention row and the recurrent state
 preserve a two-step lookup. It runs once on the CPU and exits. It shares

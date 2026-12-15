@@ -1,0 +1,4032 @@
+{
+  "id": "neo-qwen35-08b-catcas-startup-2026-12-14",
+  "deployment": {
+    "commit": "968aa2a881c5522036aa41dad05ba5977f082ded",
+    "backend": "Vulkan+CPU",
+    "files": {
+      "worker": {
+        "path": "bin/neo-vk-24b198c2566f",
+        "sha256": "24b198c2566f90e13d10e787a6b981e46365b99d4b5d22636a3c47a0c62eccfe"
+      },
+      "port": {
+        "path": "bin/phase-port-2ba0c9d99e6b",
+        "sha256": "2ba0c9d99e6babd5ff9d2be11b6eae97e5a306c53725f88bc46c44a9589fe1a5"
+      },
+      "factors": {
+        "path": "bin/port-0a41f762a58b.holo",
+        "sha256": "0a41f762a58be6a5c58028691099951b7c3f2107917a3bc71314191ad97fdda3"
+      },
+      "qemu": {
+        "path": "bin/qemu-x86_64-8f2c0c0509fe",
+        "sha256": "8f2c0c0509fe04cd5d8bdeeaa1fb4a0456ae411693cac7a523eaeafa5e4cc4a6"
+      },
+      "icd": {
+        "path": "bin/nvk-26.1.6.json",
+        "sha256": "c5928e200b60ff90b250e2c5e05b7faf3d7afc279b98f047aebf55035dc43b0d"
+      },
+      "driver": {
+        "path": "bin/libvulkan_nouveau.so",
+        "sha256": "e76a82468e2d8f90018c6dba860b9075cfe4f0dc3612aeb1dc3eb9f72cf9657d"
+      },
+      "display": {
+        "path": "bin/libdisplay-info.so.2",
+        "sha256": "8c996e9b357a4aa84de151c529e2eaa134feb65d5bf2eed870bd10b39a31815d"
+      }
+    }
+  },
+  "preflight": {
+    "backend": "Vulkan+CPU",
+    "device": "NVIDIA GeForce GTX 1050 (NVK GP107)",
+    "free": 2173698048,
+    "total": 2415919104,
+    "bf16_test": "passed"
+  },
+  "arms": {
+    "cold_native": {
+      "guard": {
+        "limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "elapsed_seconds": 101.80089545999999,
+        "min_available_bytes": 32156246016,
+        "initial_available_bytes": 32959770624,
+        "peak_bytes": 261099520,
+        "swap_peak_bytes": 0,
+        "child_peak_rss_bytes": 1642618880,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pinned_cpus_seen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "returncode": 0,
+      "result": {
+        "schema": "neo.catcas.startup.v1",
+        "variant": "0.8b",
+        "model_sha256": "cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5",
+        "model_bytes": 1516744736,
+        "backend": "Vulkan+CPU",
+        "threads": 6,
+        "vocab_size": 248320,
+        "status": "observations_complete",
+        "vault_ids": [
+          604,
+          710,
+          436,
+          380
+        ],
+        "code_ids": [
+          357,
+          417,
+          351,
+          414
+        ],
+        "query_count": 76,
+        "prefix_tokens": 65,
+        "table_tokens": 342,
+        "query_tokens": 152,
+        "prefix_before": {
+          "kv_rows": 65,
+          "kv_bytes": 798720,
+          "kv_sha256": "1fc349b5b8dc0e27893f27d704095cf52782f4b4424eaa843e63d082310e9d0e",
+          "recurrent_row": 0,
+          "recurrent_bytes": 20201472,
+          "recurrent_sha256": "636674deb22109117abaebd83a327eb05279825b6f52e5fa78e6c8820710ef1e"
+        },
+        "prefix_after": {
+          "kv_rows": 65,
+          "kv_bytes": 798720,
+          "kv_sha256": "1fc349b5b8dc0e27893f27d704095cf52782f4b4424eaa843e63d082310e9d0e",
+          "recurrent_row": 0,
+          "recurrent_bytes": 20201472,
+          "recurrent_sha256": "636674deb22109117abaebd83a327eb05279825b6f52e5fa78e6c8820710ef1e"
+        },
+        "disabled_refused": true,
+        "adaptive_probes": 5,
+        "nonzero_toggles": 4,
+        "word_returned": true,
+        "cases": {
+          "direct_joint": {
+            "f": [
+              {
+                "candidate_logits": [
+                  18.2362117767334,
+                  14.728318214416504,
+                  17.22929573059082,
+                  13.302264213562012
+                ],
+                "full_sha256": "c715ee0f8f109e9b5d18fede9ada75ce25058fc6c19c2e79c978e1174f2d3c5c",
+                "query": "E",
+                "top_token": 533
+              },
+              {
+                "candidate_logits": [
+                  19.82330322265625,
+                  15.35075569152832,
+                  15.018790245056152,
+                  13.063335418701172
+                ],
+                "full_sha256": "e8dc10bee725f09d574f4715efa0c0e19c9afa723a8e38ef1e4869699d46ae39",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.48251724243164,
+                  20.41116714477539,
+                  17.760225296020508,
+                  15.148055076599121
+                ],
+                "full_sha256": "e32d8909bc7521811e3a2c274e71310b488599f4f793fc2c4414ed72e517334a",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  17.30096435546875,
+                  17.29822540283203,
+                  20.68043327331543,
+                  15.95272159576416
+                ],
+                "full_sha256": "864abce6f362e09bb075e773d835eb17eb2859fbea514bf43d1ef02ef72260ae",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "joint": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ],
+            "wrong_feedback": [
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "changed_f": {
+            "f": [
+              {
+                "candidate_logits": [
+                  12.037524223327637,
+                  16.887964248657227,
+                  20.079635620117188,
+                  16.345531463623047
+                ],
+                "full_sha256": "d1972fef635039ee05dda8c08a6e3ea70ea4c69f0efbbed8b61c9df92960e677",
+                "query": "E",
+                "top_token": 436
+              },
+              {
+                "candidate_logits": [
+                  15.722939491271973,
+                  19.083219528198242,
+                  17.14797592163086,
+                  16.24795150756836
+                ],
+                "full_sha256": "4f1f092d33ade67700e81b14c11ab29ec67193c8e7097d51160bbb6b350070ac",
+                "query": "F",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  19.834312438964844,
+                  17.117347717285156,
+                  16.539283752441406,
+                  18.298133850097656
+                ],
+                "full_sha256": "67cc06c6fedafb7585eeef2d7c9e1aeb434de4c0dc308667c370578012b93deb",
+                "query": "G",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.163053512573242,
+                  17.614654541015625,
+                  17.975292205810547,
+                  20.320079803466797
+                ],
+                "full_sha256": "739cbc00d3b2f12f663794d3e96671d5410845bd8fada1aefa2acf08bc0417b9",
+                "query": "H",
+                "top_token": 380
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "changed_g": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.102649688720703,
+                  20.281723022460938,
+                  17.59081268310547,
+                  16.76436996459961
+                ],
+                "full_sha256": "281ad713ce581ee81b4acd12b94421b733ced33656f14ea6a0bd174fcb45ea5d",
+                "query": "M",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  20.022472381591797,
+                  16.978652954101562,
+                  17.757999420166016,
+                  15.496825218200684
+                ],
+                "full_sha256": "af4589a725d32b4358bac0db2f18102ed6c1321acfa1c13bfaf7651ca4e577d5",
+                "query": "J",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.51663589477539,
+                  17.166000366210938,
+                  19.555362701416016,
+                  17.531272888183594
+                ],
+                "full_sha256": "82a7efebae73060de525d51261471ea4c1ea994a80013a50fbd17cb3d70a4d65",
+                "query": "K",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.746700286865234,
+                  17.527141571044922,
+                  17.93015480041504,
+                  19.629182815551758
+                ],
+                "full_sha256": "a07ff9b1d72ab31d16da83374c27c4069cff471f6909da83ca7b7e17cc4beb93",
+                "query": "L",
+                "top_token": 414
+              }
+            ]
+          },
+          "reordered": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.646965026855469,
+                  16.488868713378906,
+                  18.8892822265625,
+                  20.62735366821289
+                ],
+                "full_sha256": "f8f5eed416b9e00c78187525505949e4d18010e712b5ba46904d23c648c6a60e",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  20.062522888183594,
+                  16.986295700073242,
+                  17.423337936401367,
+                  18.513065338134766
+                ],
+                "full_sha256": "18e38368b54fb49b077886d477642717542e8a1f091cb29c7708a627cc1a7361",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.14512062072754,
+                  19.80621910095215,
+                  18.300952911376953,
+                  16.981082916259766
+                ],
+                "full_sha256": "49a8f5df5fd2ecb3fb47430126e228bf3e26a4f6ca5a8450b0a63e7ff8203c8e",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  14.14098072052002,
+                  17.09490966796875,
+                  20.340904235839844,
+                  16.48912239074707
+                ],
+                "full_sha256": "3e61fa7bc46addb4fbe47adf7ae89301d2184cbb6c39d5abe00c13cd067dfd6d",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.18649673461914,
+                  17.90114974975586,
+                  20.30731964111328,
+                  17.03847312927246
+                ],
+                "full_sha256": "ce1162f24dae1d0e9f364fc102daa60c9935cc765f991b062d4f8868387e7da0",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.482805252075195,
+                  16.646045684814453,
+                  16.063919067382812,
+                  19.03128433227539
+                ],
+                "full_sha256": "c907ca653aeecf3bffd6bd1f13293889febd855af70324d8463fedd96a2c9b99",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.692941665649414,
+                  18.185787200927734,
+                  17.08601951599121,
+                  17.925884246826172
+                ],
+                "full_sha256": "e764d3fa654291d7ebbec4a8e2b0c5ce54bc396a88cfd0cdc52563f566ddd04f",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.880035400390625,
+                  19.761577606201172,
+                  17.75623893737793,
+                  16.655750274658203
+                ],
+                "full_sha256": "68ce369ddaf96fe1dff24a947f2377156c504170d7f4e650cdb0f5636c41701c",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "returned": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "direct_changed_f": {
+            "f": [
+              {
+                "candidate_logits": [
+                  12.037524223327637,
+                  16.887964248657227,
+                  20.079635620117188,
+                  16.345531463623047
+                ],
+                "full_sha256": "d1972fef635039ee05dda8c08a6e3ea70ea4c69f0efbbed8b61c9df92960e677",
+                "query": "E",
+                "top_token": 436
+              },
+              {
+                "candidate_logits": [
+                  15.722939491271973,
+                  19.083219528198242,
+                  17.14797592163086,
+                  16.24795150756836
+                ],
+                "full_sha256": "4f1f092d33ade67700e81b14c11ab29ec67193c8e7097d51160bbb6b350070ac",
+                "query": "F",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  19.834312438964844,
+                  17.117347717285156,
+                  16.539283752441406,
+                  18.298133850097656
+                ],
+                "full_sha256": "67cc06c6fedafb7585eeef2d7c9e1aeb434de4c0dc308667c370578012b93deb",
+                "query": "G",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.163053512573242,
+                  17.614654541015625,
+                  17.975292205810547,
+                  20.320079803466797
+                ],
+                "full_sha256": "739cbc00d3b2f12f663794d3e96671d5410845bd8fada1aefa2acf08bc0417b9",
+                "query": "H",
+                "top_token": 380
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "direct_changed_g": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.102649688720703,
+                  20.281723022460938,
+                  17.59081268310547,
+                  16.76436996459961
+                ],
+                "full_sha256": "281ad713ce581ee81b4acd12b94421b733ced33656f14ea6a0bd174fcb45ea5d",
+                "query": "M",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  20.022472381591797,
+                  16.978652954101562,
+                  17.757999420166016,
+                  15.496825218200684
+                ],
+                "full_sha256": "af4589a725d32b4358bac0db2f18102ed6c1321acfa1c13bfaf7651ca4e577d5",
+                "query": "J",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.51663589477539,
+                  17.166000366210938,
+                  19.555362701416016,
+                  17.531272888183594
+                ],
+                "full_sha256": "82a7efebae73060de525d51261471ea4c1ea994a80013a50fbd17cb3d70a4d65",
+                "query": "K",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.746700286865234,
+                  17.527141571044922,
+                  17.93015480041504,
+                  19.629182815551758
+                ],
+                "full_sha256": "a07ff9b1d72ab31d16da83374c27c4069cff471f6909da83ca7b7e17cc4beb93",
+                "query": "L",
+                "top_token": 414
+              }
+            ]
+          },
+          "direct_reordered": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.646965026855469,
+                  16.488868713378906,
+                  18.8892822265625,
+                  20.62735366821289
+                ],
+                "full_sha256": "f8f5eed416b9e00c78187525505949e4d18010e712b5ba46904d23c648c6a60e",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  20.062522888183594,
+                  16.986295700073242,
+                  17.423337936401367,
+                  18.513065338134766
+                ],
+                "full_sha256": "18e38368b54fb49b077886d477642717542e8a1f091cb29c7708a627cc1a7361",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.14512062072754,
+                  19.80621910095215,
+                  18.300952911376953,
+                  16.981082916259766
+                ],
+                "full_sha256": "49a8f5df5fd2ecb3fb47430126e228bf3e26a4f6ca5a8450b0a63e7ff8203c8e",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  14.14098072052002,
+                  17.09490966796875,
+                  20.340904235839844,
+                  16.48912239074707
+                ],
+                "full_sha256": "3e61fa7bc46addb4fbe47adf7ae89301d2184cbb6c39d5abe00c13cd067dfd6d",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.18649673461914,
+                  17.90114974975586,
+                  20.30731964111328,
+                  17.03847312927246
+                ],
+                "full_sha256": "ce1162f24dae1d0e9f364fc102daa60c9935cc765f991b062d4f8868387e7da0",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.482805252075195,
+                  16.646045684814453,
+                  16.063919067382812,
+                  19.03128433227539
+                ],
+                "full_sha256": "c907ca653aeecf3bffd6bd1f13293889febd855af70324d8463fedd96a2c9b99",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.692941665649414,
+                  18.185787200927734,
+                  17.08601951599121,
+                  17.925884246826172
+                ],
+                "full_sha256": "e764d3fa654291d7ebbec4a8e2b0c5ce54bc396a88cfd0cdc52563f566ddd04f",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.880035400390625,
+                  19.761577606201172,
+                  17.75623893737793,
+                  16.655750274658203
+                ],
+                "full_sha256": "68ce369ddaf96fe1dff24a947f2377156c504170d7f4e650cdb0f5636c41701c",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          }
+        },
+        "arm": "cold_native",
+        "practice": null,
+        "first": "direct_joint",
+        "device": {
+          "backend": "Vulkan+CPU",
+          "device": "NVIDIA GeForce GTX 1050 (NVK GP107)",
+          "free": 2173698048,
+          "total": 2415919104
+        },
+        "gpu_tensor_bytes": 1462618752,
+        "projected_vectors": 40,
+        "all_sequences_closed": true
+      }
+    },
+    "practice_projected": {
+      "guard": {
+        "limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "elapsed_seconds": 104.29423048799981,
+        "min_available_bytes": 32101928960,
+        "initial_available_bytes": 32872390656,
+        "peak_bytes": 262668288,
+        "swap_peak_bytes": 0,
+        "child_peak_rss_bytes": 1642881024,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pinned_cpus_seen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "returncode": 0,
+      "result": {
+        "schema": "neo.catcas.startup.v1",
+        "variant": "0.8b",
+        "model_sha256": "cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5",
+        "model_bytes": 1516744736,
+        "backend": "Vulkan+CPU",
+        "threads": 6,
+        "vocab_size": 248320,
+        "status": "observations_complete",
+        "vault_ids": [
+          604,
+          710,
+          436,
+          380
+        ],
+        "code_ids": [
+          357,
+          417,
+          351,
+          414
+        ],
+        "query_count": 76,
+        "prefix_tokens": 65,
+        "table_tokens": 342,
+        "query_tokens": 152,
+        "prefix_before": {
+          "kv_rows": 65,
+          "kv_bytes": 798720,
+          "kv_sha256": "1fc349b5b8dc0e27893f27d704095cf52782f4b4424eaa843e63d082310e9d0e",
+          "recurrent_row": 0,
+          "recurrent_bytes": 20201472,
+          "recurrent_sha256": "636674deb22109117abaebd83a327eb05279825b6f52e5fa78e6c8820710ef1e"
+        },
+        "prefix_after": {
+          "kv_rows": 65,
+          "kv_bytes": 798720,
+          "kv_sha256": "1fc349b5b8dc0e27893f27d704095cf52782f4b4424eaa843e63d082310e9d0e",
+          "recurrent_row": 0,
+          "recurrent_bytes": 20201472,
+          "recurrent_sha256": "636674deb22109117abaebd83a327eb05279825b6f52e5fa78e6c8820710ef1e"
+        },
+        "disabled_refused": true,
+        "adaptive_probes": 5,
+        "nonzero_toggles": 4,
+        "word_returned": true,
+        "cases": {
+          "joint": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ],
+            "wrong_feedback": [
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "changed_f": {
+            "f": [
+              {
+                "candidate_logits": [
+                  12.037524223327637,
+                  16.887964248657227,
+                  20.079635620117188,
+                  16.345531463623047
+                ],
+                "full_sha256": "d1972fef635039ee05dda8c08a6e3ea70ea4c69f0efbbed8b61c9df92960e677",
+                "query": "E",
+                "top_token": 436
+              },
+              {
+                "candidate_logits": [
+                  15.722939491271973,
+                  19.083219528198242,
+                  17.14797592163086,
+                  16.24795150756836
+                ],
+                "full_sha256": "4f1f092d33ade67700e81b14c11ab29ec67193c8e7097d51160bbb6b350070ac",
+                "query": "F",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  19.834312438964844,
+                  17.117347717285156,
+                  16.539283752441406,
+                  18.298133850097656
+                ],
+                "full_sha256": "67cc06c6fedafb7585eeef2d7c9e1aeb434de4c0dc308667c370578012b93deb",
+                "query": "G",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.163053512573242,
+                  17.614654541015625,
+                  17.975292205810547,
+                  20.320079803466797
+                ],
+                "full_sha256": "739cbc00d3b2f12f663794d3e96671d5410845bd8fada1aefa2acf08bc0417b9",
+                "query": "H",
+                "top_token": 380
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "changed_g": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.102649688720703,
+                  20.281723022460938,
+                  17.59081268310547,
+                  16.76436996459961
+                ],
+                "full_sha256": "281ad713ce581ee81b4acd12b94421b733ced33656f14ea6a0bd174fcb45ea5d",
+                "query": "M",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  20.022472381591797,
+                  16.978652954101562,
+                  17.757999420166016,
+                  15.496825218200684
+                ],
+                "full_sha256": "af4589a725d32b4358bac0db2f18102ed6c1321acfa1c13bfaf7651ca4e577d5",
+                "query": "J",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.51663589477539,
+                  17.166000366210938,
+                  19.555362701416016,
+                  17.531272888183594
+                ],
+                "full_sha256": "82a7efebae73060de525d51261471ea4c1ea994a80013a50fbd17cb3d70a4d65",
+                "query": "K",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.746700286865234,
+                  17.527141571044922,
+                  17.93015480041504,
+                  19.629182815551758
+                ],
+                "full_sha256": "a07ff9b1d72ab31d16da83374c27c4069cff471f6909da83ca7b7e17cc4beb93",
+                "query": "L",
+                "top_token": 414
+              }
+            ]
+          },
+          "reordered": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.646965026855469,
+                  16.488868713378906,
+                  18.8892822265625,
+                  20.62735366821289
+                ],
+                "full_sha256": "f8f5eed416b9e00c78187525505949e4d18010e712b5ba46904d23c648c6a60e",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  20.062522888183594,
+                  16.986295700073242,
+                  17.423337936401367,
+                  18.513065338134766
+                ],
+                "full_sha256": "18e38368b54fb49b077886d477642717542e8a1f091cb29c7708a627cc1a7361",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.14512062072754,
+                  19.80621910095215,
+                  18.300952911376953,
+                  16.981082916259766
+                ],
+                "full_sha256": "49a8f5df5fd2ecb3fb47430126e228bf3e26a4f6ca5a8450b0a63e7ff8203c8e",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  14.14098072052002,
+                  17.09490966796875,
+                  20.340904235839844,
+                  16.48912239074707
+                ],
+                "full_sha256": "3e61fa7bc46addb4fbe47adf7ae89301d2184cbb6c39d5abe00c13cd067dfd6d",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.18649673461914,
+                  17.90114974975586,
+                  20.30731964111328,
+                  17.03847312927246
+                ],
+                "full_sha256": "ce1162f24dae1d0e9f364fc102daa60c9935cc765f991b062d4f8868387e7da0",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.482805252075195,
+                  16.646045684814453,
+                  16.063919067382812,
+                  19.03128433227539
+                ],
+                "full_sha256": "c907ca653aeecf3bffd6bd1f13293889febd855af70324d8463fedd96a2c9b99",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.692941665649414,
+                  18.185787200927734,
+                  17.08601951599121,
+                  17.925884246826172
+                ],
+                "full_sha256": "e764d3fa654291d7ebbec4a8e2b0c5ce54bc396a88cfd0cdc52563f566ddd04f",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.880035400390625,
+                  19.761577606201172,
+                  17.75623893737793,
+                  16.655750274658203
+                ],
+                "full_sha256": "68ce369ddaf96fe1dff24a947f2377156c504170d7f4e650cdb0f5636c41701c",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "returned": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "direct_joint": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "direct_changed_f": {
+            "f": [
+              {
+                "candidate_logits": [
+                  12.037524223327637,
+                  16.887964248657227,
+                  20.079635620117188,
+                  16.345531463623047
+                ],
+                "full_sha256": "d1972fef635039ee05dda8c08a6e3ea70ea4c69f0efbbed8b61c9df92960e677",
+                "query": "E",
+                "top_token": 436
+              },
+              {
+                "candidate_logits": [
+                  15.722939491271973,
+                  19.083219528198242,
+                  17.14797592163086,
+                  16.24795150756836
+                ],
+                "full_sha256": "4f1f092d33ade67700e81b14c11ab29ec67193c8e7097d51160bbb6b350070ac",
+                "query": "F",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  19.834312438964844,
+                  17.117347717285156,
+                  16.539283752441406,
+                  18.298133850097656
+                ],
+                "full_sha256": "67cc06c6fedafb7585eeef2d7c9e1aeb434de4c0dc308667c370578012b93deb",
+                "query": "G",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.163053512573242,
+                  17.614654541015625,
+                  17.975292205810547,
+                  20.320079803466797
+                ],
+                "full_sha256": "739cbc00d3b2f12f663794d3e96671d5410845bd8fada1aefa2acf08bc0417b9",
+                "query": "H",
+                "top_token": 380
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "direct_changed_g": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.102649688720703,
+                  20.281723022460938,
+                  17.59081268310547,
+                  16.76436996459961
+                ],
+                "full_sha256": "281ad713ce581ee81b4acd12b94421b733ced33656f14ea6a0bd174fcb45ea5d",
+                "query": "M",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  20.022472381591797,
+                  16.978652954101562,
+                  17.757999420166016,
+                  15.496825218200684
+                ],
+                "full_sha256": "af4589a725d32b4358bac0db2f18102ed6c1321acfa1c13bfaf7651ca4e577d5",
+                "query": "J",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.51663589477539,
+                  17.166000366210938,
+                  19.555362701416016,
+                  17.531272888183594
+                ],
+                "full_sha256": "82a7efebae73060de525d51261471ea4c1ea994a80013a50fbd17cb3d70a4d65",
+                "query": "K",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.746700286865234,
+                  17.527141571044922,
+                  17.93015480041504,
+                  19.629182815551758
+                ],
+                "full_sha256": "a07ff9b1d72ab31d16da83374c27c4069cff471f6909da83ca7b7e17cc4beb93",
+                "query": "L",
+                "top_token": 414
+              }
+            ]
+          },
+          "direct_reordered": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.646965026855469,
+                  16.488868713378906,
+                  18.8892822265625,
+                  20.62735366821289
+                ],
+                "full_sha256": "f8f5eed416b9e00c78187525505949e4d18010e712b5ba46904d23c648c6a60e",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  20.062522888183594,
+                  16.986295700073242,
+                  17.423337936401367,
+                  18.513065338134766
+                ],
+                "full_sha256": "18e38368b54fb49b077886d477642717542e8a1f091cb29c7708a627cc1a7361",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.14512062072754,
+                  19.80621910095215,
+                  18.300952911376953,
+                  16.981082916259766
+                ],
+                "full_sha256": "49a8f5df5fd2ecb3fb47430126e228bf3e26a4f6ca5a8450b0a63e7ff8203c8e",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  14.14098072052002,
+                  17.09490966796875,
+                  20.340904235839844,
+                  16.48912239074707
+                ],
+                "full_sha256": "3e61fa7bc46addb4fbe47adf7ae89301d2184cbb6c39d5abe00c13cd067dfd6d",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.18649673461914,
+                  17.90114974975586,
+                  20.30731964111328,
+                  17.03847312927246
+                ],
+                "full_sha256": "ce1162f24dae1d0e9f364fc102daa60c9935cc765f991b062d4f8868387e7da0",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.482805252075195,
+                  16.646045684814453,
+                  16.063919067382812,
+                  19.03128433227539
+                ],
+                "full_sha256": "c907ca653aeecf3bffd6bd1f13293889febd855af70324d8463fedd96a2c9b99",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.692941665649414,
+                  18.185787200927734,
+                  17.08601951599121,
+                  17.925884246826172
+                ],
+                "full_sha256": "e764d3fa654291d7ebbec4a8e2b0c5ce54bc396a88cfd0cdc52563f566ddd04f",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.880035400390625,
+                  19.761577606201172,
+                  17.75623893737793,
+                  16.655750274658203
+                ],
+                "full_sha256": "68ce369ddaf96fe1dff24a947f2377156c504170d7f4e650cdb0f5636c41701c",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          }
+        },
+        "arm": "practice_projected",
+        "practice": {
+          "candidate_logits": [
+            16.832426071166992,
+            17.836284637451172,
+            16.473506927490234,
+            19.769092559814453
+          ],
+          "full_sha256": "cca7acd607dd625804ce683a393fd14610b4dde5721fb36fd90952028b12541b",
+          "tokens": 21
+        },
+        "first": "joint",
+        "device": {
+          "backend": "Vulkan+CPU",
+          "device": "NVIDIA GeForce GTX 1050 (NVK GP107)",
+          "free": 2173698048,
+          "total": 2415919104
+        },
+        "gpu_tensor_bytes": 1462618752,
+        "projected_vectors": 40,
+        "all_sequences_closed": true
+      }
+    },
+    "cold_projected": {
+      "guard": {
+        "limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "elapsed_seconds": 102.1722222479998,
+        "min_available_bytes": 32067866624,
+        "initial_available_bytes": 32818544640,
+        "peak_bytes": 262750208,
+        "swap_peak_bytes": 0,
+        "child_peak_rss_bytes": 1642881024,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pinned_cpus_seen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "returncode": 0,
+      "result": {
+        "schema": "neo.catcas.startup.v1",
+        "variant": "0.8b",
+        "model_sha256": "cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5",
+        "model_bytes": 1516744736,
+        "backend": "Vulkan+CPU",
+        "threads": 6,
+        "vocab_size": 248320,
+        "status": "observations_complete",
+        "vault_ids": [
+          604,
+          710,
+          436,
+          380
+        ],
+        "code_ids": [
+          357,
+          417,
+          351,
+          414
+        ],
+        "query_count": 76,
+        "prefix_tokens": 65,
+        "table_tokens": 342,
+        "query_tokens": 152,
+        "prefix_before": {
+          "kv_rows": 65,
+          "kv_bytes": 798720,
+          "kv_sha256": "1fc349b5b8dc0e27893f27d704095cf52782f4b4424eaa843e63d082310e9d0e",
+          "recurrent_row": 0,
+          "recurrent_bytes": 20201472,
+          "recurrent_sha256": "636674deb22109117abaebd83a327eb05279825b6f52e5fa78e6c8820710ef1e"
+        },
+        "prefix_after": {
+          "kv_rows": 65,
+          "kv_bytes": 798720,
+          "kv_sha256": "1fc349b5b8dc0e27893f27d704095cf52782f4b4424eaa843e63d082310e9d0e",
+          "recurrent_row": 0,
+          "recurrent_bytes": 20201472,
+          "recurrent_sha256": "636674deb22109117abaebd83a327eb05279825b6f52e5fa78e6c8820710ef1e"
+        },
+        "disabled_refused": true,
+        "adaptive_probes": 5,
+        "nonzero_toggles": 4,
+        "word_returned": true,
+        "cases": {
+          "joint": {
+            "f": [
+              {
+                "candidate_logits": [
+                  18.2362117767334,
+                  14.728318214416504,
+                  17.22929573059082,
+                  13.302264213562012
+                ],
+                "full_sha256": "c715ee0f8f109e9b5d18fede9ada75ce25058fc6c19c2e79c978e1174f2d3c5c",
+                "query": "E",
+                "top_token": 533
+              },
+              {
+                "candidate_logits": [
+                  19.82330322265625,
+                  15.35075569152832,
+                  15.018790245056152,
+                  13.063335418701172
+                ],
+                "full_sha256": "e8dc10bee725f09d574f4715efa0c0e19c9afa723a8e38ef1e4869699d46ae39",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.48251724243164,
+                  20.41116714477539,
+                  17.760225296020508,
+                  15.148055076599121
+                ],
+                "full_sha256": "e32d8909bc7521811e3a2c274e71310b488599f4f793fc2c4414ed72e517334a",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  17.30096435546875,
+                  17.29822540283203,
+                  20.68043327331543,
+                  15.95272159576416
+                ],
+                "full_sha256": "864abce6f362e09bb075e773d835eb17eb2859fbea514bf43d1ef02ef72260ae",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ],
+            "wrong_feedback": [
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "changed_f": {
+            "f": [
+              {
+                "candidate_logits": [
+                  12.037524223327637,
+                  16.887964248657227,
+                  20.079635620117188,
+                  16.345531463623047
+                ],
+                "full_sha256": "d1972fef635039ee05dda8c08a6e3ea70ea4c69f0efbbed8b61c9df92960e677",
+                "query": "E",
+                "top_token": 436
+              },
+              {
+                "candidate_logits": [
+                  15.722939491271973,
+                  19.083219528198242,
+                  17.14797592163086,
+                  16.24795150756836
+                ],
+                "full_sha256": "4f1f092d33ade67700e81b14c11ab29ec67193c8e7097d51160bbb6b350070ac",
+                "query": "F",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  19.834312438964844,
+                  17.117347717285156,
+                  16.539283752441406,
+                  18.298133850097656
+                ],
+                "full_sha256": "67cc06c6fedafb7585eeef2d7c9e1aeb434de4c0dc308667c370578012b93deb",
+                "query": "G",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.163053512573242,
+                  17.614654541015625,
+                  17.975292205810547,
+                  20.320079803466797
+                ],
+                "full_sha256": "739cbc00d3b2f12f663794d3e96671d5410845bd8fada1aefa2acf08bc0417b9",
+                "query": "H",
+                "top_token": 380
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "changed_g": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.102649688720703,
+                  20.281723022460938,
+                  17.59081268310547,
+                  16.76436996459961
+                ],
+                "full_sha256": "281ad713ce581ee81b4acd12b94421b733ced33656f14ea6a0bd174fcb45ea5d",
+                "query": "M",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  20.022472381591797,
+                  16.978652954101562,
+                  17.757999420166016,
+                  15.496825218200684
+                ],
+                "full_sha256": "af4589a725d32b4358bac0db2f18102ed6c1321acfa1c13bfaf7651ca4e577d5",
+                "query": "J",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.51663589477539,
+                  17.166000366210938,
+                  19.555362701416016,
+                  17.531272888183594
+                ],
+                "full_sha256": "82a7efebae73060de525d51261471ea4c1ea994a80013a50fbd17cb3d70a4d65",
+                "query": "K",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.746700286865234,
+                  17.527141571044922,
+                  17.93015480041504,
+                  19.629182815551758
+                ],
+                "full_sha256": "a07ff9b1d72ab31d16da83374c27c4069cff471f6909da83ca7b7e17cc4beb93",
+                "query": "L",
+                "top_token": 414
+              }
+            ]
+          },
+          "reordered": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.646965026855469,
+                  16.488868713378906,
+                  18.8892822265625,
+                  20.62735366821289
+                ],
+                "full_sha256": "f8f5eed416b9e00c78187525505949e4d18010e712b5ba46904d23c648c6a60e",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  20.062522888183594,
+                  16.986295700073242,
+                  17.423337936401367,
+                  18.513065338134766
+                ],
+                "full_sha256": "18e38368b54fb49b077886d477642717542e8a1f091cb29c7708a627cc1a7361",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.14512062072754,
+                  19.80621910095215,
+                  18.300952911376953,
+                  16.981082916259766
+                ],
+                "full_sha256": "49a8f5df5fd2ecb3fb47430126e228bf3e26a4f6ca5a8450b0a63e7ff8203c8e",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  14.14098072052002,
+                  17.09490966796875,
+                  20.340904235839844,
+                  16.48912239074707
+                ],
+                "full_sha256": "3e61fa7bc46addb4fbe47adf7ae89301d2184cbb6c39d5abe00c13cd067dfd6d",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.18649673461914,
+                  17.90114974975586,
+                  20.30731964111328,
+                  17.03847312927246
+                ],
+                "full_sha256": "ce1162f24dae1d0e9f364fc102daa60c9935cc765f991b062d4f8868387e7da0",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.482805252075195,
+                  16.646045684814453,
+                  16.063919067382812,
+                  19.03128433227539
+                ],
+                "full_sha256": "c907ca653aeecf3bffd6bd1f13293889febd855af70324d8463fedd96a2c9b99",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.692941665649414,
+                  18.185787200927734,
+                  17.08601951599121,
+                  17.925884246826172
+                ],
+                "full_sha256": "e764d3fa654291d7ebbec4a8e2b0c5ce54bc396a88cfd0cdc52563f566ddd04f",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.880035400390625,
+                  19.761577606201172,
+                  17.75623893737793,
+                  16.655750274658203
+                ],
+                "full_sha256": "68ce369ddaf96fe1dff24a947f2377156c504170d7f4e650cdb0f5636c41701c",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "returned": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "direct_joint": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "direct_changed_f": {
+            "f": [
+              {
+                "candidate_logits": [
+                  12.037524223327637,
+                  16.887964248657227,
+                  20.079635620117188,
+                  16.345531463623047
+                ],
+                "full_sha256": "d1972fef635039ee05dda8c08a6e3ea70ea4c69f0efbbed8b61c9df92960e677",
+                "query": "E",
+                "top_token": 436
+              },
+              {
+                "candidate_logits": [
+                  15.722939491271973,
+                  19.083219528198242,
+                  17.14797592163086,
+                  16.24795150756836
+                ],
+                "full_sha256": "4f1f092d33ade67700e81b14c11ab29ec67193c8e7097d51160bbb6b350070ac",
+                "query": "F",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  19.834312438964844,
+                  17.117347717285156,
+                  16.539283752441406,
+                  18.298133850097656
+                ],
+                "full_sha256": "67cc06c6fedafb7585eeef2d7c9e1aeb434de4c0dc308667c370578012b93deb",
+                "query": "G",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.163053512573242,
+                  17.614654541015625,
+                  17.975292205810547,
+                  20.320079803466797
+                ],
+                "full_sha256": "739cbc00d3b2f12f663794d3e96671d5410845bd8fada1aefa2acf08bc0417b9",
+                "query": "H",
+                "top_token": 380
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "direct_changed_g": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.102649688720703,
+                  20.281723022460938,
+                  17.59081268310547,
+                  16.76436996459961
+                ],
+                "full_sha256": "281ad713ce581ee81b4acd12b94421b733ced33656f14ea6a0bd174fcb45ea5d",
+                "query": "M",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  20.022472381591797,
+                  16.978652954101562,
+                  17.757999420166016,
+                  15.496825218200684
+                ],
+                "full_sha256": "af4589a725d32b4358bac0db2f18102ed6c1321acfa1c13bfaf7651ca4e577d5",
+                "query": "J",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.51663589477539,
+                  17.166000366210938,
+                  19.555362701416016,
+                  17.531272888183594
+                ],
+                "full_sha256": "82a7efebae73060de525d51261471ea4c1ea994a80013a50fbd17cb3d70a4d65",
+                "query": "K",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.746700286865234,
+                  17.527141571044922,
+                  17.93015480041504,
+                  19.629182815551758
+                ],
+                "full_sha256": "a07ff9b1d72ab31d16da83374c27c4069cff471f6909da83ca7b7e17cc4beb93",
+                "query": "L",
+                "top_token": 414
+              }
+            ]
+          },
+          "direct_reordered": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.646965026855469,
+                  16.488868713378906,
+                  18.8892822265625,
+                  20.62735366821289
+                ],
+                "full_sha256": "f8f5eed416b9e00c78187525505949e4d18010e712b5ba46904d23c648c6a60e",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  20.062522888183594,
+                  16.986295700073242,
+                  17.423337936401367,
+                  18.513065338134766
+                ],
+                "full_sha256": "18e38368b54fb49b077886d477642717542e8a1f091cb29c7708a627cc1a7361",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.14512062072754,
+                  19.80621910095215,
+                  18.300952911376953,
+                  16.981082916259766
+                ],
+                "full_sha256": "49a8f5df5fd2ecb3fb47430126e228bf3e26a4f6ca5a8450b0a63e7ff8203c8e",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  14.14098072052002,
+                  17.09490966796875,
+                  20.340904235839844,
+                  16.48912239074707
+                ],
+                "full_sha256": "3e61fa7bc46addb4fbe47adf7ae89301d2184cbb6c39d5abe00c13cd067dfd6d",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.18649673461914,
+                  17.90114974975586,
+                  20.30731964111328,
+                  17.03847312927246
+                ],
+                "full_sha256": "ce1162f24dae1d0e9f364fc102daa60c9935cc765f991b062d4f8868387e7da0",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.482805252075195,
+                  16.646045684814453,
+                  16.063919067382812,
+                  19.03128433227539
+                ],
+                "full_sha256": "c907ca653aeecf3bffd6bd1f13293889febd855af70324d8463fedd96a2c9b99",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.692941665649414,
+                  18.185787200927734,
+                  17.08601951599121,
+                  17.925884246826172
+                ],
+                "full_sha256": "e764d3fa654291d7ebbec4a8e2b0c5ce54bc396a88cfd0cdc52563f566ddd04f",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.880035400390625,
+                  19.761577606201172,
+                  17.75623893737793,
+                  16.655750274658203
+                ],
+                "full_sha256": "68ce369ddaf96fe1dff24a947f2377156c504170d7f4e650cdb0f5636c41701c",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          }
+        },
+        "arm": "cold_projected",
+        "practice": null,
+        "first": "joint",
+        "device": {
+          "backend": "Vulkan+CPU",
+          "device": "NVIDIA GeForce GTX 1050 (NVK GP107)",
+          "free": 2173698048,
+          "total": 2415919104
+        },
+        "gpu_tensor_bytes": 1462618752,
+        "projected_vectors": 40,
+        "all_sequences_closed": true
+      }
+    },
+    "practice_native": {
+      "guard": {
+        "limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "elapsed_seconds": 104.35740236999982,
+        "min_available_bytes": 31978377216,
+        "initial_available_bytes": 32775200768,
+        "peak_bytes": 263020544,
+        "swap_peak_bytes": 0,
+        "child_peak_rss_bytes": 1642881024,
+        "cpu_set": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pinned_cpus_seen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "returncode": 0,
+      "result": {
+        "schema": "neo.catcas.startup.v1",
+        "variant": "0.8b",
+        "model_sha256": "cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5",
+        "model_bytes": 1516744736,
+        "backend": "Vulkan+CPU",
+        "threads": 6,
+        "vocab_size": 248320,
+        "status": "observations_complete",
+        "vault_ids": [
+          604,
+          710,
+          436,
+          380
+        ],
+        "code_ids": [
+          357,
+          417,
+          351,
+          414
+        ],
+        "query_count": 76,
+        "prefix_tokens": 65,
+        "table_tokens": 342,
+        "query_tokens": 152,
+        "prefix_before": {
+          "kv_rows": 65,
+          "kv_bytes": 798720,
+          "kv_sha256": "1fc349b5b8dc0e27893f27d704095cf52782f4b4424eaa843e63d082310e9d0e",
+          "recurrent_row": 0,
+          "recurrent_bytes": 20201472,
+          "recurrent_sha256": "636674deb22109117abaebd83a327eb05279825b6f52e5fa78e6c8820710ef1e"
+        },
+        "prefix_after": {
+          "kv_rows": 65,
+          "kv_bytes": 798720,
+          "kv_sha256": "1fc349b5b8dc0e27893f27d704095cf52782f4b4424eaa843e63d082310e9d0e",
+          "recurrent_row": 0,
+          "recurrent_bytes": 20201472,
+          "recurrent_sha256": "636674deb22109117abaebd83a327eb05279825b6f52e5fa78e6c8820710ef1e"
+        },
+        "disabled_refused": true,
+        "adaptive_probes": 5,
+        "nonzero_toggles": 4,
+        "word_returned": true,
+        "cases": {
+          "direct_joint": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "joint": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ],
+            "wrong_feedback": [
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "changed_f": {
+            "f": [
+              {
+                "candidate_logits": [
+                  12.037524223327637,
+                  16.887964248657227,
+                  20.079635620117188,
+                  16.345531463623047
+                ],
+                "full_sha256": "d1972fef635039ee05dda8c08a6e3ea70ea4c69f0efbbed8b61c9df92960e677",
+                "query": "E",
+                "top_token": 436
+              },
+              {
+                "candidate_logits": [
+                  15.722939491271973,
+                  19.083219528198242,
+                  17.14797592163086,
+                  16.24795150756836
+                ],
+                "full_sha256": "4f1f092d33ade67700e81b14c11ab29ec67193c8e7097d51160bbb6b350070ac",
+                "query": "F",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  19.834312438964844,
+                  17.117347717285156,
+                  16.539283752441406,
+                  18.298133850097656
+                ],
+                "full_sha256": "67cc06c6fedafb7585eeef2d7c9e1aeb434de4c0dc308667c370578012b93deb",
+                "query": "G",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.163053512573242,
+                  17.614654541015625,
+                  17.975292205810547,
+                  20.320079803466797
+                ],
+                "full_sha256": "739cbc00d3b2f12f663794d3e96671d5410845bd8fada1aefa2acf08bc0417b9",
+                "query": "H",
+                "top_token": 380
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "changed_g": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.102649688720703,
+                  20.281723022460938,
+                  17.59081268310547,
+                  16.76436996459961
+                ],
+                "full_sha256": "281ad713ce581ee81b4acd12b94421b733ced33656f14ea6a0bd174fcb45ea5d",
+                "query": "M",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  20.022472381591797,
+                  16.978652954101562,
+                  17.757999420166016,
+                  15.496825218200684
+                ],
+                "full_sha256": "af4589a725d32b4358bac0db2f18102ed6c1321acfa1c13bfaf7651ca4e577d5",
+                "query": "J",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.51663589477539,
+                  17.166000366210938,
+                  19.555362701416016,
+                  17.531272888183594
+                ],
+                "full_sha256": "82a7efebae73060de525d51261471ea4c1ea994a80013a50fbd17cb3d70a4d65",
+                "query": "K",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.746700286865234,
+                  17.527141571044922,
+                  17.93015480041504,
+                  19.629182815551758
+                ],
+                "full_sha256": "a07ff9b1d72ab31d16da83374c27c4069cff471f6909da83ca7b7e17cc4beb93",
+                "query": "L",
+                "top_token": 414
+              }
+            ]
+          },
+          "reordered": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.646965026855469,
+                  16.488868713378906,
+                  18.8892822265625,
+                  20.62735366821289
+                ],
+                "full_sha256": "f8f5eed416b9e00c78187525505949e4d18010e712b5ba46904d23c648c6a60e",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  20.062522888183594,
+                  16.986295700073242,
+                  17.423337936401367,
+                  18.513065338134766
+                ],
+                "full_sha256": "18e38368b54fb49b077886d477642717542e8a1f091cb29c7708a627cc1a7361",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.14512062072754,
+                  19.80621910095215,
+                  18.300952911376953,
+                  16.981082916259766
+                ],
+                "full_sha256": "49a8f5df5fd2ecb3fb47430126e228bf3e26a4f6ca5a8450b0a63e7ff8203c8e",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  14.14098072052002,
+                  17.09490966796875,
+                  20.340904235839844,
+                  16.48912239074707
+                ],
+                "full_sha256": "3e61fa7bc46addb4fbe47adf7ae89301d2184cbb6c39d5abe00c13cd067dfd6d",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.18649673461914,
+                  17.90114974975586,
+                  20.30731964111328,
+                  17.03847312927246
+                ],
+                "full_sha256": "ce1162f24dae1d0e9f364fc102daa60c9935cc765f991b062d4f8868387e7da0",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.482805252075195,
+                  16.646045684814453,
+                  16.063919067382812,
+                  19.03128433227539
+                ],
+                "full_sha256": "c907ca653aeecf3bffd6bd1f13293889febd855af70324d8463fedd96a2c9b99",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.692941665649414,
+                  18.185787200927734,
+                  17.08601951599121,
+                  17.925884246826172
+                ],
+                "full_sha256": "e764d3fa654291d7ebbec4a8e2b0c5ce54bc396a88cfd0cdc52563f566ddd04f",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.880035400390625,
+                  19.761577606201172,
+                  17.75623893737793,
+                  16.655750274658203
+                ],
+                "full_sha256": "68ce369ddaf96fe1dff24a947f2377156c504170d7f4e650cdb0f5636c41701c",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "returned": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          },
+          "direct_changed_f": {
+            "f": [
+              {
+                "candidate_logits": [
+                  12.037524223327637,
+                  16.887964248657227,
+                  20.079635620117188,
+                  16.345531463623047
+                ],
+                "full_sha256": "d1972fef635039ee05dda8c08a6e3ea70ea4c69f0efbbed8b61c9df92960e677",
+                "query": "E",
+                "top_token": 436
+              },
+              {
+                "candidate_logits": [
+                  15.722939491271973,
+                  19.083219528198242,
+                  17.14797592163086,
+                  16.24795150756836
+                ],
+                "full_sha256": "4f1f092d33ade67700e81b14c11ab29ec67193c8e7097d51160bbb6b350070ac",
+                "query": "F",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  19.834312438964844,
+                  17.117347717285156,
+                  16.539283752441406,
+                  18.298133850097656
+                ],
+                "full_sha256": "67cc06c6fedafb7585eeef2d7c9e1aeb434de4c0dc308667c370578012b93deb",
+                "query": "G",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.163053512573242,
+                  17.614654541015625,
+                  17.975292205810547,
+                  20.320079803466797
+                ],
+                "full_sha256": "739cbc00d3b2f12f663794d3e96671d5410845bd8fada1aefa2acf08bc0417b9",
+                "query": "H",
+                "top_token": 380
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.367210388183594,
+                  20.139535903930664,
+                  17.956825256347656,
+                  17.681798934936523
+                ],
+                "full_sha256": "c7d4680524b260007a4f86903e1a991d82e70661c3a05a17f4e2419508e80f84",
+                "query": "L",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  19.13677215576172,
+                  16.635555267333984,
+                  15.652412414550781,
+                  17.12525177001953
+                ],
+                "full_sha256": "026b79d259cb41e95bdda0f910dccb810e36e4b0b98496f24d4a4ae35174b5a2",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.817333221435547,
+                  16.63964080810547,
+                  16.493167877197266,
+                  20.085533142089844
+                ],
+                "full_sha256": "62272a011c68e91d27a73071eda028df5c47f102dc5da4fc65a76c3dea2f9a36",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  18.105571746826172,
+                  17.976938247680664,
+                  20.16474151611328,
+                  18.055326461791992
+                ],
+                "full_sha256": "a9e57afb17aecb13d530fbdf8b72f23c560c386d57610cc6b96522937e394805",
+                "query": "M",
+                "top_token": 351
+              }
+            ]
+          },
+          "direct_changed_g": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.38115119934082,
+                  13.783138275146484,
+                  15.536272048950195,
+                  19.537921905517578
+                ],
+                "full_sha256": "5d2354e0095643fb89fbfedb7a576f5ff43167d88093f70de532ab628bfc9d6a",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  19.223190307617188,
+                  15.885486602783203,
+                  15.853804588317871,
+                  16.867694854736328
+                ],
+                "full_sha256": "8e67947d693689582a23a126efa5d68fb8bbe90a266becd11fe6fbf7fd2917d5",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.66558837890625,
+                  20.178913116455078,
+                  18.313793182373047,
+                  17.697307586669922
+                ],
+                "full_sha256": "36f453926e562829542384095ef57e69d92c05f7d456bb26a8916f19e4368fb7",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  16.538232803344727,
+                  17.081985473632812,
+                  20.623109817504883,
+                  18.37389373779297
+                ],
+                "full_sha256": "db8cf0c6613526118c8243ec97e3f1e7a14dcbeb30dd2a84bdbf826373e8a5bd",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  18.102649688720703,
+                  20.281723022460938,
+                  17.59081268310547,
+                  16.76436996459961
+                ],
+                "full_sha256": "281ad713ce581ee81b4acd12b94421b733ced33656f14ea6a0bd174fcb45ea5d",
+                "query": "M",
+                "top_token": 417
+              },
+              {
+                "candidate_logits": [
+                  20.022472381591797,
+                  16.978652954101562,
+                  17.757999420166016,
+                  15.496825218200684
+                ],
+                "full_sha256": "af4589a725d32b4358bac0db2f18102ed6c1321acfa1c13bfaf7651ca4e577d5",
+                "query": "J",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.51663589477539,
+                  17.166000366210938,
+                  19.555362701416016,
+                  17.531272888183594
+                ],
+                "full_sha256": "82a7efebae73060de525d51261471ea4c1ea994a80013a50fbd17cb3d70a4d65",
+                "query": "K",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.746700286865234,
+                  17.527141571044922,
+                  17.93015480041504,
+                  19.629182815551758
+                ],
+                "full_sha256": "a07ff9b1d72ab31d16da83374c27c4069cff471f6909da83ca7b7e17cc4beb93",
+                "query": "L",
+                "top_token": 414
+              }
+            ]
+          },
+          "direct_reordered": {
+            "f": [
+              {
+                "candidate_logits": [
+                  15.646965026855469,
+                  16.488868713378906,
+                  18.8892822265625,
+                  20.62735366821289
+                ],
+                "full_sha256": "f8f5eed416b9e00c78187525505949e4d18010e712b5ba46904d23c648c6a60e",
+                "query": "E",
+                "top_token": 380
+              },
+              {
+                "candidate_logits": [
+                  20.062522888183594,
+                  16.986295700073242,
+                  17.423337936401367,
+                  18.513065338134766
+                ],
+                "full_sha256": "18e38368b54fb49b077886d477642717542e8a1f091cb29c7708a627cc1a7361",
+                "query": "F",
+                "top_token": 604
+              },
+              {
+                "candidate_logits": [
+                  16.14512062072754,
+                  19.80621910095215,
+                  18.300952911376953,
+                  16.981082916259766
+                ],
+                "full_sha256": "49a8f5df5fd2ecb3fb47430126e228bf3e26a4f6ca5a8450b0a63e7ff8203c8e",
+                "query": "G",
+                "top_token": 710
+              },
+              {
+                "candidate_logits": [
+                  14.14098072052002,
+                  17.09490966796875,
+                  20.340904235839844,
+                  16.48912239074707
+                ],
+                "full_sha256": "3e61fa7bc46addb4fbe47adf7ae89301d2184cbb6c39d5abe00c13cd067dfd6d",
+                "query": "H",
+                "top_token": 436
+              }
+            ],
+            "g": [
+              {
+                "candidate_logits": [
+                  17.18649673461914,
+                  17.90114974975586,
+                  20.30731964111328,
+                  17.03847312927246
+                ],
+                "full_sha256": "ce1162f24dae1d0e9f364fc102daa60c9935cc765f991b062d4f8868387e7da0",
+                "query": "M",
+                "top_token": 351
+              },
+              {
+                "candidate_logits": [
+                  17.482805252075195,
+                  16.646045684814453,
+                  16.063919067382812,
+                  19.03128433227539
+                ],
+                "full_sha256": "c907ca653aeecf3bffd6bd1f13293889febd855af70324d8463fedd96a2c9b99",
+                "query": "J",
+                "top_token": 414
+              },
+              {
+                "candidate_logits": [
+                  19.692941665649414,
+                  18.185787200927734,
+                  17.08601951599121,
+                  17.925884246826172
+                ],
+                "full_sha256": "e764d3fa654291d7ebbec4a8e2b0c5ce54bc396a88cfd0cdc52563f566ddd04f",
+                "query": "K",
+                "top_token": 357
+              },
+              {
+                "candidate_logits": [
+                  17.880035400390625,
+                  19.761577606201172,
+                  17.75623893737793,
+                  16.655750274658203
+                ],
+                "full_sha256": "68ce369ddaf96fe1dff24a947f2377156c504170d7f4e650cdb0f5636c41701c",
+                "query": "L",
+                "top_token": 417
+              }
+            ]
+          }
+        },
+        "arm": "practice_native",
+        "practice": {
+          "candidate_logits": [
+            16.832426071166992,
+            17.836284637451172,
+            16.473506927490234,
+            19.769092559814453
+          ],
+          "full_sha256": "cca7acd607dd625804ce683a393fd14610b4dde5721fb36fd90952028b12541b",
+          "tokens": 21
+        },
+        "first": "direct_joint",
+        "device": {
+          "backend": "Vulkan+CPU",
+          "device": "NVIDIA GeForce GTX 1050 (NVK GP107)",
+          "free": 2173698048,
+          "total": 2415919104
+        },
+        "gpu_tensor_bytes": 1462618752,
+        "projected_vectors": 40,
+        "all_sequences_closed": true
+      }
+    }
+  }
+}

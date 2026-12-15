@@ -888,8 +888,12 @@ constructively unbounded local Agents-A1 inference.
 - [x] Run the [CatCAS projected input study](lab/CHECKPOINT.md#catcas-projected-inputs).
   The first F fork lost one answer. Exact equivalence failed at 27/32
   records despite exact return against the direct control.
-- [ ] Counterbalance the first input route and an unrelated conditioning
-  fork on a new source pair in separate CatCAS processes.
+- [x] [Counterbalance route order and disjoint practice](lab/CHECKPOINT.md#catcas-startup-and-route-order)
+  on a new pair in four CatCAS processes. Whichever route ran first
+  missed one cold decision. Both practice panels passed 32/32 exact pairs.
+- [ ] Isolate first-fork preparation from first-use model computation on
+  a fresh pair. Compare a closed fork without a query against the
+  21-position practice intervention, keeping both cold orders visible.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus
