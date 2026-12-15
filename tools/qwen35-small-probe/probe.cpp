@@ -4,6 +4,7 @@
 #include "llama-memory-hybrid.h"
 #include "llama-model.h"
 #include "recurrent-carrier-evidence.h"
+#include "hybrid-fixture.h"
 
 #include <openssl/evp.h>
 #include <fcntl.h>
@@ -739,49 +740,14 @@ json run(FILE * file, const profile & spec, const std::string & mode) {
     return result;
 }
 
-// Empty metadata only. The test never opens a GGUF, initializes a tokenizer,
-// constructs an inference context or evaluates a graph.
-struct test_geometry final : llama_model_base {
-    test_geometry() : llama_model_base(llama_model_params{}) {
-        hparams.n_layer_all = 24;
-        hparams.set_recr_pattern(4);
-        hparams.n_head_arr.fill(1);
-        hparams.n_head_kv_arr.fill(1);
-        hparams.n_embd_head_k_full = hparams.n_embd_head_v_full = 8;
-        hparams.ssm_d_inner = 8;
-        hparams.ssm_d_state = 4;
-        hparams.ssm_d_conv = 2;
-    }
-    void load_arch_hparams(llama_model_loader &) override { throw std::logic_error("test fixture"); }
-    void load_arch_tensors(llama_model_loader &) override { throw std::logic_error("test fixture"); }
-    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params &) const override {
-        throw std::logic_error("test fixture");
-    }
-};
-
 void memory_test() {
-    test_geometry geometry;
-    llama_memory_hybrid memory(geometry, GGML_TYPE_F16, GGML_TYPE_F16, false, 32, 8,
-                               0, LLAMA_SWA_TYPE_NONE, GGML_TYPE_F32, GGML_TYPE_F32,
-                               3, 3, 0, false, true);
+    neo_fixture::hybrid fixture;
+    auto & memory = fixture.memory;
     reader view(&memory);
-    auto occupy = [&](int sequence, int start, int n) {
-        llama_batch_allocr allocator(1);
-        auto batch = allocator.ubatch_reserve(n, 1);
-        batch.seq_id_unq[0] = sequence;
-        for (int i = 0; i < n; ++i) {
-            batch.pos[i] = start + i;
-            batch.n_seq_id[i] = 1;
-            batch.seq_id[i] = batch.seq_id_unq;
-        }
-        const auto slot = view.kv->find_slot(batch, false);
-        require(!slot.empty() && view.rec->find_slot(batch), "synthetic placement failed");
-        view.kv->apply_ubatch(slot, batch);
-    };
     std::set<std::string> hashes, rec_hashes, source_hashes;
     for (auto mode : {retention::full, retention::last, retention::zero, retention::none}) {
         memory.clear(true);
-        occupy(0, 0, 4);
+        fixture.occupy(0, 0, 4);
         for (auto buffer : view.buffers) ggml_backend_buffer_clear(buffer, 7);
         json original;
         auto before = view.retain(4, mode, original);
@@ -797,7 +763,7 @@ void memory_test() {
             for (int j = 0; j < 4; ++j) {
                 memory.seq_cp(1, 2, -1, -1);
                 require(slots(view, 2, 3, 4).front() == positions.back(), "visibility leak");
-                occupy(2, 4, 2);
+                fixture.occupy(2, 4, 2);
                 view.close(2);
                 require(view.receipt(3, 1) == masked, "changed visible bytes");
             }
@@ -813,7 +779,7 @@ void memory_test() {
                     evidence::sha256_hex(loan.data(), loan.size()) == before.at("kv_sha256"),
                     "synthetic exchange mismatch");
             memory.seq_cp(1, 2, -1, -1);
-            occupy(2, 4, 2);
+            fixture.occupy(2, 4, 2);
             view.close(2);
             require(view.receipt(3, 1) == swapped && view.transfer(3, loan, true) == slot &&
                     loan == saved && view.receipt(3, 1) == before, "synthetic inverse mismatch");
@@ -827,7 +793,7 @@ void memory_test() {
         }
         for (int i = 0; i < 5; ++i) {
             memory.seq_cp(1, 2, -1, -1);
-            occupy(2, 4, 2);
+            fixture.occupy(2, 4, 2);
             require(memory.seq_pos_max(2) == 5, "synthetic query tail failed");
             view.close(2);
             require(view.receipt(3, rows) == before, "synthetic query changed retained bytes");

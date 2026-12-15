@@ -18,6 +18,10 @@ lab/CHECKPOINT.md
 
 `TASKS.md` is the executable queue. `ROADMAP.md` explains the longer architecture and checkpoint sequence.
 
+The [adaptive inference prototype](tools/qwen35-small-probe/ADAPTIVE.md)
+uses Neo's CPU hybrid cache to retain a four-item relation through later
+edits. It runs offline without model weights or a server.
+
 ## Direction
 
 ```text

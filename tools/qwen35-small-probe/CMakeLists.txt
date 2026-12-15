@@ -22,3 +22,9 @@ add_executable(neo-qwen35-small probe.cpp "${EVIDENCE_DIR}/recurrent-carrier-evi
 target_include_directories(neo-qwen35-small PRIVATE "${NEO_ROOT}/src" "${NEO_ROOT}/vendor" "${EVIDENCE_DIR}")
 target_link_libraries(neo-qwen35-small PRIVATE llama OpenSSL::Crypto)
 target_compile_features(neo-qwen35-small PRIVATE cxx_std_17)
+
+# Synthetic link inference uses the same CPU cache without a GGUF or server.
+add_executable(neo-adaptive adaptive.cpp)
+target_include_directories(neo-adaptive PRIVATE "${NEO_ROOT}/src" "${NEO_ROOT}/vendor")
+target_link_libraries(neo-adaptive PRIVATE llama OpenSSL::Crypto)
+target_compile_features(neo-adaptive PRIVATE cxx_std_17)
