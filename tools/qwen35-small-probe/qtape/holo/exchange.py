@@ -3,6 +3,7 @@ import hashlib
 from itertools import permutations
 from pathlib import Path
 import runpy
+import sys
 import time
 from types import SimpleNamespace
 
@@ -13,6 +14,8 @@ GEOMETRY = "da3ff1d3ac9792fc3f9d9bddf6273b3bd99235287619c43abc2836bfdd33fbbf"
 STRICT = "852b27bb7edf12ee60f29b85ee404c5b3addc35153505762751010cc6942c663"
 PREVIOUS = "09718bf50e623d52bf44934fc87bae8c0cc4cb5c796f39f696b21d1a5403d29a"
 ID = "neo-holo-bearing-20261215"
+NEXT = "neo-holo-compass-20261215"
+FIRST = "e9fd2a6a17ac974563e8c5001d375e3122c4541abbaa411fac64dd369c96c2d8"
 
 
 def sha(x):
@@ -112,7 +115,26 @@ def score(g, pred, estimate, goals, heading):
                 predictions={k: x.tolist() for k, x in pred.items()}, recovered=estimate.tolist())
 
 
-def execute():
+def combine_views(rows):
+    """Group average over rotations of the *private* input only.
+
+    Each bearing is processed separately. In this balanced heading orbit,
+    the eight required forward results are already present for that bearing.
+    Never pool different senders or use the true direction to rotate back.
+    """
+    a = np.asarray(rows, dtype=np.float64)
+    if a.shape != (64, 2) or not np.isfinite(a).all():
+        raise ValueError("view panel")
+    a = a.reshape(8, 8, 2)
+    out = np.zeros_like(a)
+    for step in range(8):
+        phi = step*np.pi/4
+        c, s = np.cos(phi), np.sin(phi)
+        out += np.roll(a, -step, axis=1) @ np.array([[c, s], [-s, c]])
+    return out.reshape(64, 2)/8
+
+
+def execute(compass=False):
     path = Path("bin") / ("holo-forward-" + FORWARD[:14])
     if path.is_symlink() or sha(path.read_bytes()) != FORWARD:
         raise ValueError("forward")
@@ -122,18 +144,28 @@ def execute():
     rig = api["Rig"]()
     rig.worker = api["pinned"]("holo-latent", STRICT)
     f["predecessor"](rig, f["PARITY"], PREVIOUS)
+    if compass:
+        f["predecessor"](rig, ID, FIRST)
     rig.open_archive()
     # Three independent, fixed 2-D sensory planes in the 1,024-D input space.
     basis = np.random.default_rng(131215).normal(0, .02, (3, 2, 1024))
-    goals, heading = g.circle(8, .37), g.circle(8, .73)
+    phases = (.619, .293) if compass else (.37, .73)
+    goals, heading = (g.circle(8, t) for t in phases)
     stats = []
-    ticket = f["claim"](rig, ID)
+    ticket = f["claim"](rig, NEXT if compass else ID)
     start = time.monotonic()
     with f["worker"](rig, "holo", stats) as run:
         msg = send(rig, g, api, run, basis[0], goals)
     print("sender closed", len(rig.log), "OP 44 programs", flush=True)
     with f["worker"](rig, "holo", stats) as run:
         pred, estimate, record = receive(rig, g, api, run, msg, basis[1], basis[2], heading)
+    if compass:
+        record.update(first=FIRST, phases=phases,
+                      views={key: rows.tolist() for key, rows in pred.items() if key != "analytic"})
+        pred = {k: combine_views(v) if k != "analytic" else v for k, v in pred.items()}
+        for k, item in record["receiver"].items():
+            item["views"] = item["actions"]
+            item["actions"] = sha(pred[k])
     result = score(g, pred, estimate, goals, heading)
     result.update(workers=stats, elapsed=round(time.monotonic()-start, 3),
                   geometry=GEOMETRY, forward=FORWARD, strict_worker=STRICT, predecessor=PREVIOUS,
@@ -144,4 +176,6 @@ def execute():
 
 
 if __name__ == "__main__":
-    execute()
+    if sys.argv[1:] not in ([], ["--compass"]):
+        raise SystemExit("expected no arguments or --compass")
+    execute(sys.argv[1:] == ["--compass"])

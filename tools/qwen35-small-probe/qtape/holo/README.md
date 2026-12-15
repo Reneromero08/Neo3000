@@ -90,3 +90,26 @@ action head are part of this test.
    compact solver on the recovered message separately. Only claim a map
    benefit if the aligned route improves over identity. No superiority
    over geometry is predicted. This is a bounded first transfer test.
+
+## Compass readout · neo-holo-compass-20261215
+
+The first panel missed both main accuracy gates despite a strong message.
+Its analytic control averaged 11.01° error, versus 33.05° for the raw
+network. Retrospective diagnosis on that panel gave 56/64 when averaging
+eight receiver views. This diagnostic informed the new hypothesis and
+cannot count as confirmation.
+
+Freeze the same model, anchor pairing, training rows, ridge, seeds,
+interventions, scoring gates and permutation test. Require the first
+receipt without using its observations in training. Use fresh bearing
+and heading phases .619 and .293, disjoint from the previous panel,
+anchors and training grid. One change to the computation is allowed.
+For a given fixed received message, ask B about the eight rotations of
+its private heading in 45° increments. Rotate each predicted action back
+into the requested frame and average. The complete orbit is already in
+the 8 by 8 panel, so evaluate each unique observation once. This costs
+eight views per independent request outside a shared orbit. Never average
+across different messages. Apply the same aggregation to neural controls
+and linear ridge. Keep the analytic comparison independent. Store all raw
+views for a paired single-view comparison and require improvement on
+the new panel. The number of independent messages stays eight.
