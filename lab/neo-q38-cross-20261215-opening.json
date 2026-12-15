@@ -1,0 +1,15 @@
+{
+  "commit": "4c1d0916341fc8dbb664334937683ec09528cb97",
+  "key": "1b962d5535cdf45fe78f7d3ccb0ae1be8607a206f354762de85c9258aae27576",
+  "locks": {
+    "lab/neo-q38-cross-20261215-design.json": "7d523c73ebb636737fc512b393f9ba97f84a993cc02f46785a288d88ad6003dd",
+    "lab/neo-q38-cross-20261215.json": "ab6a9dc665a7f0189d0764a1bc81c4f64e35804d87b41a3223cf96d88c2d2e93",
+    "tools/qwen35-small-probe/qtape/holo/inertia/PERSISTENCE.md": "0b4e9fef4f6a6b48ce0937e2b6c68464904ecc078e46b2a1c50ebefbd610e7f7",
+    "tools/qwen35-small-probe/qtape/holo/inertia/capture.py": "162771c84938cce90f8e0b445310322d489a03cb50846c1c7f9b6defb2ba91b2",
+    "tools/qwen35-small-probe/qtape/holo/inertia/cross_capture.py": "ca6077b37e80569021eb7dee98abf2f25c0e6dd588da841da5bfd57321b4d96d",
+    "tools/qwen35-small-probe/qtape/holo/inertia/cross_design.py": "582aa1667dc76a188bb7a0f8c1583eaf886a213457fb2e81119f5393cf5f4777",
+    "tools/qwen35-small-probe/qtape/holo/inertia/cross_score.py": "f8e6555aad756695d3607879767a12292b91c5ba0a2026011ed0ebfab44bce6a",
+    "tools/qwen35-small-probe/qtape/holo/inertia/review.py": "e2f76b81a6b029c34ec634b6e8a696f7db03a0e904615ec6bb700d70d79d4cb2",
+    "tools/qwen35-small-probe/qtape/holo/inertia/score.py": "8d70d5d54e3d16dd9e4fe58e9fe19537ce566b5c7a4203f51ad8cd95ab530878"
+  }
+}
