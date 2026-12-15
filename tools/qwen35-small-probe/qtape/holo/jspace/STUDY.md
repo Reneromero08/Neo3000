@@ -1,0 +1,9 @@
+# NEO J-space | 15 December 2026
+
+## Scope and acquisition
+
+Study family `neo-jspace-20261215`, baseline `b5d01b9`. Test whether a mapped continuous state from Qwen3.5-0.8B can replace a state **inside** a second frozen network while that network receives a private question in another position. Use all-MiniLM-L6-v2 for B and multi-qa-MiniLM-L6-cos-v1 for C. B and C are distinct checkpoints in the same model family. No text, vocabulary projection, word lookup, token IDs, generative server or external model service. The categorical answer here is the sign of an attribute of a continuous object. No language or stored-fact claim.
+
+Start with public calibration and engineering controls on CatCAS. Take the first 512 rows of the new 16-dimensional sensor generator for alignment and 64 different rows reserved only for layer selection. The donor reports block outputs after layers 1, 4, 8, 12 and 18 of 24. Instrument a private CPU graph using the unchanged archive. Require all six fixed probes to agree exactly at the final output with the uninstrumented strict worker on the same host. Require exact early and late repeatability, finite distinct states per depth, the prescribed archive access, no swap or OOM and complete closure. Keep calibration activations private. A failed conformance check stops before calibration observations. Select layers by validation performance only after freezing the test criteria. No test inputs are present in this stage.
+
+The conceptual sources are [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) for the single-state intervention and self-swap, [the independent stress test](https://arxiv.org/abs/2612.12233) for subject separation, and [TransLatent](https://arxiv.org/abs/2612.09098) for a common coordinate system. This protocol uses independent continuous cameras and synthetic attributes. It is a new experiment.
