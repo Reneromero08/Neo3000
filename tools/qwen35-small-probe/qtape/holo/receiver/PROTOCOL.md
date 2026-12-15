@@ -92,3 +92,87 @@ set. Average the four corrections with equal weights. Retain the full
 validation path and individual errors. Check the reloaded parameters
 before sealing. This is development evidence only. No blind inputs
 until model selection, code, custody rules and test gates are locked.
+
+## Confirmatory trial · neo-jobject-20261215
+
+The locked weights receipt is
+`dc932b303ced226eab00365faada8a7932bbff413764f1f6cbbbf4199f03ada5`.
+Compare the learned residual addition to the very same skip map with
+the correction removed, and to the original 512-anchor map. The fitted
+receiver is a smaller supervised network specifically trained to invert
+the frozen message. It does not use any MPNet, text or token path.
+No retraining, exclusions, alternate checkpoint or outcome-based retry.
+
+### Blinding and interventions
+
+1. Commit all source including the scorer and these two independent
+   SHA-256 commitments before drawing any hidden data.
+   * Shift `830d4a0ce3811fa2c34f1309e6e2912816f380f005d3bf575d2a579985c69aff`
+   * Replica `b2a0beb2b2fcd86807654373fe2d322894dd5b559b3875f88f43c0e1eb86d2d7`
+2. Use HMAC-separated streams for observations, order and later queries.
+   Keep both 256-bit keys offline from CatCAS. Draw 512 new unit objects
+   per distribution, following the two earlier generator laws. Shift
+   uses signed uniform magnitudes from 0.10 to 1.90 and Gaussian nuisance
+   SD 0.5. Replica uses Gaussian signals scaled from 0.7 to 1.4 and
+   uniform nuisances from -0.75 to +0.75. Verify zero exact overlap with
+   both previously opened panels and both public sets. No historical
+   test object or decision is in the optimizer.
+3. Give the sender only the 16D vectors. Require 16 public reference
+   vectors and both reset sentinels to agree exactly. Execute OP57 in
+   groups of eight with the frozen Qwen basis and orthogonal alignment.
+   Require live, second seed and simulated training arithmetic to agree
+   bytewise, disabled carriers to emit all zeros, all messages to be
+   distinct and max dense deviation below 2e-5. Commit both panels
+   together before relaying a single file of shuffled 32D vectors.
+4. Isolate receiver from all fresh inputs, sender packets, sender receipt,
+   native dense data and model directory. Give it a fresh packet store.
+   OP55 transmits the FP64 bits losslessly as four integer-valued FP32
+   words per coordinate. Run a clean pass and one deterministic
+   single-bit fault per object under another seed. Require zero clean
+   rollbacks, all faults rolled back, exact restored message bytes and
+   identical predictions. All three methods decode the same actual
+   selected messages. Keep the residual output on a seven-coordinate
+   cyclic rotation and on all zeros. Predict vectors before any question.
+5. Commit those outputs. Independently replay every private integer
+   packet with unbounded Python integers and check input, factors,
+   scaling, ordering, checkpoints, all outputs and tape returns. Compare
+   an alternative BLAS/tanh evaluation with the production decoder on
+   both transmitted and dense J to absolute tolerance 1e-11. Seal that
+   receipt and the dense predictions before opening the keys. No file
+   containing queries, labels or keys enters a CatCAS job. The custodian
+   and researcher are in the same lab. Git locks establish sequence
+   within this repository, without third-party time attestation.
+
+### Endpoints
+
+Draw eight signed axes in random order, eight signed neighboring
+pair sums or differences on this random cycle and eight independent
+isotropic directions in the signal subspace per object. This balanced
+set of 24 forms the primary accuracy. A further eight full-16D
+isotropic directions are a prespecified secondary stress test.
+Use the sign of the physical dot product. Award half credit for zero
+predictions. A zero ground-truth margin invalidates the trial. Report
+all four families, paired wins and losses, continuous errors, cosine
+and all dense versus tape sign disagreements.
+
+The primary sampling unit is the original eight-row projection group
+sharing one fixed-point scale. Unshuffle before inference statistics.
+For each panel and each baseline, compute paired mean differences,
+30,000 paired group bootstrap draws for pointwise 95% percentile
+intervals and exact one-sided group sign-exchange tails via the
+integer half-credit lattice. The latter test assumes independent
+exchangeable group differences under the sharp null. Apply Holm
+adjustment across the four comparisons at family level 0.05.
+
+Require all four differences at least +1 percentage point, lower
+pointwise limits above zero and Holm-adjusted p below 0.05. Require
+lower 16D MSE than both baselines in both panels. Require primary
+residual accuracy above 60% and each disabled, wrong-coordinate and
+wrong-object control below 60% in both panels. The wrong-object control
+rotates decoded rows by eight in original order. Require zero dense
+sign changes on all 32 directions for each of the three readouts
+and all transport, provenance and memory checks. Report every failed
+gate even if accuracy rises. Control and subfamily summaries are
+descriptive. All claims are conditional on these weights, synthetic
+generators, cameras and 32-coordinate frame. No model-to-model language
+or efficiency claim follows.
