@@ -1,0 +1,30 @@
+{
+  "commitment": "99c7e255f92d7b294c856d146e014504e2c7f3b047e434a3b628cde2a1210422",
+  "controller": "8efc48b443da75b251ef9874d3da6e450b63f17fd9e350b184279a67ee73cea4",
+  "hashes": {
+    "receiver": "a6e323995b2e2553a28074244a2bbe993ddbc8d8c078f6bf267c5248167441a9",
+    "sender": "67a66d362187b3f03e9bad26c7571acdfe4eca262a8405dbae8eb1ede7a83981"
+  },
+  "id": "neo-relay-confirm-20261215",
+  "order_error": 0.0,
+  "predictions": {
+    "native_native": {
+      "aligned": "75cb341c676bb451b11e954905dfca6ddc56be111b048d5dde1948e196e1887b",
+      "identity": "51d5e5aed48143f59fdba3588f10ca004c923e505d9f17a8fd092b3a1a331b74",
+      "suppressed": "664f6e0d4d02c5cfec9f64944322bf46847f8df4b7a5fa4fdb51f69c7d1d0de2",
+      "wrong": "a6eb124729ccf47ea85240d0ec28c5bd4dcbdf8bd29e4210f625d5d2cc3ee20f"
+    },
+    "native_recovered": {
+      "aligned": "b304fd203422507e89e37d6bd99830ba08214fdfc70bce2082a99dafbb76fc55"
+    },
+    "recovered_native": {
+      "aligned": "38cb1c3f61cb361b537332e3a36994006dbac1fc7fc81ff553c21cb25b4d3676"
+    },
+    "recovered_recovered": {
+      "aligned": "478cf77f75cea30fc9d28860545a49d46abaf9eb56418357e785d77b6038e509",
+      "identity": "b3d1276f4dec9b98686d0298921707c12ffd4a0ac7dc5a2d5604165bd88391a3",
+      "suppressed": "cb167ca30dfd603d174b5164584bdece0f7d88a70a3e08a051c36ed973f2acd8",
+      "wrong": "17a519d30e7a8f8159d52e825fce9d2ce865602331aa07f1c4270679013d90c8"
+    }
+  }
+}
