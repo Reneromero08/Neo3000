@@ -60,6 +60,40 @@ It verifies the effective limits and monitors the child every 200 ms.
   Retained tensor bytes describe logical storage. The cache allocation stays
   live through all arms.
 
+## Neural transfer from adaptive state
+
+`neo-qwen35-08b-adaptive-2026-12-14` is a separate CPU-only experiment.
+It uses the pinned 0.8B weights and the pilot guard above. The earlier
+calibration and visibility runs stay closed. The opt-in launcher action
+is `--adaptive lab/qwen35-08b-adaptive.json --variant 0.8b` with the
+absolute path to the pinned file supplied via `--model`.
+
+The [five-question reader](ADAPTIVE.md) borrows one byte of a real key
+tensor from the synchronized example prefix. It returns the byte before
+any neural forward. The prefix contains only two unrelated examples. The
+ten-bit transcript lives in a host word. Each projection recovers the
+two tables, presents all four rows of F to Qwen and feeds its predicted
+vault to a second Qwen lookup on all four rows of G. This is explicit
+symbolic reconstruction and neural retrieval. No composed answer or
+reference output is supplied to the worker. The control uses the same
+two-stage neural procedure from ordinary source tables.
+
+The fixed sequence starts with F = LJMK and G = BCAD in EFGH and JKLM
+order. Reverse the F values, undo, exchange G slots JK, KM and LM,
+undo in reverse order, present both tables in reverse row order, then
+repeat the original. Run four matched direct controls last. Rotate
+predicted vaults by one for four additional probes on the original G.
+Check prefix slots, cache hashes and recurrence across forks. Refuse a
+disabled relay that still yields a usable transcript.
+
+The offline scorer requires 16/16 correct intermediate and final choices
+on both paths, identical complete logit hashes for all 32 paired decisions
+and eight return decisions, and four changed final choices with wrong
+feedback. The model chooses among four single-token alternatives per hop.
+Also report unrestricted top-token matches separately. No prompt retries.
+No claim about one-row neural compression, general inference, or speed.
+Grade closed evidence with `python3 -IB scripts/check_qwen35_adaptive.py`.
+
 ## Model run
 
 The single 0.8B pilot `neo-calibration-qwen35-08b-cpu-2026-12-14` tests whether the

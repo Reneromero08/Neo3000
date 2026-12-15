@@ -183,15 +183,18 @@ def supervise(group, native, profile=REFERENCE):
 
 def publish(receipt, out):
     result = receipt["result"]
-    diagnostics = {"--fidelity": ("neo.qwen35.fidelity.v1", 96), "--visibility": ("neo.qwen35.visibility.v1", 30)}
-    schema, queries = diagnostics.get(receipt.get("mode"), ("neo.qwen35.small.v1", 0))
+    diagnostics = {"--fidelity": ("neo.qwen35.fidelity.v1", 96, 6),
+                   "--visibility": ("neo.qwen35.visibility.v1", 30, 6),
+                   "--adaptive": ("neo.qwen35.adaptive.v1", 76, 9)}
+    schema, queries, cases = diagnostics.get(receipt.get("mode"), ("neo.qwen35.small.v1", 0, 0))
     require(result["schema"] == schema and result["all_sequences_closed"] is True,
             "incomplete probe report")
     if queries:
         require(result["variant"] == PILOT.variant and result["status"] == "observations_complete" and
-                len(result["cases"]) == 6 and result["query_count"] == queries,
+                len(result["cases"]) == cases and result["query_count"] == queries,
                 "incomplete fidelity experiment")
-        receipt["reference_sha256"] = BASELINE_SHA256
+        if receipt["mode"] != "--adaptive":
+            receipt["reference_sha256"] = BASELINE_SHA256
     data = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode()
     # Match the evidence helper's same-directory FUSE path. Verify the
     # complete bytes before replacing only our own exclusive empty claim.
@@ -222,6 +225,8 @@ def main(argv):
                          help="0.8b only, observe reversible row exchange without scoring answers")
     actions.add_argument("--visibility", type=Path, metavar="OUTPUT",
                          help="0.8b only, hide and return attention positions on the same allocation")
+    actions.add_argument("--adaptive", type=Path, metavar="OUTPUT",
+                         help="0.8b only, compare two neural lookups from adaptive and direct sources")
     parser.add_argument("--variant", choices=PROFILES, default="2b", help="pinned BF16 model (default 2b)")
     parser.add_argument("--model", type=Path, help="absolute path to the selected BF16 GGUF")
     parser.add_argument("--_inside", help=argparse.SUPPRESS)
@@ -233,8 +238,12 @@ def main(argv):
     else:
         require(args.model is not None and args.model.is_absolute(), "supply an absolute --model path")
         model = str(args.model)
-        if args.run or args.fidelity or args.visibility:
-            action = "--visibility" if args.visibility else "--fidelity" if args.fidelity else "--run"
+        output = args.run or args.fidelity or args.visibility or args.adaptive
+        if output:
+            action = ("--adaptive" if args.adaptive else "--visibility" if args.visibility
+                      else "--fidelity" if args.fidelity else "--run")
+            if args.adaptive:
+                require(profile == PILOT, "adaptive requires --variant 0.8b")
             if args.fidelity or args.visibility:
                 require(profile == PILOT, "fidelity requires --variant 0.8b")
                 if args._inside is None:
@@ -243,7 +252,7 @@ def main(argv):
                     with BASELINE.open("rb") as stream:
                         require(hashlib.file_digest(stream, "sha256").hexdigest() == BASELINE_SHA256,
                                 "full-history evidence changed")
-            out = (args.fidelity or args.visibility or args.run).absolute()
+            out = output.absolute()
             require(out.parent.resolve(strict=True) == ROOT / "lab" and out.suffix == ".json" and
                     not os.path.lexists(out), "output must be a new JSON file directly under Neo's lab/")
             native = [action, model]
@@ -263,7 +272,7 @@ def main(argv):
                 "unexpected service response")
         require(receipt["guard"]["limits"] == profile.limits and receipt["result"]["variant"] == profile.variant,
                 "unexpected model or resource profile")
-        if args.run or args.fidelity or args.visibility:
+        if args.run or args.fidelity or args.visibility or args.adaptive:
             publish(receipt, out)
         else:
             print(json.dumps(receipt))

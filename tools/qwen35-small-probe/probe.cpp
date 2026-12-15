@@ -5,6 +5,7 @@
 #include "llama-model.h"
 #include "recurrent-carrier-evidence.h"
 #include "hybrid-fixture.h"
+#include "adaptive.h"
 
 #include <openssl/evp.h>
 #include <fcntl.h>
@@ -678,6 +679,170 @@ json visibility(const reader & probe, const std::map<std::string, tokens> & sour
             {"kv_only_copies", 12}, {"closes", 48}, {"cases", cases}};
 }
 
+// Two model calls per question. Both stages see all four rows and never
+// receive the task's composed answer. The only F -> G edge is the model's
+// constrained next-token decision. Reference and adaptive routes share it.
+json neural_transfer(const reader & probe) {
+    using adaptive::links;
+    using adaptive::table;
+    const size_t count = llama_vocab_n_tokens(probe.vocab);
+    require(count == 248320, "unexpected neural vocabulary");
+    auto labels = [&](const std::string & alphabet) {
+        tokens ids;
+        for (char c : alphabet) {
+            const auto token = tokenize(probe.vocab, std::string(" ") + c, false, false);
+            require(token.size() == 1, "expected a single space-prefixed option");
+            ids.push_back(token.front());
+        }
+        require(std::set<llama_token>(ids.begin(), ids.end()).size() == 4, "aliased options");
+        return ids;
+    };
+    const auto vault_ids = labels("JKLM");
+    const auto code_ids = labels("ABCD");
+    const auto stem = tokenize(probe.vocab,
+        "Copy the matching entry from the current table.\n\n"
+        "Table:\nP -> V\nQ -> W\nR -> T\nS -> U\nLookup:\nR -> T\n\n"
+        "Table:\nP -> U\nQ -> T\nR -> W\nS -> V\nLookup:\nP -> U\n\nTable:\n", true);
+    const int n = int(stem.size());
+    llama_memory_clear(probe.memory, true);
+    decode(probe.ctx, stem, 0, 0, false);
+    json original;
+    probe.retain(n, retention::full, original);
+    const auto positions = slots(probe, 1, 0, n);
+    auto verify = [&]() {
+        probe.closed(0);
+        probe.closed(2);
+        require(probe.receipt(n - 1, n) == original && slots(probe, 1, 0, n) == positions,
+                "prefix bytes, ownership or storage changed");
+    };
+    // Borrow only while synchronized, with no live fork. Return the byte
+    // before any forward, and verify all retained K/V and recurrence bytes.
+    auto * k = probe.kv->get_k_storage(probe.kv->get_layer_ids().front());
+    require(k && k->data && k->type == GGML_TYPE_F16 && ggml_is_contiguous(k) &&
+            ggml_backend_buffer_is_host(k->buffer) && positions.back() < k->ne[1], "bad loan row");
+    auto & cell = static_cast<uint8_t *>(k->data)[positions.back() * k->nb[1]];
+    adaptive::relay relay{cell};
+    int queries = 0, table_tokens = 0, query_tokens = 0;
+    json cases = json::object();
+    auto project = [&](const std::string & name, const links & tables, bool reverse) {
+        verify();
+        json result = json::object();
+        table predicted{};
+        for (int stage = 0; stage < 2; ++stage) {
+            const auto & values = stage == 0 ? tables.f : tables.g;
+            const auto & options = stage == 0 ? vault_ids : code_ids;
+            std::string text;
+            for (int j = 0; j < 4; ++j) {
+                const int i = reverse ? 3 - j : j;
+                text += char((stage == 0 ? 'E' : 'J') + i);
+                text += " -> ";
+                text += char((stage == 0 ? 'J' : 'A') + values[i]);
+                text += '\n';
+            }
+            const auto rows = tokenize(probe.vocab, text + "Lookup:\n", false, false);
+            llama_memory_seq_cp(probe.memory, 1, 0, -1, -1);
+            decode(probe.ctx, rows, n, 0, false);
+            table_tokens += int(rows.size());
+            const int calls = stage == 1 && name == "joint" ? 8 : 4;
+            for (int j = 0; j < calls; ++j) {
+                const int i = j % 4;
+                const int key = stage == 0 ? i : (predicted[i] + (j >= 4)) % 4;
+                const char letter = char((stage == 0 ? 'E' : 'J') + key);
+                const auto query = tokenize(probe.vocab, std::string(1, letter) + " ->", false, false);
+                probe.closed(2);
+                llama_memory_seq_cp(probe.memory, 0, 2, -1, -1);
+                decode(probe.ctx, query, n + int(rows.size()), 2, true);
+                query_tokens += int(query.size());
+                ++queries;
+                const auto * logits = llama_get_logits_ith(probe.ctx, -1);
+                auto record = fingerprint(logits, count, options);
+                const auto scores = record.at("candidate_logits").get<std::vector<float>>();
+                const auto best = std::max_element(scores.begin(), scores.end());
+                require(std::count(scores.begin(), scores.end(), *best) == 1, "ambiguous neural vote");
+                if (stage == 0) predicted[i] = adaptive::symbol(best - scores.begin());
+                record["query"] = std::string(1, letter);
+                record["top_token"] = std::max_element(logits, logits + count) - logits;
+                result[stage == 0 ? "f" : j < 4 ? "g" : "wrong_feedback"].push_back(record);
+                probe.close(2);
+            }
+            probe.close(0);
+            verify();
+        }
+        cases[name] = std::move(result);
+        std::cerr << "closed neural/" << name << " observations=" << queries << '\n';
+    };
+
+    auto encode = [&](const links & s) {
+        verify();
+        const auto obs = relay.capture(s);
+        verify();
+        uint16_t packed = 0;
+        for (size_t i = 0; i < obs.size(); ++i) packed |= uint16_t(obs[i]) << (2 * i);
+        return packed;
+    };
+    auto restore = [](uint16_t packed) {
+        adaptive::replies obs{};
+        for (size_t i = 0; i < obs.size(); ++i) obs[i] = (packed >> (2 * i)) & 3;
+        return adaptive::decode(obs);
+    };
+    // Only the first capture receives raw source links. Later edits operate
+    // on recovered tables. The initial value is held for checks, never undo.
+    auto initial = []() -> links { return {{2, 0, 3, 1}, {1, 2, 0, 3}}; };
+    uint16_t word = encode(initial());
+    const uint16_t first = word;
+    project("joint", restore(word), false);
+    auto edit_f = [&]() {
+        auto s = restore(word);
+        std::reverse(s.f.begin(), s.f.end());
+        word = encode(s);
+    };
+    edit_f();
+    project("changed_f", restore(word), false);
+    edit_f();
+    require(word == first, "F did not invert");
+    auto edit_g = [&](bool undo) {
+        auto s = restore(word);
+        constexpr std::array<adaptive::edit, 3> edits{adaptive::jk, adaptive::km, adaptive::lm};
+        for (int i = 0; i < 3; ++i) {
+            const auto e = edits[undo ? 2 - i : i];
+            std::swap(s.g[e.a], s.g[e.b]);
+        }
+        word = encode(s);
+    };
+    edit_g(false);
+    project("changed_g", restore(word), false);
+    edit_g(true);
+    require(word == first && relay.reads == 25 && relay.changed > 0, "bad adaptive cycle");
+    project("reordered", restore(word), true);
+    project("returned", restore(word), false);
+    adaptive::relay disabled{cell};
+    bool refused = false;
+    try {
+        adaptive::decode(disabled.capture(initial(), false));
+    } catch (const std::invalid_argument &) {
+        refused = true;
+    }
+    require(refused && !disabled.changed, "disabled code accepted");
+    verify();
+
+    // Fresh raw-table controls come after the last adaptive prediction.
+    project("direct_joint", initial(), false);
+    project("direct_changed_f", {{1, 3, 0, 2}, {1, 2, 0, 3}}, false);
+    project("direct_changed_g", {{2, 0, 3, 1}, {2, 3, 1, 0}}, false);
+    project("direct_reordered", initial(), true);
+    const auto after = probe.receipt(n - 1, n);
+    probe.close(1);
+    require(probe.backing() == probe.buffers && queries == 76, "neural closure failed");
+    return {{"schema", "neo.qwen35.adaptive.v1"}, {"variant", pilot.name},
+            {"model_sha256", pilot.sha}, {"model_bytes", pilot.bytes}, {"backend", "CPU"},
+            {"threads", threads}, {"vocab_size", count}, {"status", "observations_complete"},
+            {"vault_ids", vault_ids}, {"code_ids", code_ids}, {"query_count", queries},
+            {"prefix_tokens", n}, {"table_tokens", table_tokens}, {"query_tokens", query_tokens},
+            {"prefix_before", original}, {"prefix_after", after}, {"disabled_refused", refused},
+            {"adaptive_probes", relay.reads}, {"nonzero_toggles", relay.changed},
+            {"word_returned", word == first}, {"cases", std::move(cases)}};
+}
+
 void cpu_only() {
     require(ggml_backend_dev_count() == 1 &&
             ggml_backend_dev_type(ggml_backend_dev_get(0)) == GGML_BACKEND_DEVICE_TYPE_CPU,
@@ -712,6 +877,13 @@ json run(FILE * file, const profile & spec, const std::string & mode) {
             llama_init_from_model(model.get(), cp), llama_free);
     require(bool(ctx), "context creation failed");
     const reader probe(ctx.get(), llama_model_get_vocab(model.get()));
+    if (mode == "--adaptive") {
+        auto result = neural_transfer(probe);
+        llama_memory_clear(probe.memory, true);
+        for (int i = 0; i < 3; ++i) probe.closed(i);
+        result["all_sequences_closed"] = true;
+        return result;
+    }
     std::map<std::string, tokens> sources;
     std::vector<std::string> order;
     visit_inputs([&](const std::string & name, const std::string & text, const auto &, const auto &, bool) {
@@ -759,6 +931,21 @@ void memory_test() {
         rec_hashes.insert(before.at("recurrent_sha256").get<std::string>());
         if (mode == retention::full) {
             const auto positions = slots(view, 1, 0, 4);
+            // Rehearse both table forks and all query forks without weights.
+            for (int stage = 0; stage < 2; ++stage) {
+                memory.seq_cp(1, 0, -1, -1);
+                fixture.occupy(0, 4, 3);
+                for (int i = 0; i < 8; ++i) {
+                    memory.seq_cp(0, 2, -1, -1);
+                    fixture.occupy(2, 7, 2);
+                    require(memory.seq_pos_max(2) == 8 && memory.seq_pos_max(0) == 6,
+                            "adaptive fork geometry");
+                    view.close(2);
+                }
+                view.close(0);
+                require(view.receipt(3, 4) == before && slots(view, 1, 0, 4) == positions,
+                        "adaptive fork changed stem");
+            }
             const auto masked = restrict_prefix(view, 3, positions);
             for (int j = 0; j < 4; ++j) {
                 memory.seq_cp(1, 2, -1, -1);
@@ -873,7 +1060,7 @@ int main(int argc, char ** argv) try {
                           {"model_loaded", false}} << '\n';
         return 0;
     }
-    const bool diagnostic = mode == "--fidelity" || mode == "--visibility";
+    const bool diagnostic = mode == "--fidelity" || mode == "--visibility" || mode == "--adaptive";
     require((mode == "--check" || mode == "--run" || diagnostic) && (argc == 3 || argc == 4),
             "use scripts/qwen35_small.py or --self-test");
     const auto & spec = select_profile(argc == 4 ? argv[3] : "2b");
