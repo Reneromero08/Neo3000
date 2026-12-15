@@ -18,6 +18,7 @@ LEGACY = "v11_legacy_ops.c"
 TURBO = "plugin_wall1_turbo_512x.c"
 V10 = "../" + bridge.FROZEN["SOURCE"].name
 DRAFT = "f2c65bece18c94cc29ad3e5317c8eba17dbbc0cbd38f523ced0a60bb3d45d9bf"
+RELEASE = "4f7c39166ed3c6dfd9eb29d93fe060fab34e913c0b5cc21e02aedd526f634446"
 PINS = {
     ABI: "3ed5fc6c881b0f88311602ea5ddeb93e37bae5eca09e43dc98a69e28dfcd5d63",
     CORE: DRAFT,
@@ -73,7 +74,12 @@ def joint(core):
     return src.encode()
 
 
+CURRENT = {**PINS, CORE: RELEASE,
+           ABI: "d18dae343473b4816781df406a90afe7de01467b7fcd363517141a649df4ebeb"}
+
+
 def link(directory, out, pins):
+    released = pins[CORE] == RELEASE
     lab.need(set(pins) == set(PINS) and pins[V10] == PINS[V10], "expected V11 sources and frozen V10")
     raw = {name: (directory/name).read_bytes() for name in PINS}
     for name, data in raw.items():
@@ -81,13 +87,13 @@ def link(directory, out, pins):
     out = build.disk_directory(out)
     env = dict(os.environ, TMPDIR=str(out), TMP=str(out), TEMP=str(out))
 
-    def compile_unit(name, data, lang="c"):
+    def compile_unit(name, data, lang="c", flags=()):
         dest = out/(name+".o")
         # Feed the already verified bytes to GCC. Upstream may be edited
         # concurrently and must not change the inputs after verification.
         data = data.replace(f'#include "{V10}"'.encode(), raw[V10])
         data = data.replace(f'#include "{ABI}"'.encode(), raw[ABI])
-        subprocess.run(build.CC + ["-iquote", HERE, "-x", lang, "-c", "-", "-o", dest],
+        subprocess.run(build.CC + [*flags, "-iquote", HERE, "-x", lang, "-c", "-", "-o", dest],
                        input=data, check=True, env=env)
         return dest
 
@@ -97,7 +103,18 @@ def link(directory, out, pins):
              compile_unit("legacy", raw[LEGACY]), compile_unit("turbo", raw[TURBO])]
     control = compile_unit("control", raw[CORE])
     plugin = compile_unit("projection", (HERE/"projection.c").read_bytes())
-    combined = compile_unit("registry", joint(raw[CORE]))
+    if released:
+        # Link against the exact same upstream object as the stock control.
+        boot = compile_unit("boot", entry.replace(b"call kmain", b"call neo_boot"),
+                            "assembler-with-cpp")
+        decode = HERE.parent/"decode"
+        model = ",".join(map(str, bytes.fromhex(lab.GGUF)))
+        hook = compile_unit("hooks", (decode/"guest.c").read_bytes(),
+                            flags=["-iquote", decode, "-DNEO_MODEL_BYTES="+model,
+                                   "-Dmemcpy=hook_copy", "-Dmemset=hook_fill"])
+        combined = control
+    else:
+        combined = compile_unit("registry", joint(raw[CORE]))
     dirty = compile_unit("dirty", (HERE.parent/"tests/dirty.c").read_bytes())
     engine = out/"engine"
     neo = build.build(engine, build.DEFAULT)
@@ -113,8 +130,9 @@ def link(directory, out, pins):
     images = {}
     for name, components in variants.items():
         elf = out/(name+".elf")
+        common = [boot, hook, *fixed[1:]] if released and name != "control" else fixed
         subprocess.run(["gcc", "-m32", "-no-pie", "-nostdlib", "-Wl,--build-id=none,--gc-sections",
-                        "-T", build.BASE/"guest.ld", *fixed, *components, "-o", elf], check=True, env=env)
+                        "-T", build.BASE/"guest.ld", *common, *components, "-o", elf], check=True, env=env)
         end = max(int(cols[1])+int(cols[2]) for line in
                   subprocess.check_output(["size", "-A", elf], text=True).splitlines()
                   if (cols := line.split()) and cols[0] == ".bss")
@@ -123,6 +141,8 @@ def link(directory, out, pins):
     record = {"sources": pins, "header_fix": pins[CORE] == DRAFT,
               "objects": {p.name: lab.sha(p) for p in [*fixed, control, combined, plugin, dirty, *linked]},
               "images": images}
+    if released:
+        record["objects"].update({p.name: lab.sha(p) for p in (boot, hook)})
     (out/"link.json").write_text(json.dumps(record, indent=2)+"\n")
     return record
 
@@ -133,5 +153,5 @@ if __name__ == "__main__":
     cli.add_argument("out", type=Path, help="managed disk scratch")
     cli.add_argument("--reviewed-sources", type=Path, help="reviewed filename to SHA-256 JSON map")
     a = cli.parse_args()
-    pins = json.loads(a.reviewed_sources.read_text()) if a.reviewed_sources else PINS
+    pins = json.loads(a.reviewed_sources.read_text()) if a.reviewed_sources else CURRENT
     print(json.dumps(link(a.registry, a.out, pins)["images"]))
