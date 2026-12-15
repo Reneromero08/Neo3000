@@ -1,5 +1,6 @@
 """Model-free protocol, numerical and adversarial fixtures."""
 import json
+import struct
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -14,9 +15,11 @@ import image_channel as c
 import image_contact
 import isolate
 import minilm
+import packet_check
 import replication as join
 import tape
 import uncertainty as stats
+import within_digit
 
 
 class Coordinates(unittest.TestCase):
@@ -48,7 +51,54 @@ class Coordinates(unittest.TestCase):
         self.assertRaises(ValueError, stats.paired, [np.nan, 3])
 
 
+class Tape(unittest.TestCase):
+    def test_independent_dyadic_calculation(self):
+        # Negative product and carry between limbs, two distinct layouts.
+        for width in (8, 36):
+            for disabled in (True, False):
+                leaves = width//4
+                h = np.zeros(1024, dtype="<f4")
+                h[:2] = (2, -3)
+                w = np.zeros((4, 1024), dtype="<f4")
+                w[:, :2] = [[1, 1], [0, 1], [3, 0], [0, 0]]
+                arg = struct.pack("<III", 11, 200, 0)+h.tobytes()+tape.bf16(w)+struct.pack("<I", disabled)
+                nodes = b"".join(struct.pack("<III20x",0x4e454f0c, k*12304, 12304)
+                                 for k in range(leaves)) + bytes(64)
+                header = struct.pack("<II4H", 0x52493434,1,leaves+2,leaves+2,0,0)
+                ir = header + nodes + arg*leaves
+                raw = struct.pack("<8s4I32s2I", b"HOLO140", 1, 44, 0, len(ir),
+                                  bytes.fromhex(c.digest(ir)),17,0) + ir
+                start = packet_check.tape(17)
+                mid = bytearray(start)
+                if not disabled:
+                    for idx, n in enumerate([2, 0, 6, 0, -3, -3]):
+                        section = slice(72*idx,72*(idx+1))
+                        old = int.from_bytes(mid[section],"little")
+                        mid[section] = ((old+(n << 282)) % (2**576)).to_bytes(72,"little")
+                profile = [0]*width if disabled else [-1,-3,6,0]*leaves
+                row = dict(seed=17, packet=c.digest(raw), scores=width, disabled=disabled,
+                           tape=c.digest(start), mid=c.digest(mid), profile=c.bind(profile),
+                           consumer=43 if disabled else 45)
+                packet_check.validate(raw, row)
+                for key in ("mid", "packet", "profile"):
+                    with self.assertRaises(ValueError):
+                        packet_check.validate(raw, dict(row, **{key:"ff"*32}))
+
+
 class Channel(unittest.TestCase):
+    def test_class_only_lookup_cannot_pass(self):
+        labels = np.repeat([0, 1], 8)
+        rng = np.random.default_rng(12)
+        target = labels + rng.normal(0,.2,16)
+        error = (target[:, None]-labels[None, :])**2
+        prototype = within_digit.conditional(error, labels, 999)
+        self.assertAlmostEqual(prototype["reduction"], 0)
+        self.assertEqual(prototype["p"], 1.)
+        exact = within_digit.conditional((target[:, None]-target[None, :])**2, labels, 999)
+        self.assertAlmostEqual(exact["reduction"], 1.)
+        self.assertLess(exact["p"], .005)
+        self.assertRaises(ValueError, within_digit.conditional, error, np.arange(16))
+
     def test_blinding(self):
         rng = np.random.default_rng(207)
         data = (rng.integers(17, size=(1408, 64), dtype=np.uint8),
