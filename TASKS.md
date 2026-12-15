@@ -891,6 +891,9 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Counterbalance route order and disjoint practice](lab/CHECKPOINT.md#catcas-startup-and-route-order)
   on a new pair in four CatCAS processes. Whichever route ran first
   missed one cold decision. Both practice panels passed 32/32 exact pairs.
+- [x] Map the [AGS catalytic inference sources](lab/AGS_INFERENCE.md).
+  Reproduce Experiment 16's token dependency with synthetic inputs and
+  check the CATVM inverse and recorded V9 graph handoffs offline.
 - [ ] Isolate first-fork preparation from first-use model computation on
   a fresh pair. Compare a closed fork without a query against the
   21-position practice intervention, keeping both cold orders visible.
