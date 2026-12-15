@@ -898,10 +898,14 @@ constructively unbounded local Agents-A1 inference.
   on CatCAS. All 16 decisions, 64 exact row sums and four byte returns
   passed. Native logits differed. See the [kernel roadmap](lab/CATCAS_KERNEL.md)
   and [AGS evidence map](lab/AGS_INFERENCE.md).
-- [ ] On the CatCAS kernel lane, separate module admission and dispatch
-  from the V10 adapter. Substitute one module without changing its peer.
-  Require missing-module, range and generation failures before decoding.
-  Use a new identity for scientific contact. The Vulkan study stays separate.
+- [x] [Separate V11 admission and dispatch](tools/qwen35-small-probe/qtape/v11/README.md)
+  from the V10 adapter. A single guest selected two heads with the same
+  tokenizer. All 8 paired results matched with different head writes.
+  Missing modules, invalid ranges and stale generations were refused.
+  See [the CatCAS checkpoint](lab/CHECKPOINT.md#v11-module-substitution-on-catcas).
+- [ ] Integrate a NEO operation through the native AGS V11 registry.
+  Check V10 packet compatibility and return before another stage runs.
+  Keep the scaling and Vulkan studies separate.
 - [ ] Isolate first-fork preparation from first-use model computation on
   a fresh pair. Compare a closed fork without a query against the
   21-position practice intervention, keeping both cold orders visible.

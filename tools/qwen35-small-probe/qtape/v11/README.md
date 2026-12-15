@@ -136,3 +136,14 @@ and both compositions to be DACB. No practice, fallback or training.
   holds the bounded grammar and four rows. This tests substitutability,
   with no claim of full catalytic inference, generality, speed or lower
   memory. Record any failures under this identity.
+
+## Offline replay of the evidence
+
+The [observation](../../../../lab/qwen35-08b-v11-modules.json) passed.
+Run `python3 -IB verify.py` and `python3 -IB tests/record.py` here.
+Add `--matrix "$OUT/matrix"` to the verifier to compare all eight rebuilt
+images with the actual deployment. The verifier recomputes the bindings,
+transcripts and decisions. Raw hidden vectors, token arrays, signed sums
+and tape bytes were compared at execution time. The packet retains their
+digests or return counts. See [the checkpoint](../../../../lab/CHECKPOINT.md#v11-module-substitution-on-catcas)
+for the accounting and limits.

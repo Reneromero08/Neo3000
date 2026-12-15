@@ -120,11 +120,20 @@ for that address range. The new seal offset is 192 and the record is
   into a SAT calculation. The graph's reported 523 cells are only the
   algorithm's tape range. Its five static cache arrays alone total
   106,496 bytes. The guest also has stack, code, base copies and bus
-  metadata. NEO imports neither opcode's solver nor that cache.
+  metadata. The original NEO guest imports neither solver nor cache.
+  The combined V11 image links the legacy code, including its static
+  storage. The NEO route does not invoke the graph or SAT solvers.
 - The AGS boot harness fills the tape from a seed. NEO instead admits
   real tokenizer triples and four real model rows. Its input comparison
   buffer, independent model and control computation are still costs.
   See the [V11 module boundary](CATCAS_KERNEL.md#milestones-and-exit-conditions).
+- [The NEO compatibility build](../tools/qwen35-small-probe/qtape/v11/README.md)
+  was checked against AGS `fa8505f27` at the same V10 source digest.
+  Both builds emitted byte-identical output for the 1→2 pipeline.
+  The joint build discovered 39 leaves and kept 18 as the pipeline.
+  Only that pair was compared at runtime. A separate build added 401,
+  replaced 1 and disabled 2. The dispatcher rejected a disabled second
+  stage before running the first.
 - `CAT_CAS/2_substrate_expansion/09_borrowing_os_memory/shared_ram_experiment.py`
   supplies an earlier same-bytes test with an explicitly created shared
   object. It does not address concurrent owners or kernel recovery.

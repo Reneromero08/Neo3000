@@ -31,7 +31,14 @@ all native winners, both handoffs and all four byte returns passed.
 The candidate's head has four outputs. The CPU still holds and runs the
 whole model. The observed logit differences and external copies rule out
 claims of bit-identical full inference or a measured memory reduction.
-The next step is to replace either module independently of the other.
+
+[The V11 substitution test](CHECKPOINT.md#v11-module-substitution-on-catcas)
+completed the NEO side of milestone 2. The same ELF accepted two different
+heads and one tokenizer. Both heads made different physical writes on
+every pair while preserving the exact row sums and the resulting choices.
+The [module guide](../tools/qwen35-small-probe/qtape/v11/README.md)
+describes the separation between AGS operations and NEO leases. Native
+AGS registry compatibility is a separate engineering check.
 
 ## Milestones and exit conditions
 

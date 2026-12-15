@@ -629,6 +629,46 @@ discovery, with no reported device loss. The connection had dropped during
 the initial file transfer. Resume verified the prefix, then the complete
 GGUF digest before model contact.
 
+### V11 module substitution on CatCAS
+
+On 2026-12-14 Arizona, [NEO `8e67d20`](../tools/qwen35-small-probe/qtape/v11/README.md)
+ran once on the dedicated CPU host. [Sealed record](qwen35-08b-v11-modules.json)
+SHA-256 `5082e1054db2ed554dd2676382685404c742de7255b02e3cfad2f2ce734a299a`.
+Run `python3 -IB tools/qwen35-small-probe/qtape/v11/verify.py` offline.
+
+The guest ELF, vocabulary, tokenizer, starting tape for each stage and
+native model stayed fixed. A 116-byte program selected each head on a
+fresh root. Both chains computed EFGH → LMKJ → DACB. In 8/8 pairs the
+heads changed the borrowed prefix differently while the BPE write
+digest, token IDs, hidden states, exact row sums and decisions matched.
+Each handoff required a parent bound to the same plan.
+
+| Measurement | Observation |
+|---|---|
+| Native tokenization | 16/16 full arrays, 86 IDs each, 1,792 merges |
+| Four-row projection | 64/64 signed 576-bit sums matched direct arithmetic |
+| Useful lookups, native four-way and unrestricted winners | 16/16 each, 8/8 composed |
+| Native logits | Largest absolute difference 0.0093681, minimum four-way margin 1.72771 |
+| Return | 4/4 direct 16,384-byte comparisons, including bus |
+| Preflight | 7 bad pipelines, 11 invalid plans, 2 reduced builds, 3 interrupted inverses, 4 invalid parents, all as required |
+
+The synthetic QEMU check caught a two-bit scaling error in the new
+implementation during preflight development. After correction both
+heads passed 108 native cases before the live trial. An earlier serial
+probe also needed to wait for the complete ready message.
+
+Live observation took 171.04 seconds, including startup, full native
+evaluation of every prompt, guest execution and direct comparisons.
+Preflight and compilation were separate. Peak child RSS was
+1,639,264,256 bytes. Peak service charge was 226,189,312 bytes and can
+exclude cached pages charged elsewhere. No swap or OOM. Each guest
+had 128 MiB RAM, a 256 KiB stack and a 16 KiB tape. Each lease checked
+the prefix and reserved tail by digest. A host reference copy remained.
+Guests, scratch, metadata and allocator state closed with their processes.
+KV was cleared per query and closed with the worker. Native weights
+were mapped until close. No CUDA. No RAM, speed, full-logit equality
+or general inference claim.
+
 ### V10 reciprocal memory on CatCAS
 
 On 2026-12-14 Arizona, the [frozen experiment](../tools/qwen35-small-probe/qtape/README.md)
