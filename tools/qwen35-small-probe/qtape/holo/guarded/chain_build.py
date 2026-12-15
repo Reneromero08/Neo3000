@@ -5,10 +5,9 @@ from pathlib import Path
 import subprocess
 import sys
 import hashlib
-import build
-
-
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import build
 
 
 def sha(p):

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import neural_chain as n
 import pipeline as p
+import replay_chain as witness
 import runtime as rt
 
 LAB = Path(__file__).resolve().parents[5]/"lab"
@@ -24,7 +25,10 @@ def audit(r, sealed):
             r["image"] == p.CHAIN and r["base_guest"] == rt.MIXED and
             freeze["worker"] == p.WORKER and freeze["archive"] == r["model"]["archive"] and
             freeze["registry"] == r["registry"], "identity")
-    rt.need([t["seed"] for t in freeze["panels"]] == n.SEEDS, "panels")
+    rt.need([t["seed"] for t in freeze["panels"]] == n.SEEDS and
+            freeze["panels"][0]["arms"]["live"]["packet"] == witness.FIRST and
+            freeze["archive"] == "be347e453843b63d8674d81a49689db5d53bd9b5e3773940a1f2357bb57a7f9f",
+            "panels, first packet or archive")
     checks, packets, costs = {}, [], []
     for j, (panel, comparison) in enumerate(zip(freeze["panels"], r["comparisons"], strict=True)):
         arms = panel["arms"]
@@ -38,12 +42,14 @@ def audit(r, sealed):
             key = f"{j}/{name}"
             packets.append(arm["packet"])
             costs.append(arm["seconds"])
-            rt.need(arm["tape"] == arm["returned"] and arm["error"] == (2 if name=="refuse" else 0)
+            rt.need(arm["tape"] == arm["returned"] == witness.marked(arm["seed"])
+                    and arm["error"] == (2 if name=="refuse" else 0)
                     and arm["mode"] == ("live" if name=="reseed" else name)
                     and arm["lane"] == 7 and arm["seed"] == (0xDEADBEEF if name=="reseed" else 17)
                     and arm["bytes_in"] == 96+2048*n.T+2064*6144, key)
             if name == "refuse":
-                rt.need("activation" not in arm and "hidden" not in arm, "output on refusal")
+                rt.need(not {"activation","hidden","stages"}.intersection(arm) and
+                        arm["repairs"] == 0, "output on refusal")
                 continue
             q = tests[name]
             rt.need(len(arm["hidden"]["steps"]) == n.T and len(arm["stages"]) == 3, "positions")
@@ -72,13 +78,39 @@ def audit(r, sealed):
     rt.need(len(set(packets)) == len(packets) == 12 and a["boots"] == len(packets)+3 and
             a["oom"] == a["swap"] == 0 and a["peak"] < a["high_bytes"] == rt.HIGH
             and a["max_bytes"] == rt.LIMIT and a["minimum_available"] > 6 << 30, "resources")
-    rt.need([m["mode"] for m in r["io"]] == ["inject","holo"] and
+    rt.need(all((m["reads"],m["streamed"]) == (23464,1537627008) for m in r["io"]) and
+            [m["mode"] for m in r["io"]] == ["inject","holo"] and
             [m["steps"] for m in r["io"]] == [11*n.T, 2*n.T+6], "network calls")
     return dict(passed=all(checks.values()), predicates=len(checks),
                 failures=[k for k,v in checks.items() if not v], guest_seconds=sum(costs),
                 payload_bytes=sum(a["bytes_in"] for panel in freeze["panels"] for a in panel["arms"].values()))
 
 
+def replay_check(evidence, source, sealed):
+    f = json.loads(sealed)
+    a = evidence["resources"]
+    rt.need(evidence["id"]==n.ID+"-replay" and evidence["source"]==rt.sha(source) and
+            evidence["predictions"]==rt.sha(sealed) and evidence["runtime"]==n.RUNTIME and
+            evidence["guest"]==witness.IMAGE and evidence["controller"]==hash_file(witness.__file__)
+            and a["boots"]==13 and a["swap"]==a["oom"]==0 and a["peak"]<rt.HIGH,
+            "replay identity")
+    targets = {(j,k):(v["receipt"],v["packet"]) for j,row in enumerate(f["panels"])
+               for k,v in row["arms"].items()}
+    observed = {(q["panel"],q["arm"]):(q["receipt"],q["packet"]) for q in evidence["checks"]}
+    rt.need(len(evidence["checks"])==len(targets)==12 and targets==observed,"replay coverage")
+    success = all(q["independent"]==[True]*3 and q["terminal"] is True
+                  for q in evidence["checks"] if q["arm"]!="refuse")
+    rt.need(success==evidence["exact"],"replay verdict")
+    return success
+
+
 if __name__ == "__main__":
-    data = json.loads((LAB/(n.ID+".json")).read_bytes())
-    print(json.dumps(audit(data, (LAB/(n.ID+"-predictions.json")).read_bytes()), indent=2))
+    raw = (LAB/(n.ID+".json")).read_bytes()
+    sealed = (LAB/(n.ID+"-predictions.json")).read_bytes()
+    result = audit(json.loads(raw),sealed)
+    path = LAB/(n.ID+"-replay.json")
+    result["independent_replay"] = (replay_check(json.loads(path.read_bytes()),raw,sealed)
+                                    if path.is_file() else None)
+    print(json.dumps(result,indent=2))
+    if not result["passed"] or result["independent_replay"] is not True:
+        raise SystemExit(1)

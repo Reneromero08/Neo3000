@@ -147,3 +147,21 @@ panels, interventions, seeds and adjudication above with this new ID.
 The same input packet and same injection worker are expected. The synthetic
 battery now includes the underflow range. Retain the previous failure at
 commit 15ac94c and the previous source at 74980f2.
+
+## Separate witness · neo-guarded-ieee-20261215-replay
+
+Registered while CatCAS was offline, after dispatch and before access to
+the IEEE experiment's outcome. Run only on a completed receipt with the
+original prediction seal. Never supply the previous terminal tensor to
+the guest. Read and verify the twelve private input packets and independently
+parse both envelopes. Require the first packet to match the arithmetic
+refusal's packet. Bind every raw tensor to the seal, mode and seed.
+Repeat the twelve guest calls in fresh TCG boots plus one registry call,
+matching all original receipt hashes. For the eleven productive arms also
+check the three stage digests with a separate outer-product reference,
+four-row history buffer and a binary32 SiLU reference using rint and ldexp.
+Check terminal bytes directly. Keep mismatches. This is deterministic
+computational replication of guest results. The reference uses the original
+CPU approximation coefficients. It supplies neither a new statistical
+sample nor an independent model forward. The original comparison stays
+sealed regardless of replay status.
