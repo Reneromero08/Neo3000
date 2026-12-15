@@ -48,7 +48,7 @@ def weights(data):
                  for i in range(0, len(data), 2))
 
 
-def validate(raw, row):
+def validate(raw, row, profiles=None):
     need(sha(raw) == row["packet"], "packet")
     magic, version, op, flags, extent, tag, seed, pad = struct.unpack_from("<8s4I32s2I", raw)
     ir = raw[64:]
@@ -56,7 +56,7 @@ def validate(raw, row):
          (b"HOLO140\0", 1, 44, 0, len(ir), row["seed"], 0) and sha(ir) == tag.hex(), "envelope")
     marker, v, count, steps, entry, flags = struct.unpack_from("<II4H", ir)
     need((marker, v, entry, flags) == (0x52493434, 1, 0, 0) and count == steps
-         and count-2 in (9, 2) and (count-2)*4 == row["scores"], "IR")
+         and count-2 in (9, 2, 4) and (count-2)*4 == row["scores"], "IR")
     prefix = 16 + 32*count
     clean = bytearray(ir)
     initial = tape(seed)
@@ -86,7 +86,27 @@ def validate(raw, row):
     need(sha(b"".join(struct.pack("<d", x/(1<<282)) for x in dots)) == row["profile"], "sums")
     last = dots[-4:]
     need(row["consumer"] == (43 if last.index(max(last)) < 2 else 45), "consumer")
+    if profiles is not None:
+        profiles.append([x/(1<<282) for x in dots])
     return sha(clean), sha(bank), sha(observation)
+
+
+def affine(columns, on, off):
+    """Independent test of a positive per-coordinate scale, with intercept fixed
+    by the disabled message. No held-out labels, fits or predictions are changed.
+    """
+    need(len(columns) == len(on) == len(off) and all(v == off[0] for v in off), "offset")
+    residuals = []
+    for j, xs in enumerate(zip(*columns, strict=True)):
+        k = max(range(len(xs)),key=lambda i:abs(xs[i]))
+        need(abs(xs[k]) > 0, "constant projection")
+        gain = (on[k][j]-off[0][j])/xs[k]
+        need(gain > 0, "orientation")
+        for i,x in enumerate(xs):
+            err = abs(on[i][j]-(off[0][j]+gain*x))
+            need(err < 1e-10, "message not affine in guest profile")
+            residuals.append(err)
+    return max(residuals)
 
 
 def verify(path, digest):
@@ -94,18 +114,31 @@ def verify(path, digest):
     need(sha(raw) == digest, "record")
     data = json.loads(raw)
     rows = data["boots"]
-    n = {"neo-relay-blind-20261215":64,"neo-relay-images-20261215":128}[data["study"]]
-    need(len(rows) == 2*n, "count")
+    n = {"neo-relay-blind-20261215":64,"neo-relay-images-20261215":128,
+         "neo-relay-recover-20261215":128}[data["study"]]
+    need(len(rows) == 2*n and {r["seed"] for r in rows} == {17}, "count or seed")
     signatures = []
+    profiles = []
     for j, row in enumerate(rows):
         need(row["disabled"] == (j >= n) and len(bytes.fromhex(row["packet"])) == 32, "order")
         f = Path("runs") / ("v12-"+row["packet"]+".holo")
         need(f.is_file() and not f.is_symlink(), "source")
-        signatures.append(validate(f.read_bytes(), row))
+        signatures.append(validate(f.read_bytes(), row, profiles))
     need(signatures[:n] == signatures[n:], "unmatched intervention")
     _, banks, observations = zip(*signatures)
     need(len(set(banks)) == 1 and len(set(observations)) == n, "bank or stimuli")
+    residual = []
+    if n == 128:
+        if "channels" in data:
+            need(banks[0] == data["bank"],"paired bank")
+            channels = [data["channels"][k] for k in ("native","recovered")]
+        else:
+            channels = [data]
+        need(rows[0]["scores"] == 8*len(channels), "channel width")
+        for j,ch in enumerate(channels):
+            residual.append(affine([v[8*j:8*j+8] for v in profiles[:n]], ch["on"], ch["off"]))
     return dict(study=data["study"], source=digest, programs=2*n, matched_inputs=n,
+                max_affine_errors=residual,
                 midpoint_checks=2*n, distinct_observations=n, bank=banks[0],
                 live_products=n*rows[0]["scores"]*1024,
                 match_digest=sha("".join(x[0] for x in signatures[:n]).encode()),

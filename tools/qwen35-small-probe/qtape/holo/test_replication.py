@@ -57,7 +57,7 @@ class Coordinates(unittest.TestCase):
 class Tape(unittest.TestCase):
     def test_independent_dyadic_calculation(self):
         # Negative product and carry between limbs, two distinct layouts.
-        for width in (8, 36):
+        for width in (8, 16, 36):
             for disabled in (True, False):
                 leaves = width//4
                 h = np.zeros(1024, dtype="<f4")
@@ -89,6 +89,15 @@ class Tape(unittest.TestCase):
 
 
 class Channel(unittest.TestCase):
+    def test_tape_to_message(self):
+        x = [[1.,3.],[2.,4.],[5.,8.]]
+        on = [[-2.,6.],[0.,7.],[6.,11.]]
+        off = [[-4.,3.]]*3
+        self.assertEqual(packet_check.affine(x,on,off),0)
+        self.assertRaises(ValueError,packet_check.affine,x,on[::-1],off)
+        on[0][1] += .001
+        self.assertRaises(ValueError,packet_check.affine,x,on,off)
+
     def test_native_reconstruction_and_paired_intervention(self):
         rng = np.random.default_rng(245)
         x = rng.integers(17, size=(1408,64), dtype=np.uint8)

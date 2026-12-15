@@ -97,3 +97,53 @@ The bearing controllers timed 90.50 s and 950.69 s after archive preflight. Ten 
 **Design.** Keep the first 512 and 768 fixed, draw 128 fresh images from the 389 previously excluded. Leave the last 261 unused. Same split sizes, two new schedules and masks from a new key. Commitment `05558810f643ab1284e94b8f2e91efaf639951e3d953396234afe92d7462f3fc`. Input SHA-256 `7b3c18bbe33c1100570923c85576b5293a20298096b1a2b53a866eda51792896`. Controller `57e896ca6f7817e2ce5ae0f9f8eb3f7f143306f2a780bb21db0df4eaf5942a1e`. Charge 640 Qwen positions, 256 V12 programs, 5,376 MiniLM observations plus four paired reference checks. The 2 × 2 design crosses native vs recovered A and native vs recovered B. Only recovered/recovered is eligible for the primary claim. Check all four negatives on both diagonal paths and compute paired differences for the other two conditions. The native path must reproduce both the original A calibration and B training-state digests. A new random challenge may give a different score.
 
 **Decision.** Carry over both original absolute, margin and permutation gates, plus the same separate within-digit check. To support the intervention require joint pass, at least 13 more hits and at least 0.10 greater skill than native/native on the identical panel, and a lower calibration fit error. Show all cells. Use descriptive paired discordance and paired bootstrap intervals. The two linear controls and raw pixel PCA retrieval run separately on this panel. None can promote the candidate. Same capture isolation, resources, no retry, prediction-before-opening order, CPU and closure conditions. This tests a deliberately engineered interface on a second sample from the same dataset.
+
+## Image transfer, original challenge · rejected
+
+The receiver saw two presentations of eight numbers per test image. All reordered score and patch arrays were bit-identical after parsing. Single-position MiniLM full-attention reference discrepancies were 7.89 × 10⁻⁷ maximum and 1.39 × 10⁻⁷ RMS across four probes. The mapping was orthogonal to Frobenius residual 3.12 × 10⁻¹⁵. Orthogonality alone says nothing about whether the same images are mapped to useful places.
+
+| Method | Correct / 128 | Ink skill | Sign hits / 128 |
+|---|---:|---:|---:|
+| Qwen → MiniLM, aligned | **38** | **0.0354** | 103 |
+| Writes disabled | 9 | −0.2339 | 99 |
+| Identity | 12 | −0.6493 | 93 |
+| Wrong pairs | 11 | −0.2878 | 98 |
+| Cyclic reassignment | 13 | −0.3965 | 102 |
+| Five neighbors in receiver coordinates | 24 | −0.0738 | 97 |
+| Five neighbors in pixel PCA coordinates | **119** | **0.7985** | 121 |
+| Qwen → identity encoder | 33 | 0.0655 | — |
+| Both transformers bypassed | **95** | **0.6976** | — |
+
+- **Recognition failed.** 29.69% (exact 95% interval 21.94–38.40%). The best negative gave 13 hits. The difference of 25/128 = 19.53 points also missed the 20-point rule. **Ink failed.** Skill was below 0.12 despite a 0.2693 advantage over the best negative. Each unconditional randomization returned 1/10,000 including the observed pairing. There is dependence on the message, with insufficient absolute accuracy. These are Monte Carlo tests with a minimum attainable tail of .0001. A sign score of 103 looks striking until the reassignment control scores 102.
+- **Within-digit check failed.** Aligned SSE 3.3300 versus 4.3213 expected under rearrangement within class, 22.94% lower but p = .0093 > .005. Suppression gave p = 1. The oracle knowing the true class reached SSE 1.5187. The Qwen → linear control reached p = .0031 and 26.67% lower SSE. This secondary result cannot substitute for the failure at MiniLM.
+- **The bypass succeeded.** Omitting both transformers kept the paired alignment, spatial bottleneck and regression pipeline. It passed both numerical criteria and the within-class check (59.71% reduction, p = .0001). Compared with this control the neural path won seven discordant classifications and lost 64. Even complete success on these tasks is possible with simple encoders. The bypass includes normalization, PCA, fitted regressions and a label readout. It is not a test of unaided random guessing.
+- The sender took 233.95 s including archive preparation, the receiver 43.12 s. Their recorded memory peaks were 1,758,572,544 and 116,695,040 bytes respectively. The 640 Qwen and 3,072 MiniLM observations include all trained representations and repeated test views. Four additional paired MiniLM probes are outside that count.
+
+## V14 diagnostic · arithmetic and storage only
+
+The public smoke test passed. For the observed calibration bank, the host reproduced all twenty integer quantities per trial (two Gram statistics, two retrieval counts and a binding count for each of four arms). Each of four calls returned the original 16,384 bytes by guest verification. The independent audit reconstructs the packet and seed tape digests. Stock labels refer to the default demonstration. The actual operands here are the ones named below.
+
+| Actual book | Clean sign bits / 64 | After damage / 64 | One fixed binding / 8 |
+|---|---:|---:|---:|
+| Normalized Qwen calibration traces | 63 | 61 | **8** |
+| QR of those traces | **64** | **64** | 7 |
+| Matched random bipolar | 63 | 63 | 7 |
+| Mismatched bipolar | 32 | 30 | 1 |
+
+The damage generator retained 50, 52, 45 and 49 of 64 dimensions. Four fixed 16-bit patterns share one book. The identical binding problem repeats on every call. Do not treat the totals as independent binomial trials. The guest receives the signs and constructs the binding. It neither predicts the hidden labels nor carries the live neural interface. OP 52 timing for the measured group including inventory was 1.14 s, peak 96,444,416 bytes. The one-bit gap to the matched random book warrants no claim of superiority.
+
+## Provenance, falsifiability and reconstruction
+
+The challenges are local prospective records. Each controller is content-addressed. The coordinator knew the key and the scorer lived on the coordinator. The two remote services had separate network namespaces, restricted paths and freshly constructed processes. The ordering audit reruns the same observations, so it gives no extra sample size. It detects slot dependence and ordinary session leakage. It cannot establish that a malicious operator had no other access. Git history binds the published sequence and content. It cannot establish a trusted time of collection or rule out unpublished runs. An independently generated challenge and independent operator would strengthen that part of the evidence.
+
+Each 8-coordinate message is a mathematical vector of binary64 values. Physical image requests use JSON and include training data, both presentation orders and controls. The classification and ink readouts are trained. The sender has no held-out query. The receiver predicts the 16 ink fractions together with 10 class scores. The coordinator computes the private contrast from the predicted fractions. This tests whether the wire supports a later query. It does not show that a model understood instructions, selected a task or invented a vocabulary.
+
+### Guest checks
+
+The Qwen hidden vector and projection bank remain outside the borrowed memory. OP 44 takes FP32 inputs and BF16 rows, with four scalar products per projection node. The guest updates a seeded 16 KiB tape and the harness checks exact return, routes, step counts, accumulator words and bus trace at run time. The disabled program bypasses writes. A change relative to suppression shows dependence on this code path. Exact reversal of these operations leaves the host, weight archive, calibration, dense neural arithmetic, readout, IPC and evaluator fully chargeable.
+
+A second implementation in `packet_check.py` reads the private inputs after collection. It parses the IR, expands FP32 and BF16 operands via exact integer ratios and scales the products by 2²⁸². For the first leaf it adds each lane sum to the original little-endian word modulo 2⁵⁷⁶ and rehashes the whole tape. For every leaf it reproduces the emitted projection digest, with the final winner determining the branch. The live and disabled IR must be byte-identical once the write switches are normalized. All registered runs use tape seed 17. The replay checks the recorded **first** midpoint and final numeric profile. The independent checker cannot replay the historical VM state from hashes alone.
+
+For images, take the disabled wire value as intercept. Derive one positive scale for each coordinate from the live input with largest absolute reconstructed projection. Test the remaining 127 values against that same affine map. This checks consistency between reconstructed profiles and transmitted numbers. It does not independently identify the training-set scale. The eight-component bearing map mixes 36 outputs, so this per-coordinate test applies only to images.
+
+All runs used low-priority CPU on CatCAS. No server or GPU was used. Timing boundaries differ for bearing and image controllers. Timers exclude remote orchestration, data preparation on the coordinator and post-run audit. No end-to-end latency or memory savings claim follows.
