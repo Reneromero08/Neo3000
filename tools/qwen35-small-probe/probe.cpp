@@ -708,7 +708,7 @@ json visibility(const reader & probe, const std::map<std::string, tokens> & sour
 // receive the task's composed answer. The only F -> G edge is the model's
 // constrained next-token decision. Reference and adaptive routes share it.
 #ifdef NEO_CATCAS
-json neural_transfer(const reader & probe, phase_port & port) {
+json neural_transfer(const reader & probe, phase_port & port, const std::string & arm) {
 #else
 json neural_transfer(const reader & probe) {
 #endif
@@ -818,11 +818,40 @@ json neural_transfer(const reader & probe) {
         for (size_t i = 0; i < obs.size(); ++i) packed |= uint16_t(obs[i]) << (2 * i);
         return packed;
     };
-    auto initial = []() -> links { return {{2, 0, 3, 1}, {1, 2, 0, 3}}; };
+#ifdef NEO_CATCAS
+    const bool startup = !arm.empty();
+    const bool native_first = arm == "cold_native" || arm == "practice_native";
+    json practice = nullptr;
+    if (arm == "practice_native" || arm == "practice_projected") {
+        // Disjoint key/value alphabets. The score is recorded and never
+        // used to change inference. Close the entire fork before acquisition.
+        verify();
+        const links sample{adaptive::alphabet, adaptive::alphabet};
+        const auto opts = labels("VWTU");
+        llama_memory_seq_cp(probe.memory, 1, 0, -1, -1);
+        const int len = read_stage(probe, port, &sample, 0, false, opts, n, true);
+        const auto q = tokenize(probe.vocab, "P ->", false, false);
+        llama_memory_seq_cp(probe.memory, 0, 2, -1, -1);
+        decode(probe.ctx, q, n + len, 2, true);
+        practice = fingerprint(llama_get_logits_ith(probe.ctx, -1), count, opts);
+        practice["tokens"] = len + int(q.size());
+        probe.close(2);
+        probe.close(0);
+        verify();
+    }
+#else
+    constexpr bool startup = false;
+    constexpr bool native_first = false;
+#endif
+    auto initial = [&]() -> links {
+        if (startup) return {{3, 0, 1, 2}, {3, 0, 1, 2}};
+        return {{2, 0, 3, 1}, {1, 2, 0, 3}};
+    };
     uint16_t word = encode(initial());
     const uint16_t first = word;
 #ifdef NEO_CATCAS
     port.start(word);
+    if (native_first) project("direct_joint", initial(), false);
     project("joint", std::nullopt, false);
     port.command('F');
     project("changed_f", std::nullopt, false);
@@ -878,15 +907,16 @@ json neural_transfer(const reader & probe) {
     require(refused && !disabled.changed, "disabled code accepted");
     verify();
 
-    // Fresh raw-table controls come after the last adaptive prediction.
-    project("direct_joint", initial(), false);
-    project("direct_changed_f", links{{1, 3, 0, 2}, {1, 2, 0, 3}}, false);
-    project("direct_changed_g", links{{2, 0, 3, 1}, {2, 3, 1, 0}}, false);
+    if (!native_first) project("direct_joint", initial(), false);
+    project("direct_changed_f", startup ? links{{2, 1, 0, 3}, {3, 0, 1, 2}} :
+                                        links{{1, 3, 0, 2}, {1, 2, 0, 3}}, false);
+    project("direct_changed_g", startup ? links{{3, 0, 1, 2}, {0, 2, 3, 1}} :
+                                        links{{2, 0, 3, 1}, {2, 3, 1, 0}}, false);
     project("direct_reordered", initial(), true);
     const auto after = probe.receipt(n - 1, n);
     probe.close(1);
     require(probe.backing() == probe.buffers && queries == 76, "neural closure failed");
-    return {{"schema", "neo.qwen35.adaptive.v1"}, {"variant", pilot.name},
+    json observations = {{"schema", "neo.qwen35.adaptive.v1"}, {"variant", pilot.name},
             {"model_sha256", pilot.sha}, {"model_bytes", pilot.bytes}, {"backend", "CPU"},
             {"threads", threads}, {"vocab_size", count}, {"status", "observations_complete"},
             {"vault_ids", vault_ids}, {"code_ids", code_ids}, {"query_count", queries},
@@ -894,6 +924,14 @@ json neural_transfer(const reader & probe) {
             {"prefix_before", original}, {"prefix_after", after}, {"disabled_refused", refused},
             {"adaptive_probes", relay.reads}, {"nonzero_toggles", relay.changed},
             {"word_returned", word == first}, {"cases", std::move(cases)}};
+#ifdef NEO_CATCAS
+    if (!arm.empty()) {
+        observations["arm"] = arm;
+        observations["practice"] = practice;
+        observations["first"] = native_first ? "direct_joint" : "joint";
+    }
+#endif
+    return observations;
 }
 
 void cpu_only() {
@@ -903,7 +941,7 @@ void cpu_only() {
 }
 
 #ifdef NEO_CATCAS
-json run(FILE * file, const profile & spec, phase_port & port) {
+json run(FILE * file, const profile & spec, phase_port & port, const std::string & arm) {
     auto device = device_check();
 #else
 json run(FILE * file, const profile & spec, const std::string & mode) {
@@ -961,10 +999,10 @@ json run(FILE * file, const profile & spec, const std::string & mode) {
     }
     require(mp.n_gpu_layers ? gpu_bytes > (800ull << 20) : gpu_bytes == 0, "unexpected offload");
     std::cerr << "resident GPU tensor bytes " << gpu_bytes << std::endl;
-    auto result = neural_transfer(probe, port);
+    auto result = neural_transfer(probe, port, arm);
     llama_memory_clear(probe.memory, true);
     for (int i = 0; i < 3; ++i) probe.closed(i);
-    result["schema"] = "neo.catcas.port.v1";
+    result["schema"] = arm.empty() ? "neo.catcas.port.v1" : "neo.catcas.startup.v1";
     result["backend"] = device.at("backend");
     result["device"] = device;
     result["gpu_tensor_bytes"] = gpu_bytes;
@@ -1169,11 +1207,14 @@ int main(int argc, char ** argv) try {
         std::cout << device.dump() << '\n';
         return 0;
     }
-    require(mode == "--catcas" && argc == 6, "expected --catcas GGUF QEMU PORT HOLO");
+    const std::string arm = argc == 7 ? argv[6] : "";
+    require((mode == "--catcas" && argc == 6) ||
+            (mode == "--startup" && (arm == "cold_native" || arm == "cold_projected" ||
+                arm == "practice_native" || arm == "practice_projected")), "expected CatCAS mode and inputs");
     phase_port port(argv[3], argv[4], argv[5]);
     auto file = verified_file(argv[2], pilot);
     std::cerr << "verified GGUF, starting CatCAS model" << std::endl;
-    std::cout << run(file.get(), pilot, port).dump() << '\n';
+    std::cout << run(file.get(), pilot, port, arm).dump() << '\n';
 #else
     if ((argc == 2 || argc == 3) && (mode == "--self-test" || mode == "--guard-test")) {
         const auto & spec = select_profile(argc == 3 ? argv[2] : "2b");

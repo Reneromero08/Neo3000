@@ -153,11 +153,11 @@ void decode_vector(llama_context * ctx, float * row, int pos) {
 // Exactly matched batch boundaries. Every value is a singleton. The candidate
 // receives one projected vector, the comparator an ordinary input token ID.
 int read_stage(const reader & probe, phase_port & port, const adaptive::links * direct,
-               int stage, bool reverse, const tokens & options, int n) {
+               int stage, bool reverse, const tokens & options, int n, bool practice = false) {
     int pos = n;
     for (int j = 0; j < 4; ++j) {
         const int index = reverse ? 3 - j : j;
-        const char label = char((stage == 0 ? 'E' : 'J') + index);
+        const char label = char((practice ? 'P' : stage == 0 ? 'E' : 'J') + index);
         auto prompt = tokenize(probe.vocab, (j ? "\n" : "") + std::string(1, label) + " ->", false, false);
         decode(probe.ctx, prompt, pos, 0, false);
         pos += int(prompt.size());

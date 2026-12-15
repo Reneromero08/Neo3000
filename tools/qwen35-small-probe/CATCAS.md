@@ -133,3 +133,45 @@ worker on system memory distress. No system configuration is needed.
 After the service exits, copy the sealed packet byte for byte into
 `lab/qwen35-08b-catcas-port.json` and verify `python3 -IB scripts/check_catcas.py`.
 The scoring keys remain on the analysis side.
+
+## Frozen startup intervention
+
+The port result at `3260718` failed on the first projected fork. The only
+different second-stage query followed its first incorrect prediction.
+The original protocol above misdescribed a placement detail. The fixed
+`n_gpu_layers=24` setting assigns blocks 1 through 23 and the output head
+to the GTX 1050, with block 0, input embeddings and K/V on the host.
+This split stays fixed.
+
+`neo-qwen35-08b-catcas-startup-2026-12-14` asks whether first-fork
+disagreement tracks ordering under a controlled intervention. Use a
+fresh pair `MJKL` and `DABC` with the original edits, inverses and
+matched controls. Hold the 65-token prefix fixed. Start four independent
+processes sequentially, each with a new QEMU port and model context.
+The service and kernel file cache are shared. Cold means a fresh model
+process without a practice fork. No process consumes earlier predictions.
+
+| Order | First scored route | Practice |
+| --- | --- | --- |
+| 1 | Native | None |
+| 2 | Projected | Yes |
+| 3 | Projected | None |
+| 4 | Native | Yes |
+
+Practice adds a native P–S lookup using V, W, T and U on a private fork,
+costing 19 table positions plus two question positions. Record the
+finite terminal fingerprint, discard the fork, then verify the prefix
+and acquire the actual word. There is no score-dependent selection.
+The first scored route is followed by the remaining panel, 76 scored
+observations in each process. The native-first arms move only the native
+joint case to the front. Include all four arms even on a quality miss.
+Stop on a worker, resource or transport failure. No retries.
+
+Support the specific first-fork hypothesis only if both cold arms differ
+from return on at least one of their first four F fingerprints while the
+other joint route agrees 8/8 with return, both practice panels pass every
+original gate, and their scored records match each other exactly. The
+prespecified signature concerns ordering on this device. It cannot
+identify a GPU driver bug or generalize to other weights or hardware.
+If all arms agree, the initial discrepancy was not reproduced. Run
+`python3 -IB scripts/check_catcas.py --startup` after the job exits.

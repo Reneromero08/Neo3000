@@ -12,6 +12,8 @@ import uuid
 
 
 EXPERIMENT = "neo-qwen35-08b-catcas-port-2026-12-14"
+STARTUP = "neo-qwen35-08b-catcas-startup-2026-12-14"
+ARMS = ("cold_native", "practice_projected", "cold_projected", "practice_native")
 OUTPUT = Path("runs") / (EXPERIMENT + ".json")
 MODEL = Path("models/Qwen3.5-0.8B-BF16.gguf")
 MODEL_SHA = "cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5"
@@ -74,10 +76,15 @@ def headroom():
     return int(values["MemAvailable"].split()[0]) * 1024
 
 
-def execute(manifest):
+def execute(manifest, study=EXPERIMENT):
     os.umask(0o077)
     cg, limits = service()
-    require(not OUTPUT.exists() and not OUTPUT.is_symlink(), "already attempted")
+    require(study in (EXPERIMENT, STARTUP), "unknown study")
+    output = OUTPUT.with_name(study + ".json")
+    require(not output.exists() and not output.is_symlink(), "already attempted")
+    if study == STARTUP:
+        require(sha(OUTPUT) == "fd0b7d7af96d9064bd746fc95cb79faa3d64bd9ef86fec323149de0032a2fba1"
+                and manifest["backend"] == "Vulkan+CPU", "unverified parent or device")
     require(set(manifest) == {"commit", "files", "backend"}
             and re.fullmatch("[a-f0-9]{40}", manifest["commit"]), "bad manifest")
     gpu = manifest["backend"] == "Vulkan+CPU"
@@ -100,15 +107,34 @@ def execute(manifest):
     require(device["backend"] == manifest["backend"] and device["bf16_test"] == "passed", "BF16 preflight")
     require(not MODEL.is_symlink() and MODEL.stat().st_size == 1516744736
             and sha(MODEL) == MODEL_SHA, "GGUF misbound")
+    require(headroom() > 6 << 30, "low initial headroom")
+    claim = (json.dumps({"attempt": study, "nonce": uuid.uuid4().hex}) + "\n").encode()
+    durable_write(output, claim)
+    receipt = {"id": study, "deployment": manifest, "preflight": device}
+    args = [str(MODEL), qemu, port, factors]
+    if study == STARTUP:
+        receipt["arms"] = {}
+        for arm in ARMS:
+            print("starting", arm, flush=True)
+            trial = observe([worker, "--startup", *args, arm], cg, limits)
+            receipt["arms"][arm] = trial
+            if trial["returncode"]:
+                break
+    else:
+        trial = observe([worker, "--catcas", *args], cg, limits)
+        receipt.update(trial)
+    encoded = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode()
+    print("sealed", publish(output, encoded, claim), flush=True)
+    require(trial["returncode"] == 0, "worker failed")
+
+
+def observe(command, cg, limits):
     before = headroom()
     require(before > 6 << 30, "low initial headroom")
-    claim = (json.dumps({"attempt": EXPERIMENT, "nonce": uuid.uuid4().hex}) + "\n").encode()
-    durable_write(OUTPUT, claim)
     started = time.monotonic()
     minimum = before
     pinned = set()
-    with subprocess.Popen([worker, "--catcas", str(MODEL), qemu, port, factors],
-                          stdout=subprocess.PIPE, stdin=subprocess.DEVNULL) as child:
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stdin=subprocess.DEVNULL) as child:
         try:
             while True:
                 try:
@@ -139,12 +165,9 @@ def execute(manifest):
              "swap_peak_bytes": int((cg / "memory.swap.peak").read_text()),
              "child_peak_rss_bytes": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * 1024,
              "cpu_set": sorted(os.sched_getaffinity(0)), "pinned_cpus_seen": sorted(pinned)}
-    receipt = {"id": EXPERIMENT, "deployment": manifest, "preflight": device, "guard": guard,
-               "returncode": child.returncode, "result": json.loads(data) if data else None}
-    encoded = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode()
-    print("sealed", publish(OUTPUT, encoded, claim), flush=True)
-    require(child.returncode == 0, "worker failed")
+    return {"guard": guard, "returncode": child.returncode, "result": json.loads(data) if data else None}
 
 
 if __name__ == "__main__":
-    execute(json.loads(sys.argv[1]))
+    require(len(sys.argv) in (2, 3), "manifest and optional study required")
+    execute(json.loads(sys.argv[1]), *sys.argv[2:])

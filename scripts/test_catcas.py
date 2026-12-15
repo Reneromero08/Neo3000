@@ -9,8 +9,8 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catcas_job import EXPERIMENT
-from check_catcas import PREDECESSOR, evaluate
+from catcas_job import EXPERIMENT, STARTUP, ARMS
+from check_catcas import PREDECESSOR, evaluate, NEW_PAIR
 
 
 def words():
@@ -81,6 +81,43 @@ def example():
 
 
 class TestPort(unittest.TestCase):
+    def test_startup_requires_both_cold_first_stages(self):
+        data = example()
+        data.update(id=STARTUP, arms={})
+        for name in ARMS:
+            sample = example()
+            r = sample["result"]
+            first = "direct_joint" if name.endswith("_native") else "joint"
+            r.update(arm=name, first=first, practice=None, schema="neo.catcas.startup.v1")
+            if name.startswith("practice"):
+                r["practice"] = {"full_sha256": "e" * 64, "tokens": 21,
+                                 "candidate_logits": [0, 1, 2, 3]}
+
+            def rows(keys, values, labels, ids):
+                return [{"query": k, "candidate_logits": [float(v == c) for c in labels],
+                         "top_token": ids[labels.index(v)], "full_sha256": f"{ord(k)*128 + ord(v):064x}"}
+                        for k, v in zip(keys, values)]
+
+            for case, records in r["cases"].items():
+                f, g = NEW_PAIR[case.removeprefix("direct_") if case != "returned" else "joint"]
+                positions = ["JKLM".index(v) for v in f]
+                records["f"] = rows("EFGH", f, "JKLM", r["vault_ids"])
+                records["g"] = rows(f, [g[i] for i in positions], "ABCD", r["code_ids"])
+                if case == "joint":
+                    changed = [(i + 1) % 4 for i in positions]
+                    records["wrong_feedback"] = rows(["JKLM"[i] for i in changed], [g[i] for i in changed],
+                                                       "ABCD", r["code_ids"])
+            data["arms"][name] = {"guard": sample["guard"], "result": r, "returncode": 0}
+        grade = evaluate(data)
+        self.assertTrue(grade["practice_pass"])
+        self.assertFalse(grade["startup_supported"])
+        for name in ("cold_native", "cold_projected"):
+            r = data["arms"][name]["result"]
+            r["cases"][r["first"]]["f"][0]["full_sha256"] = "f" * 64
+        self.assertTrue(evaluate(data)["startup_supported"])
+        data["arms"]["practice_native"]["result"]["cases"]["joint"]["f"][1]["full_sha256"] = "e" * 64
+        self.assertFalse(evaluate(data)["startup_supported"])
+
     def test_budget(self):
         counts = Counter(w for w, _, _ in words())
         self.assertEqual(len(counts), 576)
