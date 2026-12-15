@@ -75,3 +75,55 @@ traces, memory evidence and both panels regardless of outcome. OP55 uses
 native checkpoints only after the predictions are sealed. This replication
 checks independence from the native Qwen call, not secrecy of prior results
 or absence of a mathematical verification calculation.
+
+## One guest, six steps · neo-guarded-chain-20261215
+
+The new module is private to the experimental ELF at address 161. The first
+60 descriptors must be unchanged. Stock and NEO builds remain reproducible.
+On the isolated CatCAS synthetic preflight, 13 boots tested 6,144 channels
+end to end and 64-channel interventions. The full synthetic call took 5.69 s.
+The C initializer had an extra field on its first build. A Python filename
+shadowed the standard library and the word test initially refused an
+intermediate at +86. The finite positive SiLU branch at >=18 now returns
+its operand because adding the exponential to 1 rounds to 1. All repairs
+preceded the Qwen trial. The guest uses integer instructions.
+
+Hypothesis: the entire first QKV projection followed by its four-tap causal
+convolution and SiLU can supply the actual Qwen continuation, bit-identically
+over six positions, with no intermediate host execution. Use the frozen
+BF16 archive, two independent six-position continuous camera sequences,
+seeds 161014 and 161015. Use all positions and all channels. No selection
+or fit. Compare with the same worker in native mode and six old reset probes.
+Seal all guest and injected predictions before native evaluation.
+
+The inputs are the BF16 normalized embedding sequence derived on the host
+and the two complete original weight tensors. All steps for a channel tile
+execute in one guest pass. The four-tap history is carried in the occupied
+tape. The only neural tensor returned is the terminal FP32 activation.
+The worker omits the layer-zero QKV multiply, convolution, convolution
+state builder and activation on the injected branch. The parallel beta,
+alpha and z paths and later recurrent attention remain native. The guest
+receives six known continuous observations together. This tests causal
+history across inference steps, not autoregressive generation. Each arm
+starts a fresh guest. A 1,536-word classical tape snapshot, an ordinary
+terminal output buffer, and tile hashes remain. Do not claim exclusive
+custody or any resource saving.
+
+Require all three ordered stage digests, the supplied tensor, normalized
+taps and all six full hidden vectors to match native for both live panels,
+alternate tape seed and guarded repair. Each digest is SHA-256 over the
+concatenated SHA-256 digests of tiles in channel order, each serialized as
+time by 64 contiguous little-endian FP32 words. Require independent CPU
+reference hashes for every emitted stage including interventions. Measure
+all activation word differences and per-step hidden digests. For both
+history-disabled controls require the first step equal and at least one
+later hidden vector different. On panel one only, remove projection writes,
+remove convolution writes, bypass SiLU, flip the sign of projected channel
+seven at step zero without protection, repair that fault, then refuse it
+without emitting an activation. The first four interventions must change
+the terminal tensor and a downstream hidden vector. Require one complete
+64-channel local recomputation on the guarded arm, zero others. This guard
+uses a before/after digest around storage, not the stock N571 dense check.
+A calculation error already present before sealing is outside this guard.
+Require 16 KiB restoration on success and rejection. Fail each predicate
+separately and preserve numerical negatives even when later words coincide.
