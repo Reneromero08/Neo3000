@@ -16,6 +16,10 @@ The verification authority is
 
 ## Catalytic frontier north star [ACTIVE]
 
+The [CatCAS kernel goal](CATCAS_KERNEL.md) applies this objective to
+tokenization, inference, guest scheduling and eventually the operating
+system. The Qwen3.5-0.8B guest is a separate research lane from Agents-A1.
+
 The current science-and-engineering synthesis is
 `lab/CATALYTIC_INFERENCE_NORTH_STAR.md`.
 

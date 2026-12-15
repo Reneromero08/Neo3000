@@ -629,6 +629,53 @@ discovery, with no reported device loss. The connection had dropped during
 the initial file transfer. Resume verified the prefix, then the complete
 GGUF digest before model contact.
 
+### V10 reciprocal memory on CatCAS
+
+On 2026-12-14 Arizona, the [frozen experiment](../tools/qwen35-small-probe/qtape/README.md)
+at `90d149d` ran once. The [sealed packet](qwen35-08b-v10-loan.json)
+has SHA-256 `99a788d1fb6ac2c45090d85c34de9df8ba1380f2af26e7d9d6eb5bc128556952`.
+Run `python3 -IB scripts/check_qtape.py` offline.
+
+Four bare-metal QEMU boots on CatCAS, two per layout, each borrowed
+occupied data both ways. A restricted Qwen BPE tokenizer accumulated
+adjacent-pair ranks on 8,192 bytes of BF16 head weights. The four-row
+output projection used 4,608 bytes of real merge triples as sixteen
+groups of signed accumulators. Each guest read its result before
+reversing its writes. The second guest consumed the preceding guest's
+actual sealed choices. The live sequence was EFGH → KLJM → DABC in
+both layouts.
+
+| Test | Result |
+|---|---|
+| Token arrays equal to native | 16/16, 86 IDs from 198 bytes each, 1,792 merges |
+| Signed row sums exactly equal to independent integer sums | 64/64 |
+| Correct decisions and agreement with native unrestricted top token | 16/16 each |
+| Correct two-hop results | 8/8 across the two layouts |
+| IDs, hidden vectors, exact sums and winners repeated after layout change | 8/8 |
+| Final tape, including bus, against the incoming bytes | 16,384/16,384 in each of four boots |
+
+Zeroing the contribution by disabling writes left no merges or head
+decision. The vocabulary-only preflight rejected both omitted inverses
+and three invalid parents. An authorized change to choice zero affected
+only G's first query. Intermediate leases checked the work prefix by
+SHA-256. Initial and final full buffers were compared directly. This
+verifies the leased data and bus only. Stack, working vectors, process
+state, emulator, host caches and KV were separately closed or retained.
+
+The largest difference from native logits was 0.014829 rounded up.
+The smallest native margin among the four options was 2.47118.
+All decisions agreed, but there was no full distribution equality test.
+The CPU still computed the entire model and reference head. The guest
+used a bounded ASCII grammar and four rows per stage. QEMU TCG had
+128 MiB per sequential boot. The live phase took 170.51 seconds, with
+1.53 GiB peak child RSS and 30.28 GiB minimum host available. The
+service's separate 188,387,328-byte memory charge excludes some pages
+visible in RSS. No OOM events or swap were recorded. Neither timing
+nor memory is an improvement claim.
+
+The [next step](CATCAS_KERNEL.md) is independent module admission and
+substitution. The prior Vulkan cold-start question remains open.
+
 ### CatCAS startup and route order
 
 On 2026-12-14, four fresh worker processes ran the [counterbalanced

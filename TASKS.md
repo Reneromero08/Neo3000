@@ -894,9 +894,14 @@ constructively unbounded local Agents-A1 inference.
 - [x] Map the [AGS catalytic inference sources](lab/AGS_INFERENCE.md).
   Reproduce Experiment 16's token dependency with synthetic inputs and
   check the CATVM inverse and recorded V9 graph handoffs offline.
-- [ ] Run the [V10 reciprocal-loan study](tools/qwen35-small-probe/qtape/README.md)
-  on CatCAS. Keep the [kernel roadmap](lab/CATCAS_KERNEL.md) and AGS
-  evidence map current. The Vulkan fork diagnosis stays separate.
+- [x] Run the [V10 reciprocal-loan study](tools/qwen35-small-probe/qtape/README.md)
+  on CatCAS. All 16 decisions, 64 exact row sums and four byte returns
+  passed. Native logits differed. See the [kernel roadmap](lab/CATCAS_KERNEL.md)
+  and [AGS evidence map](lab/AGS_INFERENCE.md).
+- [ ] On the CatCAS kernel lane, separate module admission and dispatch
+  from the V10 adapter. Substitute one module without changing its peer.
+  Require missing-module, range and generation failures before decoding.
+  Use a new identity for scientific contact. The Vulkan study stays separate.
 - [ ] Isolate first-fork preparation from first-use model computation on
   a fresh pair. Compare a closed fork without a query against the
   21-position practice intervention, keeping both cold orders visible.

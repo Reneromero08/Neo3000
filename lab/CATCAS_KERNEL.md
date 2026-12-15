@@ -22,6 +22,17 @@ workspace used to produce it is what the kernel must return.
 See the [AGS evidence map](AGS_INFERENCE.md), [V10 protocol](../tools/qwen35-small-probe/qtape/README.md)
 and [broader inference objective](CATALYTIC_INFERENCE_NORTH_STAR.md).
 
+## Current evidence
+
+[The first CatCAS run](CHECKPOINT.md#v10-reciprocal-memory-on-catcas)
+completed milestone 1 on 2026-12-14. Two boots used the first physical
+layout and two used a second layout. The original IDs, exact arithmetic,
+all native winners, both handoffs and all four byte returns passed.
+The candidate's head has four outputs. The CPU still holds and runs the
+whole model. The observed logit differences and external copies rule out
+claims of bit-identical full inference or a measured memory reduction.
+The next step is to replace either module independently of the other.
+
 ## Milestones and exit conditions
 
 1. **Two live owners on V10.** Use the guest's Q32 bus, occupied BPE

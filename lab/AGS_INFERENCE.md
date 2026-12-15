@@ -2,24 +2,25 @@
 
 **Source review · 2026-12-14 Arizona · AGS `e2fc501fa` with Reader 56 at `8723935cf` · NEO baseline `c5af8d5`**
 
-The strongest combination for NEO is the exact Qwen projection path, the
-paired CATVM readout and V9's guest-to-guest handoff. They answer different
+NEO now combines the original Qwen projection rows, paired differences
+inspired by CATVM and a V10 guest-to-guest handoff. They answer different
 questions. A correct neural calculation can still read the wrong bytes.
 A reversible tape can still produce a useless answer. Check both properties
 and make the downstream question depend on the result.
 
 Paths below start at AGS `THOUGHT/LAB`. These are selected sources and
 counterexamples from a wider search. They describe what the checked-in code
-does and what the archived runs report. No fresh model, training or VM run
-is implied. The incomplete NEO guest remains outside the measured baseline.
+does and what the archived runs report. The separate [NEO V10 study](../tools/qwen35-small-probe/qtape/README.md)
+tests a bounded exchange. It does not rerun AGS's graph or SAT evaluations.
 
-## Start with these four locations
+## Start with these locations
 
 | Need | Lab source | What to take into NEO |
 |---|---|---|
 | Real Qwen arithmetic | `EIGEN_HOLO/holo/weights/pipeline/04_inference/qwen35_holo_engine.py` | Compare `_linear` (289), `_full_attention` (350), `_gated_delta_net` (402), `_mlp` (487), `_lm_head` (521) and `prefill` (554). Use the normalized hidden vector immediately before the head. Check whether the model has a separate head or ties embedding rows. |
 | Occupied tape readout | `EIGEN_HOLO/eigen_buddy/benchmarks/frontier_r1_r2_r5/catvm_differential_bridge.py` | Read a baseline and a perturbed result on exactly the same backing. Restore between them. Subtract in the appropriate arithmetic. Test different initial contents, mismatched starts and an omitted inverse. |
 | Bare-metal continuation | `CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/holo_qemu_unified_4pillar_vm_v9.c` | Trace the Q32 bus, pooled complex attention, adapter reads and capsule minting. Bind model identity, row order, generation, parent and restoration evidence to the NEO payload. |
+| Kernel foundation | `CAT_CAS/active/birth_of_a_compass/neon_compass_aids/knowability_bridge/holo_qemu_unified_4pillar_vm_v10.c` | The [imported V10 core](../tools/qwen35-small-probe/qtape/v10_core.h) contains the Q32 memory map, bus, UART, SHA-256, Multiboot declarations and capsule layout. NEO supplies its own private operation, loans and typed continuation. |
 | A readout failure to prevent | `CAT_CAS/3_physics_complexity/16_catalytic_27b_inference/experiment.py` | Compare lines 377–393 with the actual Rust return path. A token must change when the relevant hidden vector changes and remain stable under a change of dirty background. |
 
 ## The split in Experiment 16
@@ -101,6 +102,44 @@ family counts and rejection record. It does not re-execute those boots.
   `CAT_CAS/primitives/p03_qemu_phase_devices/PHASE_QEMU_REGISTRY.json`
   indexes the device line. Neither alone executes the V9 guest.
 
+## What V10 changes for NEO
+
+The frontier source was still being exercised when imported. The exact
+file used for the NEO kernel has SHA-256
+`b6717206614077cbc2c3a525331286d839fda68f3e7bdc67878e8c220549db5f`.
+It superseded the earlier draft at `b151674b4cc1` during preparation.
+The diff moved the active and fault tapes from `0x02000000` and
+`0x02100000` to `0x04000000` and `0x04100000`. Reserve enough guest RAM
+for that address range. The new seal offset is 192 and the record is
+224 bytes. Reject a V9 packet or a graph packet in the NEO path.
+
+- V10's `run_op_holo_pipeline` preserves eight bus masks across stages.
+  Authenticate the expected parent separately from the record's own
+  digest. Test both a damaged byte and a well-formed but different parent.
+- Opcode 39 adds the four-channel graph walk and opcode 40 carries state
+  into a SAT calculation. The graph's reported 523 cells are only the
+  algorithm's tape range. Its five static cache arrays alone total
+  106,496 bytes. The guest also has stack, code, base copies and bus
+  metadata. NEO imports neither opcode's solver nor that cache.
+- The AGS boot harness fills the tape from a seed. NEO instead admits
+  real tokenizer triples and four real model rows. Its input comparison
+  buffer, independent model and control computation are still costs.
+  See the [V11 module boundary](CATCAS_KERNEL.md#milestones-and-exit-conditions).
+- `CAT_CAS/2_substrate_expansion/09_borrowing_os_memory/shared_ram_experiment.py`
+  supplies an earlier same-bytes test with an explicitly created shared
+  object. It does not address concurrent owners or kernel recovery.
+- `EIGEN_HOLO/eigen_buddy/eigen_buddy_tokenizer.py` is a trained mapping
+  from complex hidden vectors to token logits. The input tokenizer in
+  NEO performs ordered byte-pair merges. Keeping those tasks separate
+  lets the ordinary model tokenizer serve as an exact reference.
+- Compass `generating_its_own_tests/REPORT.md` under
+  `CAT_CAS/active/birth_of_a_compass/self_expanding_compass` at
+  `1101ef3b8` adds two useful directions for V11. Generate challenges
+  with indistinguishable prior readings. Test a temporary mask while
+  verifying old responses separately. The reported rank 987 used a copy
+  and 952 protected responses. Charge that copy and check both numerical
+  fidelity and the final decision when comparing a replacement module.
+
 ## Other paths worth keeping
 
 | Area under the Lab root | Entry points and limits |
@@ -122,9 +161,16 @@ family counts and rejection record. It does not re-execute those boots.
 | `AGENTS/cat_chat/catalytic_chat` | `planner.py`, `adaptive_budget.py`, `message_cassette.py`, `session_capsule.py`, `bundle.py` and `llm_client.py` cover bounded context, evidence and model calls. Charge the classical state they retain. |
 | `CAT_CAS/_lib` and `CAT_CAS/primitives/p03_holo_runtime` | `catalytic_tape.py` records undo data. `holo_schema.py` covers Lab geometry. The older runtime includes `eigenbasis/src/holo_mini_model.c` and `holo_runtime/HOLO_SCHEMA.md`. A shared suffix does not make these files compatible with a flat weight container. |
 
-## Recheck and next experiment
+## NEO result and recheck
 
-Run from NEO with Python and NumPy available. Pass the exact Lab root.
+The [four-boot CatCAS record](CHECKPOINT.md#v10-reciprocal-memory-on-catcas)
+shows 16 native token-array matches, 64 exact row sums, 16 native top
+token matches and four complete byte returns. Run
+`python3 -IB scripts/check_qtape.py` to verify that record offline.
+The live host still retained a model and a verifier.
+
+For the independent AGS source checks, run from NEO with Python and
+NumPy available. Pass the exact Lab root.
 
 ```sh
 python3 -IB scripts/check_ags_inference.py "$LAB"
@@ -134,11 +180,9 @@ The test reads pinned evidence and checks a synthetic consumer. It fails on
 source drift. It does not open weights or launch a model. For the previous
 live baseline see [CatCAS startup and route order](CHECKPOINT.md#catcas-startup-and-route-order).
 
-For a future guest test, first compare one four-row head on a known
-normalized vector with a compact direct dot product. Force the candidate's
-second question to consume the first guest's sealed vote, with no native
-fallback. Hold input fixed and change the dirty tape, then hold the tape
-fixed and change the input. Suppress the actual writes, skip an inverse,
-damage the parent and try a stale generation. Count the clean input,
-backups, bus, output, weights, cache, emulator, controls and full model cost.
-A four-choice head would establish only that bounded operation.
+The V10 experiment compares one four-row head with a direct dot product
+on the normalized vector, feeds the first vote to the next guest, permutes
+both owner layouts and tests skipped inverses. The next test should
+replace one module without changing the other. Keep the complete costs
+of the host and control paths visible. A four-choice head establishes
+only that bounded operation.

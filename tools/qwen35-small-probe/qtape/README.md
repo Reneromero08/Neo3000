@@ -110,3 +110,21 @@ change only G's first query. `--live` reruns those gates and exclusively
 claims the result before model contact. The claim is consumed once. The
 record is durably published through the CatCAS service. Use the offline
 checker on the copied result instead of repeating a consumed study.
+
+## Offline checks
+
+The controller compared the full arrays, exact products and final bytes
+during the run. The packet retains their digests and numerical summaries.
+The offline scorer verifies the packet hash, reconstructs both transcript
+chains from those digests, checks feedback and regrades the decisions.
+It cannot regenerate hidden vectors from hashes. The separate C harness
+compares the same guest arithmetic against arbitrary-precision integers
+for 108 combinations of values, layouts and occupied memory, including
+subnormal, maximum finite, cancellation and tied cases.
+
+```sh
+Q=tools/qwen35-small-probe/qtape
+gcc -std=c11 -O2 -Wall -Wextra -Werror "$Q/test_head.c" -o "$SCRATCH/test-head"
+python3 -IB scripts/test_qtape.py --native "$SCRATCH/test-head"
+python3 -IB scripts/check_qtape.py
+```
