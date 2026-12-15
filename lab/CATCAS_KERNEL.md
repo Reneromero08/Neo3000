@@ -48,6 +48,15 @@ That closes the output head and feedback part of milestone 3 for this
 prompt. The tokenizer and model body stayed native. The additional GGUF
 in guest RAM remains a cost.
 
+The later [full tokenizer](CHECKPOINT.md#v11-input-tokenization-on-catcas)
+matched all 117 cases. It buffers up to 4,096 valid UTF-8 bytes before
+merging. The [first projection](CHECKPOINT.md#v11-first-recurrent-projection-on-catcas)
+then matched 73 QKV columns and a complete 32-token continuation on a
+second prompt. Disabling its writes changed downstream hidden state.
+Milestone 4 remains open at the layer-zero convolution and activation.
+The 2 GiB guest still holds another GGUF. Serial transfer and the
+clean projection buffer count toward the cost.
+
 ## Milestones and exit conditions
 
 1. **Two live owners on V10.** Use the guest's Q32 bus, occupied BPE

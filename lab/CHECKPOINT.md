@@ -629,6 +629,38 @@ discovery, with no reported device loss. The connection had dropped during
 the initial file transfer. Resume verified the prefix, then the complete
 GGUF digest before model contact.
 
+### V11 first recurrent projection on CatCAS
+
+On 2026-12-15 [registration 75daa79](../tools/qwen35-small-probe/qtape/v11/input/README.md#first-projection-registration)
+passed once. [Sealed record](qwen35-08b-v11-qkv32.json) SHA-256
+`1a1eb6ad0ca5842dc33909070ef4c50dfef52bd8c2f2686c2284229f48f0c5b8`.
+Guest tokenization of the café prompt supplied 42 IDs. The native
+candidate graph omitted its first fused QKV projection and output
+matmul. Every prefill and feedback column went through the guest
+before the native recurrent convolution. In order, 73 × 6,144 projected
+components, 32 final hidden vectors, 32 × 248,320 logits, all 32 greedy
+IDs and all 147 decoded bytes matched independent CPU inference by
+digest or direct comparison. The minimum observed margin was 0.0144863.
+
+> In the quiet hum of a bustling café, a tiny brass robot named Pip wandered through the crowd, his small body gleaming under the warm light. He was
+
+The text stops at the registered limit. With unchanged inputs, turning
+off projection writes yielded zero QKV. The final prefill hidden digest
+changed from `fac8ecc29095` to `281bc90eeef2`. This arm stopped at hidden
+state. The separate output-head write control changed winner 623 to 0.
+Both guests returned 16,384 bytes by direct comparison, checked SHA-256
+after each projection column and verified the tied matrix before exit.
+
+The guest path took 183.71 s, the disabled prefill 47.04 s and native
+generation 14.32 s. Cgroup peak 3,325,644,800 bytes, no swap or OOM,
+minimum available 29,358,731,264 bytes. Count the second GGUF, indices,
+host copies, projection buffers, worker and CPU model. All other network
+operations, including the nonlinear consumer, were native. State evolved
+and closed with the process. The model on disk stayed read-only. Guest
+memory, metadata and allocators were discarded. Host observations remain.
+CUDA was unused. This is a bounded precision and causality result on one
+prompt. Neither the whole transformer nor the kernel is catalytic.
+
 ### V11 input tokenization on CatCAS
 
 On 2026-12-15, [registration 702dc45](../tools/qwen35-small-probe/qtape/v11/input/README.md)

@@ -107,3 +107,23 @@ gates. Charge the full extra GGUF, CPU mapping, native state, index
 tables, 42,829,636-byte guest BSS including projection buffers, host
 copies, and verification. No claim about memory reduction, runtime
 advantage, full-model catalysis or the unbounded frontier.
+
+## Recorded results
+
+Both IDs are consumed. See the [tokenizer](../../../../../lab/CHECKPOINT.md#v11-input-tokenization-on-catcas)
+and [projection](../../../../../lab/CHECKPOINT.md#v11-first-recurrent-projection-on-catcas)
+observations. The current driver only exposes the projection protocol.
+The lexical driver is archived at `702dc45`. Offline verification checks
+the sealed files, input plans, IDs, witness invariants, numeric digests,
+and output bytes. Requests containing transient operands were verified
+against the prior seal live. Raw vectors are absent from the archive, so
+offline checks cannot independently recompute those products or requests.
+
+```sh
+python3 -IB verify.py
+python3 -IB test_input.py
+# After the build above, also check the binary hashes and rank selector.
+python3 -IB verify.py --rebuild "$T"
+gcc -O2 -I"$T/kernel" -fsanitize=undefined -fno-sanitize-recover=all test_tokenizer.c -lcrypto -o "$T/test-lexer"
+"$T/test-lexer"
+```

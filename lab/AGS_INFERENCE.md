@@ -118,6 +118,14 @@ a separate pipeline fixture. AGS graph speed and training scale describe
 a different workload. Retain the full result digests alongside its
 work-and-bus chain.
 
+The [input variant](../tools/qwen35-small-probe/qtape/v11/input/README.md)
+uses that same V11 release. It computed Qwen3.5 BPE ranks, the first
+recurrent mixed projection and every output choice through the weight
+loan. Read the independent [lexical](CHECKPOINT.md#v11-input-tokenization-on-catcas)
+and [neural](CHECKPOINT.md#v11-first-recurrent-projection-on-catcas)
+observations before changing the upstream core. The two results depend
+on the reserved application and the original GGUF offsets.
+
 ## Draft V11 registry · 2026-12-15 Arizona
 
 The new `v11_modular_core` draft sits beside the V10 source below.
