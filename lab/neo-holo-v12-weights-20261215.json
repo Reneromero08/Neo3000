@@ -1,0 +1,63 @@
+{
+  "id": "neo-holo-v12-weights-20261215",
+  "metrics": {
+    "on": [
+      -0.0015489857435113663,
+      -0.019271894231678743,
+      -0.02535772859118879,
+      1.212833683418868
+    ],
+    "off": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "seeds_agree": true
+  },
+  "guest": "671eece8a3535445adde9fc72a7082b5a56154e6ccc1c435041e2b6a06e6966d",
+  "archive": "be347e453843b63d8674d81a49689db5d53bd9b5e3773940a1f2357bb57a7f9f",
+  "codec": "acfcf05cbf6057769984bad509946eefe51579d5b5bc5b12acab4e1a53b21b8c",
+  "worker": "b948608fb3602af266c2913844d8a4ed1091f43740ef2b93f07bbe40c4228235",
+  "qkv": "3729ad14f17cd377153e0e820eed801f2070326215c10e5518fd31f480f03bcc",
+  "boots": [
+    {
+      "packet": "ecb04929fad6601b3e5177ec504df047a4773b958e37dc9bf7de9c345a18229f",
+      "trace": "cb2a14e2d4f2fe54dbf761c24f6df278668eaa45d88d2a03e9a28c5da5637b95",
+      "seed": 17,
+      "scores": 36,
+      "tape": "606ccdb8671dcb06c50547d22da17e0ea3e2f78de68932a0286039844f4c0e54",
+      "mid": "96b0b185204a98da4c3357babd4106591c76417317ef9fff56e5edcfa7369ac1",
+      "disabled": false,
+      "consumer": 45,
+      "profile": "8342dca554df54330f729bfb4c3855f107f29380078754c70e6a075133ef3429"
+    },
+    {
+      "packet": "60ffd9d3f7a18d2dd86815ab01942f34318259f0d89cd8daa788416e62a9e97f",
+      "trace": "f8ca2d5682b83927412c1d2cfc197ce17b2f4df55997d1e836d61fb3bfe94fde",
+      "seed": 293,
+      "scores": 36,
+      "tape": "abb5315df0ea6e2f9029d61da4f1448999d9b686084d129e415a0639b0e3cc6a",
+      "mid": "f6c69e9b58917434fbeb0627b0d70a5eeabc366bf82dab2d5b4fdbaff5ba952a",
+      "disabled": false,
+      "consumer": 45,
+      "profile": "8342dca554df54330f729bfb4c3855f107f29380078754c70e6a075133ef3429"
+    },
+    {
+      "packet": "0ede5d9b4c0bb5bb07a7ae62a8e690227fb2ee69f58682e536ade1ee2b573b97",
+      "trace": "b688f8f6293a36cf071112c38cd77e9522680e7d3d12bd233eab79d7c81f4c50",
+      "seed": 17,
+      "scores": 36,
+      "tape": "606ccdb8671dcb06c50547d22da17e0ea3e2f78de68932a0286039844f4c0e54",
+      "mid": "606ccdb8671dcb06c50547d22da17e0ea3e2f78de68932a0286039844f4c0e54",
+      "disabled": true,
+      "consumer": 43,
+      "profile": "2d5565fb483d8ea4525a7a9229677d1038ad34b6e22c8d5152e1d7f7b9817597"
+    }
+  ],
+  "minimum_available": 32519405568,
+  "loaded_blocks": 1448,
+  "peak": 102010880,
+  "swap": 0,
+  "oom": 0
+}

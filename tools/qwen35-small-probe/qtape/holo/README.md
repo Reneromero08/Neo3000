@@ -30,3 +30,16 @@ of the VM, the archive block cache and the dense tensors materialized
 during model loading are different things. Only the loan and bus are
 restored. Duplicated operands and direct post-execution checks count as
 ordinary classical evidence. Boot packets remain in private CatCAS runs.
+
+## Embedding gate · neo-holo-embeddings-20261215
+
+Require the sealed weight gate. Compare the same graph ending at the
+final normalized hidden state on six independent 1,024-dimensional
+Gaussian observations (seed 120815, standard deviation 0.02). Each
+observation has position zero and no token IDs. Clear recurrent and KV
+state first. Replay observation zero after all six and require exact
+equality. Use separate dense and HOLO workers in that order. Compare
+every float by digest, require finite and distinct responses. Only
+the control opens the original. The archive path must supply over 1 GiB
+via checked reads and consume less than three file lengths. Both paths
+materialize normal CPU tensors. This isolates the loader and state reset.
