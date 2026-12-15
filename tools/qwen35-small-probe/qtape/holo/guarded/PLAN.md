@@ -226,3 +226,25 @@ outputs. The paired contrast at position 8 isolates a causal effect of
 earlier branch signals retained in the continuation. It does not locate
 that later memory in the guest. Every predicate must pass on both pairs.
 Retain exact masks and failed comparisons. No speed or scaling claim.
+
+## Supplemental receipt reconstruction · neo-guarded-pulse-20261215-witness
+
+Post-outcome audit of the already registered eight-step result at
+`3970504`. This is a deterministic verification, with no new subjects
+or hypothesis test. Run on CatCAS with the same service limits. Never
+start a guest or a model worker. Regenerate the eight binary frames and
+canonical JSON responses from the two seeds, original lossless archive
+and intervention schedule before reading any prior packet or result.
+Use explicit tie-to-even BF16 rounding, a channel-batched cumulative
+sum and lag-indexed convolution instead of the earlier outer product
+and rolling-buffer oracle. This calculation shares the sensor, archive
+decoder, and prescribed arithmetic with the original test.
+
+Require byte equality with all eight private input packets and all eight
+published SHA-256 commitments to the canonical responses, including all
+24 tile-stage digests, activation bytes, restoration hashes and repair
+counts. Check the public normalization commitments and the two tensor
+digests. Preserve the verification result separately. The expected
+repair count and restored tape come from the specification. Reconstructing
+a matching receipt cannot establish the physical write sequence, the
+actual occurrence of a fault, or downstream hidden-state equivalence.

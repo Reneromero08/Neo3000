@@ -52,3 +52,31 @@ class PulseEvidence(unittest.TestCase):
     def test_damaged_oracle(self):
         self.result["truth"][0]["A"]["words"][0]["differences"] = 1
         self.assertEqual(self.check()["failures"],["167407/A/oracle"])
+
+
+class PacketReconstruction(unittest.TestCase):
+    def test_round_to_even_and_signed_zero(self):
+        import numpy as np
+        import rebuild_pulse as b
+        x=np.array([0,0x80000000,0x3f808000,0x3f818000,0x3f808001,0xbf817fff],"<u4")
+        np.testing.assert_equal(b.rounded(x.view("<f4")),[0,0x8000,0x3f80,0x3f82,0x3f81,0xbf81])
+
+    def test_rebuild_independent_frame(self):
+        import numpy as np
+        import pipeline
+        import check_words
+        import replay_chain
+        import rebuild_pulse as b
+        rng=np.random.default_rng(82091)
+        x=b.rounded(rng.normal(0,.3,(8,1024)))
+        w=b.rounded(rng.normal(0,.1,(64,1024)))
+        k=rng.normal(0,.2,(64,4)).astype("<f4")
+        oracle=replay_chain.reference(x,w,k,"live")
+        for repair,seed in [(True,17),(False,0xdeadbeef)]:
+            packet,row=b.predict(pipeline,check_words.activation,x,w,k,repair,seed)
+            self.assertEqual(packet[64:],pipeline.packet(x,w,k,row["mode"],7))
+            self.assertEqual(row["stages"],[replay_chain.stage(a) for a in oracle])
+            self.assertEqual(row["activation"],runtime.sha(oracle[-1].tobytes()))
+            self.assertEqual(row["tape"],replay_chain.marked(seed))
+            self.assertEqual(row["repairs"],int(repair))
+            self.assertEqual(row["receipt_bytes"],544+8*64*8)
