@@ -492,6 +492,51 @@ bytes. File cache charged outside the service can make these differ.
 Recheck the stored evidence offline with
 `python3 -IB scripts/check_qwen35_fidelity.py --visibility`.
 
+### Adaptive inference on four linked items
+
+On 2026-12-14 the [standalone CPU prototype](../tools/qwen35-small-probe/ADAPTIVE.md)
+at `a490f2f` tested an adaptive rule on two four-symbol permutations. The
+acquisition process received only F and G. A fresh process received five
+replies per history in shuffled order. It recovered all 576 histories.
+All 448 impossible reply strings failed without partial results. The
+separate CAT_CHAT-style section test passed the 16 saved 0115 questions.
+
+| Observation strategy | Histories distinguished out of 576 |
+| --- | ---: |
+| Loan toggle disabled | 4 |
+| Current answers only | 24 |
+| Best final pair per circular-order bucket for this prefix | 492 |
+| Five adaptive questions | 576 |
+| Six fixed questions | 576 |
+
+All 42,504 fixed five-question sets failed to distinguish at least one
+pair. Four four-way questions cannot identify 576 histories. The adaptive
+advantage is one question under this restricted swap interface. Direct
+lookup can use the same policy with fewer table accesses.
+
+Each history passed all 256 starting bytes, giving 737,280 checked
+acquisition calls. The second process made 175,104 relay calls. Its 16,128
+base and single-edit answers and 55,296 chained answers matched exact
+composition. All 3,456 independent edits inverted. Every 24-step walk
+visited the full G orbit and returned its original ten bits on the same
+two-byte slot. An exception during a loan and one after the fifth edit
+both returned the cache buffers to their starting hashes.
+
+Both processes used synthetic data and 14,784 bytes of CPU backend buffers
+each. The loan used a third byte. A conventional pair of permutation ranks
+also needs ten bits and matched every step. The decoder temporarily
+reconstructs both maps. No claim of KV compression, neural accuracy or
+speedup follows. No server, GPU or model ran. The separate Agents-A1
+closure-summary experiment retains its original gates and attempt budget.
+
+Recheck with `python3 -IB scripts/check_adaptive_inference.py`. Two
+post-commit preflights refused to launch a worker at 6.02% and 1.78%
+full memory pressure. Once pressure subsided, verification passed under
+the same 192 MiB per-process address-space cap. The checker and largest
+child each reported 23,728 KiB maximum RSS. Those peaks are separate
+measurements. The 52 focused tests, CPU self-test and an independent
+undefined-behavior sanitizer build of the probe also passed.
+
 ### SUPPORTED
 
 - `neo-exp-0103` moves the tested carrier before terminal logits. A fixed

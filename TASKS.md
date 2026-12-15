@@ -479,7 +479,7 @@ constructively unbounded local Agents-A1 inference.
   additive full-row output deltas as a relational recurrence. Do not create
   scale, subset, layer, prompt, fixture, evaluator, or evidence-harness
   variants.
-- [ ] Replace raw state arithmetic with one learned, bounded, model-native
+- **Historical attempt, 0152 closed as inconclusive.** Replace raw state arithmetic with one learned, bounded, model-native
   carrier update law. Train the smallest writer/reader or weight adapter that
   maps actual query-output state into a fixed-capacity persistent latent and
   makes later ordinary inference consume it across prospectively disjoint
@@ -874,6 +874,11 @@ constructively unbounded local Agents-A1 inference.
   One visible row plus recurrence matched 0/24 full-logit hashes and chose A
   throughout. Returning all original rows recovered 6/6 first-query hashes.
   Reject exact one-row fidelity here. No physical memory saving was tested.
+- [x] Exercise [adaptive four-item inference](tools/qwen35-small-probe/ADAPTIVE.md)
+  with synthetic data on Neo's CPU cache. A separate process recovered all
+  576 histories from five replies each. All 576 walks of 24 edits closed
+  with exact answers. The compact classical control tied on payload size
+  and accuracy. This verifies the finite protocol only. No weights loaded.
 - [ ] Test one source-conditioned closure-summary carrier on an already proven
   full-state capability panel. Decode the complete relation once, retain only
   a prospectively fixed final closure token's layer-local attention K/V plus
