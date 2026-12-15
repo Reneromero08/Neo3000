@@ -69,3 +69,26 @@ for the unconsumed output indices in the shortened graph. Peak
 1,667,457,024 bytes and 58.593 CPU seconds. Preserve its started ticket
 and the build in be7381f. Select the requested row after residual four
 and use the capture role of the same study for the sealed results.
+
+## Query-independent learning · neo-janchors-20261215-fit
+
+Hold the original 512-anchor ridge fixed. Fit a second standardized
+affine ridge from the exact 8,192 training messages and all 16 targets.
+Use an unpenalized intercept and select the training-average ridge
+penalty in {0, 0.00001, 0.0001, 0.001, 0.01, 0.1, 1} by lowest public
+validation MSE. Zero is ordinary least squares. Keep that exact map as
+the skip connection for the new receiver. The intervention is the
+addition of a learned nonlinear correction. No access to a question,
+answer list, held-out object or identifier in any readout.
+
+Fit four deterministic float64 two-hidden-layer networks (80 SiLU
+units per layer) to the standardized training residuals. All receive
+a whitened message. Two see its coordinates directly and two see
+a stabilized direction and log radius. Use fixed seeds in decoder.py,
+Adam, batches of 256, a decaying learning rate and 64 epochs. Select
+one common checkpoint from {4,8,16,24,32,48,64} by the lowest mean
+squared error of the ensemble on all 16 coordinates of the validation
+set. Average the four corrections with equal weights. Retain the full
+validation path and individual errors. Check the reloaded parameters
+before sealing. This is development evidence only. No blind inputs
+until model selection, code, custody rules and test gates are locked.
