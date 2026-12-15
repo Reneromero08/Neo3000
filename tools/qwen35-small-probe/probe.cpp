@@ -6,6 +6,14 @@
 #include "recurrent-carrier-evidence.h"
 #include "hybrid-fixture.h"
 #include "adaptive.h"
+#ifdef NEO_CATCAS
+#include "ggml-alloc.h"
+#include "ggml-cpu.h"
+#include <sched.h>
+#include <spawn.h>
+#include <sys/socket.h>
+#include <sys/wait.h>
+#endif
 
 #include <openssl/evp.h>
 #include <fcntl.h>
@@ -25,10 +33,19 @@
 #include <limits>
 #include <map>
 #include <memory>
+#include <optional>
 #include <set>
 #include <stdexcept>
 #include <string>
 #include <vector>
+
+#ifdef NEO_CATCAS
+// The build host defaults to sqrtf@GLIBC_2.43. Target Debian 13's
+// original x86-64 libm ABI without changing model arithmetic.
+extern "C" float catcas_sqrtf(float);
+asm(".symver catcas_sqrtf,sqrtf@GLIBC_2.2.5");
+extern "C" float __wrap_sqrtf(float x) { return catcas_sqrtf(x); }
+#endif
 
 namespace {
 namespace evidence = neo3000::evidence;
@@ -81,7 +98,11 @@ const profile & select_profile(const std::string & name) {
     throw std::runtime_error("unsupported model variant");
 }
 constexpr int max_tokens = 256;
+#ifdef NEO_CATCAS
+constexpr int threads = 6;
+#else
 constexpr int threads = 2;
+#endif
 
 // Refuse a bare model invocation, including a direct invocation of this binary.
 void verify_group(const profile & spec) {
@@ -679,10 +700,18 @@ json visibility(const reader & probe, const std::map<std::string, tokens> & sour
             {"kv_only_copies", 12}, {"closes", 48}, {"cases", cases}};
 }
 
+#ifdef NEO_CATCAS
+#include "catcas.h"
+#endif
+
 // Two model calls per question. Both stages see all four rows and never
 // receive the task's composed answer. The only F -> G edge is the model's
 // constrained next-token decision. Reference and adaptive routes share it.
+#ifdef NEO_CATCAS
+json neural_transfer(const reader & probe, phase_port & port) {
+#else
 json neural_transfer(const reader & probe) {
+#endif
     using adaptive::links;
     using adaptive::table;
     const size_t count = llama_vocab_n_tokens(probe.vocab);
@@ -699,6 +728,10 @@ json neural_transfer(const reader & probe) {
     };
     const auto vault_ids = labels("JKLM");
     const auto code_ids = labels("ABCD");
+#ifdef NEO_CATCAS
+    require(vault_ids == tokens{604, 710, 436, 380} && code_ids == tokens{357, 417, 351, 414},
+            "unexpected .holo option order");
+#endif
     const auto stem = tokenize(probe.vocab,
         "Copy the matching entry from the current table.\n\n"
         "Table:\nP -> V\nQ -> W\nR -> T\nS -> U\nLookup:\nR -> T\n\n"
@@ -724,13 +757,17 @@ json neural_transfer(const reader & probe) {
     adaptive::relay relay{cell};
     int queries = 0, table_tokens = 0, query_tokens = 0;
     json cases = json::object();
-    auto project = [&](const std::string & name, const links & tables, bool reverse) {
+    auto project = [&](const std::string & name, const std::optional<links> & tables, bool reverse) {
         verify();
         json result = json::object();
         table predicted{};
         for (int stage = 0; stage < 2; ++stage) {
-            const auto & values = stage == 0 ? tables.f : tables.g;
             const auto & options = stage == 0 ? vault_ids : code_ids;
+            llama_memory_seq_cp(probe.memory, 1, 0, -1, -1);
+#ifdef NEO_CATCAS
+            const int length = read_stage(probe, port, tables ? &*tables : nullptr, stage, reverse, options, n);
+#else
+            const auto & values = stage == 0 ? tables->f : tables->g;
             std::string text;
             for (int j = 0; j < 4; ++j) {
                 const int i = reverse ? 3 - j : j;
@@ -740,9 +777,10 @@ json neural_transfer(const reader & probe) {
                 text += '\n';
             }
             const auto rows = tokenize(probe.vocab, text + "Lookup:\n", false, false);
-            llama_memory_seq_cp(probe.memory, 1, 0, -1, -1);
             decode(probe.ctx, rows, n, 0, false);
-            table_tokens += int(rows.size());
+            const int length = int(rows.size());
+#endif
+            table_tokens += length;
             const int calls = stage == 1 && name == "joint" ? 8 : 4;
             for (int j = 0; j < calls; ++j) {
                 const int i = j % 4;
@@ -751,7 +789,7 @@ json neural_transfer(const reader & probe) {
                 const auto query = tokenize(probe.vocab, std::string(1, letter) + " ->", false, false);
                 probe.closed(2);
                 llama_memory_seq_cp(probe.memory, 0, 2, -1, -1);
-                decode(probe.ctx, query, n + int(rows.size()), 2, true);
+                decode(probe.ctx, query, n + length, 2, true);
                 query_tokens += int(query.size());
                 ++queries;
                 const auto * logits = llama_get_logits_ith(probe.ctx, -1);
@@ -780,6 +818,23 @@ json neural_transfer(const reader & probe) {
         for (size_t i = 0; i < obs.size(); ++i) packed |= uint16_t(obs[i]) << (2 * i);
         return packed;
     };
+    auto initial = []() -> links { return {{2, 0, 3, 1}, {1, 2, 0, 3}}; };
+    uint16_t word = encode(initial());
+    const uint16_t first = word;
+#ifdef NEO_CATCAS
+    port.start(word);
+    project("joint", std::nullopt, false);
+    port.command('F');
+    project("changed_f", std::nullopt, false);
+    port.command('F');
+    port.command('G');
+    project("changed_g", std::nullopt, false);
+    port.command('U');
+    project("reordered", std::nullopt, true);
+    project("returned", std::nullopt, false);
+    word = port.end(first);
+    require(relay.reads == 5 && relay.changed > 0, "bad initial capture");
+#else
     auto restore = [](uint16_t packed) {
         adaptive::replies obs{};
         for (size_t i = 0; i < obs.size(); ++i) obs[i] = (packed >> (2 * i)) & 3;
@@ -787,9 +842,6 @@ json neural_transfer(const reader & probe) {
     };
     // Only the first capture receives raw source links. Later edits operate
     // on recovered tables. The initial value is held for checks, never undo.
-    auto initial = []() -> links { return {{2, 0, 3, 1}, {1, 2, 0, 3}}; };
-    uint16_t word = encode(initial());
-    const uint16_t first = word;
     project("joint", restore(word), false);
     auto edit_f = [&]() {
         auto s = restore(word);
@@ -815,6 +867,7 @@ json neural_transfer(const reader & probe) {
     require(word == first && relay.reads == 25 && relay.changed > 0, "bad adaptive cycle");
     project("reordered", restore(word), true);
     project("returned", restore(word), false);
+#endif
     adaptive::relay disabled{cell};
     bool refused = false;
     try {
@@ -827,8 +880,8 @@ json neural_transfer(const reader & probe) {
 
     // Fresh raw-table controls come after the last adaptive prediction.
     project("direct_joint", initial(), false);
-    project("direct_changed_f", {{1, 3, 0, 2}, {1, 2, 0, 3}}, false);
-    project("direct_changed_g", {{2, 0, 3, 1}, {2, 3, 1, 0}}, false);
+    project("direct_changed_f", links{{1, 3, 0, 2}, {1, 2, 0, 3}}, false);
+    project("direct_changed_g", links{{2, 0, 3, 1}, {2, 3, 1, 0}}, false);
     project("direct_reordered", initial(), true);
     const auto after = probe.receipt(n - 1, n);
     probe.close(1);
@@ -849,12 +902,20 @@ void cpu_only() {
             "expected exactly one CPU backend");
 }
 
+#ifdef NEO_CATCAS
+json run(FILE * file, const profile & spec, phase_port & port) {
+    auto device = device_check();
+#else
 json run(FILE * file, const profile & spec, const std::string & mode) {
     cpu_only();
+#endif
     llama_backend_init();
     struct shutdown { ~shutdown() { llama_backend_free(); } } backend;
     auto mp = llama_model_default_params();
     mp.n_gpu_layers = 0;
+#ifdef NEO_CATCAS_VULKAN
+    mp.n_gpu_layers = 24;
+#endif
     mp.split_mode = LLAMA_SPLIT_MODE_NONE;
     mp.use_mmap = true;
     mp.use_mlock = false;
@@ -873,10 +934,44 @@ json run(FILE * file, const profile & spec, const std::string & mode) {
     cp.type_k = cp.type_v = GGML_TYPE_F16;
     cp.kv_unified = true;
     cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_ENABLED;
+#ifdef NEO_CATCAS
+    // The lab kernel isolates CPUs 2 through 5. An allowed mask alone does
+    // not distribute the workers across those four CPUs.
+    std::unique_ptr<ggml_threadpool, decltype(&ggml_threadpool_free)> pool(nullptr, ggml_threadpool_free);
+#endif
     const std::unique_ptr<llama_context, decltype(&llama_free)> ctx(
             llama_init_from_model(model.get(), cp), llama_free);
     require(bool(ctx), "context creation failed");
     const reader probe(ctx.get(), llama_model_get_vocab(model.get()));
+#ifdef NEO_CATCAS
+    auto params = ggml_threadpool_params_default(threads);
+    std::fill_n(params.cpumask, threads, true);
+    params.strict_cpu = true;
+    params.poll = 0;
+    pool.reset(ggml_threadpool_new(&params));
+    require(bool(pool), "thread pool failed");
+    llama_attach_threadpool(ctx.get(), pool.get(), pool.get());
+    size_t gpu_bytes = 0;
+    for (const auto & entry : llama_internal_get_tensor_map(model.get())) {
+        auto * t = entry.second;
+        if (!t->buffer) continue;
+        auto * dev = ggml_backend_buft_get_device(ggml_backend_buffer_get_type(t->buffer));
+        if (dev && ggml_backend_dev_type(dev) == GGML_BACKEND_DEVICE_TYPE_GPU &&
+            !ggml_backend_buffer_is_host(t->buffer)) gpu_bytes += ggml_nbytes(t);
+    }
+    require(mp.n_gpu_layers ? gpu_bytes > (800ull << 20) : gpu_bytes == 0, "unexpected offload");
+    std::cerr << "resident GPU tensor bytes " << gpu_bytes << std::endl;
+    auto result = neural_transfer(probe, port);
+    llama_memory_clear(probe.memory, true);
+    for (int i = 0; i < 3; ++i) probe.closed(i);
+    result["schema"] = "neo.catcas.port.v1";
+    result["backend"] = device.at("backend");
+    result["device"] = device;
+    result["gpu_tensor_bytes"] = gpu_bytes;
+    result["projected_vectors"] = port.vectors;
+    result["all_sequences_closed"] = true;
+    return result;
+#else
     if (mode == "--adaptive") {
         auto result = neural_transfer(probe);
         llama_memory_clear(probe.memory, true);
@@ -910,6 +1005,7 @@ json run(FILE * file, const profile & spec, const std::string & mode) {
     result["label_ids"] = probe.labels;
     result["all_sequences_closed"] = true;
     return result;
+#endif
 }
 
 void memory_test() {
@@ -993,7 +1089,9 @@ void memory_test() {
 }
 
 void self_test() {
+#ifndef NEO_CATCAS_VULKAN
     cpu_only();
+#endif
     memory_test();
     const auto cases = panel();
     require(cases.size() == 6 && cases[0].answer == "ABDC" &&
@@ -1052,6 +1150,31 @@ int main(int argc, char ** argv) try {
         if (level == GGML_LOG_LEVEL_ERROR || level == GGML_LOG_LEVEL_WARN) std::fputs(message, stderr);
     }, nullptr);
     const std::string mode = argc > 1 ? argv[1] : "";
+#ifdef NEO_CATCAS
+    if (mode == "--self-test" && argc == 2) {
+        self_test();
+        std::cout << "cache self-test passed\n";
+        return 0;
+    }
+    check_catcas();
+    if (mode == "--port-test" && argc == 5) {
+        phase_port port(argv[2], argv[3], argv[4]);
+        test_port(port);
+        return 0;
+    }
+    if (mode == "--device" && argc == 2) {
+        auto device = device_check();
+        test_math();
+        device["bf16_test"] = "passed";
+        std::cout << device.dump() << '\n';
+        return 0;
+    }
+    require(mode == "--catcas" && argc == 6, "expected --catcas GGUF QEMU PORT HOLO");
+    phase_port port(argv[3], argv[4], argv[5]);
+    auto file = verified_file(argv[2], pilot);
+    std::cerr << "verified GGUF, starting CatCAS model" << std::endl;
+    std::cout << run(file.get(), pilot, port).dump() << '\n';
+#else
     if ((argc == 2 || argc == 3) && (mode == "--self-test" || mode == "--guard-test")) {
         const auto & spec = select_profile(argc == 3 ? argv[2] : "2b");
         if (mode == "--guard-test") verify_group(spec);
@@ -1075,6 +1198,7 @@ int main(int argc, char ** argv) try {
     // Provisional data only. The outer launcher owns publication after the
     // supervisor, its final resource sample and the transient unit all pass.
     std::cout << run(file.get(), spec, mode).dump() << '\n';
+#endif
     return 0;
 } catch (const std::exception & err) {
     std::cerr << "neo-qwen35-small: " << err.what() << '\n';

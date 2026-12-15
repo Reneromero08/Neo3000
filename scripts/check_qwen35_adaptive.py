@@ -24,10 +24,14 @@ def evaluate(packet):
             and r["model_bytes"] == 1516744736 and r["vocab_size"] == 248320, "wrong runtime")
     require(guard["limits"] == PILOT.limits and 0 < guard["peak_bytes"] < PILOT.stop
             and all(guard["events"][k] == 0 for k in ("max", "oom", "oom_kill")), "unsafe run")
+    return grade_observations(r, probes=25)
+
+
+def grade_observations(r, *, probes):
     require(r["query_count"] == 76 and r["status"] == "observations_complete"
             and r["all_sequences_closed"] is True and r["word_returned"] is True
-            and r["disabled_refused"] is True and r["adaptive_probes"] == 25
-            and 0 < r["nonzero_toggles"] <= 25, "incomplete intervention")
+            and r["disabled_refused"] is True and r["adaptive_probes"] == probes
+            and 0 < r["nonzero_toggles"] <= probes, "incomplete intervention")
     before = r["prefix_before"]
     require(before == r["prefix_after"] and 0 < r["prefix_tokens"] == before["kv_rows"]
             and before["kv_bytes"] == r["prefix_tokens"] * 12288

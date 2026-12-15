@@ -1,5 +1,9 @@
 # Dense Qwen3.5 CPU calibration
 
+The [CatCAS vector input study](CATCAS.md) has a separate opt-in target,
+emulated transducer, service and offline scorer. The normal executable
+continues to require the original CPU-only profile and memory limits.
+
 This Linux target tests whether a final attention row and the recurrent state
 preserve a two-step lookup. It runs once on the CPU and exits. It shares
 Neo's hybrid memory implementation. It has no server or GPU backend.
