@@ -52,3 +52,30 @@ class Diagnostic(unittest.TestCase):
         native=mpnet.blocks(w,mpnet.embed(w,x))
         np.testing.assert_allclose(actual,native,atol=1e-5)
         np.testing.assert_allclose(m.higher(w,native,12),native,atol=0)
+
+
+class Receipt(unittest.TestCase):
+    def test_original_and_counterfactual(self):
+        import trace_audit
+        out=trace_audit.run()
+        for name,count,last in (("shift",11,3),("replica",5,1)):
+            v=out[name+"_flips"]
+            self.assertEqual(out[name+"_replay_max"],0)
+            self.assertEqual((v["f32"],v["f64"],v["last"]),(count,0,0))
+            self.assertEqual(v["through"],{"4":0,"8":0,"11":last})
+            self.assertEqual(out[name+"_controls"]["f32"],0)
+            self.assertEqual(v["first_query"],[1]*count)
+
+    def test_tamper(self):
+        import json
+        import trace_audit as a
+        def load():
+            return json.loads((a.LAB/(m.ID+".json")).read_bytes())
+        r=load()
+        r["panels"]["replica"]["cases"].pop()
+        with self.assertRaisesRegex(ValueError,"selection"):
+            a.audit(r)
+        r=load()
+        r["panels"]["shift"]["traces"]["dense"]["score"][0]*=-1
+        with self.assertRaisesRegex(ValueError,"replay"):
+            a.audit(r)
