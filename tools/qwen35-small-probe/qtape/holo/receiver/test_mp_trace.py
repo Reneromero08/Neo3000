@@ -7,8 +7,11 @@ import numpy as np
 import mp_trace as m
 root = Path(__file__).resolve().parent
 sys.path[:0] = [str(root.parent/"guarded"),str(root.parent/"v15")]
-import mpnet
-import wire
+try:
+    import mpnet
+    import wire
+finally:
+    del sys.path[:2]
 
 
 class Diagnostic(unittest.TestCase):
