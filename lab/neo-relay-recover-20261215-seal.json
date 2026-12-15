@@ -1,0 +1,29 @@
+{
+  "commitment": "05558810f643ab1284e94b8f2e91efaf639951e3d953396234afe92d7462f3fc",
+  "hashes": {
+    "receiver": "45e5fc55d677de505023704f4bda2a1d82d078d93a9ec45256f3bb8049dce68d",
+    "sender": "b56542ab8dcedc9d8a04b6e55651ed7b8cc85b6581b74acbce0715fe6bac5383"
+  },
+  "max_order_error": 0.0,
+  "predictions": {
+    "native_native": {
+      "aligned": "a138e55f7fdbc299a31b3583a8087695239c988061e1f2d7d39cc4a28121fada",
+      "identity": "93d3bcfdeaaeb861115235c0d4f69a9d115afda1d93ff49b694f9662f1afd5f9",
+      "suppressed": "1fdd897359bd49d256cf153830ac28fae77036c198ef4ff50379c394dc9bd861",
+      "wrong": "615713317f0525746cd80fe589d244d001ee7c05680025f5dcf8e3c090931792"
+    },
+    "native_recovered": {
+      "aligned": "3bc0b8a97e47cd06a6fb8c8783fa1ffbc19d7e1885e06905d476429b4a117272"
+    },
+    "recovered_native": {
+      "aligned": "8d34b3f207113600dde5b3ffc30333ef1591593bca8a78fbea3fba30fc1f2a36"
+    },
+    "recovered_recovered": {
+      "aligned": "30a7d753731ec15270aeef52589a3a5e701409bd879d1ff7b572ff7f08d364f0",
+      "identity": "9682725c8094e86ab4e225023ab3225b5410e44f30402f45013f7cc810a074f4",
+      "suppressed": "1c76e8bf8ce5e04be4a8ffdd58957dea853bdd44812420bd91b191af4cf8876f",
+      "wrong": "95da3e2626383129af76b65c0445d68b59679a83dd64e726d9ab800b2ea69a33"
+    }
+  },
+  "study": "neo-relay-recover-20261215"
+}
