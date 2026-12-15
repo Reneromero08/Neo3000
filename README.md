@@ -1,5 +1,7 @@
 # Neo3000
 
+[**HOLO research and CatCAS results**](HOLO.md) · Archive map, weight recovery, V12 and tokenizer-free communication.
+
 Neo3000 is a performance-first local LLM inference engine built to make computation itself catalytic.
 
 The immediate objective is simple: replace the current LM Studio path with a fast, inspectable, OpenAI-compatible runtime that serves Agents-A1 to Pi. Once baseline parity is established, Neo3000 will evolve inside its own repository through bounded self-improvement loops.
