@@ -1,0 +1,71 @@
+# CatCAS catalytic kernel roadmap
+
+**Opened 2026-12-14 Arizona · NEO guest research · Qwen3.5-0.8B BF16**
+
+## Goal
+
+Run a useful inference pipeline on the CatCAS computer where each service
+can temporarily lend occupied memory to another service and resume with its
+original data. Make inference, context management and ultimately kernel
+services participants. Keep durable changes explicit, measured and
+recoverable. Preserve native model precision, tokenization, tool behavior
+and the user's ability to use the machine.
+
+A borrower must perform useful computation on the lent bytes. A test
+must fail or lose the decision when the writes are disabled. Return the
+bytes before the owner resumes. Count all persistent copies, temporary
+clean memory, control data, loaded weights, cache, runtime and verification
+costs. Distinguish restoration from discarding a process. Committing a new
+KV row, a generated token or a file is an intended state transition. The
+workspace used to produce it is what the kernel must return.
+
+See the [AGS evidence map](AGS_INFERENCE.md), [V10 protocol](../tools/qwen35-small-probe/qtape/README.md)
+and [broader inference objective](CATALYTIC_INFERENCE_NORTH_STAR.md).
+
+## Milestones and exit conditions
+
+1. **Two live owners on V10.** Use the guest's Q32 bus, occupied BPE
+   merge triples and four actual Qwen output rows. Pass real token IDs
+   to native inference. Require exact row calculations, correct
+   downstream use and a complete byte return. Verify altered layouts
+   and interrupted inverses. The ordinary CPU path remains the control.
+2. **V11 interchangeable modules.** Treat V10 as a pinned compatibility
+   target. Bind a module's ID, ABI, read ranges, exclusive loan ranges,
+   maximum clean scratch, outputs, inverse and failure behavior. Keep
+   admission, timers, bus and verification in the kernel. Replace only
+   the V10 adapter when the V11 interface lands. Replay the same tests
+   on both. Unregister either owner and require a refusal before decoding.
+   Reject an overlap, wrong generation or mismatched model without writes.
+3. **Wider language path.** Expand the tokenizer to original vocabulary
+   coverage, Unicode boundaries, arbitrary chunk splits, special tokens
+   and detokenization. Differentially check raw IDs and output bytes.
+   Stream original output rows by tiles. Require the unrestricted winner
+   and full distribution checks against native Qwen, including close
+   scores. Move feedback into the next embedding lookup. Eliminate the
+   ordinary head on the candidate path and keep a separately costed control.
+4. **Inside the model.** Move one projection and its downstream nonlinear
+   consumer into the guest. Then tackle MLP, full attention, DeltaNet and
+   recurrent/KV state, one intervention at a time. Measure host transfers,
+   recomputation and peak private bytes against direct tiled kernels.
+   A reversible operation that costs more remains a correctness result.
+5. **Catalytic scheduling and memory management.** Give a second guest
+   task an occupied private allocation. Enforce one writer and suspend
+   the owner until the lease ends. Test interruption, cancellation,
+   re-entry, overlap and teardown. Quarantine an unverified loan inside
+   the guest. Never hand corrupted memory back. Charge rollback records.
+   Prove unrelated reuse before testing concurrent owners.
+6. **CatCAS kernel.** First run the allocator, scheduler and inference
+   services under full-system emulation. Require bounded recovery across
+   restarts, separate durable journals and independent kernel memory
+   accounting. A native boot would be a later, separately controlled
+   experiment with a known-good boot path and recovery image. Keep the
+   running Linux kernel and unrelated applications outside early tests.
+
+## How to judge progress
+
+Track prompt and generated-token parity, model-facing work avoided, peak
+owned and borrowed bytes, control and recovery costs, and useful work
+per second. Move the same physical backing through more tasks and longer
+lifetimes. Compare with a compact normal implementation at each step.
+A finite successful handoff alone establishes neither unbounded recurrence
+nor RAM or VRAM savings. Keep every cold failure visible.

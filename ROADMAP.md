@@ -2,6 +2,10 @@
 
 ## Active development
 
+The [CatCAS kernel roadmap](lab/CATCAS_KERNEL.md) covers reciprocal
+tokenizer and Qwen memory loans on V10, the planned V11 module interface,
+and the longer path to a native catalytic kernel.
+
 Use the existing checkout on `main` by default. Isolate candidate build
 outputs, runtime state and evaluation. The active queue starts at the top of
 [`TASKS.md`](TASKS.md). Earlier worktree layouts below describe the original
