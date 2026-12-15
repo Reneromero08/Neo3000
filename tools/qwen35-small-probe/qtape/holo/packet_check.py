@@ -115,7 +115,7 @@ def verify(path, digest):
     data = json.loads(raw)
     rows = data["boots"]
     n = {"neo-relay-blind-20261215":64,"neo-relay-images-20261215":128,
-         "neo-relay-recover-20261215":128}[data["study"]]
+         "neo-relay-recover-20261215":128,"neo-relay-confirm-20261215":261}[data["study"]]
     need(len(rows) == 2*n and {r["seed"] for r in rows} == {17}, "count or seed")
     signatures = []
     profiles = []
@@ -128,7 +128,7 @@ def verify(path, digest):
     _, banks, observations = zip(*signatures)
     need(len(set(banks)) == 1 and len(set(observations)) == n, "bank or stimuli")
     residual = []
-    if n == 128:
+    if n in (128,261):
         if "channels" in data:
             need(banks[0] == data["bank"],"paired bank")
             channels = [data["channels"][k] for k in ("native","recovered")]

@@ -8,6 +8,9 @@ from unittest.mock import patch
 import numpy as np
 
 import blind
+import all_contrasts
+import confirm
+import confirm_audit as final
 import codebook as cb
 import cross_audit
 import crossfit
@@ -89,6 +92,55 @@ class Tape(unittest.TestCase):
 
 
 class Channel(unittest.TestCase):
+    def test_final_gate_cannot_trade_one_criterion_for_another(self):
+        entry = dict(hits=107,skill=.14,exhaustive=.13)
+        values = {str(j):dict(hits=54,skill=.01,exhaustive=.01) for j in range(4)}
+        values["aligned"] = entry
+        paired = dict(interval=[.001,.3],gain_interval=[.001,.2])
+        within = dict(p=.005,reduction=.05)
+        def ok():
+            return all(final.gates(values,[.005,.005],within,paired).values())
+        self.assertTrue(ok())
+        for field,value in (("hits",106),("skill",.11999),("exhaustive",.11999)):
+            with patch.dict(entry,{field:value}):
+                self.assertFalse(ok())
+        paired["gain_interval"][0] = 0.
+        self.assertFalse(ok())
+
+    def test_final_shape_and_pairing(self):
+        rng = np.random.default_rng(6814)
+        n,l,m = confirm.SPLIT
+        self.assertEqual(confirm.SPLIT,final.SPLIT)
+        x = rng.integers(17,size=(n+l+m,64),dtype=np.uint8)
+        y = rng.integers(10,size=n+l+m)
+        p = rng.permutation(m)
+        data = (x,y,np.stack([p,np.roll(p,1)]))
+        self.assertEqual(len(final.transport(data)),64*(n+m))
+        with final.final_size():
+            synthetic = linear_control.solve(data,None)
+        self.assertEqual(c.SPLIT,(512,768,128))
+        self.assertEqual(synthetic["aligned"].shape,(m,26))
+        with self.assertRaisesRegex(ValueError,"synthetic"):
+            with final.final_size():
+                raise ValueError("synthetic")
+        self.assertEqual(c.SPLIT,(512,768,128))
+
+    def test_exhaustive_loss_and_half_step(self):
+        rng = np.random.default_rng(529)
+        truth = rng.normal(size=(8,16))
+        avg = np.zeros(16)
+        x = np.column_stack((rng.random((8,10)),2*truth))
+        corrected = final.half_step(x,avg)
+        np.testing.assert_array_equal(x[:,:10],corrected[:,:10])
+        np.testing.assert_array_equal(truth,corrected[:,10:])
+        q = all_contrasts.masks()
+        errors = all_contrasts.errors(2*truth,truth,q)
+        np.testing.assert_allclose(errors.diagonal(),all_contrasts.mse(truth))
+        np.testing.assert_allclose(all_contrasts.mse(truth+1),all_contrasts.mse(truth))
+        pair = final.compare(truth,avg,x[:,10:],corrected[:,10:])
+        self.assertEqual(pair["interval"],[1.,1.])
+        np.testing.assert_allclose(pair["gain_interval"],[1.,1.])
+
     def test_tape_to_message(self):
         x = [[1.,3.],[2.,4.],[5.,8.]]
         on = [[-2.,6.],[0.,7.],[6.,11.]]
