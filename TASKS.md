@@ -939,9 +939,14 @@ constructively unbounded local Agents-A1 inference.
   on images, then cross the projection choices on a disjoint challenge.
 - [x] Freeze the half-step correction, measure every balanced question
   and report the entire 261-image confirmation panel.
-- [ ] Freeze the sender, receiver, calibration and readouts before an
-  independently selected input family. Require a private question and
-  a matched non-neural control, with disjoint generators and new custody.
+- [x] [Test shared J on fresh continuous objects](lab/JSPACE.md). Both
+  receivers retrieved identity. The hidden swap failed. The separate
+  pre-attention reconstruction passed both private-query comparisons
+  while trailing the compact linear bypass.
+- [ ] Freeze the complete J interface before an independently selected
+  distribution and a receiver from a third family. Hold reconstruction
+  and scoring fixed while changing entry depth. Test a shared decision
+  rule without axis-specific centering and retain the linear controls.
 - [ ] Move the layer-zero causal convolution and SiLU into the guest.
   Compare the complete prefill and feedback tensors, state updates,
   disabled path and all final score digests.

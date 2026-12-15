@@ -10,6 +10,7 @@ import bridge
 import capture as c
 import custody as keying
 import statistics_j as stats
+from replay_guard import frozen_bytes
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -41,7 +42,7 @@ def history(stages):
             c.need(prev!=ref and not git("merge-base","--is-ancestor",prev,ref),"ordering")
         paths = [HERE/x for x in names]+[file(r) for r in roles]
         for path in paths:
-            c.need(git("show",ref+":"+path.relative_to(ROOT).as_posix())==path.read_bytes(),
+            c.need(git("show",ref+":"+path.relative_to(ROOT).as_posix())==frozen_bytes(path),
                    "historic drift "+str(path.name))
         for role in absent:
             c.need(not git("ls-tree",ref,"--",str(file(role).relative_to(ROOT))),"premature "+role)
@@ -171,6 +172,7 @@ def main(argv):
         head = dict(key=key.hex(),frozen=frozen,pred=pred,shadow=shadow)
     else:
         head = json.loads(file("opening").read_bytes())
+        head = {k:head[k] for k in ("key","frozen","pred","shadow")}
         check_seals(head["frozen"],head["pred"],head["shadow"])
         key = bytes.fromhex(head["key"])
     result = analyze(key)

@@ -1,8 +1,11 @@
 # HOLO weights and model-to-model inference
 
-[**Follow-up experiments**](lab/RELAY.md) · The shuffled bearing test,
-three disjoint image panels, isolated receivers and V14 checks. Start here
-for the current limits of the communication claim.
+[**Shared J and private questions**](lab/JSPACE.md) · One continuous
+Qwen message, two receivers, the failed hidden-state swap and the fresh
+pre-attention test. Start here for the current limits of the claim.
+
+[Bearing and image experiments](lab/RELAY.md) · The shuffled bearing test,
+three disjoint image panels, isolated receivers and V14 checks.
 
 [NEO Relay technical report](NEO_RELAY.md) · The original order permits a
 64/64 position-only rule. See Sections 6-10 for the effective unit, the

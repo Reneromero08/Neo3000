@@ -631,6 +631,18 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Shared J and receiver ingress](JSPACE.md).** The original
+128-object trial failed its functional gates. One common 32D message
+retrieved 77 and 80 first-ranked singleton states. The disjoint-edge
+bridge retrieved 68. A full native singleton transplant scored only
+137/256 in B. On 128 fresh objects both checkpoint-specific linear
+reconstructions before attention passed all registered sign and private
+question comparisons, scoring 196/256 and 211/256 against 128 and 129
+late. A direct donor ridge scored 245 and raw sensor ridge 256. There
+were 1,408 V12 programs across both studies with matched integer replay.
+The networks executed on the host. No language, stored-fact, general
+inference, resource advantage or unbounded claim follows.
+
 **2026-12-15 · [Blind replication and verification](RELAY.md).** In 64
 random requests the eight-view path met tolerance 52 times versus 8
 with writes disabled and 56 with compact geometry. Qwen → MiniLM
