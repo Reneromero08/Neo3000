@@ -629,6 +629,23 @@ discovery, with no reported device loss. The connection had dropped during
 the initial file transfer. Resume verified the prefix, then the complete
 GGUF digest before model contact.
 
+### V11 input tokenization on CatCAS
+
+On 2026-12-15, [registration 702dc45](../tools/qwen35-small-probe/qtape/v11/input/README.md)
+passed once. [Sealed vocabulary record](qwen35-08b-v11-lexicon.json)
+SHA-256 `df3f718fc855692a1e28bfb6dc19513237e402ba82a402bed9dd54bb41375f42`.
+All 117 cases, 6,790 chunks, 8,000 IDs and round trips passed. All
+248,320 decoded pieces matched by ordered digest. With writes disabled,
+15,500 IDs remained. Four cases had no ordinary merges. The guest
+rehashes all 16 KiB after every arm, returns those bytes directly at
+closure and checks the full tied tensor. The study took 17.95 seconds
+including its oracle. Cgroup peak 3,180,118,016 bytes, no swap or OOM.
+
+The rank selector reads the occupied words. Tables, symbols, Unicode
+handling, output, scratch and host evidence are classical. Inputs are
+assembled before segmentation and capped at 4,096 UTF-8 bytes. The
+extra GGUF is still charged. No KV or neural computation in this ID.
+
 ### V11 full-vocabulary generation on CatCAS
 
 On 2026-12-15 Arizona, [preregistered NEO `b517057`](../tools/qwen35-small-probe/qtape/v11/decode/README.md)

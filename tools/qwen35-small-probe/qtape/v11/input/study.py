@@ -16,6 +16,7 @@ from types import SimpleNamespace
 
 LEX = "neo-qwen35-08b-v11-lexicon-2026-12-15"
 PROJECTION = "neo-qwen35-08b-v11-qkv32-2026-12-15"
+LEX_PROOF = "df3f718fc855692a1e28bfb6dc19513237e402ba82a402bed9dd54bb41375f42"
 HEAD_PROOF = "5901c8a9f3436ec5719d60c60c8a66be3e2acaf1ba8b28fed982f9bbac221f81"
 PROMPT = ("<|im_start|>user\nWrite a 120-word story about a tiny brass robot in a café "
           "who finds a map of the stars. Begin with the story itself.<|im_end|>\n"
@@ -219,17 +220,162 @@ def lexical(a,result):
         a.send(w,u32(2,0))
         need(w.wait(timeout=15)==0,"oracle")
 
+def check_column(header,i,n):
+    need(1<=n<=224 and (i==0 or n==1) and header==u32(i,n,1024,QROWS),"QKV column count")
+
+
+def projection_receipt(raw,request,y,owner,disabled):
+    need(len(raw)==160 and raw[:32]==digest(request) and raw[64:96]==owner
+         and raw[128:]==digest(raw[:128]) and raw[96:128]==digest(y),"QKV binding")
+    need((raw[32:64]==bytes(32))==disabled and raw[32:64]!=owner
+         and (not any(y))==disabled,"QKV write gate")
+
+
+def project(a,w,i,n,prior,record,p=None,parent=None,disabled=False):
+    header=a.read(w,16)
+    check_column(header,i,n)
+    x=a.read(w,n*4096)
+    bf=b"".join(a.c.bf16(x[j:j+4096]) for j in range(0,len(x),4096))
+    info=dict(cols=n,x=digest(x).hex(),bf16=digest(bf).hex())
+    if p is not None:
+        request=u32(i,prior,n)+parent+bf
+        a.send(p,request+digest(request))
+        a.c.message(p,a.read,b"Q")
+        raw=a.read(p,160)
+    y=a.read(p if p is not None else w,n*QROWS*4)
+    need(all(map(math.isfinite,memoryview(y).cast("f"))),"nonfinite QKV")
+    info["output"]=digest(y).hex()
+    if p is not None:
+        projection_receipt(raw,request,y,bytes.fromhex(record["owner"]),disabled)
+        info["receipt"]=raw.hex()
+        parent=raw[128:]
+        a.send(w,header+y)
+    return info,parent
+
+
+def prompt_ids(a,w,guest=None):
+    if guest is None:
+        a.send(w,u32(len(PROMPT))+PROMPT)
+    else:
+        a.send(w,u32(len(guest)//4)+guest)
+    n=word(a.read(w,4))
+    need(1<=n<=224,"prompt count")
+    ids=a.read(w,4*n)
+    need(guest is None or ids==guest,"candidate prompt mismatch")
+    out=list(struct.unpack("<%dI"%n,ids))
+    need(max(out)<a.c.V,"prompt range")
+    return out
+
+
+def candidate(a,record,disabled):
+    clock=time.monotonic()
+    read,send=a.read,a.send
+    c=a.c
+    with open_guest(a,PROJECTION,record) as p:
+        tape=ready(a,p,record)
+        parent=bytes.fromhex(record["root"])
+        chunks=[PROMPT[i:i+1] for i in range(len(PROMPT))]
+        parent,inputs,record["lex"]=lex(a,p,parent,4 if disabled else 2,1,chunks,tape)
+        c.message(p,read,b"W")
+        with a.model.open("rb") as f:
+            f.seek(c.OFFSET+508727424)
+            weights=c.section(f,QROWS*2048)
+        need(read(p,32)==weights,"QKV weights")
+        record["weights"]=weights.hex()
+        mode="ablate" if disabled else "guest"
+        with a.v["process"]([a.paths["worker"],str(a.model),mode]) as w:
+            ids=record["ids"]=prompt_ids(a,w,inputs)
+            print("candidate",mode,len(ids),file=sys.stderr,flush=True)
+            prior=c.MASK
+            rows=record["records"]=[]
+            for i in range(1 if disabled else c.STEPS):
+                info,parent=project(a,w,i,1 if i else len(ids),prior,record,p,parent,disabled)
+                row,h=c.hidden(a.v,w,ids,i,prior,True)
+                row.update(projection=info,bf16=digest(h).hex())
+                rows.append(row)
+                if disabled:
+                    break
+                req=c.wire(i,prior,parent,h)
+                send(p,req)
+                if not i:
+                    c.message(p,read,b"D")
+                    off=read(p,36)
+                    need(off==bytes(4)+digest(bytes(c.V*4)),"disabled head")
+                    record["disabled"]=off.hex()
+                c.message(p,read,b"Y")
+                raw=read(p,216)
+                t,first,second=c.accept(raw,req,digest(tape))
+                need(t<c.V and raw[56:88]!=off[4:],"distribution")
+                size=word(read(p,4))
+                need(size<=512,"guest piece length")
+                piece=read(p,size)
+                send(w,u32(t))
+                eog=word(read(w,4))
+                need(eog<=1,"EOG")
+                row.update(receipt=raw.hex(),token=t,piece=piece.hex(),first=first,second=second,
+                           eog=bool(eog))
+                print("guest token",i+1,t,"elapsed",round(time.monotonic()-clock,2),file=sys.stderr,flush=True)
+                if eog and i+1<c.STEPS:
+                    record["early_stop"]=True
+                    return
+                parent=raw[184:]
+                prior=t
+            need(w.wait(timeout=20)==0,"candidate exit")
+        close(a,p,record,tape)
+    record["elapsed"]=time.monotonic()-clock
+
+
+def native(a,record):
+    c=a.c
+    clock=time.monotonic()
+    with a.v["process"]([a.paths["worker"],str(a.model),"native"]) as w:
+        ids=record["ids"]=prompt_ids(a,w)
+        print("independent reference",len(ids),file=sys.stderr,flush=True)
+        prior=c.MASK
+        rows=record["records"]=[]
+        for i in range(c.STEPS):
+            info,_=project(a,w,i,1 if i else len(ids),prior,record)
+            row,h=c.hidden(a.v,w,ids,i,prior,False)
+            raw=a.read(w,c.V*4)
+            logits=memoryview(raw).cast("f")
+            need(all(map(math.isfinite,logits)),"nonfinite native logits")
+            first=max(logits)
+            t=next(j for j,s in enumerate(logits) if s==first)
+            second=max(s for j,s in enumerate(logits) if j!=t)
+            row.update(projection=info,bf16=digest(h).hex(),scores=digest(raw).hex(),
+                       first=first,second=second)
+            c.piece(a.v,w,row,t)
+            rows.append(row)
+            if row["eog"]:
+                break
+            prior=t
+        need(w.wait(timeout=20)==0,"native exit")
+    record["elapsed"]=time.monotonic()-clock
+
+
+def neural(a,result):
+    # Independent processes. No cache reuse, native vectors or native token
+    # IDs available to the guest. Preserve partial observations if an arm fails.
+    for arm in ("guest","ablate","native"):
+        record=result[arm]={}
+        if arm=="native":
+            native(a,record)
+        else:
+            candidate(a,record,arm=="ablate")
+
+
 def main(mode,which,arg):
-    need(which=="lex","lexical study only")
-    identity=LEX
+    need(which=="qkv","projection study only")
+    identity=PROJECTION
     manifest,a,svc,cg,limits=checked(arg)
+    need(a.c.sha(Path("runs")/(LEX+".json"))==LEX_PROOF,"tokenization evidence")
     path=Path("runs")/(identity+".json")
     claim=(identity+" "+manifest["files"]["driver"][1]+" "+manifest["commit"]+"\n").encode()
     if mode=="execute":
         need(path.read_bytes()==claim,"exclusive claim")
         result={}
         try:
-            lexical(a,result)
+            neural(a,result)
         except Exception:
             result["failure"]=traceback.format_exc()
             print(result["failure"],file=sys.stderr)
@@ -244,7 +390,7 @@ def main(mode,which,arg):
     need(not a.model.is_symlink() and a.model.stat().st_size==1516744736
          and a.c.sha(a.model)==a.c.GGUF and svc["headroom"]()>12<<30,"model or memory")
     record=dict(id=identity,manifest=manifest,model=a.c.GGUF,prompt=PROMPT.decode(),controls=checks,
-                qemu=a.v["BIND"][a.v["QEMU"]],predecessor=HEAD_PROOF)
+                qemu=a.v["BIND"][a.v["QEMU"]],predecessor=LEX_PROOF)
     svc["durable_write"](path,claim)
     try:
         command=[sys.executable,"-IB",a.paths["driver"],"execute",which,arg]
@@ -260,7 +406,7 @@ def main(mode,which,arg):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("mode",choices=("preflight","live","execute"))
-    cli.add_argument("study",choices=("lex",))
+    cli.add_argument("study",choices=("qkv",))
     cli.add_argument("manifest")
     opts=cli.parse_args()
     main(opts.mode,opts.study,opts.manifest)

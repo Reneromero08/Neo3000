@@ -913,10 +913,12 @@ constructively unbounded local Agents-A1 inference.
   The native output head was absent on the candidate path. All 32 token
   IDs and all 32 full score-vector digests matched the independent run.
   Suppressing writes changed the first token. The full tape returned.
-- [ ] On the CatCAS lane, test full original-vocabulary input tokenization
-  on occupied tape, including split Unicode and special tokens. Require
-  native ID and byte parity and a live no-write ablation. Track the extra
-  model copy separately from any subsequent residency intervention.
+- [x] [Test full tokenization on occupied V11 weights](lab/CHECKPOINT.md#v11-input-tokenization-on-catcas).
+  Matched all 8,000 native IDs across 117 cases. Disabling merge writes
+  changed 113 cases. All vocabulary pieces matched by ordered digest.
+- [ ] On CatCAS, substitute the first recurrent QKV projection before
+  convolution. Check every projection, downstream sensitivity and the
+  entire generated logit trajectory against an independent CPU worker.
 - [ ] Isolate first-fork preparation from first-use model computation on
   a fresh pair. Compare a closed fork without a query against the
   21-position practice intervention, keeping both cold orders visible.

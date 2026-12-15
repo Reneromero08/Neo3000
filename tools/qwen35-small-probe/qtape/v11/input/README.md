@@ -64,3 +64,46 @@ file hashes before compilation. The optional input path is isolated
 from normal builds. The CPU library archives belong to the preceding
 CatCAS calibration. The driver verifies their linked worker, firmware,
 kernel variants and helpers by content hash. Preserve consumed records.
+
+## First projection registration
+
+`neo-qwen35-08b-v11-qkv32-2026-12-15` on CatCAS, 2026-12-15.
+The [tokenizer record](../../../../../lab/qwen35-08b-v11-lexicon.json)
+passed the above gates. Pin its SHA-256 before contact. Reuse its exact
+ELFs and worker. Freeze the literal café prompt in study.py, sent as
+one-byte chunks, the previous 256-position context, 6 CPU threads,
+F16 KV, BF16 weights, flash attention, no sampling, no server, no GPU.
+One attempt. Preserve a partial or early termination as a failed gate.
+
+Only the layer-zero fused QKV projection is the new neural intervention.
+The private Qwen graph branch omits its native 1,024 by 6,144 matmul.
+The first normalized embedding batch goes to the guest via the same
+round-to-nearest-even BF16 conversion as the head. Read the original
+weights at byte 508,727,424 relative to the tied tensor. For every row
+scatter, fold and undo on the same 4 KiB weight loan used by BPE and
+the output projection. Reject nonfinite values. Feed those guest values
+into the actual reshape and recurrent convolution. Keep the separate
+gate, normalization, all other neural operations, KV and recurrence
+native. The guest computes the prompt IDs, all 32 output choices and
+piece bytes. It receives no reference IDs, QKV, scores or top-k list.
+
+Run three fresh, sequential processes. First generate with the guest.
+Then repeat prefill in a second guest with only QKV writes disabled.
+Finally run an independent native-tokenized, self-fed CPU trajectory
+with a numeric identity tap at the original projection. Never realign
+or feed control values into generation.
+
+Require identical input IDs, pre-projection FP32 and BF16 operands,
+all 6,144 projected components per position by digest, all 32 final
+hidden vectors, greedy IDs, token bytes and all 7,946,240 output
+scores by digest. Record any weaker agreement separately. The disabled
+arm must match the input and weights, return zero QKV and change the
+final normalized prefill hidden state. Require the head-off first
+winner to differ. Require the lexical study's owner, piece and head
+checks, digest after every projection column, distinct mutation
+witnesses, chained frames, full final tape comparison and tied-tensor
+hash for each guest. Apply the earlier memory, fault and compatibility
+gates. Charge the full extra GGUF, CPU mapping, native state, index
+tables, 42,829,636-byte guest BSS including projection buffers, host
+copies, and verification. No claim about memory reduction, runtime
+advantage, full-model catalysis or the unbounded frontier.
