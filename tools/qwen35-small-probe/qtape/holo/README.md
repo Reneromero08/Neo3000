@@ -113,3 +113,75 @@ across different messages. Apply the same aggregation to neural controls
 and linear ridge. Keep the analytic comparison independent. Store all raw
 views for a paired single-view comparison and require improvement on
 the new panel. The number of independent messages stays eight.
+
+## Post-score V13 bridge · neo-holo-steer-20261215
+
+Use AGS `8ee223d56aae04ed17cf8090ffe8e970945a7e2b` and its own registry,
+OP 46 and IR compiler, with no V12 plugin injected. The Lab demo uses
+fixed numbers in the mode-1 witness. Here the source is the **first**
+panel, preserved regardless of its accuracy. Take the first private
+heading for each of its eight messages in order. Project the already
+scored forward/left action onto four cardinal axes and scale by 100,000,
+rounding only this diagnostic. Reject ties, out-of-range and nonfinite
+actions. The witness declares four application rows. The top ID is an
+action sector. The 248,320-row vocabulary head never runs.
+
+Require four public sectors, rejection of one changed digest bit,
+a confirmed OP 46 witness, both control bits, the corresponding consumer
+digest checked against a direct run, and the complete tape return. The
+standalone corruption control stops at OP 46. The controller builds its
+own packets from a pinned receipt and treats any missing or invalid stage
+as a failure. A bare SHA-256 seal detects changes, not the identity of a
+producer. Guest mode 1 accepts externally computed scores. This test does
+not establish an in-guest forward pass or close the inference feedback loop.
+
+## Recheck and build
+
+From NEO, the tests read no model or network. Use Python with NumPy and
+the system libzstd. The archive uses a 56-byte little-endian header
+(`<8sIIQ32s`, magic NEOHOLO1, block size, count, exact size, independent
+source SHA-256), followed by consecutive 37-byte entries (`<IB32s`,
+encoded length, transform ID, uncompressed SHA-256). Compressed frames
+follow in order without gaps. The Reader first checks the complete raw
+stream. On-demand reads are bounded to 1 MiB, with one decoded block of
+cache and at most two input blocks needed for an unaligned request.
+
+```sh
+H=tools/qwen35-small-probe/qtape/holo
+(cd "$H" && OPENBLAS_NUM_THREADS=1 python3 -B -m unittest test_holo test_geometry test_transfer)
+(cd "$H" && OPENBLAS_NUM_THREADS=1 python3 -B audit.py)
+```
+
+To rebuild, set `R` to the AGS `knowability_bridge/v11_modular_core`
+folder and `T` to an allocated disk-backed Scratch payload. Use NEO's
+existing [CatCAS CPU archives](../../CATCAS.md). The published V12 and
+V13 builds use different entry paths. Never run the live controllers
+locally or reuse sealed observation names.
+
+```sh
+python3 -IB "$H/../v11/native/link.py" "$R" "$T/v12" --v12 --profile
+python3 -IB "$H/../v11/decode/worker.py" build/catcas-cpu "$T/latent" --latent
+"$T/latent/worker" --check
+python3 -IB "$H/build_v13.py" "$R" "$T/v13"
+```
+
+The CatCAS service runs under the inference account, in the existing
+private deployment, nice 12, idle I/O priority, no network, CPUs 0–5,
+one worker at a time. Use the model in `models`, private content-addressed
+artifacts in `bin` and exclusive receipts in `runs`. The archival command
+is `python3 -IB holo.py SOURCE FRESH_DESTINATION`. The input must match
+the independent pilot digest. On the measured build libzstd 1.5.7 was
+used. Rebuilding with a different library can change the archive digest.
+
+| Stage | Pinned implementation | Input and control |
+| --- | --- | --- |
+| V12 projection | `f0e34f1` | `tape.py public` precedes `tape.py weights` |
+| Stream/embedding parity | `57bb6de` | `forward.py`, dense then indexed. Standard thread scheduling. |
+| Single view | `c7c9d5e` | `exchange.py`, explicit CPU pool and two sequential model loads |
+| Rotation average | `e2e6ec3` | `exchange.py --compass`, new angles and the same explicit CPU pool |
+| V13 replay | `steer.py` | `public` precedes `replay`. No new model call. |
+
+The receipts bind the executable and inputs used at each stage. The six
+calibration vectors and pilot hashes are reproducible. The classifier
+scores and permutation test can be audited from the committed records.
+Model execution is required to reproduce the hidden-state evidence.
