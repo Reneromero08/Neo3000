@@ -147,3 +147,37 @@ A second implementation in `packet_check.py` reads the private inputs after coll
 For images, take the disabled wire value as intercept. Derive one positive scale for each coordinate from the live input with largest absolute reconstructed projection. Test the remaining 127 values against that same affine map. This checks consistency between reconstructed profiles and transmitted numbers. It does not independently identify the training-set scale. The eight-component bearing map mixes 36 outputs, so this per-coordinate test applies only to images.
 
 All runs used low-priority CPU on CatCAS. No server or GPU was used. Timing boundaries differ for bearing and image controllers. Timers exclude remote orchestration, data preparation on the coordinator and post-run audit. No end-to-end latency or memory savings claim follows.
+
+## Follow-up · precommitted gate passed, robustness failed
+
+Design `14cf3db`, prediction commitment `cbf7089`, opening `e776088`. The original calibration vectors, native map and receiver training-state hash matched exactly. Both presentations gave identical outputs. Recovered means each model predicts its own sensor PC coordinates from its hidden state by ridge regression, fitted without labels. The transfer map uses only calibration pairs.
+
+| Sender representation | Receiver representation | Hits / 128 | Ink skill | Calibration MSE |
+|---|---|---:|---:|---:|
+| Native | Native | 28 | −0.1414 | 1.3457 |
+| Native | Recovered | 29 | −0.1124 | 1.3257 |
+| Recovered | Native | 52 | 0.1205 | 0.4529 |
+| Recovered | Recovered | **57** | **0.1867** | **0.1561** |
+| Recovered | Linear | 56 | 0.2303 | — |
+| Linear | Linear | 94 | 0.7566 | — |
+| Pixel PCA | Five neighbors | 119 | 0.8564 | — |
+
+Recognition reached 44.53% (95% interval 35.75–53.57%). Against native/native the main path corrected 40 classifications and lost 11 (exact two-sided p = .000057). Changing the sender accounts for most of the descriptive gain. The strongest negative hit count was 21 and the best negative skill was −0.0365. The private skill gain over native/native was 0.3281, with paired bootstrap interval −0.026 to 0.700 at fixed observed denominator. Both pairing tails were .0001. Within digits, error was 35.32% lower than the conditional null (p = .0013). The linear receiver had almost identical recognition and higher ink skill. Qwen took 240.75 s, MiniLM 74.00 s, peak recorded service memory 1,771,393,024 bytes.
+
+### Exploratory stress test after both openings
+
+A balanced question is any choice of eight of 16 patches with positive sign, the rest negative. There are 12,870, including reversed signs. For a uniform question q, E[qᵢ²] = 1 and E[qᵢqⱼ] = −1/15 for distinct entries because each row sums to zero. Thus the mean squared error over every question for a patch error vector e is
+
+```text
+E[(qᵀe)²] = (16 ∑ eᵢ² − (∑ eᵢ)²) / 15.
+```
+
+`all_contrasts.py` independently enumerated all questions for each prediction and verified this identity. Image counts stay 128 per panel. The original neural skill was −0.1697. The recovered/recovered follow-up fell from +0.1867 to **−0.1278** (image bootstrap interval −0.367 to +0.056). Native/native was −0.1434. The all-question gain was just 0.0156 (−0.215 to +0.206). The recovered pairing still reduced within-class error by 25.60% (p = .0001). A signal can be individually informative while making worse absolute predictions than the training mean. The model-free comparison reached +0.6996. These analyses are exploratory and cannot replace the original outcomes.
+
+### neo-relay-confirm-20261215 | final prospective confirmation
+
+**Rationale.** On the follow-up, 111/128 outputs gave at least one negative ink estimate. For centered true and predicted fields g and r relative to the training average, write A = E[(qᵀg)(qᵀr)]/E[(qᵀg)²], B = E[(qᵀr)²]/E[(qᵀg)²]. Replacing r by λr gives skill 2λA − λ²B. We measured A = 0.5062, B = 1.1402. A fixed half step would give 0.2211 on this already-open panel. Projection onto the probability simplex alone gave −0.0191. We use the half step as a prediction for a final independent set, without tuning on it. It does not guarantee nonnegative outputs.
+
+**Freeze.** Use every remaining image exactly once, 261 distinct test rows. Derive a new order, derangement and one balanced private question per row from a fresh key committed as `99c7e255f92d7b294c856d146e014504e2c7f3b047e434a3b628cde2a1210422`. Input SHA-256 `5839b104600cf8df1b461c244fd62f0e562e0306a8dd599b35b79f38ddd17a2e`. Controller `8efc48b443da75b251ef9874d3da6e450b63f17fd9e350b184279a67ee73cea4` calls the exact paired encoder functions pinned at `14cf3db`. Require both prior calibration frames, all four maps and receiver training-state hash to be identical. Same service isolation, resource and custody rules including Git seals before opening. Contact once, no retries. Count 773 Qwen observations, 522 V12 programs, 8,036 MiniLM positions plus four reference pairs. Two schedules count once.
+
+**Decision.** Recovered/recovered alone is primary. At scoring use the unchanged digit prediction and the arithmetic mean of predicted and training-average patches. Apply the same half step to all four negative arms. Require at least 107/261 hits, at least a 20-point advantage over every negative, private skill ≥ .12 with a .10 advantage, and both previous pairing tails ≤ .005 (the same 9,999 draws, seed 554929). In addition require skill ≥ .12 averaged over all 12,870 questions, .10 above every matched negative, positive lower endpoint of a paired image-level 95% percentile interval for this skill (20,000 draws, seed 672013, recompute denominator), and at least 5% within-digit error reduction with p ≤ .005 on the all-question loss (seed 84437). Require that the correction improves all-question skill over the same raw estimates, with positive lower paired endpoint. All conditions must hold. Report uncorrected scores, both single substitutions, linear receiver, both transformers bypassed and raw pixel retrieval. No claims about new domains or language follow. Retire this dataset as a source of new blind images after this test.
