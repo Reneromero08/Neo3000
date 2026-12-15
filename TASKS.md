@@ -929,6 +929,9 @@ constructively unbounded local Agents-A1 inference.
 - [x] Test the model-derived OP 44 branch with matched writes suppressed.
   The same four BF16 rows and hidden inputs took different routes. The
   live projection path borrowed seeded guest RAM, clear of model weights.
+- [x] [Audit the ordered Qwen grid and test an isolated-query harness](NEO_RELAY.md).
+  The historical order allows a position-only 64/64. Offline fixtures
+  reject that shortcut. The new protocol has no model observations.
 - [ ] Test fresh, independently sampled private headings with one requested
   action per message. Charge all eight rotated forwards, compare the same
   compact geometry control and freeze a cross-checkpoint transfer test.

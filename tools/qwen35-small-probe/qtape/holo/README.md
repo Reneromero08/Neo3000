@@ -1,5 +1,56 @@
 # Lossless HOLO and V12 continuous observations
 
+## NEO Relay manuscript and replication
+
+Read the [technical report](../../../../NEO_RELAY.md) before generalizing
+the action counts. For an offline release from this directory, set
+`PAPER` to a fresh PDF path in the assigned deliverable. The renderer
+requires ReportLab, NumPy, libzstd and DejaVu TrueType fonts. Supply a
+font directory with `--fonts` if necessary.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B relay_pdf.py "$PAPER"
+```
+
+The command runs offline tests and the original audit, recalculates the
+four numbered tables and checks archive sizes and five digests. It refuses
+a stale table or an existing destination. For machine-readable diagnostics
+alone, run `python3 -B relay_analysis.py`. This recomputes scores from
+archived vectors without importing the original scorer. The geometry,
+permutation and retrieval diagnostics are retrospective.
+
+### Next study, unexecuted
+
+Use `blind.py` for new isolated requests. Preserve the original controllers
+and sealed names. The example in `test_relay.py` uses trigonometric features
+and in-memory projections. Never use its seed or scores for a study.
+
+1. Before neural contact, record a fresh study ID, code and model hashes,
+   fit policy, decision rules, cost ceiling and `commit(secret)` with an
+   independent witness. Use a secret 32-byte random value. Keep it and
+   every join private until the prediction commitment is public.
+2. In the coordinator call `directions(secret, b"goal")` and supply only
+   the goals to `sender` with the usual A map, isolated worker and V12 rig.
+   Keep the live and suppressed codes. Transmit the calibration frame to
+   the fitting stage. The B calibration worker for `fit_receivers` sees only
+   training data. Retain fit digests and freeze all settings before testing.
+3. `collect_arms` supplies 80-byte requests. The factory from `fit_receivers`
+   needs an `open_run` context manager for a fresh worker each neural pass.
+   Eight such lifetimes each cover 512 positions. Close the calibration
+   workers first. For a real blind replication, run prediction separately
+   from the private coordinator. Expose only the fixed-size packets over
+   that boundary. Python callables alone give no process isolation.
+4. Preserve returned records and codes before revealing the key. Record
+   `seal(records)` with the same witness. Give the verifier the unchanged
+   records, published seal, revealed seed, prior seed commitment, and both
+   code matrices. Call `grade_arms` with these six arguments in order.
+   Report the primary transfer test separately from improvement by averaging
+   and error against the geometric decoder. Missing or invalid arms invalidate
+   the study. The code cannot attest independent custody or publication time.
+
+## Archived V12 study
+
 See [the archive report](../../../../HOLO.md). This opt-in probe leaves the
 production runtime and AGS sources unchanged. It uses a private six-thread
 CPU worker on CatCAS and a single TCG vCPU per V12 guest. No server.

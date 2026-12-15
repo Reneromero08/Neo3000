@@ -1,5 +1,9 @@
 # HOLO weights and model-to-model inference
 
+[NEO Relay technical report](NEO_RELAY.md) · The original order permits a
+64/64 position-only rule. See Sections 6-10 for the effective unit, the
+control results and the prospective isolated-query design.
+
 **Field report · 15 December 2026 · NEO baseline `8b7df3a`**
 
 Start here to recover the old experiments. [The checkpoint ledger](lab/CHECKPOINT.md)

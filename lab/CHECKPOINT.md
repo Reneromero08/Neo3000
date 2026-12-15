@@ -631,6 +631,12 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · Retrospective design audit.** [NEO Relay](../NEO_RELAY.md)
+reconstructs both panels and preserves their original scores. A position-only
+rule meets tolerance on all cells. Averaging forces eight equal errors per
+bearing. The eight bearings form a fixed ring. The new shuffled, isolated
+protocol has passed synthetic controls only. No experiment ID was consumed.
+
 **2026-12-15** · [Report and archive map](../HOLO.md) ·
 [Methods and offline checks](../tools/qwen35-small-probe/qtape/holo/README.md).
 The four [weights](neo-holo-v12-weights-20261215.json),

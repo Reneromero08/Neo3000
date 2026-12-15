@@ -1,5 +1,7 @@
 # Neo3000
 
+[**NEO Relay technical report**](NEO_RELAY.md) · Frozen Qwen direction transfer, reversible arithmetic, adversarial controls and replication protocol.
+
 [**HOLO research and CatCAS results**](HOLO.md) · Archive map, weight recovery, V12 and tokenizer-free communication.
 
 Neo3000 is a performance-first local LLM inference engine built to make computation itself catalytic.
