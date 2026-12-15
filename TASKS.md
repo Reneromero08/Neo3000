@@ -954,16 +954,20 @@ constructively unbounded local Agents-A1 inference.
   feedback passed seven arithmetic fixtures and rejected two overflows.
 - [x] [Seal the source-derived beta substitution](lab/neo-guarded-beta-20261215.json)
   before the native Qwen comparator. Both 32-input panels passed exactly.
-- [ ] Chain QKV, its causal state and SiLU inside one guest. Challenge
-  prior-step dependence and recovery. Check against the full native path.
-- [ ] Freeze the complete J interface before an independently selected
-  distribution and a receiver from a third family. Hold reconstruction
-  and scoring fixed while changing entry depth. Test a shared decision
-  rule without axis-specific centering and retain the linear controls.
+- [x] [Build the six-position QKV, convolution and SiLU guest](lab/GUARDED.md).
+  Preserve the initial range refusal and check the replacement on public
+  underflow, history, repair, refusal and malformed-input fixtures.
+- [ ] Recover the existing CatCAS IEEE trial before further execution.
+  Adjudicate the sealed injection against native, then replay the private
+  packets independently. The original arithmetic trial remains rejected.
+- [x] [Preregister the blinded shared J comparison](tools/qwen35-small-probe/qtape/holo/guarded/JSPACE.md).
+  Freeze the frame, MPNet, pooled scoring rule and paired inference tests.
+- [ ] Commit calibration, then both senders and both isolated receivers
+  before opening either trial. Report all 42 comparisons, guard and
+  dense parity checks, classical controls and independent replication.
 - [ ] Test limb corruption and persistent reuse against a direct streaming dot.
-- [ ] Move the layer-zero causal convolution and SiLU into the guest.
-  Compare the complete prefill and feedback tensors, state updates,
-  disabled path and all final score digests.
+- [ ] Extend the supplied sequence to recurrent feedback. Compare state
+  updates, path disablement and all final tensor digests.
 - [ ] Isolate first-fork preparation from first-use model computation on
   a fresh pair. Compare a closed fork without a query against the
   21-position practice intervention, keeping both cold orders visible.

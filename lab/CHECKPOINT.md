@@ -631,6 +631,18 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Guarded chain and transfer protocol](GUARDED.md).**
+The [first full-width sequence](neo-guarded-chain-20261215.json)
+returned its tape and refused the arithmetic range before any activation.
+The replacement at `eed6ac9` passed synthetic checks. CatCAS acknowledged
+`neo-catcas-g-ieee` at 15:45:44 UTC and then became unreachable.
+Recover invocation `be8b0db7ea384e0184f3c49433d94e63` and any sealed
+files before further contact. Preserve the ticket and never reissue it.
+The separately registered witness at `4698852` requires a completed
+receipt. [J-space](../tools/qwen35-small-probe/qtape/holo/guarded/JSPACE.md)
+at `775038d` has two unopened key commitments. Commit calibration before
+creating either hidden panel. No new transfer score or six-step claim.
+
 **2026-12-15 · [External first](neo-guarded-beta-20261215.json).** The
 [prediction digest](neo-guarded-beta-20261215-predictions.json) preceded
 the native worker. All 1,024 gate words and 65,536 hidden words matched

@@ -1,8 +1,12 @@
 # HOLO weights and model-to-model inference
 
+[**Guarded Qwen and shared J-space**](lab/GUARDED.md) · Exact beta on
+64 subjects, the first six-step arithmetic refusal and the preregistered
+three-receiver test. Includes the evidence boundary during the CatCAS outage.
+
 [**V15 on CatCAS**](lab/V15.md) · One exact Qwen gate on dirty tape,
 the shared J reconstruction trial, three-way voting, real-state rollback
-and the precision cost of smaller factors. Start here for the latest results.
+and the precision cost of smaller factors.
 
 [**Shared J and private questions**](lab/JSPACE.md) · One continuous
 Qwen message, two receivers, the failed hidden-state swap and the fresh
