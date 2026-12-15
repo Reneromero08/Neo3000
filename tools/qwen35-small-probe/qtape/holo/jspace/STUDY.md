@@ -25,3 +25,28 @@ The sealed key commitment is SHA-256 `eaadfb110522969909204daa8105b4b323c210ff4a
 The strict worker used 23,464 reads and 1,537,627 reconstructed bytes. The final probe digest matched both the original and historical worker. Each independently implemented FP64 check covered four two-position probes. Maximum absolute error was 2.538e-6 or less for B and 2.740e-6 or less for C. Against the old singleton encoder, both errors were below 9e-7. A synthetic 512×32 rotated, shuffled cloud recovered its planted orthogonal map to better than 1e-4. These engineering probes preceded the private test. Private source and question packet commitments are `5966a061fba6cd1f9084cc92bab0aea90e15f84d4f519d44a11b7822cddc96e2` and `929279a7190de82fae97f526598a709b22a87dd9019ffc6220f0dc855ff7710c` respectively. The question file stays off CatCAS until sender seal.
 
 Frozen validation choice after preregistration a8231e5, before private inference. Select A block 4 → B and C block 4 (79/128 validation decisions). The lowest calibration error selected 1 → 1 (67/128). These are selection figures only. The receiver must reproduce the selected rotation SHA-256 as well as the bank. Selection receipt `4086385bc0a8c4b5c074b7b08192483d92c2835a3fe90cdde1056fd2e43220f7`.
+
+## Implementation lock before receiver contact
+
+Sender SHA-256 `4b0a3895719fb97a1f67f2ad1b811ba4f452d4287223115b034750339ec7bfa1`, second packet checker `6f777158fb6ca526fbd22323d0f6d478c0e1e07ae14bc4db9e95a94c06e2fcdb`, receiver `ff8aab3ff4358c9c6f43e7581d24fb943eeec3150fb6bfa474caadfca9d1fba6`, joint geometry `6919bcf1db9f1ba7c07b969df2459c38956a2da2e09d0cc59d22637ad76824cc`. The sender is executing the fixed acquisition. No question outcomes are available. The alternate controls below were added before receipt of messages and before receiver predictions. They cannot change the registered decisions.
+
+For the raw-camera comparison project the continuous observation onto a known orthonormal basis spanning its 16 input directions and fit the same training-only ridge. Standardize each training feature, set the penalty to 0.002 times total centered standardized energy per training example, include an intercept. All ridge outputs estimate full coordinates before privately indexing a question. These are supervised bypass comparisons. The neural intervention uses the fixed signed prototypes. An orthogonal change in frame leaves the norm invariant. No adaptation of the neural weights.
+
+Additional diagnostics use the normalized average prototype direction for **every** question, cases where the two true signs differ, and 19,999 whole-subject permutations of the sealed answers against fixed predictions. Each permutation preserves the query pair and decoy, exchanging the entire subject before indexing its two properties. Include the observed allocation once. Report these raw p-values separately. A post-intervention contrast that shares the receiver's question-specific scoring direction could otherwise mistake a generic object trace for query routing.
+
+The treatment comparison conditions on the fitted calibration and the one panel. The conditional sign test enumerates independent within-subject sign reversals by convolution and includes equality. That calculation is exact for its exchangeability null. Subjects contribute the mean of their available decisions. Cyclic shift controls reuse subjects across rows, so sign exchangeability and independent-subject intervals for those comparisons are assumptions. The intact-subject test addresses a separate sharp null of no association with the hidden subjects. Intervals are pointwise percentile intervals. No randomization implies population representativeness.
+
+### Read-only reproduction
+
+Run from Neo3000 with the three commands below. The two test suites use synthetic fixtures. The audit checks the registered commits and retained evidence. It does not read the key store.
+
+```sh
+H=tools/qwen35-small-probe/qtape/holo
+OPENBLAS_NUM_THREADS=1 python3 -B "$H/jspace/test_jspace.py"
+OPENBLAS_NUM_THREADS=1 python3 -B -m unittest discover -s "$H" -p 'test_*.py'
+OPENBLAS_NUM_THREADS=1 python3 -B "$H/jspace/audit.py"
+```
+
+The original run used a non-root isolated service on CatCAS, CPU affinity 0–5, nice 12, idle I/O, BLAS threads one, no network, maximum lifetime 2,100 s, ≥12 GiB start and >6 GiB continuation headroom. Only the sender had a writable runs directory. Each receiver must get permission errors on the runs directory, archive directory, private sender input file and sender result. All neural computation runs in one isolated stage at a time. The receiver uses up to four threads on independent upper-block evaluations.
+
+For a fresh replication assign a new ID and commitment. The order is build_taps.py against the pinned model source and CPU libraries, capture.py check/cal, protocol.py check/select, custody.py prepare, sender.py check/sender, independent packet.py replay, custody.py wire, receiver.py check/receiver, prediction commit, custody.py native, receiver.py native, reference commit and audit.py opening. Stage handlers check their own content hash and pinned dependencies in the private bin directory. Never rerun a consumed role. Public artifacts cannot independently reproduce machine observations. Re-executing the graph requires the private binaries, model weights and acquisition environment. Packet replay requires private packet bytes.
