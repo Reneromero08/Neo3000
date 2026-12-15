@@ -957,14 +957,25 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Build the six-position QKV, convolution and SiLU guest](lab/GUARDED.md).
   Preserve the initial range refusal and check the replacement on public
   underflow, history, repair, refusal and malformed-input fixtures.
-- [ ] Recover the existing CatCAS IEEE trial before further execution.
-  Adjudicate the sealed injection against native, then replay the private
-  packets independently. The original arithmetic trial remains rejected.
+- [x] [Recover the original CatCAS IEEE result](lab/neo-guarded-ieee-20261215.json).
+  Preserve five failures. [Independent replay](lab/neo-guarded-ieee-20261215-replay.json)
+  reproduced all twelve receipts. [Explicit coordinates and retained taps](lab/neo-guarded-coordinates-20261215.json)
+  passed 46 checks with identical guest packets on the original panels.
+- [x] [Intervene at position four on two new eight-step pairs](lab/neo-guarded-pulse-20261215.json).
+  Both reciprocal exchanges affected the final CPU continuation through
+  position eight. [Source reconstruction](lab/neo-guarded-pulse-20261215-witness.json)
+  reproduced all eight packets and expected receipt hashes.
 - [x] [Preregister the blinded shared J comparison](tools/qwen35-small-probe/qtape/holo/guarded/JSPACE.md).
   Freeze the frame, MPNet, pooled scoring rule and paired inference tests.
-- [ ] Commit calibration, then both senders and both isolated receivers
-  before opening either trial. Report all 42 comparisons, guard and
-  dense parity checks, classical controls and independent replication.
+- [x] [Open both panels after committing all four roles](lab/neo-guarded-j-20261215-opening.json).
+  The [independent packet witness](lab/neo-guarded-j-20261215-witness.json)
+  verified all 576 programs. The [blinded scores](lab/neo-guarded-j-20261215-report.json)
+  reject transfer at 13/42 and precision at 16 MPNet sign changes.
+  Reproduce both negative decisions with the [offline audit](tools/qwen35-small-probe/qtape/holo/guarded/final_audit.py).
+- [ ] On public calibration data, isolate MPNet score sensitivity to the
+  rank-16 approximation, integer transport and FP32 evaluation one at
+  a time. Compare against direct ridge on the same J messages before
+  registering a new blind panel. Keep the opened panels historical.
 - [ ] Test limb corruption and persistent reuse against a direct streaming dot.
 - [ ] Extend the supplied sequence to recurrent feedback. Compare state
   updates, path disablement and all final tensor digests.

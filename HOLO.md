@@ -1,8 +1,10 @@
 # HOLO weights and model-to-model inference
 
-[**Guarded Qwen and shared J-space**](lab/GUARDED.md) · Exact beta on
-64 subjects, the first six-step arithmetic refusal and the preregistered
-three-receiver test. Includes the evidence boundary during the CatCAS outage.
+[**Guarded Qwen and shared J-space**](lab/GUARDED.md) · The eight-position
+Qwen intervention passed 56/56 checks. The blinded study verified all
+576 J programs but passed only 13/42 transfer comparisons. See the
+[full scores](lab/neo-guarded-j-20261215-report.json) and
+[offline audit](tools/qwen35-small-probe/qtape/holo/guarded/final_audit.py).
 
 [**V15 on CatCAS**](lab/V15.md) · One exact Qwen gate on dirty tape,
 the shared J reconstruction trial, three-way voting, real-state rollback

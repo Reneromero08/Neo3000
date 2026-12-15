@@ -631,17 +631,40 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
-**2026-12-15 · [Guarded chain and transfer protocol](GUARDED.md).**
-The [first full-width sequence](neo-guarded-chain-20261215.json)
-returned its tape and refused the arithmetic range before any activation.
-The replacement at `eed6ac9` passed synthetic checks. CatCAS acknowledged
-`neo-catcas-g-ieee` at 15:45:44 UTC and then became unreachable.
-Recover invocation `be8b0db7ea384e0184f3c49433d94e63` and any sealed
-files before further contact. Preserve the ticket and never reissue it.
-The separately registered witness at `4698852` requires a completed
-receipt. [J-space](../tools/qwen35-small-probe/qtape/holo/guarded/JSPACE.md)
-at `775038d` has two unopened key commitments. Commit calibration before
-creating either hidden panel. No new transfer score or six-step claim.
+**2026-12-15 · [Blinded J-space verdict](GUARDED.md#6-shared-j-space).**
+[Calibration](neo-guarded-j-20261215-calibration.json) preserved the
+three existing maps. [Explicit positions](neo-guarded-j-20261215-positions.json)
+matched 2,949,120/2,949,120 historical words. Both senders and both
+receivers were committed before [opening](neo-guarded-j-20261215-opening.json).
+The [witness](neo-guarded-j-20261215-witness.json) verified all 576
+programs and 5,376 rows. OP55 restored 768 altered rows with no false
+rollbacks. [Transfer failed](neo-guarded-j-20261215-report.json) at
+13/42 comparisons. Both MiniLM single-axis results replicated against
+chance. No compound contrast passed. MPNet changed 11 and 5 signs
+against dense, failing precision. The same-message donor ridge scored
+200 and 203 of 256, ahead of all three receivers. The raw camera
+scored 256 twice. No general communication claim.
+
+**2026-12-15 · [Guarded Qwen chain](GUARDED.md).**
+The [first design](neo-guarded-chain-20261215.json) refused the arithmetic
+range and restored the tape. The [IEEE replacement](neo-guarded-ieee-20261215.json)
+completed during the outage. Only 2/12 hidden vectors matched although all
+73,728 live terminal words agreed. The original rejection is preserved.
+[Independent replay](neo-guarded-ieee-20261215-replay.json) reproduced
+12 receipts and 33 stage digests. With explicit IMRoPE coordinates and
+protected native taps, [the revised comparator](neo-guarded-coordinates-20261215.json)
+matched 221,184 live stage words and 12/12 hidden vectors on identical
+guest receipts. This joint change does not isolate the original cause.
+
+**2026-12-15 · [Fresh eight-step intervention](neo-guarded-pulse-20261215.json).**
+Two new pairs passed 56 checks. A fourth-position change affected guest
+SiLU at positions 4–7. Switching only the activation history affected
+hidden outputs at 4–8 in both directions. Singleton resets matched.
+All 589,824 live stage words matched native and both injected faults
+were repaired. [Independent reconstruction](neo-guarded-pulse-20261215-witness.json)
+matched every expected receipt. The supplied observations enter one
+guest per arm. Later state and other branches stay on CPU. A 6 KiB
+snapshot remains. No autoregressive or efficiency claim.
 
 **2026-12-15 · [External first](neo-guarded-beta-20261215.json).** The
 [prediction digest](neo-guarded-beta-20261215-predictions.json) preceded

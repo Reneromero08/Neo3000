@@ -1,20 +1,36 @@
 # Guarded Qwen computation and the shared J-space test
 
-**Neo3000 · CatCAS · 15 December 2026 · interim experimental record**
+**Neo3000 · CatCAS · 15 December 2026 · experimental record**
 
 **The block-zero beta substitution passed on all 64 inputs.** The substituted
 Qwen3.5-0.8B forward finished before the native comparison started. Every
 pre-sigmoid gate word and every final hidden word matched the native CPU
 result. Zeroing the gate changed all 64 final vectors.
 
-**The six-step QKV chain remains unresolved.** The first guest rejected a real
-operand range. A replacement passed public fixtures. CatCAS disconnected
-after dispatch of the real comparison. The blinded J-space study has a frozen
-protocol and unopened keys. It has no new transfer scores.
+**Qwen matched the native CPU across six supplied positions.** The guest
+computed the complete block-zero QKV projection, causal convolution and
+SiLU in a single call per sequence. Across two panels all 221,184 live
+stage words and 12 final hidden vectors matched exactly with the revised
+comparator. The original comparator failed five checks. The guest, input
+packets and guest receipts were identical in both comparisons.
 
-These are separate experiments. Neither the earlier J-space results nor the
-gate substitution establish general communication, an autonomous decoder,
-a compute or memory saving, or unbounded reuse.
+**The eight-position intervention showed a lasting downstream effect.**
+On both new pairs, exchanging an earlier guest signal changed Qwen's
+last hidden state after the instantaneous inputs had become identical.
+Both reciprocal interventions and both reset controls passed. Section 5
+shows the positions where the difference entered and left the guest.
+
+**The blinded shared J-space study failed its transfer and precision
+criteria.** Both MiniLM receivers beat chance on single axes in both
+panels, but only 13/42 primary comparisons passed. No two-axis comparison
+passed. MPNet changed 16 of 512 signs relative to dense reconstruction.
+All 576 tape programs verified and all 768 deliberately altered rows
+were recovered. The linear readout of the same messages beat all three
+neural receivers in both panels.
+
+The evidence supports a bounded, causal Qwen branch and exact restoration
+under the tested interventions. It leaves general latent communication,
+autonomous generation, resource savings and unbounded reuse unproved.
 
 ## 1. Boundary and provenance
 
@@ -28,9 +44,12 @@ The scientific records are in `lab/results.jsonl` and the files below.
 | Does the guarded kernel preserve the V15 packets? | `7ebd791` | `3a78b0d` | All 300 matched |
 | Does source-derived beta work before the native pass? | `5eb5d9c` | `7e23169` | Exact on both panels |
 | Can the initial chain cover real weights? | `74980f2` | `15ac94c` | Rejected on the first call |
-| Does the replacement match six native positions? | `eed6ac9` | Dispatch only | Unknown |
-| Can a second implementation reproduce the guest? | `4698852` | Public fixtures only | Private replay pending |
-| Can the same J frame answer new physical queries? | `775038d` | Protocol only | Unmeasured |
+| Does the replacement match six native positions with the original comparator? | `eed6ac9` | `0be68f8` | Rejected, 41/46 checks |
+| Can a second implementation reproduce the guest? | `4698852` | `45e1424` | 12 receipts and 33 stage digests |
+| Do explicit coordinates and retained taps yield native parity? | `92e315b`, `c97709f` | `0b935d3` | Accepted, 46/46 checks |
+| Does earlier guest state affect a later hidden vector after the signal returns to baseline? | `28b9f57` | `3970504` | Accepted on both new pairs, 56/56 checks |
+| Can a separate calculation reproduce the eight new receipts from source? | `aa4015e` | `b2ff652` | All eight matched |
+| Does J preserve signs and pass all transfer controls? | `775038d`, amendment `f2ea1aa` | `3e61b14` | Both criteria rejected |
 
 The port uses the Lab's V15.1 revision 2 lineage with the subsequent
 guarded-feedback patch. The source snapshot includes local changes in the
@@ -171,46 +190,359 @@ call and narrower controls. The offline C test additionally checks the
 same 4,096-word host array after each of 48 successes and refusals under
 undefined-behavior instrumentation. Neither can establish Qwen parity.
 
-CatCAS acknowledged `neo-catcas-g-ieee` at 15:45:44 UTC on 15 December,
-invocation `be8b0db7ea384e0184f3c49433d94e63`. The SSH connection then
-became unavailable. The reason for the outage and the trial's result are
-unknown. Inspect that invocation, the original ticket and any predictions
-before further execution. Preserve a partial result. Never reissue the
-same trial ID. On a sealed result, compare both six-position sequences,
-all three ordered stage digests, terminal bytes, normalized taps, hidden
-outputs and the registered interventions. Then use the separately
-registered twelve-packet replay. A guard recomputes one corrupted tile
-from source after a storage fault. A computation already wrong before the
-first digest is outside this guard.
+### Recovering the interrupted observation
 
-## 5. Shared J-space
+CatCAS acknowledged `neo-catcas-g-ieee` at 15:45:44 UTC on 15 December,
+invocation `be8b0db7ea384e0184f3c49433d94e63`. The previous boot's journal
+records loss of the Tailscale relay at 15:47:38 and DNS timeouts.
+The job completed at 15:49:37. A power-key event at 18:47:59 preceded
+an orderly shutdown and a new boot at 18:48:49. The journal and the
+original job's cgroup record show no OOM. These observations do not
+establish the underlying network failure. The comparison below uses
+the recovered files. The disconnected job was never dispatched twice.
+
+The original worker and guest agreed on all 73,728 final activation
+words and both convolution hashes. Both live QKV digests disagreed.
+Only two of 12 final hidden vectors matched. Five exactness predicates
+failed across live, reseed and repair. The original negative result
+remains in `neo-guarded-ieee-20261215.json`. The independent witness
+parsed all twelve archived binary packets, checked their identities and
+repeated each guest call. All twelve receipts matched. An outer-product
+reference with a rolling history and separately expressed SiLU reproduced
+all 33 productive stage digests and eleven terminal tensors. It uses the
+same prescribed scalar arithmetic. Refusal returned no tensor.
+
+### Changing the comparator
+
+The continuous-input branch consumes four IMRoPE coordinates per position.
+The automatic builder supplies one position per input in this path. Also,
+a reshape view used by the QKV tap has backing storage whose lifetime
+must extend through readback. The opt-in worker now supplies `(t,t,t,0)`,
+retains the view and its backing chain, and checks the current QKV bytes
+and the previous three input rows in the actual native convolution window.
+See `G/coordinate_build.py` and `src/llama-batch.cpp` in the pinned source.
+These changes were made together. This experiment cannot assign the earlier
+error to either change separately. No deployed runtime was patched.
+
+Both previously exposed panels were repeated under a new registration.
+All packet hashes and guest receipt hashes matched the independent replay.
+The injected graph omits the native block-zero QKV, convolution and SiLU
+operations. Each worker read 1,537,627,008 bytes in 23,464 archive reads.
+The 66 injected positions were sealed before the native worker processed
+six reset probes and 12 comparator positions. Direct native comparisons
+to the arithmetic reference covered every FP32 word at each live stage.
+
+| Intervention | Observed effect with the revised worker |
+|---|---|
+| Change the initial dirty-tape seed | Both live sequences and their hidden outputs were unchanged. |
+| Remove prior convolution rows | Position one matched. The next five hidden vectors changed on each panel. The terminal difference counts were 30,648 and 30,650. |
+| Flip the first sign in channel 7 without checking | Four terminal words and all six hidden vectors changed on the first panel. |
+| Check and repair that sign flip | One 64-channel tile was recomputed from source. All six outputs matched. There were no false repairs. |
+| Disable the write, convolution or SiLU | Each intervention changed all six final hidden vectors. |
+| Refuse the damaged row | Error 2, no activation, full tape restored. |
+
+The storage guard compares digests across a fault window. It cannot catch
+an error present before the first digest. It pays for an intact snapshot
+and recomputation. Each arm used one guest for the full sequence, with
+restoration between tiles. The channel count 6,144 in the coordinate
+ledger describes tensor width only. It gives no evidence of useful fanout.
+
+| Job | Boots | Service seconds | Peak cgroup bytes | Swap / OOM |
+|---|---:|---:|---:|---:|
+| Original IEEE comparison | 15 | 232.476 | 1,869,537,280 | 0 / 0 |
+| Independent packet replay | 13 | 131.658 | 379,633,664 | 0 / 0 |
+| Explicit coordinates and protected taps | 15 | 260.164 | 2,796,478,464 | 0 / 0 |
+
+The revised twelve arms used 152,323,200 input bytes and 129.949 seconds
+including guest launch, computation, restoration and return. Three registry
+calls account for the remaining boots. Some services ran concurrently.
+Component times are inclusive and cannot be added to estimate wall time.
+
+## 5. An eight-position causal intervention
+
+Seeds 167407 and 167408 each generated nine new observations. For each
+seed trajectory A used the first eight. B replaced only observation four
+with the ninth. Four guest calls per pair evaluated A, B, A with another
+tape seed, and A with a sign fault and repair. In the crossed tests the
+worker kept **every** host observation fixed to one trajectory and used
+the entire guest output sequence of the other. The crossed outputs are
+interventions. They have no native-equivalence target.
+
+The following table marks positions where the two vectors differed,
+using exact per-position hashes. Both pairs produced these same masks.
+
+| Contrast | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Continuous input A versus B | = | = | = | Δ | = | = | = | = |
+| QKV | = | = | = | Δ | = | = | = | = |
+| Causal convolution | = | = | = | Δ | Δ | Δ | Δ | = |
+| SiLU supplied to the continuation | = | = | = | Δ | Δ | Δ | Δ | = |
+| Final hidden A versus B | = | = | = | Δ | Δ | Δ | Δ | Δ |
+| Final hidden on A, swapping only the guest signal | = | = | = | Δ | Δ | Δ | Δ | Δ |
+| Final hidden on B, swapping only the guest signal | = | = | = | Δ | Δ | Δ | Δ | Δ |
+
+At position eight the four-tap convolution reads only positions five
+through eight. Its output and the current input to the continuation
+are identical across the pair. The crossed hidden outputs still differ.
+When the worker instead clears state and evaluates the last observation
+and last activation as singletons, the outputs coincide on both pairs.
+Thus the **history of the guest signal affects the downstream CPU
+state** even after the signal itself has converged. The experiment
+does not identify the particular later layer or state variable.
+
+All 56 predicates passed. The four ordinary trajectories each matched
+the independent arithmetic and native CPU over 8 × 6,144 × 3 stage
+words, 589,824 FP32 words in total. All 32 ordinary final hidden vectors
+matched native. Alternate seeds and repaired arms gave 32 further exact
+matches. The two deliberate sign faults each triggered one repair.
+The six unfaulted arms triggered none. The 100 injected positions include
+the crossed arms and singleton controls. Their predictions were sealed
+before 32 native positions and six reset probes. The separate guest
+reboots for independent replay in section 4 apply to the six-position
+study. Here the independent arithmetic ran in the comparison service.
+
+Eight guest packets totaled 101,581,568 bytes. The encoded receipts
+totaled 3,150,080 bytes. One arm returned 196,608 activation bytes
+before hexadecimal encoding. All 11 boots including three registries
+restored 16,384 bytes each. The eight calls occupied 179.847 seconds
+within a 416.921-second job. Peak cgroup memory was 1,875,533,824
+bytes, minimum available memory 30,422,777,856 bytes. No swap or OOM
+occurred. The concurrent blinded trial precludes a timing comparison.
+
+### Independent source reconstruction
+
+A separate verification after the outcome used only the registered seeds,
+intervention schedule, camera and lossless archive to compute all eight
+expected packets and canonical JSON responses. It processed the original
+results and stored input packets only after constructing all predictions.
+This version uses explicit BF16 ties-to-even tests, batched cumulative
+sums, lag-indexed convolution and a different expression for SiLU. It
+shares the sensor, archive decoder and specified approximation with the
+first implementation. Every input byte, 24 stage digests and all eight
+canonical receipt hashes matched. This includes the terminal bytes, tape
+digests and expected repair counts. The verification took 57.032 seconds,
+peaked at 174,784,512 bytes and ran no guest or model worker. It checks
+what should have been returned. Only the original run measures execution
+and downstream behavior.
+
+## 6. Shared J-space
 
 The V15 reference had 197 and 202 correct signs out of 256 for the two
 MiniLM encoders, versus 247 for a donor ridge and 256 for the raw sensor.
 Those numbers motivate the stronger controls. They do not establish a
 neural advantage.
 
-`G/JSPACE.md` defines the seven prospective tests. Retain the original
-three orthogonal maps and 32D frame. Add a 12-layer MPNet receiver with
-relative attention. Give each model one pooled calibrated direction on
-its final query slot. Use physical opposite questions with no axis-specific
-scoring. Hold out signed single coordinates and signed two-axis mixtures
-across two distributions. Protect reconstructed inputs using a second
-tape seed and exact OP55 checks. Run null, rotated, swapped, crossed,
-severed, late-entry, dense, donor and sensor controls. Mask the sender's
-artifacts at the receiver. Commit both panels' predictions before opening
-either key. Each panel has 64 matched pairs of subjects. The protocol
-requires all 42 primary comparisons to pass Holm correction at 0.05 and
-an eight-point minimum gap. Report 20,000 paired bootstrap intervals and
-judge dense sign parity separately.
+### Common frame and receivers
 
-These receivers are related encoders, calibration is supervised, and
-the queries are linear. An independent panel is a replication within one
-laboratory and codebase. A positive result would support bounded transfer
-under this protocol. The new calibration, predictions and scores remain
-pending. No hidden evaluation panel has been generated.
+`G/JSPACE.md` froze the seven tests, including all comparisons, before
+the panels were generated. A 16D object has eight signed properties and
+eight nuisance coordinates. Fixed independent linear cameras feed
+continuous embeddings into the networks. The sender uses the block-four
+Qwen hidden state. It subtracts the calibration mean, projects onto
+32 principal components, rescales and rotates into the shared frame J.
+All three original rotation digests matched on the 512 calibration
+objects. The original centroid is the mean of the three aligned views.
+Receiver D was aligned to it by orthogonal Procrustes without refitting
+the frame. All receivers for a given panel received identical message
+bytes. Each subject contributed 32 binary64 values, or 256 bytes.
 
-## 6. Reproducibility
+| ID | Frozen receiver | Blocks | Width | Max absolute error against FP64 | Relative singular-value tail after 16 |
+|---|---|---:|---:|---:|---:|
+| B | all-MiniLM-L6-v2 | 6 | 384 | 2.54e−6 | 4.08e−8 |
+| C | multi-qa-MiniLM-L6-cos-v1 | 6 | 384 | 2.74e−6 | 4.32e−8 |
+| D | all-mpnet-base-v2 | 12 | 768 | 1.04e−6 | 5.87e−8 |
+
+MPNet includes learned relative position bias. The FP64 check used four
+two-position rows each for B and C and two for D. These are small
+conformance checks. Both numerical paths use the same model weights.
+The affine map from a constant-augmented J vector to each receiver
+camera was fit by ridge regression. A rank-16 factorization is natural
+for this particular 16D source. The small discarded singular-value norm
+is a diagnostic. Direct dense sign agreement is a separate gate.
+
+### Custody and readout
+
+The position issue prompted a pre-panel amendment at `f2ea1aa`.
+Before generating any hidden inputs, explicit singleton coordinates
+`(0,0,0,0)` reproduced 2,949,120 of 2,949,120 historical FP32 words from
+576 reset observations at blocks 1, 4, 8, 12 and 18. Calibration was
+committed at `e2e7e97` and this conformance result at `cd96c13`.
+The registered study implementation and MPNet code remained unchanged.
+Both sender files were committed at `f1ed6c7` before either query set was
+delivered. The Qwen sender had no queries. Each receiver verified that
+its ordinary packet store was masked by a separate store and that it
+could not open the Qwen archive, source inputs, sender outputs or sender
+traces. The procedural separation and Git history do not constitute
+independent custody by a second laboratory.
+
+The shift panel varies signed attribute magnitudes uniformly over
+0.1–1.9 with Gaussian nuisances. The replication uses scaled Gaussian
+attributes with uniform nuisances. Both normalize each object and
+randomize subject order. In each of 64 disjoint pairs, both subjects
+share one signed axis question and one signed sum or difference of
+two other axes. The correct answer is the sign of the object's dot
+product with the query. These are linear questions about synthetic
+objects. No natural-language question or answer is sent.
+
+For each model and object, let h(q) be the final hidden vector at the
+query slot given the reconstructed object and a physical query q.
+The score is wᵀ[h(q) − h(−q)] / 2. One ridge vector w per receiver was
+fit on the 512 calibration objects using single axes only. The readout
+has no intercept or axis-specific parameters. This is supervised
+calibration. A calibrated donor ridge and a direct raw-camera ridge
+measure how easily linear methods can solve the task.
+
+### Decision rule
+
+Each receiver on each panel must beat chance separately on the two
+question types and beat five controls pooled over both types. These are
+a zero message, a norm-preserving rotation, a within-pair subject swap,
+crossed question scores and an object-to-query attention cut in every
+block. Swapped and crossed scores are exact permutations of the live
+scores. A separate late-entry arm cuts attention for the first four
+blocks only. The dense, late-entry and classical comparisons are
+diagnostics outside the primary family.
+
+Each exact zero receives half credit. Average over each subject pair
+before inference. Each primary margin must reach eight percentage
+points and its one-sided paired sign-exchange p-value must pass Holm
+correction at 0.05 over all 42 comparisons. The exact null calculation
+assumes independent sign exchange of the pair differences under the
+null. Intervals are pointwise 95% percentile intervals from 20,000
+bootstrap draws of 64 pairs with replacement. All 42 must pass.
+`G/outcome_audit.py`, committed before opening, independently counts
+the sign tail via subset weights, regenerates labels from the axes
+and checks integer credits, bounds and all adjusted decisions.
+
+### Blinded results
+
+Both isolated receiver records were committed at `9fdfda7`. The transport
+witness was committed at `427fd4d`. Only then were the random seeds for
+both panels released and the correct signs computed. The opening, every
+contrast and the two negative decisions were published together at
+`3e61b14`. The full result file is `neo-guarded-j-20261215-report.json`.
+Each row below covers 256 decisions on 128 subjects. The two question
+columns have 128 decisions each. No live or classical score was tied.
+
+| Panel | Method | Correct | Accuracy % | Paired 95% interval % | Single % | Two axes % |
+|---|---|---:|---:|---:|---:|---:|
+| Shift | B | 171 | 66.8 | 60.5–72.7 | 74.2 | 59.4 |
+| Shift | C | 161 | 62.9 | 56.6–69.1 | 67.2 | 58.6 |
+| Shift | D | 143 | 55.9 | 49.2–62.1 | 54.7 | 57.0 |
+| Shift | Donor ridge | 200 | 78.1 | 72.7–83.6 | 77.3 | 78.9 |
+| Shift | Raw camera | 256 | 100.0 | 100.0–100.0 | 100.0 | 100.0 |
+| Replication | B | 151 | 59.0 | 53.1–64.8 | 67.2 | 50.8 |
+| Replication | C | 165 | 64.5 | 58.6–70.3 | 68.8 | 60.2 |
+| Replication | D | 145 | 56.6 | 50.8–62.5 | 57.8 | 55.5 |
+| Replication | Donor ridge | 203 | 79.3 | 74.6–84.0 | 78.9 | 79.7 |
+| Replication | Raw camera | 256 | 100.0 | 100.0–100.0 | 100.0 | 100.0 |
+
+**All 42 primary comparisons.** Entries are live minus comparator in
+percentage points. The first two columns compare against 50%. The
+remaining five use the matched control. A check mark means both gates
+passed on unrounded data. Twenty-five gaps reached eight points. Only
+13 passed the Holm threshold and all 13 also cleared the effect floor.
+
+| Panel | ID | Single | Two axes | Null | Rotated | Swap | Crossed | Severed | Passed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Shift | B | 24.2 ✓ | 9.4 | 13.3 ✓ | 6.2 | 14.1 ✓ | 21.9 ✓ | 15.6 ✓ | 5/7 |
+| Shift | C | 17.2 ✓ | 8.6 | 7.8 | 9.0 | 8.6 | 13.3 | 13.3 | 1/7 |
+| Shift | D | 4.7 | 7.0 | 4.7 | 3.1 | 3.1 | 12.5 | 3.9 | 0/7 |
+| Replication | B | 17.2 ✓ | 0.8 | 5.5 | 1.6 | 8.6 | 10.9 | 10.9 | 1/7 |
+| Replication | C | 18.8 ✓ | 10.2 | 9.4 ✓ | 13.7 ✓ | 16.4 ✓ | 20.3 ✓ | 18.8 ✓ | 6/7 |
+| Replication | D | 7.8 | 5.5 | 3.9 | 7.8 | 5.5 | 10.9 | 1.6 | 0/7 |
+
+The replicated result for B and C is limited to single axes against
+chance. For B, adjusted p was 0.0000165 on shift and 0.00779 on replication.
+For C it was 0.00350 and 0.000713. Neither encoder beat all five matched
+controls in both panels. C on replication came closest, but its
+two-axis improvement of 10.16 points had adjusted p = 0.280. The
+pointwise intervals on overall accuracy are a different estimand.
+
+**Control accuracy.** All numbers are counts out of 256. Dense uses the
+full affine map. Late permits object-to-query attention only after block
+four. Zeroing the message leaves the fitted affine intercept in place.
+
+| Panel | ID | Live | Null | Rotated | Swap | Crossed | Severed | Late | Dense |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Shift | B | 171 | 137 | 155 | 135 | 115 | 131 | 133 | 171 |
+| Shift | C | 161 | 141 | 138 | 139 | 127 | 127 | 121 | 161 |
+| Shift | D | 143 | 131 | 135 | 135 | 111 | 133 | 129 | 144 |
+| Replication | B | 151 | 137 | 147 | 129 | 123 | 123 | 123 | 151 |
+| Replication | C | 165 | 141 | 130 | 123 | 113 | 117 | 119 | 165 |
+| Replication | D | 145 | 135 | 125 | 131 | 117 | 141 | 143 | 148 |
+
+The best receiver trailed the donor ridge by 11.33 points on shift
+and 14.84 on replication. The corresponding descriptive paired
+intervals for receiver minus donor were −18.0 to −4.7 and −20.3 to
+−9.4 points. These are post-selection descriptions. The raw-camera
+result shows the task is linearly accessible under the chosen encoding.
+Perfect observed accuracy gives a degenerate empirical bootstrap interval.
+It cannot imply zero population error. The evidence does not support
+a neural advantage or general-purpose communication.
+
+### Precision, faults and computational cost
+
+The sender used an integer factored projection for the common message.
+Both tape seeds yielded identical messages, while disabling the projection
+produced zeros. Maximum coordinate error against the floating calculation
+was 4.21e−8 on shift and 2.88e−8 on replication. At each receiver, both
+seeded rank-16 projections agreed. OP55 compared FP32 rows at zero word
+distance, once clean and once with a low bit flipped at a varying coordinate.
+The live path consumed the clean selected tensor. Recovery was checked
+against its bytes. This guard checks redundant computations that share
+the same approximation. The dense path supplies a different reference.
+
+| Panel | ID | Max absolute error | Relative L2 error | Dense sign changes / 256 | Clean rollbacks / 128 | Fault repairs / 128 |
+|---|---|---:|---:|---:|---:|---:|
+| Shift | B | 1.58e−8 | 1.03e−7 | 0 | 0 | 128 |
+| Shift | C | 1.81e−8 | 1.06e−7 | 0 | 0 | 128 |
+| Shift | D | 2.92e−8 | 1.07e−7 | 11 | 0 | 128 |
+| Replication | B | 1.69e−8 | 1.03e−7 | 0 | 0 | 128 |
+| Replication | C | 1.86e−8 | 1.04e−7 | 0 | 0 | 128 |
+| Replication | D | 3.10e−8 | 1.09e−7 | 5 | 0 | 128 |
+
+**MPNet failed decision parity on both panels.** The largest absolute
+change in its scalar readout was 0.03338 and 0.03529 respectively.
+Relative to dense, six correct decisions became wrong and five wrong
+ones became correct on shift. The corresponding counts were four and
+one on replication. Aggregate accuracy hides this turnover. Neither
+the small matrix tail nor an exact rollback guarantees identical neural
+decisions. The data do not isolate factorization, quantization, FP32
+rounding or amplification inside the network. A useful follow-up would
+vary these one at a time on public calibration objects and measure the
+first divergent layer before freezing another blind panel.
+
+The independent transport witness checked all 576 programs, 5,376 rows,
+36,268,032 logical packet bytes and 21,276,996 serialized trace bytes.
+This includes 480 projection and 96 guard programs. Eight registry calls
+bring the role total to 584 boots. All returned the expected 16 KiB tape
+digest. The witness starts from the recorded sender integer operands.
+It checks both sets of receiver inputs, checkpoint selection, reconstructed
+bytes for the six encoder paths per model and the donor control. It cannot
+recreate the upstream Qwen hidden states or certify neural execution
+independently. J transport uses multiple guest calls. The single-guest
+branch in sections 4 and 5 is a separate experiment.
+
+| CatCAS service | Boots | Seconds | Peak cgroup bytes | Minimum available bytes |
+|---|---:|---:|---:|---:|
+| Calibration | 0 | 410.082 | 682,758,144 | 31,255,900,160 |
+| Explicit singleton proof | 0 | 163.709 | 1,693,274,112 | 31,392,944,128 |
+| Shift sender | 50 | 149.500 | 1,662,713,856 | 30,156,963,840 |
+| Replication sender | 50 | 134.257 | 1,659,994,112 | 29,841,891,328 |
+| Shift receiver | 242 | 1,281.995 | 478,154,752 | 31,119,392,768 |
+| Replication receiver | 242 | 1,281.457 | 478,257,152 | 31,143,591,936 |
+| Packet witness | 0 | 19.343 | 177,418,240 | 32,878,616,576 |
+
+Swap and OOM counters were zero for every service above. The four
+roles and witness used 2,866.551 summed service seconds. The two
+senders overlapped and the receivers ran concurrently. Packet and trace
+totals count logical traffic, including repetitions. They are separate
+from disk occupancy, peak RAM and the size of the message on the channel.
+These measurements include restoration and redundancy and provide no
+controlled speedup or memory comparison.
+
+## 7. Reproducibility
 
 From the Neo3000 root, set `BRIDGE` to the pinned Lab knowability_bridge
 directory. Use an empty managed disk payload for `TMPDIR` and one BLAS
@@ -222,6 +554,9 @@ H=tools/qwen35-small-probe/qtape/holo
 G="$H/guarded"
 python3 -B "$G/verify.py"
 python3 -B "$H/v15/verify_all.py"
+python3 -B "$G/chain_audit.py" --coordinates
+python3 -B "$G/pulse_audit.py"
+python3 -B "$G/final_audit.py"
 for d in "$G" "$H/v15" "$H/jspace" "$H"
 do
     python3 -B -m unittest discover -s "$d"
@@ -230,13 +565,21 @@ python3 -B "$G/check_words.py"
 python3 -B "$G/check_chain.py" "$BRIDGE/v11_modular_core"
 python3 -IB "$G/chain_build.py" "$BRIDGE" "$TMPDIR/guest"
 python3 -IB "$G/worker_build.py" "$TMPDIR/worker"
+python3 -IB "$G/coordinate_build.py" "$TMPDIR/coordinates"
+python3 -IB "$G/position_taps_build.py" "$TMPDIR/taps"
 ```
 
-The offline suite covers 93 tests across the four directories. The arithmetic
+The offline suite covers 114 tests across the four directories. The arithmetic
 check compared 320,000 individual results and 512 BF16 dot products.
-An isolated rebuild matched both archived executable hashes byte for byte.
-The worker build also requires the pinned static libraries identified by
-`G/worker_build.json`. The chain manifest is `G/chain_build.json`.
+Isolated rebuilds matched the chain image, the original worker, the explicit
+coordinate worker and the five-layer capture worker byte for byte.
+The worker builds require the pinned static libraries identified by
+`G/worker_build.json`. See also `G/chain_build.json`, `G/coordinate_build.json`
+and `G/position_taps_build.json`. The aggregate check needs Git history
+through the opening and the complete ledger. It verifies both rejections
+as well as the later results. Running `chain_audit.py` without
+`--coordinates` intentionally exits with status 1 and lists the original
+five failed predicates. The read-only audit never issues new trials.
 A digest is a custody and identity check. Public receipt verification
 cannot independently reconstruct withheld raw packets. Those stay on CatCAS.
 
@@ -246,6 +589,26 @@ cannot independently reconstruct withheld raw packets. Those stay on CatCAS.
 | neo-guarded-beta-20261215-predictions.json | `d46d34398fdc4a9fe5444ebb8d408b786263e4829a888c8860384c8bed588619` |
 | neo-guarded-beta-20261215.json | `fb4334fd7116a7172c43f840fadea6bfc16d60444cdacd5657a6d2edd651a3ef` |
 | neo-guarded-chain-20261215.json | `b84b8730bd86d3d4c08198052a1fee0782bef01c80427029f871b3dd61256593` |
+| neo-guarded-ieee-20261215.json | `f0dd44afef7c04d4d1eec29fb45d47181799764b3f97e7803d3ae44b99e41099` |
+| neo-guarded-ieee-20261215-predictions.json | `f7aee81add4b033009b532099332185cc0b4dc28122785e73bc9b955a6ffff1d` |
+| neo-guarded-ieee-20261215-replay.json | `3acfd50bf0a370ce0cd3ae7a43261d74a18c657e414122e86deea91d29678795` |
+| neo-guarded-coordinates-20261215.json | `8390ab8fe90a55efab2aa3d09187590a5dc4f96b7b7e180709f7cc5029413b81` |
+| neo-guarded-coordinates-20261215-predictions.json | `3e80a8fcfa18fe8e051ed028afc9851e841c5483e895cce59f375ca8316802cf` |
+| neo-guarded-pulse-20261215.json | `ad2faeee342532cbde1b36a9ace13cc28cf5e63aa1adcea6a6bf53b36bc33558` |
+| neo-guarded-pulse-20261215-predictions.json | `b405e632b6bc1991a3e6dbaaf43a820949f59e2c1954a8dee7560ce10a703d50` |
+| neo-guarded-pulse-20261215-witness.json | `a002020a4a939070108188395c31217c004381a6ea8519f8dcecf25cd9b195b3` |
+| neo-guarded-j-20261215-calibration.json | `395b18e6a1295a83805655f658e6ebcfff6a0275efb13269bb83b9ea3b700600` |
+| neo-guarded-j-20261215-positions.json | `3bbe69f451e3ecd329083fc3fedae0f2b1d6e91fb19661e887a206eb06689608` |
+| neo-guarded-j-20261215-shift-sender.json | `cf9e52a18c0f8068e2132acb119629a82bd8678f55e8a5e185783df9843877e5` |
+| neo-guarded-j-20261215-replica-sender.json | `56388104b6539e07a4d8a7fa92f88adb406e8b913a1c8747b2ab6f3247ba4003` |
+| neo-guarded-j-20261215-shift-receiver.json | `5c7ddfc760c7dcbce7755a374acd753acada03b7e40bd117fd47dbf0772ed19b` |
+| neo-guarded-j-20261215-replica-receiver.json | `1e0626b53139d82a4690ff338bf9fca6e76595f1e37f90a8751b6923f8ac5e6b` |
+| neo-guarded-j-20261215-witness.json | `1e5e70c94974f8645ee95f8aeabd623b99382afa86b1c4146065ecf66452c9c7` |
+| neo-guarded-j-20261215-opening.json | `51cbe96439abe3aecc2cc94e93cb365ce66979c82cd470b24fee66c45a0b14a1` |
+| neo-guarded-j-20261215-report.json | `e757dd81c33c2085a0a7c7967f4e21f4a1e24499d0ffa59d6411b41b432a4ecf` |
 
-The corresponding Lab board records are `NEO-20261215153129`,
-`NEO-20261215154526` and `NEO-20261215160258`.
+The Lab board records for the original work are `NEO-20261215153129`,
+`NEO-20261215154526`, `NEO-20261215160258` and `NEO-20261215161756`.
+The recovery and revised comparator are recorded in `NEO-20261215185510`
+and `NEO-20261215185918`. See `NEO-20261215191506` for the reciprocal
+interventions and `NEO-20261215192916` for the blinded negative result.
