@@ -78,10 +78,18 @@ CURRENT = {**PINS, CORE: RELEASE,
            ABI: "d18dae343473b4816781df406a90afe7de01467b7fcd363517141a649df4ebeb"}
 
 
-def link(directory, out, pins):
+AGS_RELEASE = "2a3e5a4c6ddf2f590a9695688ea968c027e9bd6f"
+
+
+def link(directory, out, pins, *, frozen=False, inputs=False):
     released = pins[CORE] == RELEASE
     lab.need(set(pins) == set(PINS) and pins[V10] == PINS[V10], "expected V11 sources and frozen V10")
-    raw = {name: (directory/name).read_bytes() for name in PINS}
+    lab.need(not inputs or (pins == CURRENT and frozen), "input path requires pinned V11")
+    def source(name):
+        if frozen:
+            return subprocess.check_output(["git","show",AGS_RELEASE+":./"+name],cwd=directory)
+        return (directory/name).read_bytes()
+    raw = {name: source(name) for name in PINS}
     for name, data in raw.items():
         lab.need(lab.digest(data).hex() == pins[name], "review Lab source " + name)
     out = build.disk_directory(out)
@@ -109,9 +117,13 @@ def link(directory, out, pins):
                             "assembler-with-cpp")
         decode = HERE.parent/"decode"
         model = ",".join(map(str, bytes.fromhex(lab.GGUF)))
+        extra = []
+        if inputs:
+            from input.categories import tables
+            extra = ["-DNEO_FIRST_LAYER", "-include", tables(out)]
         hook = compile_unit("hooks", (decode/"guest.c").read_bytes(),
                             flags=["-iquote", decode, "-DNEO_MODEL_BYTES="+model,
-                                   "-Dmemcpy=hook_copy", "-Dmemset=hook_fill"])
+                                   "-Dmemcpy=hook_copy", "-Dmemset=hook_fill", *extra])
         combined = control
     else:
         combined = compile_unit("registry", joint(raw[CORE]))
@@ -152,6 +164,8 @@ if __name__ == "__main__":
     cli.add_argument("registry", type=Path, help="AGS v11_modular_core directory")
     cli.add_argument("out", type=Path, help="managed disk scratch")
     cli.add_argument("--reviewed-sources", type=Path, help="reviewed filename to SHA-256 JSON map")
+    cli.add_argument("--frozen", action="store_true", help="read release blobs directly from AGS Git")
+    cli.add_argument("--input", action="store_true", help="include tokenizer and first projection")
     a = cli.parse_args()
     pins = json.loads(a.reviewed_sources.read_text()) if a.reviewed_sources else CURRENT
-    print(json.dumps(link(a.registry, a.out, pins)["images"]))
+    print(json.dumps(link(a.registry, a.out, pins, frozen=a.frozen, inputs=a.input)["images"]))

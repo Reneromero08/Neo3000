@@ -37,19 +37,41 @@ static void read_bytes(void *p, size_t n) {
     need(fread(p,1,n,stdin) == n, "receive");
 }
 static void flush() { need(fflush(stdout) == 0, "flush"); }
+#ifdef NEO_FIRST_LAYER
+#include "../input/cpu.h"
+#endif
 
 int main(int argc, char **argv) try {
     if (argc == 2 && !strcmp(argv[1],"--check")) {
         need(ggml_fp32_to_bf16(1.f).bits == 0x3f80 && sizeof(llama_token)==4, "ABI");
         return 0;
     }
+#ifdef NEO_FIRST_LAYER
+    if (argc==2 && !strcmp(argv[1],"--probe")) return probe();
+    lex=argc==3 && !strcmp(argv[2],"lex");
+    ablate=argc==3 && !strcmp(argv[2],"ablate");
+    guest=ablate || (argc==3 && !strcmp(argv[2],"guest"));
+    need(argc==3 && (lex || guest || !strcmp(argv[2],"native")),"input mode");
+#else
     need(argc==3 && (!strcmp(argv[2],"guest") || !strcmp(argv[2],"native")), "mode");
     guest = !strcmp(argv[2],"guest");
+#endif
     utsname os{};
     need(!uname(&os) && !strcmp(os.nodename,"catcas") && getuid()==1000 && geteuid()==1000, "host");
     uint32_t len;
+#ifdef NEO_FIRST_LAYER
+    if (lex) len=0;
+    else if (guest) {
+        read_bytes(&len,4);
+        need(len && len<=224,"input IDs");
+        len*=4;
+    } else {
+#endif
     read_bytes(&len,4);
     need(len && len<=2048, "prompt size");
+#ifdef NEO_FIRST_LAYER
+    }
+#endif
     std::vector<char> text(len);
     read_bytes(text.data(), len);
     llama_backend_init();
@@ -58,17 +80,39 @@ int main(int argc, char **argv) try {
     mp.n_gpu_layers = 0;
     mp.split_mode = LLAMA_SPLIT_MODE_NONE;
     mp.use_extra_bufts = false;
+#ifdef NEO_FIRST_LAYER
+    mp.vocab_only=lex;
+#endif
     std::unique_ptr<llama_model, decltype(&llama_model_free)> model(
         llama_model_load_from_file(argv[1], mp), llama_model_free);
+#ifdef NEO_FIRST_LAYER
+    if (lex) {
+        need(model && model->arch==LLM_ARCH_QWEN35,"vocab architecture");
+        return vocab_oracle(llama_model_get_vocab(model.get()));
+    }
+#endif
     need(model && model->arch == LLM_ARCH_QWEN35 && llama_model_n_layer(model.get()) == 24 &&
          llama_model_n_embd(model.get()) == width, "architecture");
     const llama_vocab *v = llama_model_get_vocab(model.get());
+#ifdef NEO_FIRST_LAYER
+    const auto &layer=model->layers.at(0);
+    need(layer.wqkv && layer.wqkv->type==GGML_TYPE_BF16 && layer.wqkv->ne[0]==width &&
+         ggml_nrows(layer.wqkv)==rows && !layer.wqkv_s && !layer.wqkv_b,"QKV architecture");
+#endif
     const auto *w = model->output;
     need(w && w->type == GGML_TYPE_BF16 && w->ne[0]==width && w->ne[1]==vocab &&
          ggml_is_contiguous(w) && !model->output_b && !model->output_s &&
          llama_vocab_n_tokens(v)==vocab, "output shape");
     std::array<llama_token,256> ids{};
-    int n = llama_tokenize(v,text.data(),len,ids.data(),int(ids.size()),false,true);
+    int n;
+#ifdef NEO_FIRST_LAYER
+    if (guest) {
+        n=len/4;
+        memcpy(ids.data(),text.data(),len);
+        for (int j=0; j<n; ++j) need(uint32_t(ids[j])<vocab,"guest token");
+    } else
+#endif
+    n = llama_tokenize(v,text.data(),len,ids.data(),int(ids.size()),false,true);
     need(n>0 && n<=224, "tokenization");
     write_bytes(&n,4); write_bytes(ids.data(),size_t(n)*4); flush();
     std::unique_ptr<ggml_threadpool,decltype(&ggml_threadpool_free)> pool(nullptr,ggml_threadpool_free);
@@ -98,6 +142,9 @@ int main(int argc, char **argv) try {
         auto *input = i ? &token : ids.data();
         need(!llama_decode(ctx.get(), llama_batch_get_one(input,size)), "decode");
         llama_synchronize(ctx.get());
+#ifdef NEO_FIRST_LAYER
+        need(calls==i+1,"projection count");
+#endif
         const float *h = ctx->get_embeddings_nextn_ith(-1);
         auto finite = [](float x){return std::isfinite(x);};
         need(h && std::all_of(h,h+width,finite), "nonfinite hidden");
@@ -107,6 +154,9 @@ int main(int argc, char **argv) try {
         uint32_t frame[4] = {i,uint32_t(token),uint32_t(pos),cut};
         write_bytes(frame,sizeof frame);
         write_bytes(h,width*4);
+#ifdef NEO_FIRST_LAYER
+        if (ablate) { flush(); break; }
+#endif
         if (guest) {
             flush();
             read_bytes(&token,4);
@@ -117,6 +167,14 @@ int main(int argc, char **argv) try {
             write_bytes(scores,4*vocab);
         }
         need(token>=0 && uint32_t(token)<vocab,"token range");
+#ifdef NEO_FIRST_LAYER
+        if (guest) {
+            uint32_t eog=llama_vocab_is_eog(v,token);
+            write_bytes(&eog,4); flush();
+            if (eog) break;
+            continue;
+        }
+#endif
         std::array<char,1024> piece{};
         int bytes = llama_token_to_piece(v,token,piece.data(),int(piece.size()),0,true);
         need(bytes>=0 && bytes<=int(piece.size()), "token piece");

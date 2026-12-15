@@ -94,6 +94,10 @@ static void scores(receipt *r, int enabled, int interrupt) {
     sha256_bytes((const uint8_t *)logits, count*4, r->scores);
 }
 
+#ifdef NEO_FIRST_LAYER
+#include "../input/first.h"
+#endif
+
 static void run(const HoloPktHeader *hdr, const mb_mod_t *model) {
     const plan *p = (const plan *)(hdr+1);
     count = p->rows;
@@ -127,8 +131,18 @@ static void run(const HoloPktHeader *hdr, const mb_mod_t *model) {
     hash_range(0, TAPE_CELLS, owner);
     sha256_bytes((const uint8_t *)hdr, sizeof *hdr+sizeof *p, parent);
     serial_putc('R'); emit(&addr, 4); emit(hash, 32); emit(owner, 32);
+#ifdef NEO_FIRST_LAYER
+    if (live) front((const uint8_t *)model->mod_start,parent);
+#endif
     uint32_t prior = UINT32_MAX;
     for (unsigned i = 0; i < p->steps; ++i) {
+#ifdef NEO_FIRST_LAYER
+        if (live) {
+            if (route==FINISH) break;
+            project(i,prior,parent);
+            if (route==DISABLE_QKV) break;
+        }
+#endif
         request in;
         get(&in, sizeof in);
         sha256_bytes((const uint8_t *)&in, offsetof(request, check), hash);
@@ -146,6 +160,9 @@ static void run(const HoloPktHeader *hdr, const mb_mod_t *model) {
         memcpy(parent, out.seal, 32);
         prior = out.token;
         serial_putc('Y'); emit(&out, sizeof out);
+#ifdef NEO_FIRST_LAYER
+        if (live) emit_piece(out.token);
+#endif
         if (!live) emit(logits, count*4);
     }
     sha256_bytes((const uint8_t *)addr, count*BF_BYTES, hash);

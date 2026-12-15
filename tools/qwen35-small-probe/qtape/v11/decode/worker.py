@@ -20,12 +20,28 @@ CUT = """    if (neo_end_at_hidden()) {
 """
 
 
-def compile_worker(cpu, dest):
+QKV = "    ggml_tensor * qkv_mixed = build_lora_mm(model.layers[il].wqkv, input, model.layers[il].wqkv_s);"
+QKV_HOOK = """    ggml_tensor * qkv_mixed = nullptr;
+    if (il != 0 || !neo_external()) {
+        qkv_mixed = build_lora_mm(model.layers[il].wqkv, input, model.layers[il].wqkv_s);
+    }
+    if (il == 0) {
+        qkv_mixed = neo_projection(ctx0, input, qkv_mixed);
+    }"""
+
+
+def compile_worker(cpu, dest, *, inputs=False):
     root = HERE.parents[4]
     raw = (root/"src/models/qwen35.cpp").read_bytes()
     if hashlib.sha256(raw).hexdigest() != PIN or raw.count(TARGET.encode()) != 1:
         raise ValueError("review upstream graph before specialization")
     src = 'extern "C" bool neo_end_at_hidden();\n' + raw.decode().replace(TARGET, CUT+TARGET)
+    if inputs:
+        if src.count(QKV)!=1:
+            raise ValueError("projection anchor")
+        src = ('struct ggml_context; struct ggml_tensor; bool neo_external();\n'
+               'ggml_tensor * neo_projection(ggml_context *,ggml_tensor *,ggml_tensor *);\n'
+               +src.replace(QKV,QKV_HOOK))
     out = build.disk_directory(dest)
     env = dict(os.environ, TMPDIR=str(out), TMP=str(out), TEMP=str(out))
     flags = ["g++", "-std=c++17", "-O2", "-DNDEBUG", "-DGGML_USE_CPU", "-march=amdfam10",
@@ -37,6 +53,8 @@ def compile_worker(cpu, dest):
     b = cpu.resolve()/"neo"
     libs = [b/"src/libllama.a", *(b/"ggml/src"/f"lib{n}.a" for n in ("ggml","ggml-cpu","ggml-base"))]
     exe = out/"worker"
+    if inputs:
+        flags.append("-DNEO_FIRST_LAYER")
     cc(["-Wall", "-Wextra", "-static-libstdc++", "-static-libgcc", "-Wl,--wrap=sqrtf",
         HERE/"worker.cpp", obj, *libs, "-ldl", "-pthread", "-lm", "-o", exe])
     pins = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in [obj, *libs, exe]}
@@ -45,4 +63,6 @@ def compile_worker(cpu, dest):
 
 
 if __name__ == "__main__":
-    compile_worker(Path(sys.argv[1]),Path(sys.argv[2]))
+    if len(sys.argv)!=3 and not (len(sys.argv)==4 and sys.argv[3]=="--input"):
+        raise SystemExit("worker.py CPU OUT [--input]")
+    compile_worker(Path(sys.argv[1]),Path(sys.argv[2]),inputs=len(sys.argv)==4)
