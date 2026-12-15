@@ -11,7 +11,7 @@ import numpy as np
 RUNTIME = "4f9a34547ba56966eb80b1649f5a653d4ec4409b66aed37ba7e6d263843961fb"
 STUDY = "6ef319a4fd7a527a88343dab0bd7fe5660c7628dbf1e1bcc400fbdc517d8b158"
 CAL = "395b18e6a1295a83805655f658e6ebcfff6a0275efb13269bb83b9ea3b700600"
-CUT = "911e1821f8fe12fec3a7bc05097294b990c5ac03a17277aa65d68c41316bc85f"
+CUT = "3546409893d05eebb268dc37d0b6b255c9621a02b95500ab791d12a5277dc98d"
 ID = "neo-janchors-20261215"
 TRAIN = 8192
 VALID = 1024
@@ -127,7 +127,7 @@ def main(mode,controller):
     params,_ = study.parameters(api,CAL)
     old,ref = rig.session.pr.public()
     need(old.shape==(576,16) and ref.shape==(576,5,1024),"prior")
-    attempt = api.Attempt(rig,ID,controller)
+    attempt = api.Attempt(rig,ID+"-capture",controller)
     x = anchors()
     h,meta = capture(api,rig,x,(old,ref[:,1]))
     z = center(h,params)
@@ -136,7 +136,7 @@ def main(mode,controller):
     err = rig.session.errors(j,dense)
     need(len(np.unique(j,axis=0))==len(x) and np.isfinite(j).all() and err["max"]<2e-5,"training wire")
     data = store(rig,ID,x=x,j=j)
-    attempt.finish(runtime=RUNTIME,calibration=CAL,train=TRAIN,validation=VALID,
+    attempt.finish(study=ID,runtime=RUNTIME,calibration=CAL,train=TRAIN,validation=VALID,
                    capture=meta,source=sha(x.tobytes()),wire=sha(j.tobytes()),data=data,error=err)
 
 

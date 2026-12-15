@@ -62,3 +62,10 @@ in the prospective study. Seal the public split, inputs, hidden digest,
 continuous messages, resource accounting and calibration file hash.
 Training and model selection may use this development split only.
 Fresh blind trials and thresholds will be registered after calibration.
+
+Engineering incident before calibration. The first launcher stopped
+without returning a single public vector. GGML had no backing buffer
+for the unconsumed output indices in the shortened graph. Peak
+1,667,457,024 bytes and 58.593 CPU seconds. Preserve its started ticket
+and the build in be7381f. Select the requested row after residual four
+and use the capture role of the same study for the sealed results.

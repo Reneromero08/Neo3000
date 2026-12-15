@@ -21,6 +21,9 @@ def build(dest):
     hook = '        cb(cur, "l_out", il);'
     graph = 'extern "C" bool neo_end_at_hidden();\n' + once(graph, hook, hook+"""
         if (il == 3 && neo_end_at_hidden()) {
+            if (inp_out_ids) {
+                cur = ggml_get_rows(ctx0, cur, inp_out_ids);
+            }
             res->t_h_nextn = cur;
             res->t_logits = nullptr;
             ggml_set_output(cur);
