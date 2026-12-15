@@ -93,3 +93,27 @@ each comparison. For each such baseline require both panels above
 all eight secondary comparisons. Never fold these results into the
 primary conclusion. All subfamilies and continuous errors are reported.
 Negative or mixed outcomes stand without retraining.
+
+### Binding before the blind draw
+
+* Shift key commitment `cc063431067ab68a8a15d45176764ac682aa87c5d715115a6734d4c55903fea4`
+* Replica key commitment `d9b15e5202a13e7e79dfa8fe48974e8473c8f3c0d1277e78e012049e27075c87`
+* Public alignment receipt `b99071e557b1edcc1da76c5b20f08642449e310ecb1a1db352804e61cd0fc8e4`
+
+Derive independent panel subkeys using the new study identifier.
+Use the same frozen object and question generators as before with the new
+keys. Jointly permute the two panels before transport to the receiver.
+The 2,048 public pairings are additional to 11,072 historical rows.
+Use 64 original groups per panel and bootstrap seeds 123760 and 123761.
+Use the previous seven-coordinate shift and eight-object wrong-subject
+controls. Use the original frozen residual receiver for the raw aligned,
+wrong pairing, unaligned and Qwen conditions. All projections for
+comparators use the validated host Q26 calculation. The direct supervised
+and analytical controls operate on native data. Only the MPNet primary
+travels through OP57 and OP55. Verify its full packet history.
+
+Lock MPNet and Qwen sender records before relaying any message. After
+committing the isolated receiver, recover its exact permutation from the
+messages for the independent witness. Commit all control and dense
+vectors before opening either stream. Raw scores by question family,
+Qwen retention and all additional utility tests remain secondary.
