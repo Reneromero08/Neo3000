@@ -25,6 +25,15 @@ join, bad join refusal, disabled producer refusal, malformed untaken
 leaf rejection before execution, loop cap and a dirty-node stop.
 Keep the neural V11 observation separate from these engineering checks.
 
+The [CatCAS record](../../../../../lab/ags-v12-routing.json) passed.
+The driver uses the upstream compiler against the actual OP 42 registry.
+Only the NEO adapter imposes the additional per-path checks. In particular,
+an untaken malformed projection, a read after a join where only one path
+produces the slot and a predicate using an unpublished HDC result must
+all fail before node zero. The routing profile is conservative about
+predicates using producers beyond those described above. The OP 44
+scratch and fault-test tape are separate from the live Qwen test.
+
 ## Released V11 core
 
 The default target is now AGS `2a3e5a4c6`. It needs no compiler-input
@@ -32,7 +41,8 @@ edits to the registry. Both control and joint images link the same
 released core object. [The new entry point](../decode/guest.c) implements
 the strong registration and preflight hooks and routes the reserved UART
 application before tape seeding. The [generation experiment](../decode/README.md)
-used that image. The build command below uses `CURRENT` by default.
+used that image. Use `--frozen` to read the pinned V11 Git blobs
+even when the lab working directory has moved on to V12.
 To reproduce the historical draft on its own reviewed input files,
 pass its recorded source map with `--reviewed-sources`.
 
@@ -49,7 +59,7 @@ From the parent `v11` directory with the same `LAB`, `AGS` and `OUT`
 as in the [module guide](../README.md), run
 
 ```sh
-python3 -IB native/link.py "$(dirname "$AGS")/v11_modular_core" "$OUT/native"
+python3 -IB native/link.py "$(dirname "$AGS")/v11_modular_core" "$OUT/native" --frozen
 python3 -IB tests/record.py
 ```
 

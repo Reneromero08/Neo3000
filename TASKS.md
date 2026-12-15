@@ -919,11 +919,16 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Substitute the first recurrent QKV projection](lab/CHECKPOINT.md#v11-first-recurrent-projection-on-catcas).
   All 73 columns and all 32 output distributions matched native digests.
   Disabling only QKV writes changed the downstream hidden state.
-- [ ] Connect the NEO exact projection to V12's OP 44 dynamic router
-  and verify both arms and untaken-node rejection on public fixtures.
+- [x] [Connect the NEO projection to V12 OP 44](lab/CHECKPOINT.md#v12-conditional-routing-on-catcas).
+  Both plugin branches matched their direct controls. Fifteen invalid
+  graphs stopped before node zero. Public vectors only.
 - [ ] Move the layer-zero causal convolution and SiLU into the guest.
   Compare the complete prefill and feedback tensors, state updates,
   disabled path and all final score digests.
+- [ ] Test a live model-derived decision inside OP 44 with a matched
+  disabled alternative and identical weight ownership. Keep its writable
+  scratch (including the separate fault-test tape) clear of all real
+  model weights outside the loan.
 - [ ] Isolate first-fork preparation from first-use model computation on
   a fresh pair. Compare a closed fork without a query against the
   21-position practice intervention, keeping both cold orders visible.

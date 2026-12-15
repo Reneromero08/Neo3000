@@ -1,0 +1,672 @@
+{
+  "id": "neo-ags-v12-ir-routing-2026-12-15",
+  "manifest": {
+    "commit": "1ccdc82a46f500e0bf38a0726af0e24a4f73c8ec",
+    "files": {
+      "control": [
+        "bin/ir-control-c89948445e7816",
+        "c89948445e7816c2fb7d286dbd1b5af823dc4b572fcfc8c6230240bcdf6f2918"
+      ],
+      "joint": [
+        "bin/ir-joint-727987af981609",
+        "727987af981609cf9939c83c0a4baf52eae99b7b395eb5fdfcde3e7d7686677d"
+      ],
+      "fault": [
+        "bin/ir-fault-c89f8a0edb8b1d",
+        "c89f8a0edb8b1d75c8c3ab1d284ddb236618074adeb2a836937f1138a0dc3a37"
+      ],
+      "rows": [
+        "bin/ir-rows-fd49bff4f85e31",
+        "fd49bff4f85e3167034f02348a11c93f1694b3b1ba23ed5794a70d1cabccb9b5"
+      ],
+      "compiler": [
+        "bin/ir-compiler-57aa6ce1eddf98",
+        "57aa6ce1eddf980f1f201286834db3063583651dd93f6f4c70260674395022bc"
+      ],
+      "driver": [
+        "bin/ir-driver-2319f14ef10fc8",
+        "2319f14ef10fc8bf40decf1687912bbdfaa4b978a7a7c60ba0f2b792d59d0067"
+      ],
+      "transport": [
+        "bin/neo10-runner-c55329c213d354",
+        "c55329c213d3546296a64114595ab7f6e93e2e59b020ad3d644c6ac1f84f6d00"
+      ],
+      "runner": [
+        "bin/neo11-runner-442cecf00972cb",
+        "442cecf00972cbcda502b1cc6176d605cfbb701ad13a3a86bef9336f91f3c0b8"
+      ],
+      "service": [
+        "bin/neo10-service-587c0a24e7d18e",
+        "587c0a24e7d18eecd18d1196687184e8cd71165e8f189a109914f550c73ce37c"
+      ],
+      "full": [
+        "bin/neo11-full-8af85c694ed9d9",
+        "8af85c694ed9d9fa33639b13d63d4d1a8f65f0ad31216e90a6becaf39aa500bf"
+      ],
+      "vectors": [
+        "bin/neo11-conformance-ac730ce6f1c69a",
+        "ac730ce6f1c69ab3d407a596f49f796f61d0c6797cdf452bf4819cfa7aae1865"
+      ],
+      "previous": [
+        "bin/decode-driver-90da256a5b9f88",
+        "90da256a5b9f88c549d13104327c6362a41c242c4b3589cb5dd0f9018768620e"
+      ]
+    }
+  },
+  "result": {
+    "boots": [
+      {
+        "name": "registry-control",
+        "image": "control",
+        "input": "0fcb4500adc28ca30e89ac606c6e0de384c4510136b1293648fa26d10cfeb416",
+        "output": "03d43592970cbb9c6efe01b55a87eda76bd90d78598055e6e17f54b0eaadd50c",
+        "exit": 1
+      },
+      {
+        "name": "registry-joint",
+        "image": "joint",
+        "input": "0fcb4500adc28ca30e89ac606c6e0de384c4510136b1293648fa26d10cfeb416",
+        "output": "f8429e2469262e0fca93834e56a8a24a0072155c7d036dedf6dbef4514d23f68",
+        "exit": 1
+      },
+      {
+        "name": "direct-43",
+        "image": "control",
+        "input": "4bfdb86764cd95c90b6fc1a0505bec7c9f190b59f82212ba41d9dac6378a1dac",
+        "output": "c21848950eb9d9e5c40fa69c0e715795e4a572314cc5448aaf1c8ffa2eecc1b0",
+        "exit": 1
+      },
+      {
+        "name": "direct-45",
+        "image": "control",
+        "input": "19ea5a409b9112bd24b250008e3e45084b1e6b3d998012232c31144e6a2fc7cb",
+        "output": "f8de10ba8c27dab6154c060ea7ac32c0c67c7a9f408d226301d2e326bb040e89",
+        "exit": 1
+      },
+      {
+        "name": "winner-0",
+        "image": "joint",
+        "input": "2271f7cf18944730f5969de284de574208f7f6e6685bb7f6223e908ac00bc437",
+        "output": "ddf69056ae381c18c2281dd28a2f45184c2d477b34889940db8d6602e87e8bed",
+        "exit": 1
+      },
+      {
+        "name": "winner-1",
+        "image": "joint",
+        "input": "571cd0514f9e2f11b47928a3979862cbdf4cd4268ea0d212447105c5292c4bd0",
+        "output": "c3af1917b365955be1ef0397dc5c9a3f4c3c8c1ad9ecd53d045eece00c69fb86",
+        "exit": 1
+      },
+      {
+        "name": "winner-2",
+        "image": "joint",
+        "input": "520e752f9415e4ade77bcee3a47cc06987db0188d6b6192c8f9d3e647f0ada0d",
+        "output": "1d782f873117b149978fdc1df3d62b7b5cc274b7d45afa898b853add94fef438",
+        "exit": 1
+      },
+      {
+        "name": "winner-3",
+        "image": "joint",
+        "input": "80e6c59adf373c2d89d2b7a339fddf5a3ac7a867348d0dc2b388b298128be2d8",
+        "output": "193465b7155083f0735cc1e0c7e4910965ba576dce0c2edcd160b4d1bc590cbc",
+        "exit": 1
+      },
+      {
+        "name": "winner-4",
+        "image": "joint",
+        "input": "f09d695377bf586279582c881d6f027ba66a424a6daa83b1311052f3ee3fd7cb",
+        "output": "0be990b445b848fea94330b727f674dbbd6fbbb4c13d4f684ae960baa8014620",
+        "exit": 1
+      },
+      {
+        "name": "winner-5",
+        "image": "joint",
+        "input": "52a8da009838b08eda2d46aa89c48ddc2d1fd9b5342c7df240e413aca38612ae",
+        "output": "31859093da7868823ccc52c72d8c6516ba33cb3b6cb36e958422ea489ee1fdad",
+        "exit": 1
+      },
+      {
+        "name": "winner-6",
+        "image": "joint",
+        "input": "3456a80127b5f2470ac3c0f4ab0747a9d955e190bb588b551ce7f08b825a37de",
+        "output": "dfcc6eeff06cb49bb3b744bf17fd4de29835d4c913ca4cf5fb8d40f2650e1a0c",
+        "exit": 1
+      },
+      {
+        "name": "winner-7",
+        "image": "joint",
+        "input": "d37d84868bf78101cda3dcae8f4176e2f49cd3e399bdc38112fd8a8d8cd6c700",
+        "output": "8a8241585953bcd202655e983126a7c0a28b9ec4b8b19150630da25945dcab4d",
+        "exit": 1
+      },
+      {
+        "name": "winner-8",
+        "image": "joint",
+        "input": "852f3b659eda7ef21baf692f512bf4fc0641a1612e33c2ccd2ba501783a0f34f",
+        "output": "eb3a6b8f57599f2cea00f3ace00e44b803bb47df2a6c3bbfb0f5287c6e4c75cb",
+        "exit": 1
+      },
+      {
+        "name": "missing-tiles",
+        "image": "rows",
+        "input": "3fc2f73789ec1ce2933f8f8d29f9b8cb6939ac4ac908e4d565bc23bbd7ab1b86",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "untaken-nan",
+        "image": "joint",
+        "input": "d1f189ee794b231a49174f95a16476ff1b0a8998aba055534208ffb810cf7146",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "untaken-short",
+        "image": "joint",
+        "input": "2168518ee8496574c22580d3c09c8cbc112e791b0e4653357161b34e9917fba8",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "flags",
+        "image": "joint",
+        "input": "f8da695a4a97f3d487d34db3f6ea979496b22c77afd687276ee485cf86978517",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "reserved",
+        "image": "joint",
+        "input": "713aa532e3eeab944a36c96ade5c6585222f774761432ee63bec772bb7b8fc0c",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "bad-shift",
+        "image": "joint",
+        "input": "4cfc57892f35ec0f97b39ab6e392bb0702870d097ad55b12a464f1f110a1d20c",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "misaligned",
+        "image": "joint",
+        "input": "8d7c002ac0eb87953f332a1ad7168fa340d070606a50fa57401e1d4abef9418c",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "bad-jump",
+        "image": "joint",
+        "input": "b12aa9b610ad743ba0fb96faf6f10040e386cb5fca12ab6826122891c3b8fa2a",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "steps",
+        "image": "joint",
+        "input": "daa22bd9c3bc4bb531fc71b3dca9b817d1aaa1ac673a0bd2f2d2edababbd45fd",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "untaken-op-0",
+        "image": "joint",
+        "input": "6e86a60d86a83dab41cfe39f0148b8102b9ea30dfe888db3c55e8f15ebe4b568",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "untaken-op-18",
+        "image": "joint",
+        "input": "a2f14920dd046b9cad0b1dcbf9e8105035ae2e464bad6c85bf7e4c9dde256390",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "untaken-op-44",
+        "image": "joint",
+        "input": "c1ebfa6bfbff2c36c255d37e3b8dad2326af91bd385d2e81d387245d45c40c60",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "untaken-op-1313165067",
+        "image": "joint",
+        "input": "eaa15e5cf4ce6bc3f8605dbc86d70958dbeca7e63c075f04084645af1c5f9fec",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "one-path-only",
+        "image": "joint",
+        "input": "2d454f87f9a984fb2e247efd0084c448f3c4d57dbb1e90e6ab639eabec2ac04e",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "conditional-writer",
+        "image": "joint",
+        "input": "98674e21efb05315bf1139737d6b043a58358e1071347e7e0539dc3f10ba268c",
+        "output": "28dbd373025e21e5a9a97137e016599cb7401e8b3b1aaa2362ac55eeebd82739",
+        "exit": 3
+      },
+      {
+        "name": "join",
+        "image": "joint",
+        "input": "abae574e2bacbba14d707deb1efd0f069aa26c126121a31604965be05716b8db",
+        "output": "5a6d1bb4698025fa24a9381a8663f861cd4fc0d5e30cb8f240f7a70d1e6de8c5",
+        "exit": 1
+      },
+      {
+        "name": "cap",
+        "image": "joint",
+        "input": "a6f638ccda423dfa30545997b4d40caf1c2382e3564cf75bd9ba9596354bd55a",
+        "output": "003f415e553a690af3583b8a245646da118bcc1f532b1d61b3b2924155310c88",
+        "exit": 1
+      },
+      {
+        "name": "registry-fault",
+        "image": "fault",
+        "input": "0fcb4500adc28ca30e89ac606c6e0de384c4510136b1293648fa26d10cfeb416",
+        "output": "eef7b40d713a0ca80df7fb2524ce6a850091eb416613204a583b0ba704114492",
+        "exit": 1
+      },
+      {
+        "name": "dirty",
+        "image": "fault",
+        "input": "717a527ddee60db0ec21b81cdfe8e7eb7e8a79abb8ee8e7c9b6cf80d4e8a9fba",
+        "output": "53d12fe803df754d286c90765909b078a3d7d0bd3c1a2f3a5101a4ab7c407741",
+        "exit": 1
+      }
+    ],
+    "stock": 43,
+    "combined": 44,
+    "cases": [
+      {
+        "scores": [
+          7,
+          3,
+          -2,
+          -5
+        ],
+        "seed": 7,
+        "layout": 0,
+        "head": 200,
+        "winner": 0,
+        "exact": "04c47b14d84f5307f0b79c2f5871cc418dbe7691e8ecaf0ce647971e0f2ce274",
+        "mid": "6ceb7fe36f71f68c3d824896d705acc11c19957f52a8699250f39c3091eb632d",
+        "consumer": 43,
+        "trace": "fc6bcc3d104d50a6c1563a756f5c78f19f63e8dfa2bca6ea7c687df2bbbccf5f",
+        "bus": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1398031698,
+            64,
+            2214562369,
+            2,
+            0,
+            0,
+            1124099074,
+            275390376
+          ]
+        ]
+      },
+      {
+        "scores": [
+          -4,
+          9,
+          2,
+          8
+        ],
+        "seed": 7,
+        "layout": 0,
+        "head": 200,
+        "winner": 1,
+        "exact": "e5384fe03a87cc1914cacbdb07fe64af1f8a04e5e01f6cd318e82160a511b004",
+        "mid": "ba27b06fcfb98be975ec6204a59542bf029e65cdfb82b4a6dc67cddf1d86d555",
+        "consumer": 43,
+        "trace": "51dd7c8e9ff9c24920579323e05394f63b5f286674d7139f64625ccce869428e",
+        "bus": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1398031698,
+            64,
+            2214562369,
+            2,
+            1,
+            0,
+            1124099074,
+            275390376
+          ]
+        ]
+      },
+      {
+        "scores": [
+          -9,
+          -3,
+          6,
+          1
+        ],
+        "seed": 7,
+        "layout": 0,
+        "head": 200,
+        "winner": 2,
+        "exact": "e56904e3b5c5ae7a2210276328bdda7e3c7d2ec5a4fcd50fe6a62c71409cbfd2",
+        "mid": "57c5cdb12e3be601dcf2dc853db3c41fbfc1c87eaf88337ed68749d242a6edd7",
+        "consumer": 45,
+        "trace": "f6d5b688a0a05e2258bec119c4c57c101c8e17e7934363c74e4482e98fa82dd1",
+        "bus": [
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "scores": [
+          0,
+          4,
+          5,
+          11
+        ],
+        "seed": 7,
+        "layout": 0,
+        "head": 200,
+        "winner": 3,
+        "exact": "f381c66825217cec82b4215a99a193f975c5a6b4d8bdbdc89d4c7f2c3f0756cb",
+        "mid": "ad950d356d7f72ac3dd0af175d2283c155b4e72fd66bb2dddced8e4464d55b36",
+        "consumer": 45,
+        "trace": "4d03caba9fea61634a9e0dad6d538c8623dbfb6d288c261819a0f2a3ae1e7ee6",
+        "bus": [
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "scores": [
+          -4,
+          -3,
+          -2,
+          -1
+        ],
+        "seed": 7,
+        "layout": 0,
+        "head": 200,
+        "winner": 3,
+        "exact": "0fe17d2607f9daad1daf87b611b80711a8cdf252c356a759667af5220a0b5877",
+        "mid": "d236b4099b4de614d7c36fdcc9199bf6bfb21a9e76156b87eba6953173a9a2fd",
+        "consumer": 45,
+        "trace": "4d03caba9fea61634a9e0dad6d538c8623dbfb6d288c261819a0f2a3ae1e7ee6",
+        "bus": [
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "scores": [
+          5,
+          5,
+          -1,
+          -2
+        ],
+        "seed": 7,
+        "layout": 0,
+        "head": 200,
+        "winner": 0,
+        "exact": "81f8fb3db82de71d9aee335d4a29987e0f0c98e609f79349861c56f7902fe925",
+        "mid": "3a66ac21ee2fb0684f9962d75fe6ab8e87a02b813220fd36f370f22a06501321",
+        "consumer": 43,
+        "trace": "fc6bcc3d104d50a6c1563a756f5c78f19f63e8dfa2bca6ea7c687df2bbbccf5f",
+        "bus": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1398031698,
+            64,
+            2214562369,
+            2,
+            0,
+            0,
+            1124099074,
+            275390376
+          ]
+        ]
+      },
+      {
+        "scores": [
+          -3,
+          -3,
+          -3,
+          -3
+        ],
+        "seed": 7,
+        "layout": 0,
+        "head": 200,
+        "winner": 0,
+        "exact": "5cad6ff2ab64eab3838ad46cca9036fc246a8804b2d5ae5240f307ab2cd7cb84",
+        "mid": "cc6444a88bd9dfb32ff1fe092e94305d31d3cf367d9b4038f2b96b7afdbd77d2",
+        "consumer": 43,
+        "trace": "fc6bcc3d104d50a6c1563a756f5c78f19f63e8dfa2bca6ea7c687df2bbbccf5f",
+        "bus": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1398031698,
+            64,
+            2214562369,
+            2,
+            0,
+            0,
+            1124099074,
+            275390376
+          ]
+        ]
+      },
+      {
+        "scores": [
+          -9,
+          -3,
+          6,
+          1
+        ],
+        "seed": 7,
+        "layout": 1,
+        "head": 201,
+        "winner": 2,
+        "exact": "e56904e3b5c5ae7a2210276328bdda7e3c7d2ec5a4fcd50fe6a62c71409cbfd2",
+        "mid": "c362e44ab3a4733128d526eba0cee106ddbdcf25418dee8da58a6be63cdbd88d",
+        "consumer": 45,
+        "trace": "f6d5b688a0a05e2258bec119c4c57c101c8e17e7934363c74e4482e98fa82dd1",
+        "bus": [
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "scores": [
+          -9,
+          -3,
+          6,
+          1
+        ],
+        "seed": 233811181,
+        "layout": 0,
+        "head": 200,
+        "winner": 2,
+        "exact": "e56904e3b5c5ae7a2210276328bdda7e3c7d2ec5a4fcd50fe6a62c71409cbfd2",
+        "mid": "93d8734dc5a869988438ba58260cbef468f28e620e6c450c6a97df357f9ad240",
+        "consumer": 45,
+        "trace": "8460ba1ad1dc66c59e0052b12e9398b9c07b7b907b5aa7354f26328f80110d10",
+        "bus": [
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "consumers": {
+      "43": [
+        "semantic_sha256",
+        "9c17b22091ba4a8cf087bdbb880ff346d12e7c3d83a9bca06f1fecf26cdef4eb"
+      ],
+      "45": [
+        "det_result_sha256",
+        "bcb7dedb3272d8e77a33ea5ea83716dc8cfd55c93525106ccd04c77d54c22deb"
+      ]
+    },
+    "rejected": [
+      "missing-tiles",
+      "untaken-nan",
+      "untaken-short",
+      "flags",
+      "reserved",
+      "bad-shift",
+      "misaligned",
+      "bad-jump",
+      "steps",
+      "untaken-op-0",
+      "untaken-op-18",
+      "untaken-op-44",
+      "untaken-op-1313165067",
+      "one-path-only",
+      "conditional-writer"
+    ],
+    "join": true,
+    "loop_cap": 4,
+    "dirty_halt": true,
+    "synthetic": {
+      "exact": "7da384e2c21d386c4d0ead33fe9b85ebf2676fb9a52c382696e178892b72052f",
+      "rejected": [
+        "omit",
+        "stale",
+        "nonfinite",
+        "bad_model"
+      ]
+    },
+    "peak": 133447680,
+    "swap": 0,
+    "oom": 0
+  }
+}

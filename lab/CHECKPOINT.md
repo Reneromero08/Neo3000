@@ -629,6 +629,35 @@ discovery, with no reported device loss. The connection had dropped during
 the initial file transfer. Resume verified the prefix, then the complete
 GGUF digest before model contact.
 
+### V12 conditional routing on CatCAS
+
+On 2026-12-15 the [public integration test](../tools/qwen35-small-probe/qtape/v11/native/README.md#v12-conditional-projection)
+at NEO `1ccdc82` passed on AGS `1d1f3edca`. [Engineering record](ags-v12-routing.json)
+SHA-256 `b1edb36f612e8d356e89d5bf79d71511592b3a1d8d7d7769cb5b7b36b0eaf61d`.
+Run `python3 -IB tools/qwen35-small-probe/qtape/v11/tests/record.py`
+offline. The study used 32 recorded QEMU TCG boots and five separate
+synthetic score-protocol checks. Peak cgroup usage 133,447,680 bytes,
+zero swap and OOM. No weights, neural forward, KV or CUDA.
+
+The stock inventory contained 43 leaves. The NEO image added one.
+The four-row NEO projection used work words 0–1151 and published the
+winning index in bus slot 4 after its own loan check. Nine branch cases
+covered all winners, ties, all-negative scores, layout and tape seed.
+Rows 0 and 1 selected HDC memory, rows 2 and 3 selected Kuramoto.
+Each consumer matched the direct semantic digest. The host recomputed
+the seeded tape, all nine branch traces and full return hashes at runtime.
+The graph checked 4,000 work words after each node and returned the bus
+before checking all 4,096 words. Initial and intermediate hashes, bus
+observations and outputs are evidence. Guest allocator and metadata
+state were discarded. The deliberate dirty test stopped after one node
+with a failed return and no subsequent execution.
+
+All 15 malformed or under-specified graphs stopped before node zero.
+An ordinary join and a four-step bounded loop passed. This established
+branch selection on public vectors. The linked full-vocabulary UART
+application is a separate entry point. A real prompt has yet to steer
+OP 44. Do not seed or write the fault-test tape over live model rows.
+
 ### V11 first recurrent projection on CatCAS
 
 On 2026-12-15 [registration 75daa79](../tools/qwen35-small-probe/qtape/v11/input/README.md#first-projection-registration)

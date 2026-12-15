@@ -102,6 +102,26 @@ family counts and rejection record. It does not re-execute those boots.
   `CAT_CAS/primitives/p03_qemu_phase_devices/PHASE_QEMU_REGISTRY.json`
   indexes the device line. Neither alone executes the V9 guest.
 
+## Released V12 · 2026-12-15 Arizona
+
+AGS `1d1f3edca` added three plugins at `v11_modular_core/` beside the
+V10 file, retaining ABI 11. See board cards `WALL3-20261215080546` and
+`NEO-20261215082913`. [NEO integration result](CHECKPOINT.md#v12-conditional-routing-on-catcas).
+
+- `plugin_catalytic_ir_router.c` handles OP 44 as a container outside
+  the leaf registry. The old NEO route check expected a registered leaf.
+  NEO now validates all IR nodes and NEO operands before seeding through
+  the existing hook. Neither AGS code nor the original V11 binary changed.
+- `catalytic_ir_compiler.py` propagates possible writes with bitwise OR.
+  A branch join can read a slot populated on only one predecessor. HDC
+  can also disable publication. The NEO hook intersects guarantees at
+  each reachable step and credits only reviewed producers. New producer
+  contracts need explicit review before their outputs can drive predicates.
+- `plugin_hdc_tape_memory.c` and `plugin_kuramoto_substrate_lab.c` run
+  on seeded tape and use a separate region for negative controls. The
+  nonlinear oscillator is a fixed-point simulation. The observed branch
+  choices establish neither memory savings nor neural performance.
+
 ## Released V11 · 2026-12-15 Arizona
 
 AGS `2a3e5a4c6` fixed the HOLO140 offsets, added registration and

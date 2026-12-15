@@ -91,7 +91,7 @@ the released AGS `knowability_bridge/v11_modular_core` directory and
 `CPU` to the existing `build/catcas-cpu` directory.
 
 ```sh
-python3 -IB ../native/link.py "$REGISTRY" "$OUT/kernel"
+python3 -IB ../native/link.py "$REGISTRY" "$OUT/kernel" --frozen
 python3 -IB worker.py "$CPU" "$OUT/cpu"
 gcc -std=c11 -O2 -Wall -Wextra -Werror test.c -o "$OUT/check"
 python3 -IB test.py "$OUT/check"
