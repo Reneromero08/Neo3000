@@ -1,0 +1,30 @@
+{
+  "adapter": "ea3bb2bc7f34b6d56311cc48f7921de11bba4004195af627dd2640a3288eeeac",
+  "ags": "46d75a34f2552c53f7ed4d8327ac8edf92df995a",
+  "builder": "3105436414f373a2a6a629077c083c7a757fa2997334b08b2b9d6fd44388da85",
+  "guest": "1f24ab6ffe26352cc0502ae14eafbee388ebfb0376c08cdb30c438ae626082a4",
+  "sources": {
+    "../holo_qemu_unified_4pillar_vm_v10.c": "b6717206614077cbc2c3a525331286d839fda68f3e7bdc67878e8c220549db5f",
+    "../unite_4pillars_grand_v15_results.json": "c7a48b89c2f7dc7e440ab89ca46cc06335f9063eb5521297ae46b8a08e89b21d",
+    "holo_v11_abi.h": "53d0f24399598c8837a61171175c45992a3eb7b3ebd42422f408d55642ab9f17",
+    "plugin_ai_steer_bridge.c": "f8f1756ac964d025413e4ed33911130053e3201e27644a208e70dbb4c7741aa7",
+    "plugin_catalytic_ir_router.c": "31a0f4319cccab91e4986809280db4e910e279526785266495cb5cc02da8c620",
+    "plugin_codebook_head2head.c": "de39852441597d1db22010a6950970355410e66e8b59c00aec39b082f226e2fb",
+    "plugin_factored_neural_patch.c": "1555a1c346b599eb88e24c040a4e5b14492fff0a06701566f03353dfcd940ccf",
+    "plugin_flinch_boundary_guard.c": "ce2a491ffc4c3958b716d11334c5b2422c5ae7e37a8ecb619346144f69a894f5",
+    "plugin_hdc_16k_sequence.c": "a9a850c64e6c0dd48b61f03372b13382b4879a39c6245bc9338cce24e241dbce",
+    "plugin_hdc_tape_memory.c": "fed584bca3e69c3f1b98ff590611c7d6e84b01569d2f0a40adbdf98deda8d1a5",
+    "plugin_kuramoto_substrate_lab.c": "6a93b7c3d86e1fa07f6f09a3d8d0a88a071932d4f5d8e18df4f1ba8e08802a48",
+    "plugin_music_superres.c": "8484e52c2dc7c907ad1ae61d717e94378d74ca74929314c71200cfc508cee251",
+    "plugin_resonator_cleanup.c": "efa8442f507027e822276d777d70c5bde8bebe7bd15fed9bbf3eb964f1421e70",
+    "plugin_taskholo_commonsense.c": "37bb7393a2cdb2741c3a92f82cd9e16371df0b51765da4c753b9e27557cf7377",
+    "plugin_topo_goe_sensors.c": "2ef32cbbc93661e83b356bff8a9818b71fcdcb4f8e379de59a3ece882045974e",
+    "plugin_torus_fft_cavity_sieve.c": "1cc881ad6e5b85f3b679c7ae7b873cf88be186fba1c037f61267b7c1b45dc68c",
+    "plugin_wall1_4reg_expander.c": "25a893719e16a82c86e90230b4c5b45c7a9a06852dd66e00f6492bb45e9bc377",
+    "plugin_wall1_turbo_512x.c": "77c23e48e4db56078712a9ba3ae11d196b02ce19f684c0653c72ad64a6a7d978",
+    "plugin_wall4_gf2_probsat.c": "5f0d50b7d8e68d95a64e99210eeec2e6d204bc85ecb42ebc03160d71e72b3e57",
+    "plugin_wall4_p140_strike.c": "a7faf66ffaa561c9b8bc74cb3e1ac405b461b30bc6631b4f88a09b2b06fe8a5f",
+    "v11_core_registry.c": "03e27c2b00779d6009fb2024a2fbf164fd5472b20c625a5a0be45c08cd1c1d31",
+    "v11_legacy_ops.c": "5c3e75bb1dc152ddc614860344c0a2793167990233acf840db4f5f2a44e0e5e9"
+  }
+}
