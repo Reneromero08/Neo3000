@@ -15,15 +15,20 @@ def hash_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def audit(r, sealed):
+def audit(r, sealed, *, coordinates=False):
+    driver, worker = n, p.WORKER
+    if coordinates:
+        import coordinates as driver
+        worker = driver.WORKER
+        rt.need(r["driver"] == driver.DRIVER == hash_file(n.__file__), "parent driver")
     freeze = json.loads(sealed)
     rt.need(rt.sha(sealed) == r["predictions"] and rt.encode(freeze)+b"\n" == sealed, "seal")
-    rt.need(freeze["controller"] == r["controller"] == hash_file(n.__file__) and
+    rt.need(freeze["controller"] == r["controller"] == hash_file(driver.__file__) and
             r["pipeline"] == n.PIPE == hash_file(p.__file__) and r["runtime"] == n.RUNTIME ==
             hash_file(rt.__file__), "code")
-    rt.need(r["id"] == freeze["id"] == n.ID and freeze["image"] == r["guest"] ==
+    rt.need(r["id"] == freeze["id"] == driver.ID and freeze["image"] == r["guest"] ==
             r["image"] == p.CHAIN and r["base_guest"] == rt.MIXED and
-            freeze["worker"] == p.WORKER and freeze["archive"] == r["model"]["archive"] and
+            freeze["worker"] == worker and freeze["archive"] == r["model"]["archive"] and
             freeze["registry"] == r["registry"], "identity")
     rt.need([t["seed"] for t in freeze["panels"]] == n.SEEDS and
             freeze["panels"][0]["arms"]["live"]["packet"] == witness.FIRST and
@@ -104,13 +109,45 @@ def replay_check(evidence, source, sealed):
     return success
 
 
+def coordinate_audit(data, sealed, source, previous, replay):
+    import coordinates as trial
+    rt.need(rt.sha(source)=="f0dd44afef7c04d4d1eec29fb45d47181799764b3f97e7803d3ae44b99e41099" and
+            rt.sha(previous)==trial.PRIOR and json.loads(source)["predictions"]==trial.PRIOR and
+            replay_check(replay,source,previous),"independent reference")
+    result = audit(data,sealed,coordinates=True)
+    old,new = map(json.loads,(previous,sealed))
+    rt.need(new["prior"]==trial.PRIOR and old["tensors"]==new["tensors"]
+            and old["registry"]==new["registry"],"tensors")
+    for prior,now,comp in zip(old["panels"],new["panels"],data["comparisons"],strict=True):
+        rt.need(all(now[k]==prior[k] for k in ("source","inputs","pre","seed")), "camera")
+        for key,a in prior["arms"].items():
+            b=now["arms"][key]
+            omit={"seconds","hidden","tapped"}
+            rt.need({k:v for k,v in a.items() if k not in omit}==
+                    {k:v for k,v in b.items() if k not in omit},"changed guest evidence")
+        stages=comp["native_vs_oracle"]
+        rt.need(len(stages)==3 and all(t["words"]==36864 and
+                t["differences"]==0 and t["observed"]==t["reference"] for t in stages)
+                ==all(comp["arms"]["live"]["against_native"]), "native diagnostics")
+    result["independent_replay"]=True
+    return result
+
+
 if __name__ == "__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--coordinates",action="store_true")
+    args=parser.parse_args()
     raw = (LAB/(n.ID+".json")).read_bytes()
     sealed = (LAB/(n.ID+"-predictions.json")).read_bytes()
     result = audit(json.loads(raw),sealed)
     path = LAB/(n.ID+"-replay.json")
     result["independent_replay"] = (replay_check(json.loads(path.read_bytes()),raw,sealed)
                                     if path.is_file() else None)
+    if args.coordinates:
+        import coordinates as trial
+        result=coordinate_audit(json.loads((LAB/(trial.ID+".json")).read_bytes()),
+               (LAB/(trial.ID+"-predictions.json")).read_bytes(),raw,sealed,json.loads(path.read_bytes()))
     print(json.dumps(result,indent=2))
     if not result["passed"] or result["independent_replay"] is not True:
         raise SystemExit(1)

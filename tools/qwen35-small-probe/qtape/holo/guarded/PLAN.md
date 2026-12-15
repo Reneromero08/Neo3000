@@ -165,3 +165,30 @@ computational replication of guest results. The reference uses the original
 CPU approximation coefficients. It supplies neither a new statistical
 sample nor an independent model forward. The original comparison stays
 sealed regardless of replay status.
+
+## Explicit position and capture audit · neo-guarded-coordinates-20261215
+
+The IEEE run completed, but on both panels only the first final hidden
+vector matched. All 73,728 live terminal words and all twelve guest
+receipt hashes reproduced. The native QKV tap disagreed despite matching
+convolution and SiLU digests. Preserve that rejection.
+
+Two instrumentation changes are registered together. For continuous
+embeddings, supply the four IMRoPE coordinates explicitly as (t,t,t,0)
+on both paths. The token-free branch of llama-batch.cpp copies four
+coordinates whereas its default position creation allocates one per
+observation. Retain each native view's backing storage and the actual
+convolution input. Check the three prior rows and the current QKV row
+directly against the native convolution window on every step. Abort on
+a mismatch. The external branch has neither that window nor its state.
+No attribution to a single change is possible from this comparison alone.
+
+Keep the lossless archive, six native reset probes, both six-position
+panels, exact same twelve guest packets, every intervention, CPU settings,
+order and acceptance rules. Require all guest receipts to match the
+already independently replayed bytes. Seal the injected results before
+starting the new native comparator. Additionally compare every native
+stage word against the arithmetic reference. Count the three-stage
+and hidden-vector requirements independently. Both panels are exposed
+diagnostic repeats. There is no fresh-subject claim. The J calibration
+can overlap on a separate CPU and cgroup. Elapsed time is descriptive.
