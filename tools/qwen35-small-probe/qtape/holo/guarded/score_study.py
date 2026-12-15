@@ -8,14 +8,18 @@ import sys
 import numpy as np
 
 import panels as p
+import j_witness as jw
 import study
 import runtime as rt
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"jspace"))
-import capture
-import bridge
-import statistics_j as st
+try:
+    import capture
+    import bridge
+    import statistics_j as st
+finally:
+    sys.path.pop(0)
 
 
 def exact_p(delta):
@@ -60,6 +64,55 @@ def committed(path, rev):
     raw = git("show",rev+":"+rel)
     p.need(path.read_bytes()==raw, "committed bytes")
     return raw
+
+
+def verify_transport(d, controller, hashes, records):
+    p.need(d["id"]==p.ID+"-witness" and d["controller"]==controller and
+           d["locks"]==hashes and set(hashes)==set(jw.ROLES) and d["study"]==jw.STUDY and
+           d["runtime"]==study.RUNTIME and d["guest"]==rt.MIXED and
+           d["witness"]==jw.WITNESS and set(d["verified"])==set(jw.ROLES[1:]),
+           "witness identity")
+    a = d["resources"]
+    p.need(a["boots"]==a["oom"]==a["swap"]==0 and a["peak"]<a["high_bytes"]==rt.HIGH
+           and a["max_bytes"]==rt.LIMIT and a["minimum_available"]>6<<30,"witness budget")
+    totals = dict(programs=0,rows=0,packet_bytes=0,trace_bytes=0)
+    for role,r in records.items():
+        if role=="calibration":
+            continue
+        v = d["verified"][role]
+        p.need(v["programs"]==r["tape"]["programs"] and v["rows"]==r["tape"]["rows"]
+               and v["packet_bytes"]>0 and v["trace_bytes"]>0, "witness coverage")
+        for k in totals:
+            totals[k] += v[k]
+        if role.endswith("-sender"):
+            p.need(len(v["scales"])==16 and all(type(x)==int and -160<=x<=64
+                   for x in v["scales"]), "sender scales")
+        else:
+            p.need(set(v["verified"])==set("BCD"),"witness encoders")
+            for label,width in jw.WIDTH.items():
+                item = v["verified"][label]
+                p.need(item["clean"]==item["repaired"]==p.N and item["words"]==p.N*width
+                       and set(item["inputs"])=={"live","late","severed","null","rotate","dense"}
+                       and item["inputs"]==r["details"][label]["received"], "witness input hashes")
+    p.need(totals["programs"]==576 and totals["rows"]==5376, "two complete panels")
+    return totals
+
+
+def transport():
+    # Numerical scores remain reportable on a failed or absent supplemental replay.
+    # A positive transport audit requires a distinct committed receipt.
+    if not p.record("witness").is_file():
+        return dict(verified=False,reason="no witness receipt")
+    rev = json.loads(p.record("opening").read_bytes())["commit"]
+    source = p.sha(committed(HERE/"j_witness.py",rev))
+    p.need(p.sha(committed(HERE.parent/"v15/witness.py",rev))==jw.WITNESS and
+           p.sha(committed(HERE/"study.py",rev))==jw.STUDY, "witness dependencies")
+    raw = {role:committed(p.record(role),rev) for role in jw.ROLES}
+    hashes = {k:p.sha(v) for k,v in raw.items()}
+    records = {k:json.loads(v) for k,v in raw.items()}
+    evidence = committed(p.record("witness"),"HEAD")
+    totals = verify_transport(json.loads(evidence),source,hashes,records)
+    return dict(verified=True,receipt=p.sha(evidence),**totals)
 
 
 def read_seals():
@@ -146,6 +199,7 @@ def report():
     p.need(len(tests)==42, "contrast family")
     st.holm(tests)
     return dict(id=p.ID, panels=panels, tests=tests, clusters=64, resamples=st.BOOT,
+        transport=transport(),
         transfer=all(t["pass"] for t in tests.values()),
         precision=all(panel[m]["dense_sign_errors"]==0 for panel in panels.values() for m in "BCD"))
 

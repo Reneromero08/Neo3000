@@ -134,3 +134,40 @@ CatCAS before running. Stop on incomplete tickets or failed receipts.
    `python3 -B "$G/panels.py" reveal "$KEYS"` and
    `python3 -B "$G/score_study.py"`. Archive both outcomes and their
    failed predicates. Never regenerate keys to alter an outcome.
+
+## Supplemental packet audit before opening
+
+Added after committing the protocol and before calibration. The scientific
+model code, hidden commitments, sample sizes, query generation, readout,
+contrasts and decision thresholds remain frozen at `775038d`. The audit
+is a separate test of the evidence for the transport layer.
+
+After both complete receiver receipts have been committed, run
+`j_witness.py CAL SHIFT_SENDER REPLICA_SENDER SHIFT_RECEIVER REPLICA_RECEIVER CONTROLLER`
+under the capped CatCAS CPU service. Each argument is the SHA-256 of
+the corresponding committed JSON or the witness implementation. It
+needs the original role records, the pinned V15 witness and the private
+packet stores. It runs no model or VM. Preserve any failure, publish
+the separate witness receipt if complete and retain the original scores.
+Opening and statistical adjudication do not depend on a favorable replay.
+
+The witness checks both transport and logical opcodes, every returned
+word in the integer projection and checkpoint packets, row closure and
+the initial and final 16 KiB tape digests. The frozen matrices must match
+the packet bytes. The 48 sender programs per panel must reproduce the
+declared common messages under both tape seeds and the disabled control.
+The receiver audit derives each affine projection's quantization from
+the physical wire, the calibration parameters and the registered rotation.
+It checks the precise low-bit intervention for every subject, both OP55
+selections, and the actual byte digests submitted to the six distinct
+encoder paths per model. It also recomputes the direct donor control.
+A complete positive verification requires both panels, 576 original
+programs, 5,376 rows and the same five role hashes. Report the logical
+packet traffic and serialized trace size separately from peak residency.
+
+The public fixture uses the original Python wire with simulated guest
+replies and a deterministic arithmetic readout. It does not measure model
+transfer. Private replay starts from the sender's recorded integer inputs.
+It recovers the sender's binary scales from the emitted messages. It does
+not independently recover the original pre-quantization Qwen hidden states,
+rerun the three encoders or verify neural behavior from hashes alone.
