@@ -42,7 +42,7 @@ An agent must not rely on chat history when the repository task board says somet
 Checkpoint 0 is closed. Checkpoint 2 remains the active architectural checkpoint.
 
 The current user-authorized catalytic-inference goal has reactivated bounded
-carrier-causal scientific contact on `codex/catalytic-frontier`. Select each
+carrier-causal scientific contact in the assigned Neo checkout. Select each
 successor from executed evidence and continue without per-cycle permission.
 `neo-exp-0102` remains unconsumed, frozen under its reclassified calibration
 claim, and outside the active successor path.
@@ -61,8 +61,7 @@ executed after realignment.
 Bounded autonomous catalytic-frontier successor mode is active under the
 current goal.
 
-When a later user goal explicitly reactivates frontier research within
-`codex/catalytic-frontier`, an agent may continue without per-cycle human
+When the user activates frontier research in this checkout, an agent may continue without per-cycle human
 authorization to:
 
 - choose the smallest evidence-driven causal hypothesis
@@ -94,8 +93,8 @@ Autonomy does not authorize:
 
 - rerunning a consumed experiment or rewriting its result
 - deleting or weakening negative evidence
-- mutating the stable server, stable worktree, or protected main history
-- pushing, merging, or promoting a candidate automatically
+- modifying the deployed runtime or rewriting published history
+- pushing, merging other branches, or deploying a candidate without user direction
 - expanding to substantial external physical resources without user approval
 - emitting an unbounded/infinite claim without the finite evidence and constructive bridge required by the north-star contract
 
@@ -239,9 +238,16 @@ Keep `GENERAL_HOLOGRAPHIC_INFERENCE`, `GENERAL_RELATIONAL_TRACE`, `ARBITRARY_HIS
 
 ## Repository discipline
 
-The stable branch must remain runnable.
+Work on `main` in the existing Neo checkout by default, including frontier
+experiments. A user-selected checkout or branch takes precedence. Create a
+branch only on request. Any extra worktree requires explicit permission for
+its exact path. Preserve unrelated edits and stage only the assigned changes.
 
-Experimental work should use a branch or worktree. The stable server may continue serving Pi while a candidate build is compiled and benchmarked separately.
+Keep `main` runnable. Isolate experimental code behind opt-in entry points
+and use separate build outputs and runtime state. A source commit never
+deploys a binary. Keep the stable server, evaluator and frozen historical
+protocols intact. A historical runner that requires a separate checkout
+remains specific to that protocol.
 
 Do not commit:
 
@@ -305,7 +311,7 @@ Once Checkpoint 0 and the benchmark harness are complete, a bounded Agents-A1 lo
 3. read `lab/CHECKPOINT.md`
 4. inspect the current hot path
 5. state one causal hypothesis
-6. modify one mechanism in a candidate worktree
+6. modify one opt-in mechanism in the assigned checkout
 7. build the candidate
 8. run the fixed benchmark
 9. compare it with stable
@@ -321,9 +327,9 @@ Stop the affected cycle immediately on:
 - benchmark mutation
 - stable-server mutation
 - repeated crashes
-- restoration or branch-isolation failure
+- restoration or runtime-isolation failure
 
-These conditions stop the affected cycle, not the research program. Preserve the failure and restore the violated gate candidate-side when possible. If no outcome-bearing scientific boundary was crossed, repair and continue the same experiment ID; otherwise create a fresh evidence-motivated successor ID and continue. Request user direction only when safe repair requires stable/main mutation, substantial external resources, or another out-of-scope action.
+Preserve the failure and repair the affected cycle when possible. Before a scientific outcome, continue under the same experiment ID. After an outcome, use a fresh evidence-motivated successor ID. Request user direction when safe repair requires a change to the deployed runtime, substantial external resources, or another out-of-scope action.
 
 Do not mark the overall goal blocked while a safe candidate-only probe, adjudication,
 causal repair, replication, or successor experiment can materially advance it. A final

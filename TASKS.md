@@ -1084,7 +1084,9 @@ Bounded autonomous successor execution is active from `neo-exp-0059`. After each
 
 ## Catalytic frontier discovery overlay [ACTIVE]
 
-The user-authorized discovery branch `codex/catalytic-frontier` supersedes the default queue while it remains active. It does not consume or rename the frozen one-shot evaluation below.
+The renewed frontier queue at the top of this file takes priority on `main`.
+The former discovery branch and its frozen one-shot evaluation retain their
+historical identities.
 
 - Exact emitted-token root reuse, restored branching, and counted closure produced equal utility with improving fresh-token amplification on datacenter and cold-chain geometries.
 - Measured amplification rose from about `1.57x` at N=2 to `2.38x` at N=4 and `3.31x` at N=8 while average fresh tokens per useful branch fell on both geometries.

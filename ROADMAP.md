@@ -1,11 +1,17 @@
 # Neo3000 Roadmap
 
-## Current navigation override: scientific realignment [COMPLETE / PAUSED]
+## Active development
+
+Use the existing checkout on `main` by default. Isolate candidate build
+outputs, runtime state and evaluation. The active queue starts at the top of
+[`TASKS.md`](TASKS.md). Earlier worktree layouts below describe the original
+experiments. Their pinned runners keep their original isolation checks.
+
+## July 29 scientific realignment [COMPLETE]
 
 The July 29 audio/CATVM integration drift repair is complete. The long-term
-catalytic frontier remains paused at the readiness boundary. `neo-exp-0102` is
-unconsumed and must not be executed unless a new user-authorized catalytic goal
-establishes a scientifically repaired successor.
+catalytic frontier resumed under the renewed goal. `neo-exp-0102` remains
+unconsumed and frozen outside the active queue.
 
 The accepted live-terminal interface and the built, statically bound
 split-decode interface remain valuable. The split-decode server path has not
@@ -15,8 +21,6 @@ evidence of an inference-bearing phase carrier. The immediate roadmap is one
 completed foundation repair covering behavioral lifecycle custody, replay resistance,
 metadata atomicity, numerical decoherence, valid integrated oracle fixtures,
 enforced timeouts, native build binding, and one declarative controller path.
-The repository must now stop and wait for a new user-authorized
-catalytic-inference goal.
 
 Current claim and task authority lives in the top sections of
 `lab/CHECKPOINT.md` and `TASKS.md`; the append-only incident is
@@ -200,7 +204,7 @@ The stable server is the control intelligence for candidate work. It must remain
 
 ```text
 stable source identity
--> isolated candidate worktree
+-> assigned checkout with an opt-in intervention
 -> one causal intervention
 -> candidate build directory
 -> candidate server on separate port, default 9393
