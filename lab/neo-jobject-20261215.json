@@ -1,0 +1,519 @@
+{
+  "commit": "5e56325a593ac660a896b4148277e99d58e84511",
+  "controller": "76dc91552463e07c0c67f75673ccdf8a308fe050af859a5b9ff982c2023ebde8",
+  "distinct": {
+    "duplicates": 0,
+    "prior_rows": 10048
+  },
+  "gates": {
+    "accuracy": true,
+    "controls": true,
+    "parity": true,
+    "provenance": true,
+    "reconstruction": true,
+    "transport": true
+  },
+  "id": "neo-jobject-20261215",
+  "jobs": {
+    "capture": {
+      "boots": 0,
+      "elapsed": 355.05573170200023,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 31302217728,
+      "oom": 0,
+      "peak": 1785761792,
+      "swap": 0
+    },
+    "fit": {
+      "boots": 0,
+      "elapsed": 61.03954125600012,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 33019150336,
+      "oom": 0,
+      "peak": 44298240,
+      "swap": 0
+    },
+    "receiver": {
+      "boots": 130,
+      "elapsed": 49.25575519499944,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 32833306624,
+      "oom": 0,
+      "peak": 107552768,
+      "swap": 0
+    },
+    "sender": {
+      "boots": 386,
+      "elapsed": 223.49036504600008,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 31331143680,
+      "oom": 0,
+      "peak": 1681190912,
+      "swap": 0
+    },
+    "witness": {
+      "boots": 0,
+      "elapsed": 23.419648742999925,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 32862142464,
+      "oom": 0,
+      "peak": 182546432,
+      "swap": 0
+    }
+  },
+  "locks": {
+    "PROTOCOL.md": "65ea002f1b7d0923d44011124145f45ee47d485669af41ac22f01e1c086b1618",
+    "blind.py": "be64ce91fc55aec6b15f9b33b5400f83c35752ce51f23811b8592318dc2b62a3",
+    "capture": "f414c232a19d9a3ff9aa7f9ded8b64da4b8b8eab1fd70d77aa87a7e825536efd",
+    "cut_build.json": "edf50343bff2c7dd22ad2989a268e7c9655e55320fe959ff7ed2d99a0e8e8890",
+    "cut_build.py": "3a7b2090e097874f7808d6faeaa4e5e2b18cb9b2ce091aaf8acfe7f9d858490a",
+    "decoder.py": "308b23f8f72c5b5afb229f2567cb61df5a2196d131979521418d059b24816ebd",
+    "emitter.py": "ea10522ab62f2c8db12fdab716770197fdaec140c56d48710864e426d7de951e",
+    "fit": "dc932b303ced226eab00365faada8a7932bbff413764f1f6cbbbf4199f03ada5",
+    "receiver": "e4e9e6224f9b62f96f77369b1850685f7ceb78d789399a9884f7de87dfec8b31",
+    "score.py": "76dc91552463e07c0c67f75673ccdf8a308fe050af859a5b9ff982c2023ebde8",
+    "sender": "980bd82e3c31b368d141fc12bebe78b8f8414bca764262aa9010e4322f0bfdd2",
+    "train.py": "d67c282a5b3e4b1e5ee98efc9cbe1760c29a9f6f30304a96ac83368cbd8bd67c",
+    "trial.py": "0944df00d31707def3d525ca55cbbc0cc9e905e060537e79e5783c005ac3a202",
+    "witness": "3448146235dc7b6c1e2be7f4ec885ce213216e9f5b0de09aa7fc788838a9828c",
+    "witness.py": "f19f34c590f9e9c39bcbe9332518bb2454d05f4372dcc4328735813544236205"
+  },
+  "panels": {
+    "replica": {
+      "comparisons": {
+        "linear": {
+          "adjusted": 5.808287878439344e-15,
+          "by_family": {
+            "axis": 0.031494140625,
+            "direction": 0.03662109375,
+            "full": 0.02490234375,
+            "pair": 0.0263671875
+          },
+          "ci95": [
+            0.025553385416666668,
+            0.03743489583333333
+          ],
+          "gap": 0.031494140625,
+          "groups_negative": 4,
+          "groups_positive": 57,
+          "losses": 463,
+          "p": 5.808287878439344e-15,
+          "pass": true,
+          "unchanged": 10975,
+          "wins": 850
+        },
+        "original": {
+          "adjusted": 1.3335686721571705e-17,
+          "by_family": {
+            "axis": 0.06591796875,
+            "direction": 0.074462890625,
+            "full": 0.05224609375,
+            "pair": 0.05859375
+          },
+          "ci95": [
+            0.05712890625000001,
+            0.075439453125
+          ],
+          "gap": 0.06632486979166667,
+          "groups_negative": 4,
+          "groups_positive": 59,
+          "losses": 604,
+          "p": 4.445228907190568e-18,
+          "pass": true,
+          "unchanged": 10265,
+          "wins": 1419
+        }
+      },
+      "groups": 64,
+      "precision": {
+        "linear": {
+          "dense_rate": 0.8173014322916666,
+          "flips": [],
+          "maximum": 6.377517691724677e-08,
+          "minimum_live": 8.621869528225787e-06,
+          "out_of": 16384,
+          "sign_changes": 0
+        },
+        "original": {
+          "dense_rate": 0.782470703125,
+          "flips": [],
+          "maximum": 5.2989842791451025e-08,
+          "minimum_live": 6.617926000415664e-06,
+          "out_of": 16384,
+          "sign_changes": 0
+        },
+        "residual": {
+          "dense_rate": 0.8487955729166666,
+          "flips": [],
+          "maximum": 1.648094470618755e-07,
+          "minimum_live": 9.191932332008879e-06,
+          "out_of": 16384,
+          "sign_changes": 0
+        }
+      },
+      "questions": "9d37947481cbecafa945a7066569131f48e5d5b08fa7115f0b2a6b8c315a5648",
+      "results": {
+        "linear": {
+          "by_family": {
+            "axis": 0.821044921875,
+            "direction": 0.810302734375,
+            "full": 0.773193359375,
+            "pair": 0.820556640625
+          },
+          "ci95": [
+            0.8094075520833334,
+            0.8251953125
+          ],
+          "cosine": 0.7535660101693069,
+          "mse": 0.03129233316326759,
+          "n": 12288,
+          "points": 10043.0,
+          "rate": 0.8173014322916666,
+          "signal_mse": 0.041452487387454606,
+          "ties": 0
+        },
+        "null": {
+          "by_family": {
+            "axis": 0.504638671875,
+            "direction": 0.503173828125,
+            "full": 0.500244140625,
+            "pair": 0.49072265625
+          },
+          "ci95": [
+            0.486328125,
+            0.5125325520833333
+          ],
+          "cosine": 0.01380153403966228,
+          "mse": 0.0747100640579278,
+          "n": 12288,
+          "points": 6138.0,
+          "rate": 0.49951171875,
+          "signal_mse": 0.11734559633270616,
+          "ties": 0
+        },
+        "original": {
+          "by_family": {
+            "axis": 0.78662109375,
+            "direction": 0.7724609375,
+            "full": 0.745849609375,
+            "pair": 0.788330078125
+          },
+          "ci95": [
+            0.7726236979166667,
+            0.79248046875
+          ],
+          "cosine": 0.6725407708189609,
+          "mse": 0.0365051679866145,
+          "n": 12288,
+          "points": 9615.0,
+          "rate": 0.782470703125,
+          "signal_mse": 0.051403031187856135,
+          "ties": 0
+        },
+        "residual": {
+          "by_family": {
+            "axis": 0.8525390625,
+            "direction": 0.846923828125,
+            "full": 0.798095703125,
+            "pair": 0.846923828125
+          },
+          "ci95": [
+            0.841796875,
+            0.8558756510416666
+          ],
+          "cosine": 0.8015856462965856,
+          "mse": 0.02241969697159045,
+          "n": 12288,
+          "points": 10430.0,
+          "rate": 0.8487955729166666,
+          "signal_mse": 0.025384720683753574,
+          "ties": 0
+        },
+        "rotated": {
+          "by_family": {
+            "axis": 0.488525390625,
+            "direction": 0.4921875,
+            "full": 0.4873046875,
+            "pair": 0.5009765625
+          },
+          "ci95": [
+            0.4790852864583333,
+            0.50830078125
+          ],
+          "cosine": -0.026072288752609404,
+          "mse": 0.08148081058027609,
+          "n": 12288,
+          "points": 6069.0,
+          "rate": 0.493896484375,
+          "signal_mse": 0.13474718081849774,
+          "ties": 0
+        },
+        "shuffled": {
+          "by_family": {
+            "axis": 0.486328125,
+            "direction": 0.49169921875,
+            "full": 0.489013671875,
+            "pair": 0.4990234375
+          },
+          "ci95": [
+            0.4798990885416667,
+            0.5048014322916666
+          ],
+          "cosine": -0.030810351773123433,
+          "mse": 0.10363630896936257,
+          "n": 12288,
+          "points": 6050.0,
+          "rate": 0.4923502604166667,
+          "signal_mse": 0.1791507963673077,
+          "ties": 0
+        }
+      },
+      "source": "97671a21b29acd116019e5f07a682d33f7aacdedff2080c24305fd2c2f377abe"
+    },
+    "shift": {
+      "comparisons": {
+        "linear": {
+          "adjusted": 1.8821749714348357e-16,
+          "by_family": {
+            "axis": 0.036376953125,
+            "direction": 0.037109375,
+            "full": 0.02978515625,
+            "pair": 0.037841796875
+          },
+          "ci95": [
+            0.031168619791666664,
+            0.04305013020833333
+          ],
+          "gap": 0.037109375,
+          "groups_negative": 3,
+          "groups_positive": 60,
+          "losses": 357,
+          "p": 9.410874857174178e-17,
+          "pass": true,
+          "unchanged": 11118,
+          "wins": 813
+        },
+        "original": {
+          "adjusted": 3.686287386450715e-18,
+          "by_family": {
+            "axis": 0.063232421875,
+            "direction": 0.068359375,
+            "full": 0.05322265625,
+            "pair": 0.057373046875
+          },
+          "ci95": [
+            0.05452473958333333,
+            0.071533203125
+          ],
+          "gap": 0.06298828125,
+          "groups_negative": 1,
+          "groups_positive": 63,
+          "losses": 455,
+          "p": 9.215718466126788e-19,
+          "pass": true,
+          "unchanged": 10604,
+          "wins": 1229
+        }
+      },
+      "groups": 64,
+      "precision": {
+        "linear": {
+          "dense_rate": 0.8450520833333334,
+          "flips": [],
+          "maximum": 7.973348714607198e-08,
+          "minimum_live": 2.9977952748797e-05,
+          "out_of": 16384,
+          "sign_changes": 0
+        },
+        "original": {
+          "dense_rate": 0.8191731770833334,
+          "flips": [],
+          "maximum": 6.639145516684763e-08,
+          "minimum_live": 3.8399623175505715e-06,
+          "out_of": 16384,
+          "sign_changes": 0
+        },
+        "residual": {
+          "dense_rate": 0.8821614583333334,
+          "flips": [],
+          "maximum": 1.4689051031080425e-07,
+          "minimum_live": 3.3411959295265303e-06,
+          "out_of": 16384,
+          "sign_changes": 0
+        }
+      },
+      "questions": "b7c3416f3f45810f06c3f9689dacf72febd004f8b53b4299f16ffbdd7918b78b",
+      "results": {
+        "linear": {
+          "by_family": {
+            "axis": 0.875244140625,
+            "direction": 0.838134765625,
+            "full": 0.78564453125,
+            "pair": 0.82177734375
+          },
+          "ci95": [
+            0.8363444010416667,
+            0.8536783854166666
+          ],
+          "cosine": 0.7693931830673078,
+          "mse": 0.02969401033595589,
+          "n": 12288,
+          "points": 10384.0,
+          "rate": 0.8450520833333334,
+          "signal_mse": 0.03777999908483429,
+          "ties": 0
+        },
+        "null": {
+          "by_family": {
+            "axis": 0.501708984375,
+            "direction": 0.517333984375,
+            "full": 0.509521484375,
+            "pair": 0.49951171875
+          },
+          "ci95": [
+            0.49251302083333326,
+            0.519775390625
+          ],
+          "cosine": 0.01379998677174677,
+          "mse": 0.07471015225482845,
+          "n": 12288,
+          "points": 6220.0,
+          "rate": 0.5061848958333334,
+          "signal_mse": 0.1169514036018856,
+          "ties": 0
+        },
+        "original": {
+          "by_family": {
+            "axis": 0.848388671875,
+            "direction": 0.806884765625,
+            "full": 0.76220703125,
+            "pair": 0.80224609375
+          },
+          "ci95": [
+            0.8089192708333333,
+            0.82958984375
+          ],
+          "cosine": 0.7130220372401324,
+          "mse": 0.03321541759649917,
+          "n": 12288,
+          "points": 10066.0,
+          "rate": 0.8191731770833334,
+          "signal_mse": 0.044691855664764704,
+          "ties": 0
+        },
+        "residual": {
+          "by_family": {
+            "axis": 0.91162109375,
+            "direction": 0.875244140625,
+            "full": 0.8154296875,
+            "pair": 0.859619140625
+          },
+          "ci95": [
+            0.875,
+            0.8893229166666666
+          ],
+          "cosine": 0.8280933516112498,
+          "mse": 0.019753907009828986,
+          "n": 12288,
+          "points": 10840.0,
+          "rate": 0.8821614583333334,
+          "signal_mse": 0.02008236237870255,
+          "ties": 0
+        },
+        "rotated": {
+          "by_family": {
+            "axis": 0.511962890625,
+            "direction": 0.51904296875,
+            "full": 0.520751953125,
+            "pair": 0.497314453125
+          },
+          "ci95": [
+            0.49560546875,
+            0.5231119791666667
+          ],
+          "cosine": 0.02138315491319767,
+          "mse": 0.07976667402192308,
+          "n": 12288,
+          "points": 6260.0,
+          "rate": 0.5094401041666666,
+          "signal_mse": 0.13089039292568083,
+          "ties": 0
+        },
+        "shuffled": {
+          "by_family": {
+            "axis": 0.49560546875,
+            "direction": 0.4931640625,
+            "full": 0.509765625,
+            "pair": 0.505615234375
+          },
+          "ci95": [
+            0.486572265625,
+            0.509765625
+          ],
+          "cosine": -0.0059027997418824914,
+          "mse": 0.10460286332092487,
+          "n": 12288,
+          "points": 6121.0,
+          "rate": 0.4981282552083333,
+          "signal_mse": 0.18159935902433405,
+          "ties": 0
+        }
+      },
+      "source": "fe5ab51c5d6f340b45b127d7850139603ece20b7cd1b6fafdc4cf29397180e5d"
+    }
+  },
+  "passed": true,
+  "resources": {
+    "boots": 516,
+    "elapsed": 712.2610419419998,
+    "minimum_available": 31302217728,
+    "oom": 0,
+    "peak": 1785761792,
+    "swap": 0
+  }
+}
