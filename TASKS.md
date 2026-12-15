@@ -943,10 +943,19 @@ constructively unbounded local Agents-A1 inference.
   receivers retrieved identity. The hidden swap failed. The separate
   pre-attention reconstruction passed both private-query comparisons
   while trailing the compact linear bypass.
+- [x] [Reconstruct the shared J inputs on V15 and check OP58](lab/V15.md).
+  Both checkpoints matched the dense signs. The vote was accurate at
+  limited coverage and lost to donor confidence at equal coverage.
+- [x] [Substitute the complete Qwen beta projection and test OP55](lab/V15.md).
+  Exact limb products reproduced all 32 hidden states without correction.
+  The smaller SVD failed. Keep the native checkpoint cost explicit.
 - [ ] Freeze the complete J interface before an independently selected
   distribution and a receiver from a third family. Hold reconstruction
   and scoring fixed while changing entry depth. Test a shared decision
   rule without axis-specific centering and retain the linear controls.
+- [ ] Withhold the native gate until a new external Qwen forward is
+  sealed. Derive operands from the source sensor and RMS weights. Test
+  limb corruption and persistent reuse against a direct streaming dot.
 - [ ] Move the layer-zero causal convolution and SiLU into the guest.
   Compare the complete prefill and feedback tensors, state updates,
   disabled path and all final score digests.

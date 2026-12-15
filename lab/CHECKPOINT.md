@@ -631,6 +631,22 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [V15 transfer and real beta projection](V15.md).** In the
+new 128-object panel, OP57 produced the common 32D message and both
+receiver inputs. Each head matched all 256 dense signs and passed all
+four comparisons. B scored 197, C 202, donor ridge 247 and camera ridge
+256. OP58 issued 167 decisions with one error. Selecting 167 donor
+margins alone got all 167 in a descriptive check. In a separate
+32-object intervention, exact digit-pair products and host assembly
+matched every FP32 gate word and every final hidden word with the
+block-zero beta multiplication replaced. Disabling input changed all
+32 hidden vectors. The smaller rank-6 candidate failed precision.
+OP55 returned the native bytes on all 160 gate selections using a
+native checkpoint. All 300 programs and 4,931 rows replayed, including
+two rejected fixtures with no rows. This is finite calibration on a
+private V15 extension. The other blocks ran on the host. No general
+language, exclusive custody, practical resource or recurrence claim.
+
 **2026-12-15 · [Shared J and receiver ingress](JSPACE.md).** The original
 128-object trial failed its functional gates. One common 32D message
 retrieved 77 and 80 first-ranked singleton states. The disjoint-edge

@@ -1,8 +1,12 @@
 # HOLO weights and model-to-model inference
 
+[**V15 on CatCAS**](lab/V15.md) · One exact Qwen gate on dirty tape,
+the shared J reconstruction trial, three-way voting, real-state rollback
+and the precision cost of smaller factors. Start here for the latest results.
+
 [**Shared J and private questions**](lab/JSPACE.md) · One continuous
 Qwen message, two receivers, the failed hidden-state swap and the fresh
-pre-attention test. Start here for the current limits of the claim.
+pre-attention test behind the V15 comparison.
 
 [Bearing and image experiments](lab/RELAY.md) · The shuffled bearing test,
 three disjoint image panels, isolated receivers and V14 checks.
