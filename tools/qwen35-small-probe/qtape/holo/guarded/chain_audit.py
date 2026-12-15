@@ -20,7 +20,7 @@ def audit(r, sealed, *, coordinates=False):
     if coordinates:
         import coordinates as driver
         worker = driver.WORKER
-        rt.need(r["driver"] == driver.DRIVER == hash_file(n.__file__), "parent driver")
+        rt.need(r.get("driver") == driver.DRIVER == hash_file(n.__file__), "parent driver")
     freeze = json.loads(sealed)
     rt.need(rt.sha(sealed) == r["predictions"] and rt.encode(freeze)+b"\n" == sealed, "seal")
     rt.need(freeze["controller"] == r["controller"] == hash_file(driver.__file__) and
@@ -126,9 +126,9 @@ def coordinate_audit(data, sealed, source, previous, replay):
             rt.need({k:v for k,v in a.items() if k not in omit}==
                     {k:v for k,v in b.items() if k not in omit},"changed guest evidence")
         stages=comp["native_vs_oracle"]
-        rt.need(len(stages)==3 and all(t["words"]==36864 and
-                t["differences"]==0 and t["observed"]==t["reference"] for t in stages)
-                ==all(comp["arms"]["live"]["against_native"]), "native diagnostics")
+        rt.need(len(stages)==3 and all(t["words"]==36864 for t in stages) and
+                [t["differences"]==0 and t["observed"]==t["reference"] for t in stages]
+                ==comp["arms"]["live"]["against_native"], "native diagnostics")
     result["independent_replay"]=True
     return result
 
