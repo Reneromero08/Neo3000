@@ -42,3 +42,23 @@ Do not substitute any new prediction for the historical outcomes.
 The proposed numerical mechanism is cancellation of almost identical
 query features amplified by a large learned readout. Report the scale
 even if this hypothesis fails. No guest or Qwen forward in this audit.
+
+## Fresh public data · neo-janchors-20261215
+
+Build an opt-in early stop after Qwen3.5-0.8B BF16 residual block four
+using the same static libraries and four explicit singleton coordinates.
+Keep the archived camera, centering, basis and emission map unchanged.
+Require exact FP32 byte identity with all 576 previously sealed fourth
+block outputs on CatCAS, then replay two sentinels after the last row.
+A failed check disqualifies the shortcut. No tokenizer or LM head.
+
+Draw 8,192 training and 1,024 validation unit vectors with a fixed public
+seed. Vary signal distributions and the energy of the nuisance subspace.
+Do not reuse queries, labels or rows from any hidden experiment. Encode
+with the same eight-row Q26 OP57 arithmetic on the host for training.
+Require finite, unique projected messages and max coordinate error below
+2e-5 versus dense. Check this host arithmetic against the actual guest
+in the prospective study. Seal the public split, inputs, hidden digest,
+continuous messages, resource accounting and calibration file hash.
+Training and model selection may use this development split only.
+Fresh blind trials and thresholds will be registered after calibration.
