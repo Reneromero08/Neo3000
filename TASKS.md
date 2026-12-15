@@ -922,13 +922,19 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Connect the NEO projection to V12 OP 44](lab/CHECKPOINT.md#v12-conditional-routing-on-catcas).
   Both plugin branches matched their direct controls. Fifteen invalid
   graphs stopped before node zero. Public vectors only.
+- [x] [Recover HOLO weights and route continuous observations through V12](HOLO.md).
+  The initial bearing panel missed. The new rotation test met the frozen
+  count gate at six of eight messages. Strictly separate four-sector
+  V13 output replay from the continuous transfer itself.
+- [x] Test the model-derived OP 44 branch with matched writes suppressed.
+  The same four BF16 rows and hidden inputs took different routes. The
+  live projection path borrowed seeded guest RAM, clear of model weights.
+- [ ] Test fresh, independently sampled private headings with one requested
+  action per message. Charge all eight rotated forwards, compare the same
+  compact geometry control and freeze a cross-checkpoint transfer test.
 - [ ] Move the layer-zero causal convolution and SiLU into the guest.
   Compare the complete prefill and feedback tensors, state updates,
   disabled path and all final score digests.
-- [ ] Test a live model-derived decision inside OP 44 with a matched
-  disabled alternative and identical weight ownership. Keep its writable
-  scratch (including the separate fault-test tape) clear of all real
-  model weights outside the loan.
 - [ ] Isolate first-fork preparation from first-use model computation on
   a fresh pair. Compare a closed fork without a query against the
   21-position practice intervention, keeping both cold orders visible.

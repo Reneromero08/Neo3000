@@ -5,6 +5,111 @@
 Start here to recover the old experiments. [The checkpoint ledger](lab/CHECKPOINT.md)
 records new runs. [AGS inference](lab/AGS_INFERENCE.md) maps the V10–V12 kernels.
 
+## CatCAS result · 15 December 2026
+
+**Two fresh instances of the same frozen Qwen3.5-0.8B checkpoint exchanged
+a continuous bearing through the V12 guest.** A saw a goal direction.
+B had its own heading and had to give a forward/left steering vector.
+The sender alone could not know the answer. Neither instance received
+text, token IDs, answer choices or the other's KV cache. This is a trained
+interface for one geometric task. It leaves language transfer and
+communication between different checkpoints open.
+
+[Build and audit instructions](tools/qwen35-small-probe/qtape/holo/README.md)
+· [Weight gate](lab/neo-holo-v12-weights-20261215.json)
+· [Embedding parity](lab/neo-holo-embeddings-20261215.json)
+· [First panel](lab/neo-holo-bearing-20261215.json)
+· [Fresh panel](lab/neo-holo-compass-20261215.json)
+· [V13 replay](lab/neo-holo-steer-20261215.json)
+
+### Weight recovery
+
+- CatCAS stores the original GGUF and `models/qwen35-08b-lossless-v1.holo`
+  side by side in the NEO inference deployment. The new indexed file is
+  1,063,182,585 bytes versus 1,516,744,736 bytes. That saves 432.55 MiB
+  per stored copy (29.90%). Both files still exist. No disk space was
+  reclaimed by this experiment.
+- Decoding all 1,447 blocks reproduced GGUF SHA-256
+  `cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5`.
+  Archive SHA-256
+  `be347e453843b63d8674d81a49689db5d53bd9b5e3773940a1f2357bb57a7f9f`.
+  Of the blocks, 1,433 used rotate-and-split, four split only and ten
+  plain Zstandard. The pack and verification process peaked at 40,968 KiB.
+- The archive worker supplies checked random reads to the GGUF loader.
+  Across six distinct continuous inputs, all 6,144 final hidden floats
+  matched the dense control bit for bit. The first input repeated exactly
+  after clearing state. No vocabulary head ran. The model still loads
+  dense CPU tensors. The paired loader timings were 26.7 s for the archive
+  versus 1.8 s for dense, excluding archive preflight. Peak child RSS in
+  that experiment was about 1.52 GiB. No inference RAM saving or speedup
+  has been established.
+
+### What V12 computed
+
+Each message used 32 ordered similarities to training anchors plus four
+measurements against real first-layer QKV rows recovered from the archive.
+OP 44 ran nine four-row projections on dirty guest RAM. Each returned its
+signed 576-bit sums and published one winning index for routing. The host
+checked the sums against independent integer arithmetic after execution.
+Only the emitted sums entered the eight-coordinate message. Procrustes
+mapped A's frame into B's. A train-only linear adapter supplied continuous
+B inputs. A ridge readout trained on 576 combinations interpreted B's
+neural outputs. No model weights were trained.
+
+The physical loan was 4,608 bytes of a seeded 16 KiB guest tape. Each
+program restored the tape and bus. The separate weight calibration
+returned identical values on two seeds. Disabling writes zeroed the sums
+and changed the branch. The host kept operands and audit evidence. The
+guest did not run the entire transformer or own its recurrent state.
+
+### Blind actions
+
+| Condition | Within 22.5° of the correct direction | Mean error |
+| --- | ---: | ---: |
+| First panel, single view | 35/64 | 33.05° |
+| Fresh panel, same single-view rule | 29/64 | 33.26° |
+| Fresh panel, rotation average | **48/64** | **18.52°** |
+| Fresh panel, tape writes disabled | 8/64 | 90.00° |
+| Fresh panel, no alignment | 0/64 | 117.27° |
+| Fresh panel, incorrect anchor pairs | 0/64 | 89.68° |
+| Fresh panel, four QKV measurements masked | 32/64 | 18.79° |
+| Fresh panel, compact analytic solver on the recovered bearing | 48/64 | 17.09° |
+
+The first panel failed. Its errors suggested asking the receiver about
+eight rotations of its own heading, rotating its answers back and
+averaging. The second experiment used fresh angles. It kept the same
+fitted map, training observations and acceptance thresholds. Its mean
+direction cosine was 0.9253 against a minimum of 0.8. It met the count
+threshold of 48 exactly. Two of 40,320 whole-message permutations did
+at least as well. This is an association test on **eight messages**,
+each applied at eight headings. Six messages met tolerance. The other
+two missed by about 23.2° and 49.9°. The eight views share work on this
+grid and would cost eight forwards for an isolated request.
+
+The analytic baseline matched the success count with less angular error.
+Masking the QKV measurements reduced the success count but slightly
+improved cosine. The evidence supports a causal effect of tape writes and
+alignment on this task. A distinct advantage over direct geometry, or a
+general benefit from adding model-weight coordinates, remains unproven.
+
+### V13 after scoring
+
+Stock AGS `8ee223d56` accepts a mode-1 external witness in OP 46. Its
+published example uses fixed scores. NEO instead took the first heading
+for each **original** message and projected those saved model outputs onto
+four cardinal directions. All eight sector decisions reached the intended
+OP 44 destinations, exercising all four paths. The selected HDC or
+Kuramoto result matched the corresponding direct control, the tape
+returned and a one-bit digest change was rejected in isolation. These
+are four application scores. No vocabulary logits or live feedback were
+involved. The seal checks integrity, not authorship.
+
+**Next experiment.** Freeze new goal and heading samples that do not
+form a complete rotation grid. Compare a single query with all eight
+views, the compact solver and a second checkpoint. Count the extra
+forwards and report uncertainty by message. Keep the V13 steering test
+separate until its branch changes the next neural observation.
+
 ## What survived
 
 | Source | What it establishes | Remaining question |
@@ -73,7 +178,7 @@ has different overhead. These are disk sizes. The model still needs working
 storage, activations and recurrent state. Keep the new lossless envelope
 separate from legacy lossy formats and from the geometric message.
 
-## Next test
+## Original plan before contact
 
 Use the pinned 0.8B GGUF on CatCAS. Verify every recovered block before use,
 measure the tape while occupied and after return, and suppress only the loan

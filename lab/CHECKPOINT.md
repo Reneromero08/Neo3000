@@ -629,6 +629,31 @@ discovery, with no reported device loss. The connection had dropped during
 the initial file transfer. Resume verified the prefix, then the complete
 GGUF digest before model contact.
 
+### HOLO continuous transfer on CatCAS
+
+**2026-12-15** · [Report and archive map](../HOLO.md) ·
+[Methods and offline checks](../tools/qwen35-small-probe/qtape/holo/README.md).
+The four [weights](neo-holo-v12-weights-20261215.json),
+[loader](neo-holo-embeddings-20261215.json),
+[first transfer](neo-holo-bearing-20261215.json) and
+[fresh transfer](neo-holo-compass-20261215.json) records bind separate
+gates. The [V13 replay](neo-holo-steer-20261215.json) follows scoring.
+
+The indexed archive recovered all 1,516,744,736 bytes. It saves 29.90%
+in storage. The loader still allocates dense weights. Six fresh continuous
+observations and a reset check matched dense hidden-state bytes.
+V12's nine projection leaves supplied the 36 readings behind each
+eight-coordinate message. All loan hashes returned. Disabling writes
+removed the steering information. The first action panel missed at 35/64.
+The follow-up combined eight private heading views. It reached 48/64
+on fresh directions, compared with 29/64 on those same single views.
+The effective unit is a message (six of eight at tolerance).
+The compact solver matched the count at lower mean angular error.
+The representation transfer is bounded to one checkpoint with calibrated
+interfaces. No language task, general computational advantage or RAM
+reduction is established. The V13 application witness replay reached all
+four destinations. Its discrete scores never entered the neural test.
+
 ### V12 conditional routing on CatCAS
 
 On 2026-12-15 the [public integration test](../tools/qwen35-small-probe/qtape/v11/native/README.md#v12-conditional-projection)

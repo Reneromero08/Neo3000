@@ -17,6 +17,8 @@ BINDINGS = {
     "v12-weights": "0c845b1736dc6ce3c067e8bbb3182de4b0c10142c65542b691e763c4338e7e2c",
     "embeddings": "09718bf50e623d52bf44934fc87bae8c0cc4cb5c796f39f696b21d1a5403d29a",
     "bearing": "e9fd2a6a17ac974563e8c5001d375e3122c4541abbaa411fac64dd369c96c2d8",
+    "compass": "090fbadb00c2d6ba00d4c9bfa97cb923bca7d0f87a8fea591b6431884f49b984",
+    "steer": "84c21a08d827bbf65b189dfd104ee94edec06fb98ebfc33f8e42c2f795a0327c",
 }
 
 
@@ -104,6 +106,8 @@ def check_panel(record, compass):
                                           "linear_input", "wrong_pairs"))
     ok = (scores[0] >= .8 and m["aligned"]["within_22_5"] >= 48 and
           scores[0] - worst >= .4 and hits/40320 < .01)
+    if compass:
+        ok = ok and scores[0] > raw["cosine"] and m["aligned"]["within_22_5"] > raw["within_22_5"]
     require(bool(ok) == record["accepted"], "gate")
     print(record["id"], "accepted", bool(ok), "cosine", round(scores[0], 5),
           "within 22.5", m["aligned"]["within_22_5"], "permutation count", hits)
@@ -124,5 +128,10 @@ def check_steer(record, panel):
 if __name__ == "__main__":
     check_weights(load("v12-weights"), load("embeddings"))
     first = load("bearing")
-    check_panel(first, False)
+    require(not check_panel(first, False), "historical miss")
+    second = load("compass")
+    require(check_panel(second, True), "follow-up")
+    require(all(first[k] == second[k] for k in ("train", "map", "receiver_bank", "qkv"))
+            and first["sender"]["anchors"] == second["sender"]["anchors"], "changed fit")
+    check_steer(load("steer"), first)
     print("Verified offline receipts. No new inference.")

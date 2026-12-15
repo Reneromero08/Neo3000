@@ -2,6 +2,11 @@
 
 ## Active development
 
+[HOLO and continuous transfer on CatCAS](HOLO.md) records the exact
+0.8B storage path, V12 projection loans, tokenizer-free observation
+test and V13 action replay. Test independent single requests and a
+different checkpoint before extending the communication claim.
+
 The [CatCAS kernel roadmap](lab/CATCAS_KERNEL.md) covers reciprocal
 tokenizer and Qwen memory loans on V10, the [tested V11 module interface](tools/qwen35-small-probe/qtape/v11/README.md),
 the [full-vocabulary V11 generation result](lab/CHECKPOINT.md#v11-full-vocabulary-generation-on-catcas),

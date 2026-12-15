@@ -130,10 +130,16 @@ static void project(NEO_LEAF_ARGS) {
 #endif
     marks = 0;
     snapshot(before);
+#ifdef NEO_PROFILE
     if (!c.write_enabled) snapshot(mid);
+#endif
     unsigned n = head->apply(&c);
     snapshot(after);
+#ifdef NEO_PROFILE
     if (n != NEO_SCORES || marks != (unsigned)c.write_enabled || !v11_sha_eq(before, after)) neo_refuse();
+#else
+    if (n != NEO_SCORES || marks != 1 || !v11_sha_eq(before, after)) neo_refuse();
+#endif
 #ifdef NEO_IR
     if (in_ir && v11_get_in_pipeline()) publish_row(tape,score);
 #endif
