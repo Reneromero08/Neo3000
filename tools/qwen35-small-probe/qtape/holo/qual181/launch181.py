@@ -55,8 +55,9 @@ def get(role):
 
 def run(role,body,modules,deny=()):
     check(role in ('diagnose','encode','predict','recheck','pilot') and not file(role+'.json').exists(),'stage')
+    revision=rev()
     for p in [HERE/'launch181.py',*modules]:
-        check(not p.is_symlink() and git('show',rev()+':'+str(p.resolve().relative_to(ROOT)))==p.read_bytes(),'code')
+        check(not p.is_symlink() and git('show',revision+':'+str(p.resolve().relative_to(ROOT)))==p.read_bytes(),'code')
     ids=[send('q181',p.read_bytes()) for p in modules]
     h=send('batch',body)
     opts=['PrivateNetwork=yes','NoNewPrivileges=yes','ProtectSystem=strict','PrivateDevices=yes',
@@ -73,11 +74,11 @@ def run(role,body,modules,deny=()):
     for key in deny:
         check(len(key)==64 and set(key)<=set('0123456789abcdef'),'mask')
         cmd+='-p"InaccessiblePaths=$PWD/bin/g-batch-'+key[:14]+'" '
-    cmd+=shlex.join(['/usr/bin/python3','-B','-u','bin/g-q181-'+ids[0][:14],role,rev(),h,*ids,*deny])
+    cmd+=shlex.join(['/usr/bin/python3','-B','-u','bin/g-q181-'+ids[0][:14],role,revision,h,*ids,*deny])
     subprocess.run(SSH+['cd ~neo3000/neo-inference && '+cmd],check=True)
     if role!='pilot':
         meta=get(role)
-        check(meta['revision']==rev() and meta['controller']==ids[0] and meta['packet']==h,'binding')
+        check(meta['revision']==revision and meta['controller']==ids[0] and meta['packet']==h,'binding')
 
 
 def old():
