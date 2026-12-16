@@ -1,0 +1,131 @@
+{
+  "costs": {
+    "constant_half": 6889419695,
+    "cpu_mC": 55625,
+    "device_bytes": 1384213504,
+    "elapsed_s": 78.147428104,
+    "gpu_copy_s": 20.922830848,
+    "gpu_dispatch_s": 13.89752912,
+    "gpu_mC": 51000,
+    "initial_free": 1932525568,
+    "mapped_bytes": 2761708544,
+    "minimum_free": 547225600,
+    "reference_bytes": 16529940480,
+    "registered_half": 8577649277,
+    "restored": 5509980160
+  },
+  "direction_wtl": [
+    21125090,
+    73279,
+    324991
+  ],
+  "gains": {
+    "first": {
+      "common": 248,
+      "full": 0.0758320596203381,
+      "on_common": 0.0782782550919619,
+      "wins": 32
+    },
+    "first_linear": {
+      "common": 248,
+      "full": 0.13023091484235036,
+      "on_common": 0.1344319120953294,
+      "wins": 32
+    },
+    "linear": {
+      "common": 248,
+      "full": 0.045066674250965,
+      "on_common": 0.046520437936479996,
+      "wins": 32
+    },
+    "matched": {
+      "common": 248,
+      "full": -0.19037607088225886,
+      "on_common": -0.1965172344591059,
+      "wins": 0
+    },
+    "misregistered": {
+      "common": 248,
+      "full": 0.15443275588854388,
+      "on_common": 0.15941445769140014,
+      "wins": 32
+    },
+    "next": {
+      "common": 240,
+      "full": 0.15102727729241044,
+      "on_common": 0.13439959440192734,
+      "wins": 32
+    },
+    "raw": {
+      "common": 248,
+      "full": -0.22162606888588143,
+      "on_common": -0.1965172344591059,
+      "wins": 0
+    },
+    "second": {
+      "common": 248,
+      "full": 0.06573087769521116,
+      "on_common": 0.06785122858860507,
+      "wins": 32
+    }
+  },
+  "half": {
+    "first": 7741982989,
+    "first_linear": 7142509763,
+    "linear": 8081016315,
+    "matched": 10675586024,
+    "mean": 8577649277,
+    "misregistered": 6875806435,
+    "next": 6913334674,
+    "raw": 11019959762,
+    "second": 7853297613
+  },
+  "id": "neo-infinity-device-175",
+  "independent_scenes": 32,
+  "physical": true,
+  "precision_generalization": true,
+  "query_only_oracle": 0.6251764520872612,
+  "rates": {
+    "first": 0.7025418208583895,
+    "first_linear": 0.6481429656363772,
+    "linear": 0.7333072062277626,
+    "matched": 0.9687499513609864,
+    "mean": 0.7783738804787276,
+    "misregistered": 0.6239411245901837,
+    "next": 0.6273466031863171,
+    "raw": 0.999999949364609,
+    "second": 0.7126430027835163
+  },
+  "raw": "432a73e423b1aeb33be2ec5be84d46f91ad649fd579bc33352cbad9a0fa1b010",
+  "resource": {
+    "available_min": 13698392064,
+    "cpu_seconds": 312.190795,
+    "elapsed": 78.38227146700228,
+    "events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "peak": 16585146368,
+    "swap": 0
+  },
+  "returned_bytes": 22039920640,
+  "rows": 256,
+  "sign_tests": 44079841280,
+  "source": "014574f25885e3890af1ae5af21b571e9e3dee00e7abd2ff21dfd78fb7c38094",
+  "ties": [
+    0,
+    0,
+    26240,
+    26240,
+    0,
+    0,
+    263,
+    0,
+    5
+  ],
+  "total": 5509980160
+}

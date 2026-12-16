@@ -1,0 +1,13 @@
+{
+  "audit": "432a73e423b1aeb33be2ec5be84d46f91ad649fd579bc33352cbad9a0fa1b010",
+  "counts": "772baf4ea400829ba4d180aac040620249ef7778e0e60a4d82bc1caaac3c2fa1",
+  "half_scores": 2048,
+  "id": "neo-infinity-device-175-compact",
+  "implementation": "8af8206c895f830c92476ed4bd3f86cfe7785287cf0c8cdb978db3848d3e5993",
+  "partial_sums_per_vector": 13122,
+  "questions_per_row": 21523360,
+  "rows": 256,
+  "selfchecks": 72,
+  "source": "014574f25885e3890af1ae5af21b571e9e3dee00e7abd2ff21dfd78fb7c38094",
+  "tie_counts": 2304
+}
