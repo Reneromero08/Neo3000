@@ -1069,8 +1069,12 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Compare J-only readouts at equal storage on fresh two- and
   three-stroke panels](lab/JONLY178.md). Gaussian kernel ridge beat
   Feral on both. All 256 loans and 16 whole tape returns verified.
-- [ ] Compare shorter kernel dictionaries and expanded features against
-  4,312-byte affine ridge. Localize residual errors on spent 176–178,
+- [x] [Compress the kernel and test eleven J-only readers](lab/COMPACT179.md).
+  The 4,312-byte supervised reader beat the full kernel on both blind
+  panels. Pure imitation lost. The exact reader requires 58,624 bytes.
+- [ ] Compare the supervised 44-row reader with affine, expanded and full
+  kernel fits on identical data with matched supervision. Hold optimizer
+  budget fixed for the mixture ablation. Localize errors on spent 176–179,
   separating calibration, blend weights and representation before a
   new transfer.
 - [ ] Compare isolated image discrimination of the fixed 0.8B path and

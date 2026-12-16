@@ -631,6 +631,14 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Compact J readers](COMPACT179.md).**
+Frozen tokenizer-free V16 study 179 verified 272 loans and 17 owner
+returns. A 4,312-byte supervised reader beat the 95,328-byte kernel
+by .007152 and .005458 Brier and gained 798 of 65,536 answers. Pure
+imitation lost 308. The exact 58,624-byte reader preserved the original
+dictionary and forecasts. Only the task-specific gain and storage
+identity are established. No reduction in measured runtime RAM claimed.
+
 **2026-12-16 · [Blind matched J-only readouts](JONLY178.md).**
 At 95,328 numerical bytes per candidate, Gaussian kernel ridge beat
 Feral by .010618 and .007673 Brier on fresh two- and three-stroke

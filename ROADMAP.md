@@ -15,8 +15,10 @@ won. [Study 176](lab/DECISIONS176.md) sealed live decisions before
 return. Arithmetic won every scene. [Feral 177](lab/FERAL177.md) replicated
 the signed memory gain against frozen J. Exact arithmetic retained the
 lead. [J-only study 178](lab/JONLY178.md) found that Gaussian kernel
-ridge beat signed Feral in both panels. Measure accuracy at smaller
-storage budgets against compact affine ridge.
+ridge beat signed Feral in both panels. [Study 179](lab/COMPACT179.md)
+preserved every forecast at 58,624 bytes and improved blind prediction
+at 4,312 bytes with historical supervision. Compare equal supervision
+and matched training sets before attributing the gain to architecture.
 
 [The first V16 result](lab/NATURAL.md) covers continuous address
 selection, reversible storage, error attribution and the compact
