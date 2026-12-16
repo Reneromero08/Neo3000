@@ -1083,10 +1083,15 @@ constructively unbounded local Agents-A1 inference.
   alignment and the ordered three-model relay](lab/NEUTRAL182.md).
   Qwen regressed on the first half of spent strokes. The distinct blind
   182 factorial failed all four study gates. No 181 replication or promotion.
-- [ ] On spent 182 inputs compare per-sender and jointly supervised
-  calibration against scale alone at matched capacity. Require both
-  halves to improve in MSE and late signs before a fresh confirmation.
-  Check the relay with ideal inputs and keep exact arithmetic.
+- [x] [Calibrate the shared J32 and test Qwen and ideal relays](lab/CAL183.md).
+  Both halves improved on spent 182 subjects and fresh 183 inputs.
+  Passed calibration and paired dependence. Joint training did not
+  establish superiority to matched controls. Arithmetic won 127/128
+  pairs in both orders.
+- [ ] Cross shift and reversal assignments between MPNet and MiniLM
+  on spent inputs. Hold incoming vectors, operand pairs, head capacity
+  and supervision fixed. Compare each model to a matched affine head
+  and exact composition. Qualify both before any new blind draws.
 - [ ] Compare the supervised 44-row reader with affine, expanded and full
   kernel fits on identical data with matched supervision. Hold optimizer
   budget fixed for the mixture ablation. Localize errors on spent 176–179,

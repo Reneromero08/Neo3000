@@ -631,6 +631,14 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Shared J32 calibration and ideal-input relay](CAL183.md).**
+
+All three senders passed calibration. Each ordered relay passed against
+private input alone, cuts, swap, omission and reversal. Both lost 127 of
+128 pairs to arithmetic. Perfect initial coordinates left neural MSE
+.004542 and .005824. No superiority or general communication claim.
+All 704 loans and 72 occupied tape returns replayed. Checkpoint 2 retained.
+
 **2026-12-16 · [Coordinate balance and an ordered three-model relay](NEUTRAL182.md).**
 
 Checkpoint 2 retained. Only Qwen passed the calibration and width
