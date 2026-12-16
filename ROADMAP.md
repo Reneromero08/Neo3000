@@ -20,8 +20,11 @@ preserved every forecast at 58,624 bytes and improved blind prediction
 at 4,312 bytes with historical supervision. Compare equal supervision
 and matched training sets before attributing the gain to architecture.
 [Study 180](lab/CAUSAL180.md) found that swapping value streams reversed
-both rankings without changing the answers. Check terminal-state
-availability against the fixed scalar before a fresh transfer test.
+both rankings without changing the answers. [Study 181](lab/QUAL181.md)
+found concentration in terminal states. A frozen continuous receiver
+passed both late operations on signed attributes from two aligned
+senders. Arithmetic matched it closely. Localize two-stroke projection
+errors before claiming broader transfer.
 
 
 [The first V16 result](lab/NATURAL.md) covers continuous address

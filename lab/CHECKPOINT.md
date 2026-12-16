@@ -631,6 +631,15 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Frozen late requests from two J32 senders](QUAL181.md).**
+Study 181 passed both signed-attribute cells on 256 blind pairs.
+Direction / agreement ranks were 215 / 197 for Qwen and 199 / 178
+for MPNet. All 20 primary tests survived the four-pair check.
+Both 128-pair stroke cells failed. Fixed arithmetic reproduced
+1,534/1,536 rankings. True coordinates rescued every answer in a
+post-opening substitution. V16 returned 576 loans on 48 whole tapes.
+Next isolate the first representation that loses the two projections.
+
 **2026-12-16 · [Selective use of shared J32](CAUSAL180.md).**
 Blind Study 180 returned all 64 V16 loans and four occupied owners.
 MPNet ranked 67/128 on direction and 63/128 on agreement. No sign

@@ -1075,10 +1075,13 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Test two late functions on sealed J32 with K/V substitutions](lab/CAUSAL180.md).
   Reject selective use on MPNet. Neither sign changed with the world.
   Decoder arithmetic ranked 92 and 87 of 128. All 64 V16 loans returned.
-- [ ] On separate calibration captures of spent 180 cues, distinguish loss
-  at the frozen scalar from loss in the query state. Retain terminal states
-  and compare a query-only path, static bypass and frozen candidate before
-  drawing any new blind panel.
+- [x] [Qualify MPNet and test late instructions with both senders](lab/QUAL181.md).
+  Full states localized the concentration upstream of Dw. One frozen
+  reader passed attributes, failed strokes and essentially matched
+  decoded arithmetic. Verified 576 V16 loans and 48 tape returns.
+- [ ] On spent 181 two-stroke scenes localize each axis error across
+  camera, hidden state, alignment and J32 with matched decoder capacity.
+  Require both axes to improve before a fresh blind replication.
 - [ ] Compare the supervised 44-row reader with affine, expanded and full
   kernel fits on identical data with matched supervision. Hold optimizer
   budget fixed for the mixture ablation. Localize errors on spent 176–179,
