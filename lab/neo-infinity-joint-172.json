@@ -1,0 +1,156 @@
+{
+  "block": "57d6e888ef7225c174d1d4907aa5282057dd95d2d0682dfeb670cb05f29f0d15",
+  "counts": {
+    "cached_signed_bytes": 156579840,
+    "distinct_inputs": 5097,
+    "distinct_messages": 246,
+    "fifth_positions": 97262,
+    "map_bytes": 485184,
+    "parameters_bytes": 239437824,
+    "prefix_positions": 11778,
+    "rows": 10108
+  },
+  "cpu_seconds": 2947.141169547,
+  "decoder": "308b23f8f72c5b5afb229f2567cb61df5a2196d131979521418d059b24816ebd",
+  "driver": "29ade80e5d421b75c783fc2544cac053baba82695c669ad2bf354dc67cb60cb1",
+  "elapsed": 521.1813593689985,
+  "fit": "158be5eb943f82954065e78f01caae4a08cf984717e7a26a6a601af91d1c2ed1",
+  "id": "neo-infinity-joint-172",
+  "input": "54dcd72230b2c221fe7d7749edaae52b818377b827f2f405fe89d05b8854eed1",
+  "masked": [
+    "models",
+    "bin/g-nscene-65d28f8c4d69cd",
+    "bin/g-nd-f4924c436097c2",
+    "bin/g-nj-11d160605db5ae",
+    "bin/g-nx-db2b46cd55aa00",
+    "relay/neo-infinity-cross-167-live.json",
+    "relay/neo-infinity-cross-167-taps.npz",
+    "relay/neo-infinity-cross-167-trace.npz",
+    "relay/neo-infinity-cross-167-camera-out.npz",
+    "relay/neo-infinity-cross-167-direct-out.npz",
+    "relay/neo-infinity-cross-167-neural-out.npz"
+  ],
+  "memory_events": {
+    "high": "0",
+    "low": "0",
+    "max": "0",
+    "oom": "0",
+    "oom_group_kill": "0",
+    "oom_kill": "0"
+  },
+  "mpnet": "78c0197b6159d92658e319bc1d72e4c73a9a03dd03815e70e555c5ef05615658",
+  "np_version": "2.2.4",
+  "output": "67b332de3241613ac480a41c99391b1117d5629a352a8b28779ee53e06f89b9a",
+  "peak": 711221248,
+  "swap": 0,
+  "tags": [
+    "active",
+    "left",
+    "right",
+    "cut_left",
+    "cut_right",
+    "camera",
+    "pre5",
+    "swapped",
+    "direct",
+    "linear"
+  ],
+  "workers": [
+    {
+      "checks": {
+        "activation": 1.5543122344752192e-15,
+        "negate": 0.0,
+        "order": 0.0,
+        "prefix": 6.661338147750939e-15,
+        "route": 1.9984014443252818e-15,
+        "score": 1.3766765505351941e-14,
+        "sign_changes": 0
+      },
+      "compact": 1.6952585168983347e-15,
+      "cpu": 0,
+      "cut_gap": 0.0,
+      "rows": 1696,
+      "seconds": 316.354921797
+    },
+    {
+      "checks": {
+        "activation": 8.881784197001252e-15,
+        "negate": 0.0,
+        "order": 0.0,
+        "prefix": 1.0658141036401503e-14,
+        "route": 3.4416913763379853e-15,
+        "score": 1.0458300891968975e-13,
+        "sign_changes": 0
+      },
+      "compact": 1.7039321342782188e-15,
+      "cpu": 1,
+      "cut_gap": 0.0,
+      "rows": 1696,
+      "seconds": 316.955873533
+    },
+    {
+      "checks": {
+        "activation": 1.7763568394002505e-15,
+        "negate": 0.0,
+        "order": 0.0,
+        "prefix": 7.549516567451064e-15,
+        "route": 2.220446049250313e-15,
+        "score": 6.206146707654625e-14,
+        "sign_changes": 0
+      },
+      "compact": 1.5638532135930916e-15,
+      "cpu": 2,
+      "cut_gap": 0.0,
+      "rows": 1696,
+      "seconds": 323.428256363
+    },
+    {
+      "checks": {
+        "activation": 3.552713678800501e-15,
+        "negate": 0.0,
+        "order": 0.0,
+        "prefix": 6.661338147750939e-15,
+        "route": 1.7763568394002505e-15,
+        "score": 3.2085445411667024e-14,
+        "sign_changes": 0
+      },
+      "compact": 1.6627324517237696e-15,
+      "cpu": 3,
+      "cut_gap": 0.0,
+      "rows": 1692,
+      "seconds": 323.639205331
+    },
+    {
+      "checks": {
+        "activation": 5.773159728050814e-15,
+        "negate": 0.0,
+        "order": 0.0,
+        "prefix": 3.9968028886505635e-15,
+        "route": 2.886579864025407e-15,
+        "score": 2.65898414397725e-14,
+        "sign_changes": 0
+      },
+      "compact": 1.6675029412827058e-15,
+      "cpu": 4,
+      "cut_gap": 0.0,
+      "rows": 1664,
+      "seconds": 319.61200146199997
+    },
+    {
+      "checks": {
+        "activation": 1.7763568394002505e-15,
+        "negate": 0.0,
+        "order": 0.0,
+        "prefix": 8.881784197001252e-15,
+        "route": 1.9984014443252818e-15,
+        "score": 1.8327006578999772e-13,
+        "sign_changes": 0
+      },
+      "compact": 1.6861512186494565e-15,
+      "cpu": 5,
+      "cut_gap": 0.0,
+      "rows": 1664,
+      "seconds": 319.831004979
+    }
+  ]
+}
