@@ -55,16 +55,27 @@ def freeze():
     print(meta)
 
 
+def spent_meta(key):
+    import json
+    return json.loads((HERE.parents[4]/'lab'/('neo-infinity-compact-179-'+key+'.json')).read_bytes())
+
+
+def spent(role,name):
+    src=HERE.parents[4]/'lab'/('neo-infinity-compact-179-'+role+'.npz')
+    check(sha(src.read_bytes())==spent_meta(role)['arrays_sha'],'historical sender')
+    with np.load(src,allow_pickle=False) as data:
+        return data[name][:32]
+
+
 def prepare(n):
-    t=old()
-    rng=np.random.default_rng(873187)
-    j=t.arrays('encode')['J'][:n]
-    axes=t.late()[0][:n]
+    rng=np.random.default_rng(183401)
+    j=spent('encode','J')[:n]
+    axes=generate(rng,n,0)
     h,first=late(rng,axes)
     buf=packet(j=np.stack([j,j],axis=1),late=h,
                pads=np.frombuffer(rng.bytes(8192*(n//2)),'u1'),
                blob=np.frombuffer(f.fit(),'u1'))
-    return buf,[t.load('design.json')['packet']],first
+    return buf,[spent_meta('encode')['packet']],first
 
 
 if __name__=='__main__':
@@ -72,6 +83,6 @@ if __name__=='__main__':
     if role=='freeze':
         freeze()
     else:
-        check(role in ('qualify','pilot'),'role')
+        check(role in ('recheck','pilot'),'role')
         data,deny,_=prepare(2 if role=='pilot' else 32)
         run(role,data,MODULES,deny)

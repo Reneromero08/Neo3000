@@ -33,7 +33,7 @@ def run(role,revision,packet,controller,cap,receiver,algebra,transport,*deny):
     base=api.load('g-decide',pre.BASE)
     info=dict(revision=revision,packet=packet,cap=cap,receiver=receiver,transport=transport,
               algebra=algebra,firmware=s.p.ELF,wire=pre.WIRE,rig=pre.RIG,denied=deny)
-    check(role in ('qualify','encode','predict','pilot'),'role')
+    check(role in ('recheck','encode','predict','pilot'),'role')
     if role=='encode':
         s.a.masked([*s.a.MASK])
     else:
@@ -47,7 +47,7 @@ def run(role,revision,packet,controller,cap,receiver,algebra,transport,*deny):
         else:
             check(set(data)=={'j','late','pads','blob'},'reader data')
             js,late,pads,blob=(data[k] for k in ('j','late','pads','blob'))
-            n=2 if role=='pilot' else 32 if role=='qualify' else N
+            n=2 if role=='pilot' else 32 if role=='recheck' else N
             check(js.shape==(n,2,8,32) and late.shape==(n,8,32) and
                   pads.nbytes==8192*(n//2),'packets')
             weights=f.unpack(blob.tobytes())
@@ -123,7 +123,7 @@ def run(role,revision,packet,controller,cap,receiver,algebra,transport,*deny):
                 for matrix in (*js[i],late[i]):
                     for chunk in wire.split(matrix):
                         yield wire.lease(chunk,accept)
-        start_seed={'pilot':18100,'qualify':18101,'predict':18121}[role]
+        start_seed={'pilot':18100,'recheck':18201,'predict':18121}[role]
         for k in range(n//2):
             event,taps=rig166.launch(s,start_seed+k,pads[k*8192:(k+1)*8192].tobytes(),12,jobs(k*2))
             check(len(taps)==180 and all(t[0]==255 and not t[2].any() for t in taps)
@@ -138,7 +138,7 @@ def run(role,revision,packet,controller,cap,receiver,algebra,transport,*deny):
         check(err<1e-11 and digest(b''.join(p.tobytes() for p in weights))==info['weights'],'witness')
         s.driver.check_frozen(s.a,s.t,s.e,w,fit)
         info.update(events=events,seals=marks,timing=timing,frozen=base.FIT,decoder=s.a.DECODER,
-                    arrays=s.a.hashes(w),error=err)
+                    weight_hashes=s.a.hashes(w),error=err)
         if role=='pilot':
             print('PILOT OK',err,rig.accounting(),flush=True)
             return

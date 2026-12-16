@@ -36,7 +36,7 @@ def packet(**values):
 
 
 def get(role):
-    check(role in ('diagnose','encode','predict','qualify'),'role')
+    check(role in ('diagnose','encode','predict','recheck'),'role')
     for ext in ('.json','.npz'):
         k=role+ext
         b=subprocess.check_output(SSH+['cd ~neo3000/neo-inference && cat relay/'+ID+'-'+k])
@@ -54,7 +54,7 @@ def get(role):
 
 
 def run(role,body,modules,deny=()):
-    check(role in ('diagnose','encode','predict','qualify','pilot') and not file(role+'.json').exists(),'stage')
+    check(role in ('diagnose','encode','predict','recheck','pilot') and not file(role+'.json').exists(),'stage')
     for p in [HERE/'launch181.py',*modules]:
         check(not p.is_symlink() and git('show',rev()+':'+str(p.resolve().relative_to(ROOT)))==p.read_bytes(),'code')
     ids=[send('q181',p.read_bytes()) for p in modules]
@@ -66,6 +66,10 @@ def run(role,body,modules,deny=()):
           '--uid=neo3000','--gid=neo3000','--setenv=OPENBLAS_NUM_THREADS=1',
           '--setenv=OMP_NUM_THREADS=1']+['-p'+v for v in opts]
     cmd=shlex.join(args)+' --working-directory="$PWD" -p"ReadWritePaths=$PWD/runs $PWD/relay" '
+    if role=='encode':
+        check(not deny,'sender masks')
+        for name in ('neo-janchors-20261215-fit.npz','neo-janchors-20261215.npz'):
+            cmd+='-p"InaccessiblePaths=$PWD/relay/'+name+'" '
     for key in deny:
         check(len(key)==64 and set(key)<=set('0123456789abcdef'),'mask')
         cmd+='-p"InaccessiblePaths=$PWD/bin/g-batch-'+key[:14]+'" '
