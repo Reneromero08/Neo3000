@@ -1,0 +1,15 @@
+{
+  "dataset": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+  "excluded": 768,
+  "frames": 128,
+  "id": "neo-q38-untagged-20261215",
+  "key": "cfa95d814d3db3e42befa91e4278b052b7c35a9a085d4821d49ddbdf994d2c54",
+  "numpy": "2.3.5",
+  "records": 960,
+  "sampler": "1feeff72ada2dc0ded7142bb22e5e067cfece4905996a2d9615109c61913009e",
+  "sha": {
+    "assignments": "a133387157e71631e8aeb15d6ede8615b6e19164e903a10d1be3820ba0622f75",
+    "images": "d95196c15d76eefa6593e47df40c69199b34633a3140819fda2c081439cb2eac",
+    "schedule": "a35d609b59801dc1030995aadfde9379b9e2b6a68934644c26801f43c30a8a7f"
+  }
+}
