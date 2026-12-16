@@ -14,8 +14,9 @@ passed the frozen precision gate. Joint MPNet failed and compact raw
 won. [Study 176](lab/DECISIONS176.md) sealed live decisions before
 return. Arithmetic won every scene. [Feral 177](lab/FERAL177.md) replicated
 the signed memory gain against frozen J. Exact arithmetic retained the
-lead. Compare storage-matched J-only readers before attributing the
-residual errors to the encoder.
+lead. [J-only study 178](lab/JONLY178.md) found that Gaussian kernel
+ridge beat signed Feral in both panels. Measure accuracy at smaller
+storage budgets against compact affine ridge.
 
 [The first V16 result](lab/NATURAL.md) covers continuous address
 selection, reversible storage, error attribution and the compact

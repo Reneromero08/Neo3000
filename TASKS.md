@@ -1066,9 +1066,13 @@ constructively unbounded local Agents-A1 inference.
   Signed retrieval passed the blind 177 comparison with frozen J and
   permuted values. Reject temporal order and arithmetic superiority.
   All 256 loan returns and 32 whole tapes verified.
-- [ ] Localize remaining sign loss on spent 176 and 177. Separate
-  representation and calibration, then freeze a J-only comparison
-  against storage-matched ridge and kernel readers for fresh transfer.
+- [x] [Compare J-only readouts at equal storage on fresh two- and
+  three-stroke panels](lab/JONLY178.md). Gaussian kernel ridge beat
+  Feral on both. All 256 loans and 16 whole tape returns verified.
+- [ ] Compare shorter kernel dictionaries and expanded features against
+  4,312-byte affine ridge. Localize residual errors on spent 176–178,
+  separating calibration, blend weights and representation before a
+  new transfer.
 - [ ] Compare isolated image discrimination of the fixed 0.8B path and
   an independently aligned stronger encoder on fresh bindings. Freeze
   the receiver, separate alignment anchors, and preserve FP32 reads.

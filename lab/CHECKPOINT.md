@@ -631,6 +631,14 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Blind matched J-only readouts](JONLY178.md).**
+At 95,328 numerical bytes per candidate, Gaussian kernel ridge beat
+Feral by .010618 and .007673 Brier on fresh two- and three-stroke
+images. Feral beat frozen J and remained unresolved against affine
+ridge. Reject Feral superiority. The host read J via V16, with
+256 verified inner and 16 whole tape returns, then closed both services.
+All comparisons here concern unreflected images without paid reports.
+
 **2026-12-16 · [Feral relational decoding on V16](FERAL177.md).**
 Signed retrieval replicated blind on independent cues, .201128
 versus .212520 frozen J and .222170 permuted. Temporal order failed
