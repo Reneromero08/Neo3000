@@ -1,0 +1,11 @@
+{
+  "build16.py": "5726ab54ef131aef8e9caa5e6a833bbea2375e3c4d81cbf9f3ac4a89ea42972c",
+  "load_end": 9861568,
+  "natural.c": "c62e84ff7e4bdde076e986a6cebf0e4360e7615389491cc9b7acad895be40317",
+  "natural.elf": "5fb23772f14678cef8c974067cfcb5c596a26067fcdec0986128697d7c90971f",
+  "natural.o": "a9e77e338e17e251befd096649ce1e6eca0e24da15e37c64fada33b29b6f73f3",
+  "registry.o": "d37e8d2dffb629600a496a4ea9bc6c8a92f39365ef6885def58cfb6688651e52",
+  "release": "cb3d64488b774ff0472284797b6d71871aae4afd407dcf08aefbe6c4d4ab81ce",
+  "source_count": 282,
+  "standard.elf": "1a457de58060a2ede72ba190d6a72b4a7459377a198e34ef0df51d8b67b31062"
+}
