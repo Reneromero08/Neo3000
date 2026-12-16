@@ -68,7 +68,7 @@ def remote(controller,station,receipt,blocked):
     with np.load(api.pin('g-batch',row['packet']),allow_pickle=False) as req:
         u=req['private']
         api.need(int(req['Dlayer'])==int(req['Blayer'])==1,'depth')
-    att=api.Attempt(s.rig,m.ID+'-reference',controller)
+    att=api.Attempt(s.rig,m.ID+'-reference-v2',controller)
     stats={}
     for i,(k,cam) in enumerate(zip('DB',m.cameras(s,study))):
         api.need(cam.sha==row['models'][k],'model')
@@ -116,7 +116,7 @@ def local():
                      sha(pilot.read_bytes()),mask])
     root='cd ~neo3000/neo-inference && '
     subprocess.run(l.SSH+[root+cmd],check=True)
-    raw=subprocess.check_output(l.SSH+[root+'cat relay/'+l.ID+'-reference.json'])
+    raw=subprocess.check_output(l.SSH+[root+'cat relay/'+l.ID+'-reference-v2.json'])
     report=json.loads(raw)
     l.check(report['receipt']==sha(pilot.read_bytes()) and report['controller']==digest,'receipt')
     l.save('reference.json',raw)
