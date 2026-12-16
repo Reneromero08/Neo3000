@@ -2,10 +2,10 @@
 import math
 from fractions import Fraction
 import numpy as np
+import diagnostic
 import blind181 as b
 from launch181 import git,check,sha,file,encode,save,ROOT,ID
 from audit181 import meta,arrays
-import diagnostic
 
 NAMES='live replace0 replace1 restore neutral constant noB noA shuffle swapcue'.split()
 
