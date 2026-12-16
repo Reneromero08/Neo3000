@@ -1007,10 +1007,19 @@ constructively unbounded local Agents-A1 inference.
   J choices at 254/256 signs and 230/256 image pairs. All 520 tape
   loans closed. The 8,192-write extension covered four polarity
   frames. Four structured addresses, 960 newly spent source rows.
-- [ ] Test unstructured continuous keys with a fixed metadata budget.
+- [ ] Test unstructured continuous keys with a fixed metadata budget
+  for [NEO ∞ on CatCAS](lab/CATCAS_KERNEL.md#the-first-chain).
   Precommit the cost of learning or maintaining the dual, include
   every address in the probes, and cover both panels at long delays
   on fresh material. Keep the compact exact control.
+- [ ] Test a blind three-hop chain through real Qwen computation. Supply
+  only the first cue. Change a middle relation and measure the final
+  effect. Keep the receiver frozen and the intermediate tokenizer-free.
+  Repeat with a second aligned model and a matched compact solver.
+- [ ] [Test continuation and increasing leverage](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
+  independently. Measure clean workspace on arbitrary occupied bytes,
+  verify exact return and unrelated reuse, then scale depth. Keep the
+  million-step target separate from the proof for every finite horizon.
 - [ ] Compare isolated image discrimination of the fixed 0.8B path and
   an independently aligned stronger encoder on fresh bindings. Freeze
   the receiver, separate alignment anchors, and preserve FP32 reads.

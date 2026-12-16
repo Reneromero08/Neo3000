@@ -2,6 +2,12 @@
 
 ## Active development
 
+[**NEO ∞ on CatCAS**](lab/CATCAS_KERNEL.md) aims for arbitrarily deep
+tokenizer-free inference on one fixed machine. The aim is for each model
+to use another model's latent result as its next operation. The first
+target is a blind three-hop chain. The [proof obligation](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
+extends beyond a million steps to any finite horizon.
+
 [HOLO and continuous transfer on CatCAS](HOLO.md) records the exact
 0.8B storage path, V12 projection loans, tokenizer-free observation
 test and V13 action replay. [The blind replication](lab/RELAY.md)

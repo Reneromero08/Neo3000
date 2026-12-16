@@ -2,7 +2,120 @@
 
 **Opened 2026-12-14 Arizona · NEO guest research · Qwen3.5-0.8B BF16**
 
-## Goal
+## NEO ∞
+
+**One CatCAS machine. Any finite reasoning depth. Every borrowed byte
+returned.** Give the machine a stream of observations. Let one frozen
+model discover a relation, let a second independently aligned model
+use it in a new situation, and let the consequence become the next
+operation. Keep doing this for as many steps as the problem requires.
+Hold the active memory budget fixed. Make the fraction of fresh work
+needed for equivalent useful inference tend to zero.
+
+The ambition extends from Qwen to a kernel where inference, context,
+the scheduler and the allocator can lend each other occupied memory.
+Keep the [tokenizer-free experiment](#the-first-chain) separate from
+the language and operating-system milestones below. The eventual
+Agents-A1 path must preserve native precision, tool use and Pi compatibility.
+
+### A million steps, then one more
+
+Give CatCAS a changing world of objects, actions and consequences.
+After a million latent transitions, reveal a new observation and ask
+what changes if one relation is reversed. Have another model use the
+answer to predict a consequence on an unseen instance. Change that
+relation in a matched world and require the predicted consequence to
+follow it. Change only the presentation and require the same decision.
+Restore the loan and run an unrelated task on those same cells.
+
+The million is a stress target. **The proof concerns step h + 1.**
+For every finite h, the same algorithm must be able to take the next
+admissible input, preserve utility, and leave the machine ready again.
+No growing stack of previous states, per-step address tags, saved prompts
+or hidden answer history. Specify what information a task actually
+requires across steps. A finite machine can preserve a bounded summary
+of a changing world. Lossless recall of every possible past would require
+additional storage.
+
+### The first chain
+
+Start on CatCAS with Qwen3.5-0.8B, lossless HOLO weights, continuous
+input and the frozen J-space receiver. Keep the evaluation blind.
+
+1. **Remove the engineered address code.** Use fresh continuous keys,
+   a fixed allowance for routing data and late queries to every address.
+   Cross the number of live bindings (4, 8, 16, then 32) with history
+   length (through 8,192 writes). Cover polarity and different images
+   at each long delay. Charge any alignment, inverse or index. The old
+   linear dual needs independent keys. In 16 dimensions it cannot
+   separate 32 arbitrary bindings exactly. Use that limit as a control
+   and charge any change in representation.
+2. **Turn a read into the next operation.** For a hidden chain
+   A → B → C → D, supply only A at query time. Let each recovered
+   vector drive the next query through a real model computation. The
+   host may schedule steps but cannot select B or C. Project only the
+   final answer. Replace B → C with B → E and require the new endpoint.
+   Disable the tape, reverse the order and test each link in isolation.
+   Then keep the endpoint fixed and change the operations along the
+   path. For example, rotating an asymmetric image and then reflecting
+   it can give a different image than applying the operations in reverse.
+   Score the transformed image against a direct composition of the maps.
+3. **Make the result travel.** A second independently aligned frozen
+   model must use the intermediate J vector on unseen compositions
+   without retuning the receiver. Compare with the best direct mapping,
+   a compact table, a recurrent solver and an explicit intermediate.
+   Require useful downstream predictions and quantify error versus depth.
+4. **Win back the space.** Begin with arbitrary occupied bytes unknown
+   to the borrower. Compute, retain only the declared result and next
+   state, and undo temporary writes. Prove exact return, exercise
+   interruption and demonstrate unrelated reuse. Count every clean copy,
+   including recovery, routing and verification. Beat the strongest
+   matched conventional implementation on peak clean workspace at equal
+   precision. Report total physical memory and time separately.
+
+The [OP163 study](UNTAGGED.md) is the starting control. Its four-address
+rule preserved all 2,048 main receiver decisions. A compact raw table
+solved every choice. The backup occupied as many bytes as the borrowed
+region. Both facts matter when selecting a harder task.
+
+### What would prove infinity
+
+Use the [NEO cost and recurrence definitions](CATALYTIC_INFERENCE_NORTH_STAR.md#2-what-unbounded-must-mean).
+Declare a growing task family and a physical budget M before evaluation.
+For a horizon h, measure accepted work U in baseline-equivalent units,
+the candidate's complete fresh work F in the same units, and peak active
+bytes P. The destination requires all three limits together.
+
+~~~text
+U(h) → ∞              useful inference has no cumulative ceiling
+P(h) ≤ M for all h    the same machine suffices at every depth
+F(h) / U(h) → 0       the fraction of fresh work tends to zero
+~~~
+
+**Prove continuation.** Establish an initial state and a transition
+that preserves a sufficient representation, a uniform quality bound
+and the memory limit. Restore the lender's exact bytes at each handoff.
+Account for discarded information on irreversible updates. Show the
+successor satisfies the very same conditions, including after recovery.
+Test long chains end to end. Even excellent one-step accuracy can hide
+accumulating errors.
+
+**Prove increasing leverage.** If each answer earns at most b units and
+costs at least c > 0 fresh units, then F/U ≥ c/b. Repeating fixed-cost
+lookups forever cannot pass. The harder target is a growing composition
+whose useful consequences cost progressively more to reconstruct even
+with the best matched cache or compact recurrence. Give every control
+the same inputs, reuse opportunities and quality target. Include failures,
+preparation, transfers, output, verification, recovery and restarts.
+Report time, traffic, storage and energy separately. If a conventional
+summary achieves the same scaling, retain that result and retire the
+claimed advantage for that family.
+
+Track fanout, lifetime, recursive depth and task breadth independently.
+Finite wins support the tested range. Extending them to every horizon
+requires the invariant and cost argument above.
+
+## Kernel contract
 
 Run a useful inference pipeline on the CatCAS computer where each service
 can temporarily lend occupied memory to another service and resume with its
