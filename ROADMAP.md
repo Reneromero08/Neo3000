@@ -30,8 +30,10 @@ to arithmetic. [Study 183](lab/CAL183.md)
 passed shared calibration and paired dependence in both orders. Exact
 arithmetic still won. [Study 184](lab/SWAP184.md)
 found comparable loss on both permutations within each recipient.
-MiniLM retained lower local loss across matched controls. Isolate
-camera and normalization effects before an architecture claim.
+MiniLM retained lower local loss across matched controls. [The architecture review](lab/ARCHITECTURE_REVIEW.md) closes this
+relay as a frontier mechanism. Its payloads are available directly
+from the host. Qualify an internally selected second read against
+a compact table on public examples before any new blind draw.
 
 
 [The first V16 result](lab/NATURAL.md) covers continuous address

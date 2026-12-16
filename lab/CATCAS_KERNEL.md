@@ -2,6 +2,11 @@
 
 **Opened 2026-12-14 Arizona · NEO guest research · Qwen3.5-0.8B BF16**
 
+**Current decision.** [The post-184 audit](ARCHITECTURE_REVIEW.md)
+retires the host-selected relay. Reopen the first chain at step 2
+using public inputs and a fixed reader. Keep the 184 results for
+transport and calibration controls.
+
 ## NEO ∞
 
 **One CatCAS machine. Any finite reasoning depth. Every borrowed byte

@@ -37,6 +37,39 @@ Every agent must begin by reading:
 
 An agent must not rely on chat history when the repository task board says something different. Reconcile the repository state first.
 
+## Before choosing the next experiment
+
+Read [the architecture review](lab/ARCHITECTURE_REVIEW.md) before
+choosing a scientific successor. This rule takes precedence over the
+task queue and automatic continuation below.
+
+1. State the intended gain in useful inference or resources. Identify the
+   exact operation that becomes unnecessary, or the capability that would
+   disappear. Check the strongest existing rejection first. If the proposed
+   success could still occur with that rejection intact, change the
+   mechanism or keep the work explicitly diagnostic.
+2. Try to obtain the proposed success without the claimed mechanism on
+   public or already opened inputs. Use the cheapest fair replacement,
+   including direct input, fixed maps and ordinary memory. If it passes,
+   close that claim for the whole mechanism family immediately. Reclassify
+   the result, change the first unchecked task and report this outcome first.
+   No camera, seed, width, head, model, scale, metric or study-ID change
+   resets the failure. Honor an explicit user request for a diagnostic as
+   a diagnostic. Do not make it the default next frontier step.
+3. Continue autonomously on the smallest structural change that could
+   defeat the counterexample. No new blind data for that family until
+   the reference demonstrably solves the task, the shortcut fails the
+   specific claim and the changed mechanism survives that test on spent
+   data. Keep calibration, necessity, resource advantage and scaling as
+   separate decisions. Working transport or a count of passed tests cannot
+   promote a failed claim. Reuse existing receipts and checks.
+4. CatCAS only, before generating a key or starting a paid run, check
+   `python3 -B scripts/neo_draw_guard.py --status` and follow the review's
+   preflight. The 182–184 relay family is closed. Its local Git backstop
+   does not replace this decision. Preserve frozen sources and evidence.
+   Do not evade a stop by renaming the design, skipping hooks, changing
+   the success criterion or patching an old controller.
+
 ## Current mode
 
 Checkpoint 0 is closed. Checkpoint 2 remains the active architectural checkpoint.
@@ -71,10 +104,11 @@ authorization to:
 - append one compact result, update the active control documents, and make meaningful local commits
 - continue into the next bounded successor cycle when the result and safety gates identify a lawful next action
 
-This is continuous research-loop authorization, not authorization for only one
-experiment. A terminal attempt must not cause a handoff, pause, blocked-goal report, or
-routine permission request. Preserve and adjudicate it, advance the cursor, create a
-fresh evidence-motivated successor ID when needed, and continue in the same goal run.
+Continuous authorization includes retiring an exhausted mechanism. After
+adjudication, advance the cursor to the most informative lawful action.
+A decisive counterexample ends that family. Continue with public feasibility
+work or another mechanism within scope. A fresh ID is appropriate only
+after the preceding decision rule, never because a run terminated.
 "Exactly once" and "no retry" constrain only the named experiment identity.
 
 `No retry` is scoped to a consumed experiment or attempt identity and its immutable evidence. It forbids rerunning, overwriting, answer-replacing, or outcome-shopping that consumed operation.
@@ -174,7 +208,8 @@ claim-bearing execution.
     closed or discarded. Never use unqualified `carrier restored`.
 11. **Evidence versus interface.** Preserve useful runtime seams even when the
     attached scientific fixture is reclassified or retired.
-12. **Drift trigger.** Stop successor execution and run a realignment audit if:
+12. **Drift trigger.** A successful mechanism-free substitute triggers the
+    immediate stop above. Also stop successor execution and realign if:
     three successors only repair harness defects; candidate and strongest
     compact baseline are identical; task count rises without falling fresh
     inference work; carrier state never affects downstream model computation;
@@ -329,7 +364,7 @@ Stop the affected cycle immediately on:
 - repeated crashes
 - restoration or runtime-isolation failure
 
-Preserve the failure and repair the affected cycle when possible. Before a scientific outcome, continue under the same experiment ID. After an outcome, use a fresh evidence-motivated successor ID. Request user direction when safe repair requires a change to the deployed runtime, substantial external resources, or another out-of-scope action.
+Preserve the failure and repair the affected cycle when possible. Before a scientific outcome, continue under the same experiment ID. After an outcome, apply the successor decision above before assigning any new ID. Request user direction when safe repair requires a change to the deployed runtime, substantial external resources, or another out-of-scope action.
 
 Do not mark the overall goal blocked while a safe candidate-only probe, adjudication,
 causal repair, replication, or successor experiment can materially advance it. A final

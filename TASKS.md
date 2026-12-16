@@ -1092,10 +1092,18 @@ constructively unbounded local Agents-A1 inference.
   Both native operation ratios passed equivalence. MiniLM retained
   lower loss with either law, matched penalty and 768-feature controls.
   Exact arithmetic won at least 124/128 pairs per route.
-- [ ] Separate the camera from the recipient on spent inputs. Cross
-  multiple fixed camera seeds and normalization scales with both models.
-  Use the factorized message and private readouts to localize excess
-  loss. Require a consistent effect before attributing it to architecture.
+- [x] [Retire the assigned affine relay as a frontier candidate](lab/ARCHITECTURE_REVIEW.md).
+  Its controls pass with arithmetic and every recorded transfer can be
+  returned from the host table. Camera localization is optional diagnostic
+  work. Do not spend another blind draw on this family.
+- [ ] On public continuous inputs first establish a *capable reference*
+  for a hidden two-link chain. Only the initial key and a late cue reach
+  a fixed reader. One interior-edge mutation must change the endpoint,
+  and a presentation permutation must preserve it. No host-provided
+  operation selector. Compare a compact explicit table on identical inputs.
+  Stop before tape or model scaling if the reference fails, the host can
+  pick the route, or the scored capability survives deleting the state.
+  See [the decision and cost boundary](lab/ARCHITECTURE_REVIEW.md).
 - [ ] Compare the supervised 44-row reader with affine, expanded and full
   kernel fits on identical data with matched supervision. Hold optimizer
   budget fixed for the mixture ablation. Localize errors on spent 176–179,

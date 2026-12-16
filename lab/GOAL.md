@@ -16,6 +16,13 @@ The verification authority is
 
 ## Catalytic frontier north star [ACTIVE]
 
+**16 December 2026 · [CatCAS architecture decision](ARCHITECTURE_REVIEW.md).**
+The assigned affine relay is a calibration control. Stop at the first
+mechanism-free counterexample to a proposed frontier claim. Resume
+with a capable public reference and changed mechanism, before a new
+blind draw. The decision applies to scientific successor selection
+even when an individual study met its local criteria.
+
 **16 December 2026 · [CatCAS decision study completed](DECISIONS176.md).**
 The frozen J path beat shuffled J but lost to compact arithmetic in
 every scene. Preserve the spent 176 panel. Localize the loss before

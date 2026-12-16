@@ -631,6 +631,12 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [CatCAS architecture review](ARCHITECTURE_REVIEW.md).**
+No new trial. The original dependence criterion passes on arithmetic
+alone. Ordinary host tables reproduce all 320 framed outputs. Preserve
+the measured guest returns and freeze the scientific scope at calibration.
+No claim of native selection, tape necessity, clean-space gain or recurrence.
+
 **2026-12-16 · [Operation crossover in two recipient models](SWAP184.md).**
 
 Checkpoint 2 retained. Comparable native losses on both permutations,
