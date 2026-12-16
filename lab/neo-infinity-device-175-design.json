@@ -1,0 +1,36 @@
+{
+  "channels": [
+    "first",
+    "second",
+    "mean",
+    "linear",
+    "misregistered",
+    "next",
+    "raw",
+    "first_linear"
+  ],
+  "code": "cb60de2c8b7c1f33bd0228715d51b68eaa84f63d",
+  "commission": "3f4c6c9ef56e0bbb2409c1d7dc112991aa53fdf05b4ce6fc0710e094a9107360",
+  "data": "c5fd0416ccb2b2eef1177e510218a4210661b69056e1455afbae84d551ff994a",
+  "driver": {
+    "libdisplay-info.so.2": "8c996e9b357a4aa84de151c529e2eaa134feb65d5bf2eed870bd10b39a31815d",
+    "libvulkan_nouveau.so": "e76a82468e2d8f90018c6dba860b9075cfe4f0dc3612aeb1dc3eb9f72cf9657d",
+    "nvk-26.1.6.json": "c5928e200b60ff90b250e2c5e05b7faf3d7afc279b98f047aebf55035dc43b0d"
+  },
+  "exe": "598e81d1b1d03f8f9bd36da0c1190acb5031d0b896376ebdb7de1e4385cbbf8e",
+  "files": {
+    "DESIGN.md": "4c07445a5aa0901e45441c3eaa596c4bfd08ff4b1fedf5f71004861ad98093a9",
+    "audit.c": "eadae849fe3d2fa5a768d37212aa62209ece6cf2e40fefac56bbc00ef129abef",
+    "build.sh": "ff1988fec3da3b57038174e66a2d995ac2215741d27321b52a0341f57ac539ca",
+    "device.py": "11fa128fa352eb2b6e6dd3dba3a92fef87275671b55fc125f5dc4ba1b13833ed",
+    "panel.py": "7407638c624147812e81fd77e618c2ee328ef3fbca88e879ee9ff9e9fa2acb53",
+    "signs.comp": "f1f69a4b4a13105dbf0b0ce5827bf366384f3eabd3d736d8d8deb2f48654f0cc"
+  },
+  "guard": "11fa128fa352eb2b6e6dd3dba3a92fef87275671b55fc125f5dc4ba1b13833ed",
+  "id": "neo-infinity-device-175",
+  "questions": 21523360,
+  "rows": 256,
+  "shader": "ae501efb387576297dcc001c3bdbcc68e5941e4f14582fd1641a0b331c8174e3",
+  "size": 590080,
+  "source": "014574f25885e3890af1ae5af21b571e9e3dee00e7abd2ff21dfd78fb7c38094"
+}
