@@ -12,9 +12,10 @@ demonstrate bounded arithmetic with reversible storage. A conventional
 summary matched it. [The paired-view replication](lab/FRAMES174.md)
 passed the frozen precision gate. Joint MPNet failed and compact raw
 won. [Study 176](lab/DECISIONS176.md) sealed live decisions before
-return. Arithmetic won every scene. Localize the readout loss before
-isolating
-encoder discrimination and incremental address loss.
+return. Arithmetic won every scene. [Feral 177](lab/FERAL177.md) replicated
+the signed memory gain against frozen J. Exact arithmetic retained the
+lead. Compare storage-matched J-only readers before attributing the
+residual errors to the encoder.
 
 [The first V16 result](lab/NATURAL.md) covers continuous address
 selection, reversible storage, error attribution and the compact

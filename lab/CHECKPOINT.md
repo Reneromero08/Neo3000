@@ -631,6 +631,14 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Feral relational decoding on V16](FERAL177.md).**
+Signed retrieval replicated blind on independent cues, .201128
+versus .212520 frozen J and .222170 permuted. Temporal order failed
+the two weighting controls. Reject arithmetic superiority in both
+panels. The full reader lost every scene to matched and optimized exact
+arithmetic. All 256 loan returns and 32 outer restores verified.
+The host retained a conventional bank. No unique tape benefit established.
+
 **2026-12-16 · [Blind live decisions on V16](DECISIONS176.md).**
 Reject incremental utility for 176. All 128 loans and 16 outer returns
 verified. On 32,768 questions the frozen J path scored 0.212930 Brier,
