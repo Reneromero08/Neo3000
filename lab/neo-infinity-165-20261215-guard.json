@@ -1,0 +1,147 @@
+{
+  "arms": {
+    "base": {
+      "complete": {
+        "ci95": [
+          0.93359375,
+          0.98828125
+        ],
+        "mean": 0.96484375,
+        "n": 256,
+        "points": 247.0
+      },
+      "first_refusals": 3,
+      "replies": [
+        750,
+        0,
+        0,
+        9,
+        0
+      ],
+      "witness_admitted": false
+    },
+    "disabled_g": {
+      "complete": {
+        "ci95": [
+          0.953125,
+          0.99609375
+        ],
+        "mean": 0.9765625,
+        "n": 256,
+        "points": 250.0
+      },
+      "first_refusals": 3,
+      "replies": [
+        753,
+        0,
+        0,
+        6,
+        0
+      ],
+      "witness_admitted": false
+    },
+    "middle": {
+      "complete": {
+        "ci95": [
+          0.93359375,
+          0.98828125
+        ],
+        "mean": 0.96484375,
+        "n": 256,
+        "points": 247.0
+      },
+      "first_refusals": 3,
+      "replies": [
+        750,
+        0,
+        0,
+        9,
+        0
+      ],
+      "witness_admitted": false
+    },
+    "order": {
+      "complete": {
+        "ci95": [
+          0.93359375,
+          0.98828125
+        ],
+        "mean": 0.96484375,
+        "n": 256,
+        "points": 247.0
+      },
+      "first_refusals": 3,
+      "replies": [
+        750,
+        0,
+        0,
+        9,
+        0
+      ],
+      "witness_admitted": false
+    },
+    "presentation": {
+      "complete": {
+        "ci95": [
+          0.93359375,
+          0.98828125
+        ],
+        "mean": 0.96484375,
+        "n": 256,
+        "points": 247.0
+      },
+      "first_refusals": 3,
+      "replies": [
+        750,
+        0,
+        0,
+        9,
+        0
+      ],
+      "witness_admitted": false
+    },
+    "sketch": {
+      "complete": {
+        "ci95": [
+          0.98046875,
+          1.0
+        ],
+        "mean": 0.9921875,
+        "n": 256,
+        "points": 254.0
+      },
+      "first_refusals": 2,
+      "replies": [
+        762,
+        0,
+        0,
+        2,
+        0
+      ],
+      "witness_admitted": true
+    }
+  },
+  "controls": 10,
+  "extra_key_bytes": 1024,
+  "extra_query_bytes": 32,
+  "id": "neo-infinity-165-20261215",
+  "inputs": "cb0ef4104224e1156559c8e0a95316a4e7c8b767e4c54f7ed087f09dae75d980",
+  "orders": [
+    "accept",
+    "none",
+    "ambiguous",
+    "disagree",
+    "range"
+  ],
+  "out_of_envelope_alias_admitted": true,
+  "outputs": "d754efda17cb25f552f39ddcff8c327ec2efe9a7e6ff4c81e4a3b8baaed99478",
+  "radius_q14": 1655,
+  "records": 4569,
+  "scope": "post-opening refusal analysis only",
+  "sources": {
+    "guard.h": "6f93920b83b894575665d0f2cee32468351af11c17ae1c3596c1ce60c83ac6ec",
+    "guard.py": "7def1b3e6dab47d84a6945806c65e74d055606228a6bf84e4ee178cea3c9963e",
+    "guard_host.c": "1cec8977a8e43ae84f802e6504c9d4532165f8d19552b58313c76f822e4f8f91"
+  },
+  "within_envelope_wrong_releases": 0
+}

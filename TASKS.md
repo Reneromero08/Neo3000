@@ -1017,6 +1017,10 @@ constructively unbounded local Agents-A1 inference.
   record. Base J routed 247/256 complete paths, the same-width sketch
   254/256 and the direct camera solver passed both paired tasks at
   256/256. All 192 loans closed. All 32 scenes are spent.
+- [x] [Replay a unique-camera guard against OP165](tools/qwen35-small-probe/qtape/holo/chain165/GUARD.md).
+  In a retrospective host check it refused all nine base mistakes under
+  the stated noise bound. This cost 1,024 more bytes and did not raise
+  coverage. Outside the bound another source can pass as a valid cue.
 - [ ] Certify uniqueness before each read using a declared continuous
   perturbation envelope. Count abstentions as misses. Challenge with
   close neighbors, out-of-envelope cues and a fresh blind draw.

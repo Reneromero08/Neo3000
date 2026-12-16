@@ -631,6 +631,11 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [OP165 offline address guard](../tools/qwen35-small-probe/qtape/holo/chain165/GUARD.md).**
+On replay of spent data a Q14 camera check refused the premature read
+and all eight other base misroutes. Coverage stayed at 247/256. Extra
+storage was 1,024 bytes per table. No new blind or guest result.
+
 **2026-12-15 · [Three-hop V16 chain](CHAIN165.md).**
 [OP165 rejected](neo-infinity-165-20261215-rejection.json). The first
 query of one path reached a middle row. Changing G could therefore
