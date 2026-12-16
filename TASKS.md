@@ -1021,10 +1021,13 @@ constructively unbounded local Agents-A1 inference.
   In a retrospective host check it refused all nine base mistakes under
   the stated noise bound. This cost 1,024 more bytes and did not raise
   coverage. Outside the bound another source can pass as a valid cue.
-- [ ] Certify uniqueness before each read using a declared continuous
-  perturbation envelope. Count abstentions as misses. Challenge with
-  close neighbors, out-of-envelope cues and a fresh blind draw.
-  Preserve a no-tag protocol and the compact camera baseline.
+- [x] [Certify unique continuous addresses during live edits](lab/CERTIFIED.md).
+  OP166 accepted as a bounded calibration. All 128 loans returned.
+  Of 8,276 admitted ordinary reads none was wrong, and 248/256 base
+  paths finished. All 192 targeted refusals passed. All 32 false
+  sources passed outside the bound. Reuse saved 2,512 of 6,066
+  positions. In replay a conventional cache saved 490 more and Q14
+  alone routed every ordinary path. All 32 scenes are spent.
 - [ ] Transfer a verified numerical intermediate to a second independently
   aligned model on new compositions. Keep the receiver fixed. Compare
   an explicit observation, a J transfer and a compact solver on an

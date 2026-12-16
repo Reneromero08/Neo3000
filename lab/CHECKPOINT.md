@@ -631,6 +631,17 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [OP166 certified live edits](CERTIFIED.md).**
+The [registered trial](neo-infinity-166-20261215-results.json) passed
+the bounded gates. Zero ordinary errors in 8,276 admitted reads, 248/256
+base completions, 192/192 scheduled refusals and 128/128 owner returns.
+Every exact false-source alias passed outside the declared noise bound.
+Caching an address saved 2,512/6,066 positions while 996 hits still
+changed the reply. A [post-opening conventional cache](neo-infinity-166-20261215-compact.json)
+used 490 fewer simulated positions than OP166. The raw solver won
+all paired decisions. Neither an inference resource advantage nor an
+unbounded bridge follows. The next boundary is independent model use of J.
+
 **2026-12-15 · [OP165 offline address guard](../tools/qwen35-small-probe/qtape/holo/chain165/GUARD.md).**
 On replay of spent data a Q14 camera check refused the premature read
 and all eight other base misroutes. Coverage stayed at 247/256. Extra

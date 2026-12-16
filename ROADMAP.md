@@ -4,16 +4,18 @@
 
 [**NEO ∞ on CatCAS**](lab/CATCAS_KERNEL.md) aims for arbitrarily deep
 tokenizer-free inference on one fixed machine. The aim is for each model
-to use another model's latent result as its next operation. The first
-target is a blind three-hop chain. The [proof obligation](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
+to use another model's latent result as its next operation. The next
+test is independent continuation from J. The [proof obligation](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
 extends beyond a million steps to any finite horizon.
 
 [The first V16 result](lab/NATURAL.md) covers continuous address
 selection, reversible storage, error attribution and the compact
 memory comparison. [The first live three-hop chain](lab/CHAIN165.md)
 returned all 192 loans. A first cue reached a middle row, breaking
-prefix isolation. The next step is to certify routing before releasing
-a record, then test transfer on new data.
+prefix isolation. [Certified live reads](lab/CERTIFIED.md) preserved
+that prefix across a fresh draw. Reusing addresses saved 41.41% of
+Qwen positions against full recomputation. The conventional cache
+saved more on replay. Keep that control in the transfer test.
 
 [HOLO and continuous transfer on CatCAS](HOLO.md) records the exact
 0.8B storage path, V12 projection loans, tokenizer-free observation

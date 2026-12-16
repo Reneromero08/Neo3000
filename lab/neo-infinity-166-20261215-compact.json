@@ -1,0 +1,41 @@
+{
+  "LRU_cache_packed_bytes": 1560,
+  "LRU_matched_words": 61440,
+  "LRU_misses": [
+    760,
+    6,
+    0,
+    0,
+    32
+  ],
+  "LRU_positions": 3064,
+  "OP166_hit_changed_record_action": [
+    0,
+    0,
+    504,
+    504
+  ],
+  "OP166_hit_changed_record_image": [
+    250,
+    248,
+    0,
+    250
+  ],
+  "Q14_only_complete": [
+    256,
+    256,
+    256,
+    256,
+    256
+  ],
+  "Q14_wrong": 0,
+  "post_opening": true,
+  "source": "e8de433b4c4aabadd978601a2ef6e9a2f2a0c7761338beb236e4a22878107274",
+  "terminal": [
+    248,
+    248,
+    248,
+    248,
+    250
+  ]
+}

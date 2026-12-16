@@ -147,9 +147,17 @@ returned camera vectors directly into fresh Qwen calls. One cue
 reached an edited middle record prematurely. The sealed check rejected
 the chain. A clean camera table solved both paired tasks exactly.
 A static table of 32 rows under these actions has at most 256 states
-per lane. Certify the address before allowing a read, test ambiguous
-near neighbors explicitly and move to changing worlds for any growth
-claim. Independent model use of the intermediate remains open.
+per lane.
+
+[Verified addressing with live table edits](CERTIFIED.md) returned
+all 128 loans on a fresh draw. The Q14 check refused every scheduled
+overlap and empty neighborhood. An exact alias outside the noise
+bound passed as genuine in 32/32 pairs. The frozen receiver scored
+209/256 joint middle and 235/256 joint order wins. Position counts
+fell from 6,066 to 3,554. A conventional cache would need 3,064 in
+replay, and the witness alone solves the routes. Retire this family
+as evidence for leverage. Next test whether another independently
+aligned model can continue directly from J on new compositions.
 
 [The first CatCAS run](CHECKPOINT.md#v10-reciprocal-memory-on-catcas)
 completed milestone 1 on 2026-12-14. Two boots used the first physical
