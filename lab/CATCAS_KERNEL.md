@@ -143,6 +143,13 @@ and [broader inference objective](CATALYTIC_INFERENCE_NORTH_STAR.md).
 
 ## Current evidence
 
+**16 December 2026 · [MPNet key projection](KEY_DELTA.md).** Compute the
+two-slot key difference before projection in blocks 5–11. Both cached
+arms returned the same binary32-rounded scores. The candidate saved
+1.46% of learned projection products against the scalar reuse estimate.
+One local dense score failed the archive tolerance. Keep the opt-in
+arithmetic separate from restoration, task quality and scaling claims.
+
 [The first NEO ∞ experiment](NATURAL.md) passed the continuous-key
 and owner-return gates on V16.0. At 32 addresses, 21 of 1,536 perturbed
 cues missed, all in the floating-point J geometry as well. The leaf

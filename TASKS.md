@@ -1106,6 +1106,10 @@ constructively unbounded local Agents-A1 inference.
   See [the decision and cost boundary](lab/ARCHITECTURE_REVIEW.md).
   All four tables tied endpoint accuracy and used less data. Retire
   fixed finite graph lookup as an advantage test.
+- [x] [Two-position MPNet](lab/KEY_DELTA.md) removes a key projection
+  in seven paired layers even after exact caching. Retain the failed
+  local archive check. The opt-in savings are partial. No whole
+  forward has been eliminated.
 - [ ] Before model contact, identify a specific downstream forward that
   a changed mechanism can omit on a new input after charging exact caching,
   updates, misses and reconstruction. Reuse the OP166 LRU and hidden-chain

@@ -2,6 +2,13 @@
 
 ## Active development
 
+**16 December 2026 · [MPNet key projection](lab/KEY_DELTA.md).** Compute the
+two-slot key difference before projection in blocks 5–11. Both cached
+arms returned the same binary32-rounded scores. The candidate saved
+1.46% of learned projection products against the scalar reuse estimate.
+One local dense score failed the archive tolerance. Keep the opt-in
+arithmetic separate from restoration, task quality and scaling claims.
+
 [**NEO ∞ on CatCAS**](lab/CATCAS_KERNEL.md) aims for arbitrarily deep
 tokenizer-free inference on one fixed machine. The aim is for each model
 to use another model's latent result as its next operation.
