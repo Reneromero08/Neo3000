@@ -42,7 +42,8 @@ def compute(w,k,x,u):
     vals=mm(value,z)
     mix=vals[:,1]+np.repeat(gate,d//12,axis=1)*(vals[:,0]-vals[:,1])
     a=np.stack([mix,vals[:,1]],axis=1)
-    t=ln(layer+'attention.output.LayerNorm',z[:,1:]+mm(proj,a))
+    norm_key='attention.LayerNorm' if k=='D' else 'attention.output.LayerNorm'
+    t=ln(layer+norm_key,z[:,1:]+mm(proj,a))
     h=mm(layer+'intermediate.dense',t)
     cdf=np.fromiter(map(math.erfc,(-h/math.sqrt(2.)).flat),float,count=h.size)
     return ln(layer+'output.LayerNorm',t+mm(layer+'output.dense',.5*h*cdf.reshape(h.shape)))
