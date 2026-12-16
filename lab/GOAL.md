@@ -16,11 +16,10 @@ The verification authority is
 
 ## Catalytic frontier north star [ACTIVE]
 
-**16 December 2026 · CatCAS decision study authorized.**
-Preserve the spent [175 checkpoint](FRAMES174.md). The next experiment
-tests whether a frozen shared J read supports useful decisions before
-V16 tape return under an explicit observation budget. See the
-[locked protocol](../tools/qwen35-small-probe/qtape/holo/decision/PROTOCOL.md).
+**16 December 2026 · [CatCAS decision study completed](DECISIONS176.md).**
+The frozen J path beat shuffled J but lost to compact arithmetic in
+every scene. Preserve the spent 176 panel. Localize the loss before
+spending another blind draw.
 
 [**NEO ∞ on CatCAS**](CATCAS_KERNEL.md) applies this objective to
 tokenizer-free Qwen3.5-0.8B inference and shared J-space alongside

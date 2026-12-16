@@ -188,8 +188,9 @@ The GPU census verified physical restoration. Exact compact counting
 also recovered every score. Stop scaling this family as evidence of
 declining inference work.
 
-**176.** Test a live frozen decision before return with controlled paid
-observations. Then isolate image discrimination
+[**176.**](DECISIONS176.md) Decisions executed before V16 return.
+Matched compact arithmetic won all 64 scenes. Localize the sign loss
+on stored observations. Then isolate image discrimination
 before address routing, with a frozen receiver and independent encoder.
 Charge both views, compare matched raw and shallow controls and report
 incremental loss through the route. A useful continuation still has to

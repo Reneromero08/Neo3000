@@ -11,8 +11,9 @@ retain information from both worlds. [One million exact updates](lab/HORIZON168.
 demonstrate bounded arithmetic with reversible storage. A conventional
 summary matched it. [The paired-view replication](lab/FRAMES174.md)
 passed the frozen precision gate. Joint MPNet failed and compact raw
-won. The next CatCAS study tests active decisions against the
-exact arithmetic ceiling. Follow up by isolating
+won. [Study 176](lab/DECISIONS176.md) sealed live decisions before
+return. Arithmetic won every scene. Localize the readout loss before
+isolating
 encoder discrimination and incremental address loss.
 
 [The first V16 result](lab/NATURAL.md) covers continuous address

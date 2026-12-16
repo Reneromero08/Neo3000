@@ -631,6 +631,14 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Blind live decisions on V16](DECISIONS176.md).**
+Reject incremental utility for 176. All 128 loans and 16 outer returns
+verified. On 32,768 questions the frozen J path scored 0.212930 Brier,
+rotated J 0.274961 and optimized arithmetic 0.068926. Each policy spent
+640. Exact answers covered 23,496 without error. The purchase choice
+accounted for 0.88% of the expected gap on these images. This finite
+law gives arithmetic the Bayes optimum. Both services closed.
+
 **2026-12-15 · [CatCAS pause after 175](FRAMES174.md).**
 Reject 172. Study 173 motivated the single blind draw 174. Correct
 frame registration beat both single views and both mismatches in
