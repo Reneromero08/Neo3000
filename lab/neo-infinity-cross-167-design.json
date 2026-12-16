@@ -1,0 +1,28 @@
+{
+  "batch": 16,
+  "bridge": "5a88f5b5dadcbd75cf3dfed7a3c0668e9e628571f4f5ac28a10c41a1dcb41fb6",
+  "code": "188ac9e09fa247026bd806a2655da17a2a1274b1",
+  "commission": "d7a01766a22b0f18ae739982699f2438a9aae6de74e884cf8845f5f8bedc53db",
+  "driver": "9ee78f20b2fae2078b55e0cff31d5efd5ef3f9bd28154e45890b8231afa94803",
+  "frame": "925d774f7edf3f38d9447b4bede334e0814022579031b454b7d8f446ea01cecd",
+  "id": "neo-infinity-cross-167",
+  "implementation": {
+    "DESIGN.md": "73e5f407c9637aba613529437ff93a4c0b04927997a0a49e08931de44b80537f",
+    "analyse.py": "2468e8d4c63d785504e9c79ca39b381ab8f3f687a18be05c11cab40f7896e641",
+    "catcas.py": "9ee78f20b2fae2078b55e0cff31d5efd5ef3f9bd28154e45890b8231afa94803",
+    "custody.py": "ecb6997d87ed8a0f495a363f419ab5cccf7316cabdd4858f776a9a853e78ef7d",
+    "test_cross.py": "7ba6597e90ef1baac50491ddc4c17c8f2f663c4a29437bb0c9bf5621f362754c"
+  },
+  "kernel": "d6a307fc37804c4cc62f1f1f15c9da1a932d8efe576a1124e397f46e6346a8d7",
+  "loans": 64,
+  "numpy": "2.3.5",
+  "owners": "623b200d5af7392c0c687f164fabe7d59ec401809e8bec3d783533c9edf35e4e",
+  "probe_key": "dfb039eda1d1db672acca86ca46c02fe58ae49fe59ca49c23abc2b1650f9cad6",
+  "protocol": "42a25c0e1d24d07a8e55d07b64ad641d61259a01d12a94b5e72ba97709506588",
+  "receiver": "158be5eb943f82954065e78f01caae4a08cf984717e7a26a6a601af91d1c2ed1",
+  "scene_key": "e0f6f9cd56be46abe69ec288d4718ea62b3520a89dd22ecd5600c758a5707788",
+  "scenes": 32,
+  "scorer": "179d015d130330164f58bdfa348ff8c813e497ded4c2a0d4dc9cb3e0d411353a",
+  "source": "65d28f8c4d69cdeab65be8dee3f8132f962766a40592788eb69dff9d8b784602",
+  "threads": 5
+}
