@@ -1117,13 +1117,16 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Audit seven routes to skipping a full forward](lab/WHOLE_FORWARD.md).
   Cross-167 used only four blocks. The apparent perfect hidden-state map
   failed on separate scenes. Retire finite orbit lookup as a novelty test.
-- [ ] For an independently needed F(x), derive a bounded update that could
-  replace all 24 blocks of F(x + d) after a late continuous edit. First
-  exhibit its dependency graph, precision bound and priced state on public
-  inputs. Try to defeat it with the identical update on ordinary memory,
-  direct input, exact and symmetry caches, and a compact predictor. Stop
-  if these suffice, the saved state costs a pass, or the update needs the
-  target graph. No new model contact or blind draw at this stage.
+- [x] [Reject the bounded secant on full-depth Qwen](lab/SECANT.md).
+  Ordinary arithmetic exactly duplicates the update. All 64 predictions
+  failed. Even with free coefficients, no fixed affine output span below
+  dimension 15 covers the interior observations on any tested line.
+- [ ] Structural question only, no automatic experiment. Can a nonlinear
+  state update predict a second independently useful 24-block outcome
+  without a target path, while identical ordinary emulation fails a real
+  clean-space constraint? Require the consumer, dependency graph and
+  explicit resource separation first. No qualifying mechanism yet.
+  Stop the affine line. No rank, partition, edit-size or timing sweep.
 
 ### Diagnostic backlog · no automatic successors
 

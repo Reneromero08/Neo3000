@@ -2,6 +2,10 @@
 
 16 December 2026 · decision after [the MPNet key rewrite](KEY_DELTA.md)
 
+**The [full-depth CatCAS falsifier](SECANT.md) has now run.** Ordinary
+interpolation matched the reversible update on every input. Both missed
+all 64 targets. The proposed tangent route below is closed.
+
 **Zero verified net catalytic whole passes.** The strongest counterexample
 is ordinary reuse. A compact table already solves [the hidden chain](HIDDEN_CHAIN.md),
 a 24-entry LRU used 490 fewer queries than OP166 on the [registered

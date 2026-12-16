@@ -7,6 +7,10 @@ hidden chain and MPNet projection results do not advance this count.
 
 ## Active development
 
+**16 December 2026 · [Whole-forward result](lab/SECANT.md).** The paid
+two-anchor update failed all 64 predictions. Close fixed-direction reuse.
+No full-pass credit, no guest integration and no tuning on this panel.
+
 **16 December 2026 · [MPNet key projection](lab/KEY_DELTA.md).** Compute the
 two-slot key difference before projection in blocks 5–11. Both cached
 arms returned the same binary32-rounded scores. The candidate saved
