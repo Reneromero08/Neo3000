@@ -631,6 +631,14 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Public Qwen to MPNet continuation](../tools/qwen35-small-probe/qtape/holo/receiver/BRIDGE.md).**
+The [4 by 4 intervention](neo-infinity-bridge-20261215.json) passed
+ten engineering checks. Attention changed the query score as a
+function of both inputs. Cutting the eight downstream edges eliminated
+the message effect exactly. No message substitution changed a score
+sign at fixed query on this grid. A J round trip is an algebraic
+identity. Blind utility and general communication remain open.
+
 **2026-12-15 · [OP166 certified live edits](CERTIFIED.md).**
 The [registered trial](neo-infinity-166-20261215-results.json) passed
 the bounded gates. Zero ordinary errors in 8,276 admitted reads, 248/256
