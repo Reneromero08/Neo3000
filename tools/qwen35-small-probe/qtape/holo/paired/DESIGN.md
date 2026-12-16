@@ -74,3 +74,12 @@ the actual Q24 terminal image. Retain the standalone sign criterion
 separately from primary success. The disabled-G and one- or two-stage
 partial camera results are exploratory. Include all negative outcomes
 and controls in the evidence ledger. No second draw.
+
+## Local precontact incident
+
+At df898ab the repository fuseblk filesystem returned EINVAL for
+renameat2 with RENAME_NOREPLACE. No CatCAS contact had occurred.
+The three existing private inputs and complete owner staging file
+were preserved. The repair pins the original draw and owner hashes,
+requires exact regeneration and finishes that write with same-directory
+rename under the exclusive staging name. No redraw or change of policy.

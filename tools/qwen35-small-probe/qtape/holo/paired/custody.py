@@ -1,5 +1,6 @@
 """Local-only key custody, fresh probe drawing, evidence chain and receiver release."""
 import ctypes
+import errno
 import io
 import json
 import os
@@ -68,9 +69,20 @@ def publish(file, raw):
         f.write(raw)
         f.flush()
         os.fsync(f.fileno())
-    check(data(tmp) == raw, "reread")
+    finish_write(tmp,file,raw)
+
+
+def finish_write(tmp,file,raw):
+    check(file.parent == tmp.parent and tmp.name == file.name + ".partial" and
+          data(tmp) == raw and not os.path.lexists(file), "reread")
     if ctypes.CDLL(None,use_errno=True).renameat2(-100,os.fsencode(tmp),-100,os.fsencode(file),1):
-        raise OSError(ctypes.get_errno(), "exclusive publish")
+        code = ctypes.get_errno()
+        if code not in (errno.EINVAL, errno.ENOSYS, errno.EOPNOTSUPP):
+            raise OSError(code, "exclusive publish")
+        # fuseblk lacks the NOREPLACE flag. The unique, exclusively created
+        # staging name serializes writers for this payload. Recheck both ends.
+        check(data(tmp) == raw and not os.path.lexists(file), "publish collision")
+        os.rename(tmp,file)
     fd = os.open(file.parent, os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(fd)
@@ -255,6 +267,21 @@ def arrange(taps, terminal, key):
     return packets,order,q,ok
 
 
+def preserve_initial(tmp):
+    """Complete only the exact precontact write interrupted on fuseblk."""
+    rev=head()
+    bind(rev)
+    scene,probe,source=(data(tmp/key) for key in ("scene","probe","source"))
+    partial=path("owners.bin.partial")
+    pads=data(partial)
+    check(sha(pads)=="623b200d5af7392c0c687f164fabe7d59ec401809e8bec3d783533c9edf35e4e" and
+          sha(source)=="65d28f8c4d69cdeab65be8dee3f8132f962766a40592788eb69dff9d8b784602"
+          and scenes(scene)[0]==source and not path("design.json").exists(), "original draw")
+    record=plan(rev,scene,probe,source,pads)
+    finish_write(partial,path("owners.bin"),pads)
+    save("design.json",record)
+
+
 def birth(tag):
     commits=git("log","--diff-filter=A","--format=%H","--",str(path(tag).relative_to(ROOT))).decode().split()
     check(len(commits)==1, "nonunique record "+tag)
@@ -317,6 +344,8 @@ def open_once(tmp):
 if __name__=="__main__":
     if len(sys.argv)==3 and sys.argv[1]=="draw":
         draw(Path(sys.argv[2]))
+    elif len(sys.argv)==3 and sys.argv[1]=="preserve-initial":
+        preserve_initial(Path(sys.argv[2]))
     elif len(sys.argv)==4 and sys.argv[1]=="release":
         release(Path(sys.argv[2]),sys.argv[3])
     elif len(sys.argv)==3 and sys.argv[1]=="open":
