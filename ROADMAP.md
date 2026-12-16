@@ -19,6 +19,10 @@ ridge beat signed Feral in both panels. [Study 179](lab/COMPACT179.md)
 preserved every forecast at 58,624 bytes and improved blind prediction
 at 4,312 bytes with historical supervision. Compare equal supervision
 and matched training sets before attributing the gain to architecture.
+[Study 180](lab/CAUSAL180.md) found that swapping value streams reversed
+both rankings without changing the answers. Check terminal-state
+availability against the fixed scalar before a fresh transfer test.
+
 
 [The first V16 result](lab/NATURAL.md) covers continuous address
 selection, reversible storage, error attribution and the compact

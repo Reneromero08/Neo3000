@@ -1072,6 +1072,13 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Compress the kernel and test eleven J-only readers](lab/COMPACT179.md).
   The 4,312-byte supervised reader beat the full kernel on both blind
   panels. Pure imitation lost. The exact reader requires 58,624 bytes.
+- [x] [Test two late functions on sealed J32 with K/V substitutions](lab/CAUSAL180.md).
+  Reject selective use on MPNet. Neither sign changed with the world.
+  Decoder arithmetic ranked 92 and 87 of 128. All 64 V16 loans returned.
+- [ ] On separate calibration captures of spent 180 cues, distinguish loss
+  at the frozen scalar from loss in the query state. Retain terminal states
+  and compare a query-only path, static bypass and frozen candidate before
+  drawing any new blind panel.
 - [ ] Compare the supervised 44-row reader with affine, expanded and full
   kernel fits on identical data with matched supervision. Hold optimizer
   budget fixed for the mixture ablation. Localize errors on spent 176–179,

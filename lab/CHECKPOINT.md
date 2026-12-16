@@ -631,6 +631,14 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Selective use of shared J32](CAUSAL180.md).**
+Blind Study 180 returned all 64 V16 loans and four occupied owners.
+MPNet ranked 67/128 on direction and 63/128 on agreement. No sign
+reversed when a world changed. The external decoder ranked 92 and 87.
+Value swaps dominated both contrasts. Reject selective use under this
+readout. Preserve the fixed probe and test hidden-state availability
+separately before another unseen panel.
+
 **2026-12-16 · [Compact J readers](COMPACT179.md).**
 Frozen tokenizer-free V16 study 179 verified 272 loans and 17 owner
 returns. A 4,312-byte supervised reader beat the 95,328-byte kernel
