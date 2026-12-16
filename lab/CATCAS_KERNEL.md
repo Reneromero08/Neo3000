@@ -141,7 +141,15 @@ and [broader inference objective](CATALYTIC_INFERENCE_NORTH_STAR.md).
 and owner-return gates on V16.0. At 32 addresses, 21 of 1,536 perturbed
 cues missed, all in the floating-point J geometry as well. The leaf
 restored 384 loans but used more clean state than the compact table.
-The next test must make a retrieved value drive another model operation.
+
+[The three-hop experiment](CHAIN165.md) fed the first and second
+returned camera vectors directly into fresh Qwen calls. One cue
+reached an edited middle record prematurely. The sealed check rejected
+the chain. A clean camera table solved both paired tasks exactly.
+A static table of 32 rows under these actions has at most 256 states
+per lane. Certify the address before allowing a read, test ambiguous
+near neighbors explicitly and move to changing worlds for any growth
+claim. Independent model use of the intermediate remains open.
 
 [The first CatCAS run](CHECKPOINT.md#v10-reciprocal-memory-on-catcas)
 completed milestone 1 on 2026-12-14. Two boots used the first physical

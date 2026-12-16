@@ -631,6 +631,16 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Three-hop V16 chain](CHAIN165.md).**
+[OP165 rejected](neo-infinity-165-20261215-rejection.json). The first
+query of one path reached a middle row. Changing G could therefore
+change the first reply. All 192 loans returned and a clean solver
+matched all 73,728 words. In the [post-opening diagnosis](neo-infinity-165-20261215-diagnostic.json)
+the frozen nonlinear head won both choices for 225/256 middle changes
+and 231/256 order changes. The camera table won all pairs. Fixed-graph
+routing and image orientation together admit a 256-state upper bound
+per lane. Verify address uniqueness before the next causal claim.
+
 **2026-12-15 · [NEO ∞ on V16](NATURAL.md).**
 [OP164 passed both registered gates](neo-infinity-164-20261215-results.json).
 The two origins agreed on all reads and all 384 loans returned their

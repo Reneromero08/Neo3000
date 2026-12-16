@@ -1012,13 +1012,19 @@ constructively unbounded local Agents-A1 inference.
   perturbed cues hit 1,515/1,536 addresses. Exact reads matched all
   5,760 isolated decisions. The compact J table matched the operation
   with fewer bytes. All 48 scenes are spent.
-- [ ] Test a blind three-hop chain through real Qwen computation. Supply
-  only the first cue. Change a middle relation and measure the final
-  effect. Keep the receiver frozen and the intermediate tokenizer-free.
-  Compare J routing to a fixed-size alternative derived from the hidden
-  state on new scenes. Charge the keys and keep a raw camera control.
-  Include a case with the same endpoint and different composed actions.
-  Repeat with a second aligned model and a matched compact solver.
+- [x] [Test a blind three-hop chain through actual Qwen calls](lab/CHAIN165.md).
+  OP165 rejected. At scene 11 lane 0 the first cue reached a middle
+  record. Base J routed 247/256 complete paths, the same-width sketch
+  254/256 and the direct camera solver passed both paired tasks at
+  256/256. All 192 loans closed. All 32 scenes are spent.
+- [ ] Certify uniqueness before each read using a declared continuous
+  perturbation envelope. Count abstentions as misses. Challenge with
+  close neighbors, out-of-envelope cues and a fresh blind draw.
+  Preserve a no-tag protocol and the compact camera baseline.
+- [ ] Transfer a verified numerical intermediate to a second independently
+  aligned model on new compositions. Keep the receiver fixed. Compare
+  an explicit observation, a J transfer and a compact solver on an
+  evolving world with unpredictable new evidence.
 - [ ] [Test continuation and increasing leverage](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
   independently. Measure clean workspace on arbitrary occupied bytes,
   verify exact return and unrelated reuse, then scale depth. Keep the

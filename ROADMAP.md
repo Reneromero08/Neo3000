@@ -10,7 +10,10 @@ extends beyond a million steps to any finite horizon.
 
 [The first V16 result](lab/NATURAL.md) covers continuous address
 selection, reversible storage, error attribution and the compact
-memory comparison. The three-hop chain remains open.
+memory comparison. [The first live three-hop chain](lab/CHAIN165.md)
+returned all 192 loans. A first cue reached a middle row, breaking
+prefix isolation. The next step is to certify routing before releasing
+a record, then test transfer on new data.
 
 [HOLO and continuous transfer on CatCAS](HOLO.md) records the exact
 0.8B storage path, V12 projection loans, tokenizer-free observation
