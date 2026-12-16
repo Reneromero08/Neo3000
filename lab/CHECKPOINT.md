@@ -631,6 +631,16 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Conditioned Q38 address reads](ADDRESS.md).**
+[All eight gates passed](neo-q38-address-20261215-results.json).
+Explicit first-block reads matched all 3,072 singleton decisions.
+Joint stress gave 384/384 polarities and 330/384 images, ahead of
+the old signed rule at 192 each. Three fixed rates matched the result.
+The stronger dual-key 16×16 control solved every raw choice. The
+[inverse is sensitive to read precision](neo-q38-address-20261215-precision.json).
+This is a programmed CPU memory result. No autonomous, resource,
+tape or general neural advantage follows.
+
 **2026-12-15 · [Blind addressed retrieval from Q38 state](RETRIEVAL.md).**
 [Direct retrieval](neo-q38-recall-20261215-results.json) failed at
 52.34% for polarity and 48.05% for images. The state intervention

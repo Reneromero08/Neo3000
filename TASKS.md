@@ -997,9 +997,15 @@ constructively unbounded local Agents-A1 inference.
   image choices. Signed 16×16 memory solved all 1,024. Isolated
   matching on new material gave 48/96 for the designated readout
   and 59/96 for the exploratory linear head.
-- [ ] Test an explicit read/write protocol on fresh single queries
-  against the frozen receiver and signed 16×16 memory. Keep the
-  spent material out of the confirmation.
+- [x] [Test explicit writes and single-query reads on fresh images](lab/ADDRESS.md).
+  Under joint stress, conditioned Qwen recovered 384/384 signs and
+  330/384 images, identical to singleton choices. Original signed
+  memory gave 192/384 each. A dual-key 16×16 update solved all choices.
+  A three-rate read matched Qwen. The 480 source rows are spent.
+- [ ] Compare isolated image discrimination of the fixed 0.8B path and
+  an independently aligned stronger encoder on fresh bindings. Freeze
+  the receiver, separate alignment anchors, and preserve FP32 reads.
+  Retain the exact dual-key control and report incremental address loss.
 - [ ] On fresh combinations, test contextual transformations of two
   observations with one fixed across counterfactuals. Keep the decoder
   frozen and include raw two-input and matched shallow nonlinear controls.

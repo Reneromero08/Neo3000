@@ -2,6 +2,11 @@
 
 ## Q38 on CatCAS
 
+[Explicit writes and conditioned reads](../../../../lab/ADDRESS.md)
+compares the measured first-block output, three fixed clocks and two
+signed 16×16 controls. See the [single-query derivation](address/DERIVATION.md)
+and [offline verification](../../../../lab/ADDRESS.md#offline-verification).
+
 [Blind delayed retrieval](../../../../lab/RETRIEVAL.md) compares the
 frozen receiver with two small memory rules and isolates a single
 recurrent matrix on an unrelated history. The [offline checks](../../../../lab/RETRIEVAL.md#offline-verification)
