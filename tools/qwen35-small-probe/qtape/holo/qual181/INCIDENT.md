@@ -13,3 +13,11 @@ new probes from seed 183401 and owner seeds 18201–18216. Require exact
 repeatability of both copies and the historical decoder output. Frozen
 weights, operation cues, decoder, firmware and qualification thresholds
 are unchanged. The full publication path is exercised before blind work.
+
+The separate 763c17c diagnostic capture completed and returned both
+files. The launcher compared its revision with a moving local HEAD
+after the transfer, during which unrelated preparation commits had
+landed. It rejected the revision. Verify the launch revision, original
+script bytes, original input packet, array digest, prior model and
+probe bindings and score reproduction directly. Retain the first
+capture without a redraw. Pin the local launch revision once per role.
