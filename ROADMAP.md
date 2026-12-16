@@ -7,6 +7,10 @@ hidden chain and MPNet projection results do not advance this count.
 
 ## Active development
 
+**16 December 2026 · [Nonlinear joint test](lab/JOINT.md).** Four-way
+effects survived final rounding. Direct XOR matched every answer-free
+forecast without borrowed space. Zero qualifying omissions.
+
 **16 December 2026 · [Whole-forward result](lab/SECANT.md).** The paid
 two-anchor update failed all 64 predictions. Close fixed-direction reuse.
 No full-pass credit, no guest integration and no tuning on this panel.

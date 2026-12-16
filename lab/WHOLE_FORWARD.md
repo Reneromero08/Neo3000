@@ -2,6 +2,10 @@
 
 16 December 2026 · decision after [the MPNet key rewrite](KEY_DELTA.md)
 
+**[The nonlinear four-switch test](JOINT.md) also failed.** Proper-subset
+responses missed every held state. Ordinary memory can execute the same
+forecast without a loan. No eligible automatic successor.
+
 **The [full-depth CatCAS falsifier](SECANT.md) has now run.** Ordinary
 interpolation matched the reversible update on every input. Both missed
 all 64 targets. The proposed tangent route below is closed.

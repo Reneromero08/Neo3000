@@ -1121,12 +1121,15 @@ constructively unbounded local Agents-A1 inference.
   Ordinary arithmetic exactly duplicates the update. All 64 predictions
   failed. Even with free coefficients, no fixed affine output span below
   dimension 15 covers the interior observations on any tested line.
-- [ ] Structural question only, no automatic experiment. Can a nonlinear
-  state update predict a second independently useful 24-block outcome
-  without a target path, while identical ordinary emulation fails a real
-  clean-space constraint? Require the consumer, dependency graph and
-  explicit resource separation first. No qualifying mechanism yet.
-  Stop the affine line. No rank, partition, edit-size or timing sweep.
+- [x] [Reject proper-subset nonlinear reuse](lab/JOINT.md). The
+  CW-06 port needs the joint term. Direct XOR exactly matched the
+  answer-free prediction without touching any owner bytes. No pass saved.
+- [ ] Structural stop, no automatic experiment. Identify a useful workload
+  with a binding clean-space or I/O cap where borrowing occupied state
+  could remove a necessary entire forward. Specify what the strongest
+  owner-preserving direct program can access. Equal permissions allow
+  identical execution. Require a concrete counterexample to the direct
+  baseline before further contact. No model-size, rank or sensor sweep.
 
 ### Diagnostic backlog · no automatic successors
 
