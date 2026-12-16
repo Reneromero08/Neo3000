@@ -74,3 +74,12 @@ For every direction compare the registered read to that bound. Count
 missing reads as zero. This second traversal uses the entire retained
 CPU bank of exact sign triples and eight verified channel codes. It is
 not needed for the basic restoration mechanism. Charge the storage.
+
+### Public commissioning log
+
+Fixture 1 at 9ec5763 stopped at the single-heap assertion during
+NVK discovery. No dispatch, allocated study bank or forecast packet.
+The kernel logged the same PRIVRING address 122124 seen at discovery
+on the previous boot. No device loss or OOM. Choose the largest
+device-local heap for all tape allocations and exclude every local
+heap from host allocations. Test the budget of that one heap only.

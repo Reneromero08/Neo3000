@@ -92,7 +92,8 @@ static Buf buf(L size,int local) {
     for(;i<memory.memoryTypeCount;i++) {
         VkMemoryType t=memory.memoryTypes[i];
         if((req.memoryTypeBits&(1u<<i)) && (t.propertyFlags&want)==want &&
-           ((t.heapIndex==local_heap)==local)) break;
+           (local ? t.heapIndex==local_heap :
+                     !(memory.memoryHeaps[t.heapIndex].flags&VK_MEMORY_HEAP_DEVICE_LOCAL_BIT))) break;
     }
     ENSURE(i<memory.memoryTypeCount);
     VkMemoryAllocateInfo a={ST(MEMORY_ALLOCATE_INFO),.allocationSize=req.size,.memoryTypeIndex=i};
@@ -125,13 +126,16 @@ static void setup(const char *spv,int count) {
            p.limits.maxStorageBufferRange>=word_bytes);
     ns_tick=p.limits.timestampPeriod;
     vkGetPhysicalDeviceMemoryProperties(physical,&memory);
-    for(U i=0;i<memory.memoryHeapCount;i++)
-        if(memory.memoryHeaps[i].flags&VK_MEMORY_HEAP_DEVICE_LOCAL_BIT) {
-            ENSURE(local_heap==UINT32_MAX);
+    for(U i=0;i<memory.memoryHeapCount;i++) {
+        VkMemoryHeap heap=memory.memoryHeaps[i];
+        fprintf(stderr,"heap %u flags %u bytes %lu\n",i,heap.flags,(L)heap.size);
+        if((heap.flags&VK_MEMORY_HEAP_DEVICE_LOCAL_BIT) &&
+            (local_heap==UINT32_MAX || heap.size>memory.memoryHeaps[local_heap].size))
             local_heap=i;
-        }
+    }
     ENSURE(local_heap!=UINT32_MAX);
     first_free=budget();
+    fprintf(stderr,"local heap %u free %lu\n",local_heap,first_free);
     ENSURE(first_free>count*word_bytes+(384ULL<<20));
     VkQueueFamilyProperties q[32];
     n=32;
