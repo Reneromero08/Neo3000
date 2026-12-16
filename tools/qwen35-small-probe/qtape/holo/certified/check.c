@@ -6,6 +6,7 @@
 #include "certified.c"
 
 int main(void) {
+    assert(!setvbuf(stdout,NULL,_IONBF,0));
     uint32_t data[4098],copy[4098];
     Config cfg;
     uint8_t h[32],tag[32],pin[32];
