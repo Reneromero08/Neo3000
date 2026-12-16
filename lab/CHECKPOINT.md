@@ -631,6 +631,12 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Balanced public controls](ANGLES169.md#can-either-endpoint-alone-still-win--public-realignment-171).**
+The exact unilateral bound is 50% on available grids. Whole-grid
+admission preserves it. On opened forecasts the direct product got
+5,892/10,872 cells. Of 626 perfect grids, 19 reversed both factors.
+No new model use. Separate the two meanings in the next public test.
+
 **2026-12-15 · [Publication at an aligned store](HORIZON168.md#publishing-a-valid-answer--follow-up-170).**
 A zero initial byte string represents a biased sum. Four spare bits
 guarded partial reads on six native owners and one clean control.

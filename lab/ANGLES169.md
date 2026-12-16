@@ -128,3 +128,70 @@ python3 -B "$B/test_horizon.py"
 python3 -B "$B/directions.py"
 python3 -B "$B/ablate.py"
 ~~~
+
+## Can either endpoint alone still win? · public realignment 171
+
+[Design](../tools/qwen35-small-probe/qtape/holo/horizon/JOINT.md)
+· [Full counts](neo-infinity-joint-171.json).
+Use two paths with disjoint endpoint indices in each spent scene.
+Each path can independently take either of its two possible destinations.
+A late probe asks for the sign of the projection at each destination.
+Keep the complete two-by-two grid only when both choices of destination
+change the respective signs. Give every cell the product of its signs.
+For live controls a missing endpoint costs the entire grid. No new
+inference occurred. This recombines archived paths and does not claim
+that one live graph already supported these independent changes.
+
+Write the two initial signs as a and b. The four answers are
+
+~~~text
+              B0    B1
+        A0    ab   −ab
+        A1   −ab    ab
+~~~
+
+Given any fixed row and both probes, either column is equally likely
+and the answers are opposites. The same holds with rows and columns
+exchanged. Any predictor that cannot see the missing choice has expected
+accuracy at most 50% under uniform sampling of the four cells. The
+bound holds for an exact image, a randomized predictor, identifiers
+constant on the grid and any whole-grid eligibility filter. It assumes
+the hidden choice cannot leak through batch context or routing metadata.
+A single missing cell can break the symmetry. The checker detected all
+192 deliberate one-cell deletions.
+
+Of 12,288 proposed grids, 2,718 passed the sign and margin condition,
+including none of the three with unresolved true factors. Missing endpoints
+cost 191 more. There were 2,527 fully available grids. The registered
+denominator for this public check includes all 2,718 eligible grids.
+The direct frozen heads use an ordinary multiplication on the host.
+
+| Control | Correct cells / 10,872 | All four products / 2,718 | All factors / 2,718 |
+|---|---:|---:|---:|
+| Residual | 5,892 | 626 | 607 |
+| Linear | 5,628 | 503 | 481 |
+| Raw at matching availability | 10,108 | 2,527 | 2,527 |
+| Raw | 10,872 | 2,718 | 2,718 |
+
+Residual 54.19% [49.98, 57.88] includes 50% in the whole-scene
+interval. With the same missingness the one-sided ceiling on all cells
+is 46.49%. Conditional on both paths being available, the residual got
+58.29% against the 50% ceiling. The paired gain over linear was 2.43
+points [1.28, 3.64] on the full eligible panel. These are exploratory
+measurements on 32 reused scenes. There are only 32 resampling units.
+The exact dyadic scorer and an independent vectorized calculation
+agreed on all table entries.
+
+Nineteen residual grids and 22 linear grids had all four products
+right because both factors were consistently reversed. That is valid
+for the product question alone. A claim that both component meanings
+survived requires scoring each factor separately. A future blind test
+must freeze both criteria, require independent signs from the actual
+model, keep choice information off the wire and compare against the
+exact camera product and shallow combinations. A host-generated answer
+cannot establish neural continuation. This task isolates joint use and
+still has a small classical sufficient statistic.
+
+~~~bash
+python3 -B tools/qwen35-small-probe/qtape/holo/horizon/joint.py
+~~~

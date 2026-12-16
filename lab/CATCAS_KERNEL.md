@@ -177,9 +177,11 @@ The validity guard repairs premature reads within this representation.
 Retire length, restoration counts and checksum agreement as evidence
 of inference leverage on this family.
 
-The next public test must force a genuinely joint answer. One candidate
-uses independent balanced signs of two independently observed continuous
-quantities under a late probe. Reversing either sign reverses the answer.
+[The public balance check](ANGLES169.md#can-either-endpoint-alone-still-win--public-realignment-171)
+crossed disjoint paths and verified an exact one-sided bound. Nineteen
+perfect product grids reversed both sign factors. Test a genuine
+joint neural operation next using independent balanced signs of two
+continuous observations under late probes. Reversing either sign reverses the answer.
 Conditioned on just one observation and the probe, the other sign must
 remain unbiased by construction, including after eligibility and routing.
 Check this symmetry on the generator and actual availability masks.

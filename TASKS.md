@@ -1046,12 +1046,17 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Refuse reads of incomplete packed state](lab/HORIZON168.md#publishing-a-valid-answer--follow-up-170).
   The native guard used four spare bits. Sanitized replay agreed on
   2,421,769 refusals. Stop scaling this arithmetic as inference.
-- [ ] [Realign the next neural test](lab/CATCAS_KERNEL.md#realignment-after-cross-167).
-  Find a changing state where even an exact one-world camera cannot
-  predict above chance. Prove the one-sided limit and test disjoint
-  nulls on public material before committing a fresh blind draw.
-  Require a compact recurrence and a causal neural continuation. Keep
-  the million-step neural and shrinking fresh-work obligations open.
+- [x] [Prove a one-sided limit on balanced grids](lab/ANGLES169.md#can-either-endpoint-alone-still-win--public-realignment-171).
+  Both axes had exact 50% ceilings after whole-grid filtering. All
+  192 cell deletions broke balance. The frozen residual got all four
+  products in 626 grids but only 607 had every factor correct.
+- [ ] [Test a genuine joint neural operation](lab/CATCAS_KERNEL.md#realignment-after-cross-167)
+  on public material before drawing fresh scenes. Keep both signed
+  factors and their joint result independently observable. Require a
+  frozen neural interaction to beat a matched edge cut and compare the
+  exact raw product, frozen direct product and shallow alternatives.
+  Exclude choice metadata and shared batch context. Keep arbitrary-depth
+  neural continuation and declining fresh work open.
 - [ ] Compare isolated image discrimination of the fixed 0.8B path and
   an independently aligned stronger encoder on fresh bindings. Freeze
   the receiver, separate alignment anchors, and preserve FP32 reads.
