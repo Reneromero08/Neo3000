@@ -83,3 +83,12 @@ The kernel logged the same PRIVRING address 122124 seen at discovery
 on the previous boot. No device loss or OOM. Choose the largest
 device-local heap for all tape allocations and exclude every local
 heap from host allocations. Test the budget of that one heap only.
+
+Fixture 2 at d6f89a3 passed all four controls on 21,523,360
+questions each. The disabled route returned every owner with no valid
+codewords. The wrong involution returned every owner with one bad
+codeword. Corruption on return lost one word without changing the live
+answers. Dispatch took 11.055 s with ranks in host-visible memory.
+For fixture 3, move the identical immutable rank table onto the GPU
+once per row before dispatch. Charge the added copy and local memory.
+Require identical outputs and all four controls again.

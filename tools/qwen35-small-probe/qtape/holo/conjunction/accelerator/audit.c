@@ -21,7 +21,7 @@ typedef __int128 Wide;
 typedef uint32_t U;
 typedef uint64_t L;
 typedef struct {VkBuffer b; VkDeviceMemory m; void *p; VkDeviceSize size;} Buf;
-typedef struct {Buf tape,table,live,io; VkDescriptorSet set;} Slot;
+typedef struct {Buf tape,table,live,io,oncard; VkDescriptorSet set;} Slot;
 static VkInstance instance;
 static VkPhysicalDevice physical;
 static VkPhysicalDeviceMemoryProperties memory;
@@ -136,7 +136,7 @@ static void setup(const char *spv,int count) {
     ENSURE(local_heap!=UINT32_MAX);
     first_free=budget();
     fprintf(stderr,"local heap %u free %lu\n",local_heap,first_free);
-    ENSURE(first_free>count*word_bytes+(384ULL<<20));
+    ENSURE(first_free>count*(word_bytes+2*H*F*sizeof(U))+(384ULL<<20));
     VkQueueFamilyProperties q[32];
     n=32;
     vkGetPhysicalDeviceQueueFamilyProperties(physical,&n,q);
@@ -187,13 +187,14 @@ static void setup(const char *spv,int count) {
         Slot *s=&slots[i];
         s->tape=buf(word_bytes,1);
         s->table=buf(2*H*F*sizeof(U),0);
+        s->oncard=buf(s->table.size,1);
         s->live=buf(word_bytes,0);
         s->io=buf(word_bytes,0);
         VkDescriptorSetAllocateInfo da={ST(DESCRIPTOR_SET_ALLOCATE_INFO),.descriptorPool=descriptors,
                                         .descriptorSetCount=1,.pSetLayouts=&layout};
         VK(vkAllocateDescriptorSets(dev,&da,&s->set));
         for(int j=0;j<2;j++) {
-            Buf b=j?s->table:s->tape;
+            Buf b=j?s->oncard:s->tape;
             VkDescriptorBufferInfo bi={b.b,0,b.size};
             VkWriteDescriptorSet w={ST(WRITE_DESCRIPTOR_SET),.dstSet=s->set,.dstBinding=j,
                 .descriptorCount=1,.descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,.pBufferInfo=&bi};
@@ -225,7 +226,11 @@ static void launch(int id,int fault,U pass) {
     vkCmdBindDescriptorSets(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,pl,0,1,&s->set,0,NULL);
     VkBufferCopy copy={0,0,word_bytes};
     stamp(0);
-    if(!pass) vkCmdCopyBuffer(cmd,s->io.b,s->tape.b,1,&copy);
+    if(!pass) {
+        VkBufferCopy up={0,0,s->table.size};
+        vkCmdCopyBuffer(cmd,s->table.b,s->oncard.b,1,&up);
+        vkCmdCopyBuffer(cmd,s->io.b,s->tape.b,1,&copy);
+    }
     {
         stamp(1);
         for(U start=0;start<N;start+=1u<<22) {
@@ -262,7 +267,7 @@ static void shutdown_device(int count) {
     vkDestroyDescriptorPool(dev,descriptors,NULL);
     for(int i=0;i<count;i++) {
         release(&slots[i].io); release(&slots[i].live);
-        release(&slots[i].table); release(&slots[i].tape);
+        release(&slots[i].table); release(&slots[i].tape); release(&slots[i].oncard);
     }
     vkDestroyPipeline(dev,pipeline,NULL);
     vkDestroyShaderModule(dev,shader,NULL);
