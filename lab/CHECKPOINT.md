@@ -631,6 +631,31 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Publication at an aligned store](HORIZON168.md#publishing-a-valid-answer--follow-up-170).**
+A zero initial byte string represents a biased sum. Four spare bits
+guarded partial reads on six native owners and one clean control.
+All 2,421,769 refusals left the output word intact. Independent sanitizer
+replay matched all seven sets of counts. Exclusive access only.
+
+**2026-12-15 · [Integrated angular agreement](ANGLES169.md).**
+On the spent 32 scenes the residual J head retained 68.62% expected
+directional agreement versus linear 64.11%. Dropping either world lost
+seven points. Matched raw reached 96.875%. These results apply to fixed
+dot products. The blind MPNet verdict stands.
+
+**2026-12-15 · [A million contrast updates](HORIZON168.md).**
+All five prefix digests, every signed margin and all 972 interrupted
+returns passed. Fifty clean anchor bytes equal the clean baseline's full
+payload. Induction covers bounded integer arithmetic only.
+
+**2026-12-15 · [Blind MPNet continuation](CROSS167.md).**
+Reject 111/256 mixed, 0/234 discordant joint. Of 496 available paired
+probes every terminal state changed and one scalar sign changed. All
+64 V16 loans closed. Raw 256/256 and the direct explicit
+camera comparison at 128/256 rule out a useful handoff here.
+[Realignment](CATCAS_KERNEL.md#realignment-after-cross-167) requires
+joint evidence that a single camera cannot supply.
+
 **2026-12-15 · [Public Qwen to MPNet continuation](../tools/qwen35-small-probe/qtape/holo/receiver/BRIDGE.md).**
 The [4 by 4 intervention](neo-infinity-bridge-20261215.json) passed
 ten engineering checks. Attention changed the query score as a

@@ -129,3 +129,52 @@ gcc -std=c11 -Wall -Wextra -Werror -O1 -g -no-pie -fno-omit-frame-pointer \
   -o "$TMPDIR/horizon-test" -lcrypto
 python3 -B "$B/audit.py" replay "$TMPDIR/horizon-test" "$TMPDIR/horizon-input"
 ~~~
+
+## Publishing a valid answer · follow-up 170
+
+The [edge test](../tools/qwen35-small-probe/qtape/holo/horizon/check_edges.c)
+verified 8,704 extreme updates and inverses. My first disabled-write
+test expected a read of zero before installation. It failed. Initial
+zero fields encode a **biased sum of −16**, producing −32 on that
+specific probe. The original experiment always installed before
+answering. Its result stands. The corrected disabled control checks
+the actual wrong sign and the original borrower remains unchanged.
+
+A [separate guard](../tools/qwen35-small-probe/qtape/holo/horizon/publish.c)
+uses the four previously spare bits. Entry gives zero. Clear the nibble
+before touching a field. Publish 0xA in the last aligned store, then
+clear it before returning the owner. An interrupted replacement before
+the first write still exposes the old committed data. After invalidation
+a query refuses and leaves its output word untouched until publication.
+That follows by induction on stores because all data writes preserve
+the high nibble. The two extra stores per modification buy validity at
+a fixed 50-byte payload. The close operation also invalidates first.
+
+[CatCAS evidence](neo-infinity-publish-170.json) covers six occupied
+buffers and one clean control. The checker tried every stop count
+in installation, replacement, each ordered transposition and both
+world orders at 17 extreme sums. Each arm exposed 8,721 valid old
+answers, blocked 345,967 invalid reads and committed 8,738 new
+answers. All 363,426 cases per arm included immediate unrelated reuse.
+Across all seven arms that gives **2,421,769 blocked reads** and
+5,087,964 close checks, of which 4,361,112 checked occupied storage.
+The six processes used 6.164 CPU seconds and peaked at 11.8 MiB as a
+group. The local sanitized replay reproduced every count.
+
+The [gate contract](../tools/qwen35-small-probe/qtape/holo/horizon/PUBLISH.md)
+requires exclusive access and a live handle. This is a protocol for a
+single borrower. It offers no protection against a forged flag, corruption,
+simultaneous readers or loss of anchors. This experiment uses native CPU
+memory. Integrating the nibble in a guest would require fresh validation.
+
+~~~bash
+B=tools/qwen35-small-probe/qtape/holo/horizon
+for unit in check_edges publish
+do
+  gcc -std=c11 -Wall -Wextra -Werror -O1 -g -no-pie -fno-omit-frame-pointer \
+    -fsanitize=address,undefined -fno-sanitize-recover=all "$B/$unit.c" \
+    -o "$TMPDIR/$unit" -lcrypto
+done
+"$TMPDIR/check_edges"
+python3 -B "$B/publish_run.py" replay "$TMPDIR/publish"
+~~~

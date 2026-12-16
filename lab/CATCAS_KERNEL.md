@@ -156,8 +156,41 @@ bound passed as genuine in 32/32 pairs. The frozen receiver scored
 209/256 joint middle and 235/256 joint order wins. Position counts
 fell from 6,066 to 3,554. A conventional cache would need 3,064 in
 replay, and the witness alone solves the routes. Retire this family
-as evidence for leverage. Next test whether another independently
-aligned model can continue directly from J on new compositions.
+as evidence for leverage.
+
+### Realignment after Cross-167
+
+[The blind transfer](CROSS167.md) measured an actual effect in all
+496 completed signed query comparisons. The fixed MPNet functional
+answered zero of 234 discordant questions correctly as a pair. Raw
+endpoints solved all questions. The Q14 witness alone routed every
+ordinary path, a conventional cache saved another 488 encodings on
+the five-table stream, and the classical transcript remained available.
+No claim of exclusive neural custody survives those checks.
+
+[Analytic replay](ANGLES169.md) found a 7-point contribution from
+adding the second decoded world. An exact single raw endpoint already
+outperformed that combination. [The million-step control](HORIZON168.md)
+showed why running a longer arithmetic stream cannot resolve the deficit.
+The occupied and clean implementations use the same 50 clean bytes.
+The validity guard repairs premature reads within this representation.
+Retire length, restoration counts and checksum agreement as evidence
+of inference leverage on this family.
+
+The next public test must force a genuinely joint answer. One candidate
+uses independent balanced signs of two independently observed continuous
+quantities under a late probe. Reversing either sign reverses the answer.
+Conditioned on just one observation and the probe, the other sign must
+remain unbiased by construction, including after eligibility and routing.
+Check this symmetry on the generator and actual availability masks.
+Use independent donor endpoints, randomized presentation, both one-sided
+ablations, a direct multiplication of frozen estimates, the exact raw
+sufficient statistic and a matched low-cost nonlinear solver. Count all
+fresh work. A host product of two good scalar estimates is a control.
+The model itself must use the intermediate for a subsequent decision.
+Any filter that leaks the missing sign invalidates the test. Keep
+Agents-A1 behavior, arbitrary-depth neural continuation and a declining
+fresh-work fraction open.
 
 [The first CatCAS run](CHECKPOINT.md#v10-reciprocal-memory-on-catcas)
 completed milestone 1 on 2026-12-14. Two boots used the first physical

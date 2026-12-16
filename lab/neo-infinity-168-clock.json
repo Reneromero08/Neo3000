@@ -2,15 +2,15 @@
   "binary": "6ccb90230f9c40654abf70d14a773ab2d9b4f3ecd834460fedbf6ab1894305c7",
   "journal": {
     "clock": [
-      "Starting neo-catcas-q38-n168-clock.service - [systemd-run] /home/neo3000/neo-inference/bin/g-hclock-6ccb90230f9c40 bin/g-hclock-input-e5354e479a0ee7...",
-      "Started neo-catcas-q38-n168-clock.service - [systemd-run] /home/neo3000/neo-inference/bin/g-hclock-6ccb90230f9c40 bin/g-hclock-input-e5354e479a0ee7.",
+      "Starting neo-catcas-q38-n168-clock.service - [systemd-run] bin/g-hclock-6ccb90230f9c40 bin/g-hclock-input-e5354e479a0ee7...",
+      "Started neo-catcas-q38-n168-clock.service - [systemd-run] bin/g-hclock-6ccb90230f9c40 bin/g-hclock-input-e5354e479a0ee7.",
       "{\"loan_struct\":80,\"truth_table\":16777216,\"runs\":{\"clean\":{\"prefix\":{\"1\":\"26d64e004582b20b1398e6e79e648128f110434cdbb4f89a517b6015b946f49a\",\"256\":\"353c9029d1c7e62cbb3c9c4b8c4f60f1dfaf4b6fefe789f4b9268094be04f4e9\",\"4096\":\"c44a7b001fd5497c5030949deb975858b270b136d7a3f7851c756fc686640a2d\",\"65536\":\"50cd2d7a17619cd53ed4b5863dfbcdace3dc79f21cde32db1cb3d2b42b26b132\",\"1048576\":\"c8da3cdc749e545c3d39d3b2c6b2fbd23f0c991eb1b527273eda8d684fb8e6a3\"},\"zero\":14,\"stores\":40473610,\"cpu_seconds\":0.625754,\"checked\":1048576,\"returns\":2,\"negation\":true},\"occupied\":{\"prefix\":{\"1\":\"26d64e004582b20b1398e6e79e648128f110434cdbb4f89a517b6015b946f49a\",\"256\":\"353c9029d1c7e62cbb3c9c4b8c4f60f1dfaf4b6fefe789f4b9268094be04f4e9\",\"4096\":\"c44a7b001fd5497c5030949deb975858b270b136d7a3f7851c756fc686640a2d\",\"65536\":\"50cd2d7a17619cd53ed4b5863dfbcdace3dc79f21cde32db1cb3d2b42b26b132\",\"1048576\":\"c8da3cdc749e545c3d39d3b2c6b2fbd23f0c991eb1b527273eda8d684fb8e6a3\"},\"zero\":14,\"stores\":40473610,\"cpu_seconds\":0.801204,\"checked\":1048576,\"returns\":2,\"negation\":true},\"zero\":{\"prefix\":{\"1\":\"26d64e004582b20b1398e6e79e648128f110434cdbb4f89a517b6015b946f49a\",\"256\":\"353c9029d1c7e62cbb3c9c4b8c4f60f1dfaf4b6fefe789f4b9268094be04f4e9\",\"4096\":\"c44a7b001fd5497c5030949deb975858b270b136d7a3f7851c756fc686640a2d\",\"65536\":\"50cd2d7a17619cd53ed4b5863dfbcdace3dc79f21cde32db1cb3d2b42b26b132\",\"1048576\":\"c8da3cdc749e545c3d39d3b2c6b2fbd23f0c991eb1b527273eda8d684fb8e6a3\"},\"zero\":14,\"stores\":40473610,\"cpu_seconds\":0.800132,\"checked\":1048576,\"returns\":2,\"negation\":true},\"ones\":{\"prefix\":{\"1\":\"26d64e004582b20b1398e6e79e648128f110434cdbb4f89a517b6015b946f49a\",\"256\":\"353c9029d1c7e62cbb3c9c4b8c4f60f1dfaf4b6fefe789f4b9268094be04f4e9\",\"4096\":\"c44a7b001fd5497c5030949deb975858b270b136d7a3f7851c756fc686640a2d\",\"65536\":\"50cd2d7a17619cd53ed4b5863dfbcdace3dc79f21cde32db1cb3d2b42b26b132\",\"1048576\":\"c8da3cdc749e545c3d39d3b2c6b2fbd23f0c991eb1b527273eda8d684fb8e6a3\"},\"zero\":14,\"stores\":40473610,\"cpu_seconds\":0.801776,\"checked\":1048576,\"returns\":2,\"negation\":true}},\"interruptions\":[324,324,324]}",
       "neo-catcas-q38-n168-clock.service: Deactivated successfully.",
       "neo-catcas-q38-n168-clock.service: Consumed 3.214s CPU time, 2.2M memory peak."
     ],
     "reference": [
-      "Starting neo-catcas-q38-n168-reference.service - [systemd-run] /usr/bin/python3 -IBu bin/g-hreference-e3c9a287adf69d relay/neo-infinity-166-20261215-taps.npz...",
-      "Started neo-catcas-q38-n168-reference.service - [systemd-run] /usr/bin/python3 -IBu bin/g-hreference-e3c9a287adf69d relay/neo-infinity-166-20261215-taps.npz.",
+      "Starting neo-catcas-q38-n168-reference.service - [systemd-run] python3 -IBu bin/g-hreference-e3c9a287adf69d relay/neo-infinity-166-20261215-taps.npz...",
+      "Started neo-catcas-q38-n168-reference.service - [systemd-run] python3 -IBu bin/g-hreference-e3c9a287adf69d relay/neo-infinity-166-20261215-taps.npz.",
       "expanded prefix 1",
       "expanded prefix 256",
       "expanded prefix 4096",
@@ -27,6 +27,11 @@
     "clock.c": "ba913cf05724f7d3965bdcc31371c02332b4f74df29b6b8961ab42e44a9eec2e",
     "packet.py": "e57686a0be3481d633150e7944b6101a0174396c18ed41c94f72f353cf4a3951",
     "reference.py": "e3c9a287adf69d02c9b4157dbf022a86b90a8a9ab4b96d0e252bb32853c7b323"
+  },
+  "source_receipt": {
+    "change": "Relativize launcher paths only",
+    "provenance": "56c78c3",
+    "sha256": "858b5a0b589f449ea0ad57d208cb8d5d2be97589235b3c27ba15a82c7ded3909"
   },
   "stack": [
     "tools/qwen35-small-probe/qtape/holo/horizon/clock.c:45:13:finish\t16\tstatic",

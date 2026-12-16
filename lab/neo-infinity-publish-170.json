@@ -1,0 +1,20 @@
+{
+  "journal": [
+    "Starting neo-catcas-q38-n170-publish.service - [systemd-run] /usr/bin/python3 -IBu bin/g-npublish-9011452fdbf65a run bin/g-ncommit-47ca65c3a895bd 9011452fdbf65aba45114cad80dae2b7937c5cb7478311664b00d659c58dd390...",
+    "Started neo-catcas-q38-n170-publish.service - [systemd-run] /usr/bin/python3 -IBu bin/g-npublish-9011452fdbf65a run bin/g-ncommit-47ca65c3a895bd 9011452fdbf65aba45114cad80dae2b7937c5cb7478311664b00d659c58dd390.",
+    "{\"driver\": \"9011452fdbf65aba45114cad80dae2b7937c5cb7478311664b00d659c58dd390\", \"binary\": \"47ca65c3a895bdd75166a2e3e6179267eb15165551b7b4b765fb725434a9c1a9\", \"rows\": [{\"worker\": 0, \"clean\": 0, \"prior\": 8721, \"blocked\": 345967, \"committed\": 8738, \"returns\": 726852}, {\"worker\": 0, \"clean\": 1, \"prior\": 8721, \"blocked\": 345967, \"committed\": 8738, \"returns\": 726852}, {\"worker\": 1, \"clean\": 0, \"prior\": 8721, \"blocked\": 345967, \"committed\": 8738, \"returns\": 726852}, {\"worker\": 2, \"clean\": 0, \"prior\": 8721, \"blocked\": 345967, \"committed\": 8738, \"returns\": 726852}, {\"worker\": 3, \"clean\": 0, \"prior\": 8721, \"blocked\": 345967, \"committed\": 8738, \"returns\": 726852}, {\"worker\": 4, \"clean\": 0, \"prior\": 8721, \"blocked\": 345967, \"committed\": 8738, \"returns\": 726852}, {\"worker\": 5, \"clean\": 0, \"prior\": 8721, \"blocked\": 345967, \"committed\": 8738, \"returns\": 726852}], \"elapsed\": 1.5737169800013362}",
+    "neo-catcas-q38-n170-publish.service: Deactivated successfully.",
+    "neo-catcas-q38-n170-publish.service: Consumed 6.164s CPU time, 11.8M memory peak."
+  ],
+  "source": {
+    "PUBLISH.md": "d15378bca8111da69642d886a6e5c19dafec64f1feee4181ccc205a6516f0a85",
+    "clock.c": "ba913cf05724f7d3965bdcc31371c02332b4f74df29b6b8961ab42e44a9eec2e",
+    "publish.c": "985a2b5b6cfea1b8bfe4b1fbbab91cf389a47bb4a80fe18efc8a43814790e73c"
+  },
+  "total": {
+    "blocked": 2421769,
+    "committed": 61166,
+    "prior": 61047,
+    "returns": 5087964
+  }
+}

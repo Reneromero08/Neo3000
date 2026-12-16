@@ -1032,14 +1032,26 @@ constructively unbounded local Agents-A1 inference.
   With all eight downstream object-to-query edges cut there was zero
   message dependence. With attention active the effect depended on
   the new query, yet no column changed sign. No blind utility test.
-- [ ] [Test a verified intermediate in a second aligned model](tools/qwen35-small-probe/qtape/holo/receiver/PAIRED.md)
-  on fresh compositions. Keep the receiver fixed. Compare
-  an explicit observation, a J transfer and a compact solver on an
-  evolving world with unpredictable new evidence.
-- [ ] [Test continuation and increasing leverage](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
-  independently. Measure clean workspace on arbitrary occupied bytes,
-  verify exact return and unrelated reuse, then scale depth. Keep the
-  million-step target separate from the proof for every finite horizon.
+- [x] [Test a verified J intermediate in an aligned frozen model](lab/CROSS167.md).
+  Reject MPNet at 111/256 mixed and 0/234 joint discordant. Both
+  worlds completed in 248 cases. All 64 loans closed. The raw camera
+  solver got 256/256 mixed. These scenes and probes are spent.
+- [x] [Separate continuation and leverage](lab/HORIZON168.md).
+  A contrast survived 1,048,576 exact steps, 972 interruptions and
+  reuse. A clean 50-byte version tied it on clean space and quality.
+  The inductive invariant is restricted to the integer operations.
+- [x] [Integrate directional accuracy on the opened archive](lab/ANGLES169.md).
+  Frozen residual 68.62%, linear 64.11%, disjoint donor 48.44%.
+  Both worlds contributed. Raw one-sided evidence reached 71.11%.
+- [x] [Refuse reads of incomplete packed state](lab/HORIZON168.md#publishing-a-valid-answer--follow-up-170).
+  The native guard used four spare bits. Sanitized replay agreed on
+  2,421,769 refusals. Stop scaling this arithmetic as inference.
+- [ ] [Realign the next neural test](lab/CATCAS_KERNEL.md#realignment-after-cross-167).
+  Find a changing state where even an exact one-world camera cannot
+  predict above chance. Prove the one-sided limit and test disjoint
+  nulls on public material before committing a fresh blind draw.
+  Require a compact recurrence and a causal neural continuation. Keep
+  the million-step neural and shrinking fresh-work obligations open.
 - [ ] Compare isolated image discrimination of the fixed 0.8B path and
   an independently aligned stronger encoder on fresh bindings. Freeze
   the receiver, separate alignment anchors, and preserve FP32 reads.

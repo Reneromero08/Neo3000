@@ -4,9 +4,13 @@
 
 [**NEO ∞ on CatCAS**](lab/CATCAS_KERNEL.md) aims for arbitrarily deep
 tokenizer-free inference on one fixed machine. The aim is for each model
-to use another model's latent result as its next operation. The next
-test is independent continuation from J. The [proof obligation](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
-extends beyond a million steps to any finite horizon.
+to use another model's latent result as its next operation.
+[Blind MPNet continuation](lab/CROSS167.md) changed every completed
+query state and failed the useful-decision gate. [Direct J estimates](lab/ANGLES169.md)
+retain information from both worlds. [One million exact updates](lab/HORIZON168.md)
+demonstrate bounded arithmetic with reversible storage. A conventional
+summary matched it. [The next test](lab/CATCAS_KERNEL.md#realignment-after-cross-167)
+must rule out one-world shortcuts and charge a compact solver.
 
 [The first V16 result](lab/NATURAL.md) covers continuous address
 selection, reversible storage, error attribution and the compact
@@ -15,7 +19,7 @@ returned all 192 loans. A first cue reached a middle row, breaking
 prefix isolation. [Certified live reads](lab/CERTIFIED.md) preserved
 that prefix across a fresh draw. Reusing addresses saved 41.41% of
 Qwen positions against full recomputation. The conventional cache
-saved more on replay. Keep that control in the transfer test.
+saved more on replay. The raw graph solved every transfer question.
 
 [HOLO and continuous transfer on CatCAS](HOLO.md) records the exact
 0.8B storage path, V12 projection loans, tokenizer-free observation
