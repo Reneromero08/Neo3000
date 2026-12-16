@@ -631,6 +631,14 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Operation crossover in two recipient models](SWAP184.md).**
+
+Checkpoint 2 retained. Comparable native losses on both permutations,
+lower first-position loss for MiniLM in all ten comparisons. All four
+routes passed dependence. No registered final-order win or arithmetic
+advantage. An independent fit to the two inputs reproduced all 20
+readout matrices. Replayed 704 V16 loans and 72 occupied tape returns.
+
 **2026-12-16 · [Shared J32 calibration and ideal-input relay](CAL183.md).**
 
 All three senders passed calibration. Each ordered relay passed against

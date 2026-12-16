@@ -1088,10 +1088,14 @@ constructively unbounded local Agents-A1 inference.
   Passed calibration and paired dependence. Joint training did not
   establish superiority to matched controls. Arithmetic won 127/128
   pairs in both orders.
-- [ ] Cross shift and reversal assignments between MPNet and MiniLM
-  on spent inputs. Hold incoming vectors, operand pairs, head capacity
-  and supervision fixed. Compare each model to a matched affine head
-  and exact composition. Qualify both before any new blind draws.
+- [x] [Cross shift and reversal on qualified recipients](lab/SWAP184.md).
+  Both native operation ratios passed equivalence. MiniLM retained
+  lower loss with either law, matched penalty and 768-feature controls.
+  Exact arithmetic won at least 124/128 pairs per route.
+- [ ] Separate the camera from the recipient on spent inputs. Cross
+  multiple fixed camera seeds and normalization scales with both models.
+  Use the factorized message and private readouts to localize excess
+  loss. Require a consistent effect before attributing it to architecture.
 - [ ] Compare the supervised 44-row reader with affine, expanded and full
   kernel fits on identical data with matched supervision. Hold optimizer
   budget fixed for the mixture ablation. Localize errors on spent 176–179,

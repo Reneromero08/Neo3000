@@ -28,8 +28,10 @@ found accurate donor-specific stroke readouts and poor calibration
 through the Qwen decoder. Both relay orders used the message and lost
 to arithmetic. [Study 183](lab/CAL183.md)
 passed shared calibration and paired dependence in both orders. Exact
-arithmetic still won. Cross the assigned operations to localize residual
-recipient error before another blind test.
+arithmetic still won. [Study 184](lab/SWAP184.md)
+found comparable loss on both permutations within each recipient.
+MiniLM retained lower local loss across matched controls. Isolate
+camera and normalization effects before an architecture claim.
 
 
 [The first V16 result](lab/NATURAL.md) covers continuous address
