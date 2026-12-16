@@ -61,3 +61,16 @@ reference, classical snapshots, owner generator and precomputed ranks.
 This is additional physical GPU storage, separate from QEMU and V16.
 The compact ordinary solver can compare partial sums without borrowing.
 The experiment cannot establish a memory or compute advantage.
+
+### Retained reference cost
+
+As an additional public diagnostic, after all rows are verified,
+transpose the question traversal and give an oracle every true answer.
+For each direction it may select one constant sign optimal across all
+256 rows. Its credit in half units is twice the larger of the positive
+and negative counts plus the tie count. This generous, fully observed
+ceiling applies to query-only decisions without any scene information.
+For every direction compare the registered read to that bound. Count
+missing reads as zero. This second traversal uses the entire retained
+CPU bank of exact sign triples and eight verified channel codes. It is
+not needed for the basic restoration mechanism. Charge the storage.

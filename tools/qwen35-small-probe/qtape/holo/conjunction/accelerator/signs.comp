@@ -1,0 +1,20 @@
+#version 450
+layout(local_size_x=256) in;
+layout(set=0,binding=0,std430) buffer Owner { uint word[]; };
+layout(set=0,binding=1,std430) readonly buffer Ranks { uint rank[]; };
+layout(push_constant) uniform Args { uint start; uint count; uint mode; uint inject; } arg;
+
+void main() {
+    uint ix=arg.start+gl_GlobalInvocationID.x;
+    if (ix>=arg.count || arg.mode==1u) return;
+    uint lo=ix%6561u;
+    uint hi=ix/6561u;
+    uint signs=0;
+    for(uint j=0; j<8; ++j) {
+        uint a=rank[lo*8u+j];
+        uint b=rank[(6561u+hi)*8u+j];
+        signs|=(a==b ? 0u : (a>b ? 1u : 2u)) << (2u*j);
+    }
+    if(arg.inject!=0u && ix==19u) signs^=1u;
+    word[ix]^=signs | ((signs^65535u)<<16u);
+}
