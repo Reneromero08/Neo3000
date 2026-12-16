@@ -137,6 +137,12 @@ and [broader inference objective](CATALYTIC_INFERENCE_NORTH_STAR.md).
 
 ## Current evidence
 
+[The first NEO ∞ experiment](NATURAL.md) passed the continuous-key
+and owner-return gates on V16.0. At 32 addresses, 21 of 1,536 perturbed
+cues missed, all in the floating-point J geometry as well. The leaf
+restored 384 loans but used more clean state than the compact table.
+The next test must make a retrieved value drive another model operation.
+
 [The first CatCAS run](CHECKPOINT.md#v10-reciprocal-memory-on-catcas)
 completed milestone 1 on 2026-12-14. Two boots used the first physical
 layout and two used a second layout. The original IDs, exact arithmetic,

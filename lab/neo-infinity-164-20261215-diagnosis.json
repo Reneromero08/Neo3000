@@ -1,0 +1,88 @@
+{
+  "diagnosis": {
+    "16": {
+      "accidentally_corrected": 0,
+      "misses": {
+        "Q13": 8,
+        "camera": 0,
+        "float_J": 8,
+        "raw_hidden": 1
+      },
+      "newly_wrong": 6,
+      "route_changes": {
+        "Q13": 0,
+        "camera": 8,
+        "float_J": 0,
+        "raw_hidden": 9
+      },
+      "scenes_with_address_error": 7,
+      "total": 768,
+      "wrong_address_right_decision": 2,
+      "wrong_address_wrong_decision": 6
+    },
+    "32": {
+      "accidentally_corrected": 0,
+      "misses": {
+        "Q13": 21,
+        "camera": 0,
+        "float_J": 21,
+        "raw_hidden": 1
+      },
+      "newly_wrong": 13,
+      "route_changes": {
+        "Q13": 0,
+        "camera": 21,
+        "float_J": 0,
+        "raw_hidden": 22
+      },
+      "scenes_with_address_error": 19,
+      "total": 1536,
+      "wrong_address_right_decision": 8,
+      "wrong_address_wrong_decision": 13
+    },
+    "4": {
+      "accidentally_corrected": 0,
+      "misses": {
+        "Q13": 2,
+        "camera": 0,
+        "float_J": 2,
+        "raw_hidden": 0
+      },
+      "newly_wrong": 1,
+      "route_changes": {
+        "Q13": 0,
+        "camera": 2,
+        "float_J": 0,
+        "raw_hidden": 2
+      },
+      "scenes_with_address_error": 2,
+      "total": 192,
+      "wrong_address_right_decision": 1,
+      "wrong_address_wrong_decision": 1
+    },
+    "8": {
+      "accidentally_corrected": 0,
+      "misses": {
+        "Q13": 4,
+        "camera": 0,
+        "float_J": 4,
+        "raw_hidden": 1
+      },
+      "newly_wrong": 3,
+      "route_changes": {
+        "Q13": 0,
+        "camera": 4,
+        "float_J": 0,
+        "raw_hidden": 5
+      },
+      "scenes_with_address_error": 4,
+      "total": 384,
+      "wrong_address_right_decision": 1,
+      "wrong_address_wrong_decision": 3
+    }
+  },
+  "max_independent_bits_per_lane": 97,
+  "status": "post-opening",
+  "symbolic_enrollments": 192,
+  "symbolic_replacements": 2880
+}

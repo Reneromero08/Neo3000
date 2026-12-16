@@ -8,6 +8,10 @@ to use another model's latent result as its next operation. The first
 target is a blind three-hop chain. The [proof obligation](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
 extends beyond a million steps to any finite horizon.
 
+[The first V16 result](lab/NATURAL.md) covers continuous address
+selection, reversible storage, error attribution and the compact
+memory comparison. The three-hop chain remains open.
+
 [HOLO and continuous transfer on CatCAS](HOLO.md) records the exact
 0.8B storage path, V12 projection loans, tokenizer-free observation
 test and V13 action replay. [The blind replication](lab/RELAY.md)

@@ -2,6 +2,11 @@
 
 ## Q38 on CatCAS
 
+[NEO ∞ on V16](../../../../lab/NATURAL.md) tests natural address selection
+at 4–32 bindings and exact return of occupied bytes. See the
+[binary storage proof](natural/PROOF.md), [blind plan](natural/PLAN.md)
+and [offline replay](../../../../lab/NATURAL.md#offline-replay).
+
 [Tag-free streaming on dirty tape](../../../../lab/UNTAGGED.md) covers
 the OP163 experiment, real CPU head checks and compact controls.
 See the [four-address proof](untagged/PROOF.md) and

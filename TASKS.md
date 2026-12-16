@@ -1007,14 +1007,17 @@ constructively unbounded local Agents-A1 inference.
   J choices at 254/256 signs and 230/256 image pairs. All 520 tape
   loans closed. The 8,192-write extension covered four polarity
   frames. Four structured addresses, 960 newly spent source rows.
-- [ ] Test unstructured continuous keys with a fixed metadata budget
-  for [NEO ∞ on CatCAS](lab/CATCAS_KERNEL.md#the-first-chain).
-  Precommit the cost of learning or maintaining the dual, include
-  every address in the probes, and cover both panels at long delays
-  on fresh material. Keep the compact exact control.
+- [x] [Test unstructured continuous keys and owner restoration on V16](lab/NATURAL.md).
+  OP164 returned all 384 loans. At 32 addresses after 8,192 writes,
+  perturbed cues hit 1,515/1,536 addresses. Exact reads matched all
+  5,760 isolated decisions. The compact J table matched the operation
+  with fewer bytes. All 48 scenes are spent.
 - [ ] Test a blind three-hop chain through real Qwen computation. Supply
   only the first cue. Change a middle relation and measure the final
   effect. Keep the receiver frozen and the intermediate tokenizer-free.
+  Compare J routing to a fixed-size alternative derived from the hidden
+  state on new scenes. Charge the keys and keep a raw camera control.
+  Include a case with the same endpoint and different composed actions.
   Repeat with a second aligned model and a matched compact solver.
 - [ ] [Test continuation and increasing leverage](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
   independently. Measure clean workspace on arbitrary occupied bytes,

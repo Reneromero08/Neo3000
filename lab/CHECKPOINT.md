@@ -631,6 +631,16 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [NEO ∞ on V16](NATURAL.md).**
+[OP164 passed both registered gates](neo-infinity-164-20261215-results.json).
+The two origins agreed on all reads and all 384 loans returned their
+owner bytes. At 32 addresses and 8,192 writes, perturbed cues reached
+1,515/1,536 correct addresses, 760/768 polarities and 734/768 images.
+The [diagnostic](neo-infinity-164-20261215-diagnosis.json) reproduced every
+route with floating-point J. A clean value table matched the scores and
+used less static space. The inverse restores the lender, discarding old
+messages. The unbounded goal remains open.
+
 **2026-12-15 · [Untagged Q38 streaming on dirty tape](UNTAGGED.md).**
 [All four comparisons passed](neo-q38-untagged-20261215-results.json).
 At 512 writes feedback improved on ordinary writes using the same dual
