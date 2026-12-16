@@ -2,6 +2,11 @@
 
 ## Q38 on CatCAS
 
+[Tag-free streaming on dirty tape](../../../../lab/UNTAGGED.md) covers
+the OP163 experiment, real CPU head checks and compact controls.
+See the [four-address proof](untagged/PROOF.md) and
+[offline replay](untagged/REPLAY.md).
+
 [Explicit writes and conditioned reads](../../../../lab/ADDRESS.md)
 compares the measured first-block output, three fixed clocks and two
 signed 16×16 controls. See the [single-query derivation](address/DERIVATION.md)

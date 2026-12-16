@@ -631,6 +631,15 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [Untagged Q38 streaming on dirty tape](UNTAGGED.md).**
+[All four comparisons passed](neo-q38-untagged-20261215-results.json).
+At 512 writes feedback improved on ordinary writes using the same dual
+query by 7.42 points for polarity and 12.11 for image pairs. Both heads
+matched their isolated decisions on all 2,048 main reads. OP163 restored
+the seeded tape after all 520 loans. The 8,192-write extension drew
+four polarity frames. This result requires four structured addresses
+and a programmed write rule. A compact raw table solved every choice.
+
 **2026-12-15 · [Conditioned Q38 address reads](ADDRESS.md).**
 [All eight gates passed](neo-q38-address-20261215-results.json).
 Explicit first-block reads matched all 3,072 singleton decisions.
