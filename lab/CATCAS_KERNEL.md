@@ -179,20 +179,20 @@ of inference leverage on this family.
 
 [The public balance check](ANGLES169.md#can-either-endpoint-alone-still-win--public-realignment-171)
 crossed disjoint paths and verified an exact one-sided bound. Nineteen
-perfect product grids reversed both sign factors. Test a genuine
-joint neural operation next using independent balanced signs of two
-continuous observations under late probes. Reversing either sign reverses the answer.
-Conditioned on just one observation and the probe, the other sign must
-remain unbiased by construction, including after eligibility and routing.
-Check this symmetry on the generator and actual availability masks.
-Use independent donor endpoints, randomized presentation, both one-sided
-ablations, a direct multiplication of frozen estimates, the exact raw
-sufficient statistic and a matched low-cost nonlinear solver. Count all
-fresh work. A host product of two good scalar estimates is a control.
-The model itself must use the intermediate for a subsequent decision.
-Any filter that leaks the missing sign invalidates the test. Keep
-Agents-A1 behavior, arbitrary-depth neural continuation and a declining
-fresh-work fraction open.
+perfect product grids reversed both sign factors. The subsequent
+[public joint neural test and two-view replication](FRAMES174.md)
+separate the conclusions. Independent neural interaction failed the
+directional and incremental gates. A second aligned view improved
+precision on the fresh blind panel. It required another measurement.
+The GPU census verified physical restoration. Exact compact counting
+also recovered every score. Stop scaling this family as evidence of
+declining inference work.
+
+**Paused by request after 175.** On resume isolate image discrimination
+before address routing, with a frozen receiver and independent encoder.
+Charge both views, compare matched raw and shallow controls and report
+incremental loss through the route. A useful continuation still has to
+consume the intermediate causally and beat its compact alternatives.
 
 [The first CatCAS run](CHECKPOINT.md#v10-reciprocal-memory-on-catcas)
 completed milestone 1 on 2026-12-14. Two boots used the first physical

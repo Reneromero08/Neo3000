@@ -9,8 +9,10 @@ to use another model's latent result as its next operation.
 query state and failed the useful-decision gate. [Direct J estimates](lab/ANGLES169.md)
 retain information from both worlds. [One million exact updates](lab/HORIZON168.md)
 demonstrate bounded arithmetic with reversible storage. A conventional
-summary matched it. [The next test](lab/CATCAS_KERNEL.md#realignment-after-cross-167)
-must rule out one-world shortcuts and charge a compact solver.
+summary matched it. [The paired-view replication](lab/FRAMES174.md)
+passed the frozen precision gate. Joint MPNet failed and compact raw
+won. The CatCAS campaign paused after 175. Resume by isolating
+encoder discrimination and incremental address loss.
 
 [The first V16 result](lab/NATURAL.md) covers continuous address
 selection, reversible storage, error attribution and the compact

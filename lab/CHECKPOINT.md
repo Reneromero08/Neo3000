@@ -631,6 +631,16 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-15 · [CatCAS pause after 175](FRAMES174.md).**
+Reject 172. Study 173 motivated the single blind draw 174. Correct
+frame registration beat both single views and both mismatches in
+32/32 scenes. Expected agreement 77.84%, empirical 12,862/16,384,
+raw 16,384. All 64 V16 returns verified. Study 175 independently
+checked 44,079,841,280 forecast signs and 5,509,980,160 GPU word
+returns. The compact recount matched every score and tie count.
+All draws are spent and all services have exited. Revisit the cost
+of a second measurement before attributing any inference leverage.
+
 **2026-12-15 · [Balanced public controls](ANGLES169.md#can-either-endpoint-alone-still-win--public-realignment-171).**
 The exact unilateral bound is 50% on available grids. Whole-grid
 admission preserves it. On opened forecasts the direct product got

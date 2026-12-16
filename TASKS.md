@@ -1050,13 +1050,14 @@ constructively unbounded local Agents-A1 inference.
   Both axes had exact 50% ceilings after whole-grid filtering. All
   192 cell deletions broke balance. The frozen residual got all four
   products in 626 grids but only 607 had every factor correct.
-- [ ] [Test a genuine joint neural operation](lab/CATCAS_KERNEL.md#realignment-after-cross-167)
-  on public material before drawing fresh scenes. Keep both signed
-  factors and their joint result independently observable. Require a
-  frozen neural interaction to beat a matched edge cut and compare the
-  exact raw product, frozen direct product and shallow alternatives.
-  Exclude choice metadata and shared batch context. Keep arbitrary-depth
-  neural continuation and declining fresh work open.
+- [x] [Test a genuine joint neural operation](lab/FRAMES174.md#what-failed-on-catcas).
+  Reject 172. Two physical cuts were silent. The active MPNet path got
+  51.43% available versus 58.29% direct. Preserve the failed gates.
+- [x] [Test paired precision on V16 and audit physical GPU return](lab/FRAMES174.md).
+  Exploratory 173 led to one blind replication 174. Registered residual
+  77.84% versus 71.27% best single, 64/64 loans. The 175 GPU census and
+  independent compact recount agree. Raw still wins. Pause requested
+  2026-12-15 Arizona. On resume use fresh bindings for the next item.
 - [ ] Compare isolated image discrimination of the fixed 0.8B path and
   an independently aligned stronger encoder on fresh bindings. Freeze
   the receiver, separate alignment anchors, and preserve FP32 reads.
