@@ -1,0 +1,924 @@
+{
+  "changes": {
+    "late": [
+      0,
+      0,
+      248
+    ],
+    "middle": [
+      0,
+      250,
+      250
+    ],
+    "order": [
+      0,
+      0,
+      248
+    ]
+  },
+  "comparisons": {
+    "linear": {
+      "constant": {
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "mean": 0.5,
+        "points": 128.0,
+        "total": 256
+      },
+      "disabled": {
+        "ci95": [
+          0.47265625,
+          0.5
+        ],
+        "mean": 0.48828125,
+        "points": 125.0,
+        "total": 256
+      },
+      "fresh": {
+        "disabled": {
+          "ci95": [
+            0.47265625,
+            0.5
+          ],
+          "mean": 0.48828125,
+          "points": 125.0,
+          "total": 256
+        },
+        "late": {
+          "both": {
+            "ci95": [
+              0.68359375,
+              0.7890625
+            ],
+            "mean": 0.73828125,
+            "points": 189.0,
+            "total": 256
+          },
+          "first": {
+            "ci95": [
+              0.84375,
+              0.9140625
+            ],
+            "mean": 0.87890625,
+            "points": 225.0,
+            "total": 256
+          },
+          "negative": 1,
+          "p": 5.587935447692871e-08,
+          "pass_threshold": false,
+          "positive": 28,
+          "second": {
+            "ci95": [
+              0.765625,
+              0.87109375
+            ],
+            "mean": 0.8203125,
+            "points": 210.0,
+            "total": 256
+          },
+          "tied": 3
+        },
+        "middle": {
+          "both": {
+            "ci95": [
+              0.7109375,
+              0.83203125
+            ],
+            "mean": 0.7734375,
+            "points": 198.0,
+            "total": 256
+          },
+          "first": {
+            "ci95": [
+              0.84765625,
+              0.91015625
+            ],
+            "mean": 0.87890625,
+            "points": 225.0,
+            "total": 256
+          },
+          "negative": 0,
+          "p": 1.4901161193847656e-08,
+          "pass_threshold": true,
+          "positive": 26,
+          "second": {
+            "ci95": [
+              0.8359375,
+              0.90625
+            ],
+            "mean": 0.87109375,
+            "points": 223.0,
+            "total": 256
+          },
+          "tied": 6
+        },
+        "order": {
+          "both": {
+            "ci95": [
+              0.7109375,
+              0.81640625
+            ],
+            "mean": 0.765625,
+            "points": 196.0,
+            "total": 256
+          },
+          "first": {
+            "ci95": [
+              0.79296875,
+              0.890625
+            ],
+            "mean": 0.84375,
+            "points": 216.0,
+            "total": 256
+          },
+          "negative": 1,
+          "p": 2.8870999813079834e-08,
+          "pass_threshold": true,
+          "positive": 29,
+          "second": {
+            "ci95": [
+              0.8515625,
+              0.921875
+            ],
+            "mean": 0.88671875,
+            "points": 227.0,
+            "total": 256
+          },
+          "tied": 2
+        }
+      },
+      "late": {
+        "both": {
+          "ci95": [
+            0.68359375,
+            0.7890625
+          ],
+          "mean": 0.73828125,
+          "points": 189.0,
+          "total": 256
+        },
+        "first": {
+          "ci95": [
+            0.84375,
+            0.9140625
+          ],
+          "mean": 0.87890625,
+          "points": 225.0,
+          "total": 256
+        },
+        "negative": 1,
+        "p": 5.587935447692871e-08,
+        "pass_threshold": false,
+        "positive": 28,
+        "second": {
+          "ci95": [
+            0.765625,
+            0.87109375
+          ],
+          "mean": 0.8203125,
+          "points": 210.0,
+          "total": 256
+        },
+        "tied": 3
+      },
+      "middle": {
+        "both": {
+          "ci95": [
+            0.7109375,
+            0.83203125
+          ],
+          "mean": 0.7734375,
+          "points": 198.0,
+          "total": 256
+        },
+        "first": {
+          "ci95": [
+            0.84765625,
+            0.91015625
+          ],
+          "mean": 0.87890625,
+          "points": 225.0,
+          "total": 256
+        },
+        "negative": 0,
+        "p": 1.4901161193847656e-08,
+        "pass_threshold": true,
+        "positive": 26,
+        "second": {
+          "ci95": [
+            0.8359375,
+            0.90625
+          ],
+          "mean": 0.87109375,
+          "points": 223.0,
+          "total": 256
+        },
+        "tied": 6
+      },
+      "order": {
+        "both": {
+          "ci95": [
+            0.7109375,
+            0.81640625
+          ],
+          "mean": 0.765625,
+          "points": 196.0,
+          "total": 256
+        },
+        "first": {
+          "ci95": [
+            0.79296875,
+            0.890625
+          ],
+          "mean": 0.84375,
+          "points": 216.0,
+          "total": 256
+        },
+        "negative": 1,
+        "p": 2.8870999813079834e-08,
+        "pass_threshold": true,
+        "positive": 29,
+        "second": {
+          "ci95": [
+            0.8515625,
+            0.921875
+          ],
+          "mean": 0.88671875,
+          "points": 227.0,
+          "total": 256
+        },
+        "tied": 2
+      }
+    },
+    "residual": {
+      "constant": {
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "mean": 0.5,
+        "points": 128.0,
+        "total": 256
+      },
+      "disabled": {
+        "ci95": [
+          0.46875,
+          0.49609375
+        ],
+        "mean": 0.484375,
+        "points": 124.0,
+        "total": 256
+      },
+      "fresh": {
+        "disabled": {
+          "ci95": [
+            0.46875,
+            0.49609375
+          ],
+          "mean": 0.484375,
+          "points": 124.0,
+          "total": 256
+        },
+        "late": {
+          "both": {
+            "ci95": [
+              0.83984375,
+              0.9140625
+            ],
+            "mean": 0.87890625,
+            "points": 225.0,
+            "total": 256
+          },
+          "first": {
+            "ci95": [
+              0.890625,
+              0.94921875
+            ],
+            "mean": 0.921875,
+            "points": 236.0,
+            "total": 256
+          },
+          "negative": 0,
+          "p": 2.3283064365386963e-10,
+          "pass_threshold": true,
+          "positive": 32,
+          "second": {
+            "ci95": [
+              0.890625,
+              0.95703125
+            ],
+            "mean": 0.92578125,
+            "points": 237.0,
+            "total": 256
+          },
+          "tied": 0
+        },
+        "middle": {
+          "both": {
+            "ci95": [
+              0.75390625,
+              0.875
+            ],
+            "mean": 0.81640625,
+            "points": 209.0,
+            "total": 256
+          },
+          "first": {
+            "ci95": [
+              0.8671875,
+              0.9296875
+            ],
+            "mean": 0.8984375,
+            "points": 230.0,
+            "total": 256
+          },
+          "negative": 0,
+          "p": 3.725290298461914e-09,
+          "pass_threshold": true,
+          "positive": 28,
+          "second": {
+            "ci95": [
+              0.859375,
+              0.9296875
+            ],
+            "mean": 0.89453125,
+            "points": 229.0,
+            "total": 256
+          },
+          "tied": 4
+        },
+        "order": {
+          "both": {
+            "ci95": [
+              0.8828125,
+              0.94921875
+            ],
+            "mean": 0.91796875,
+            "points": 235.0,
+            "total": 256
+          },
+          "first": {
+            "ci95": [
+              0.92578125,
+              0.9765625
+            ],
+            "mean": 0.953125,
+            "points": 244.0,
+            "total": 256
+          },
+          "negative": 0,
+          "p": 2.3283064365386963e-10,
+          "pass_threshold": true,
+          "positive": 32,
+          "second": {
+            "ci95": [
+              0.90234375,
+              0.9609375
+            ],
+            "mean": 0.93359375,
+            "points": 239.0,
+            "total": 256
+          },
+          "tied": 0
+        }
+      },
+      "late": {
+        "both": {
+          "ci95": [
+            0.83984375,
+            0.9140625
+          ],
+          "mean": 0.87890625,
+          "points": 225.0,
+          "total": 256
+        },
+        "first": {
+          "ci95": [
+            0.890625,
+            0.94921875
+          ],
+          "mean": 0.921875,
+          "points": 236.0,
+          "total": 256
+        },
+        "negative": 0,
+        "p": 2.3283064365386963e-10,
+        "pass_threshold": true,
+        "positive": 32,
+        "second": {
+          "ci95": [
+            0.890625,
+            0.95703125
+          ],
+          "mean": 0.92578125,
+          "points": 237.0,
+          "total": 256
+        },
+        "tied": 0
+      },
+      "middle": {
+        "both": {
+          "ci95": [
+            0.75390625,
+            0.875
+          ],
+          "mean": 0.81640625,
+          "points": 209.0,
+          "total": 256
+        },
+        "first": {
+          "ci95": [
+            0.8671875,
+            0.9296875
+          ],
+          "mean": 0.8984375,
+          "points": 230.0,
+          "total": 256
+        },
+        "negative": 0,
+        "p": 3.725290298461914e-09,
+        "pass_threshold": true,
+        "positive": 28,
+        "second": {
+          "ci95": [
+            0.859375,
+            0.9296875
+          ],
+          "mean": 0.89453125,
+          "points": 229.0,
+          "total": 256
+        },
+        "tied": 4
+      },
+      "order": {
+        "both": {
+          "ci95": [
+            0.8828125,
+            0.94921875
+          ],
+          "mean": 0.91796875,
+          "points": 235.0,
+          "total": 256
+        },
+        "first": {
+          "ci95": [
+            0.92578125,
+            0.9765625
+          ],
+          "mean": 0.953125,
+          "points": 244.0,
+          "total": 256
+        },
+        "negative": 0,
+        "p": 2.3283064365386963e-10,
+        "pass_threshold": true,
+        "positive": 32,
+        "second": {
+          "ci95": [
+            0.90234375,
+            0.9609375
+          ],
+          "mean": 0.93359375,
+          "points": 239.0,
+          "total": 256
+        },
+        "tied": 0
+      }
+    }
+  },
+  "coverage": {
+    "base": {
+      "ci95": [
+        0.9453125,
+        0.98828125
+      ],
+      "mean": 0.96875,
+      "points": 248.0,
+      "total": 256
+    },
+    "disabled": {
+      "ci95": [
+        0.95703125,
+        0.9921875
+      ],
+      "mean": 0.9765625,
+      "points": 250.0,
+      "total": 256
+    },
+    "late": {
+      "ci95": [
+        0.9453125,
+        0.98828125
+      ],
+      "mean": 0.96875,
+      "points": 248.0,
+      "total": 256
+    },
+    "middle": {
+      "ci95": [
+        0.9453125,
+        0.98828125
+      ],
+      "mean": 0.96875,
+      "points": 248.0,
+      "total": 256
+    },
+    "order": {
+      "ci95": [
+        0.9453125,
+        0.98828125
+      ],
+      "mean": 0.96875,
+      "points": 248.0,
+      "total": 256
+    }
+  },
+  "gates": {
+    "admitted_Q24": true,
+    "admitted_route_accuracy": true,
+    "base": true,
+    "disabled": true,
+    "middle": true,
+    "order": true,
+    "physical_presentation": true,
+    "prefix": true,
+    "stress": true,
+    "word_and_status_parity": true,
+    "work": true
+  },
+  "id": "neo-infinity-166-20261215",
+  "loans": 128,
+  "main_reuse_statuses": [
+    3762,
+    0,
+    0,
+    38,
+    0,
+    40
+  ],
+  "matched_words": 61440,
+  "ordinary_admissions": 8276,
+  "raw": {
+    "disabled": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "points": 128.0,
+      "total": 256
+    },
+    "late": {
+      "both": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "points": 256.0,
+        "total": 256
+      },
+      "first": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "points": 256.0,
+        "total": 256
+      },
+      "negative": 0,
+      "p": 2.3283064365386963e-10,
+      "pass_threshold": true,
+      "positive": 32,
+      "second": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "points": 256.0,
+        "total": 256
+      },
+      "tied": 0
+    },
+    "middle": {
+      "both": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "points": 256.0,
+        "total": 256
+      },
+      "first": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "points": 256.0,
+        "total": 256
+      },
+      "negative": 0,
+      "p": 2.3283064365386963e-10,
+      "pass_threshold": true,
+      "positive": 32,
+      "second": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "points": 256.0,
+        "total": 256
+      },
+      "tied": 0
+    },
+    "order": {
+      "both": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "points": 256.0,
+        "total": 256
+      },
+      "first": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "points": 256.0,
+        "total": 256
+      },
+      "negative": 0,
+      "p": 2.3283064365386963e-10,
+      "pass_threshold": true,
+      "positive": 32,
+      "second": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "points": 256.0,
+        "total": 256
+      },
+      "tied": 0
+    },
+    "restricted": {
+      "F": {
+        "ci95": [
+          0.4375,
+          0.5625
+        ],
+        "mean": 0.5,
+        "points": 128.0,
+        "total": 256
+      },
+      "FG": {
+        "ci95": [
+          0.4140625,
+          0.53515625
+        ],
+        "mean": 0.4765625,
+        "points": 122.0,
+        "total": 256
+      },
+      "FH": {
+        "ci95": [
+          0.4375,
+          0.5625
+        ],
+        "mean": 0.5,
+        "points": 128.0,
+        "total": 256
+      },
+      "G": {
+        "ci95": [
+          0.4765625,
+          0.578125
+        ],
+        "mean": 0.52734375,
+        "points": 135.0,
+        "total": 256
+      },
+      "GH": {
+        "ci95": [
+          0.4765625,
+          0.578125
+        ],
+        "mean": 0.52734375,
+        "points": 135.0,
+        "total": 256
+      },
+      "H": {
+        "ci95": [
+          0.4765625,
+          0.578125
+        ],
+        "mean": 0.52734375,
+        "points": 135.0,
+        "total": 256
+      }
+    }
+  },
+  "resources": {
+    "chain": {
+      "boots": 26,
+      "elapsed": 623.2235283169975,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 30667292672,
+      "oom": 0,
+      "peak": 1784672256,
+      "swap": 0
+    },
+    "commission": {
+      "boots": 14,
+      "elapsed": 3.659824528000172,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 32378388480,
+      "oom": 0,
+      "peak": 91652096,
+      "swap": 0
+    },
+    "decode": {
+      "boots": 0,
+      "elapsed": 0.7876013290006085,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 32443719680,
+      "oom": 0,
+      "peak": 37711872,
+      "swap": 0
+    },
+    "mix": {
+      "boots": 0,
+      "elapsed": 0.1296186729996407,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 32446140416,
+      "oom": 0,
+      "peak": 23662592,
+      "swap": 0
+    }
+  },
+  "seal": "465c2e26d1993e671dea9e8d488fff2950a54ddd",
+  "stress": {
+    "alias_indistinguishable": 32,
+    "empty": [
+      32,
+      32,
+      32
+    ],
+    "false_source_accepted": 32,
+    "genuine_accepted": 32,
+    "matched_lanes": 256,
+    "ontime": 192,
+    "overlap": [
+      32,
+      32,
+      32
+    ],
+    "passed": true,
+    "scheduled": 192
+  },
+  "traffic": [
+    3222272,
+    619392
+  ],
+  "verdict": "accept",
+  "wire_words": 147456,
+  "witness_mismatches": [],
+  "work": {
+    "accepted_reads": 8660,
+    "all_query_calls": 6424,
+    "all_terminal_calls": 2796,
+    "bookend": 8,
+    "cache_lookups": 3800,
+    "changed_among_consecutive_admissions": 996,
+    "charged_total": 11276,
+    "ci95": [
+      0.4119700748129676,
+      0.41590314136125656
+    ],
+    "fraction_saved": [
+      0.0,
+      0.1657894736842105,
+      0.3102766798418972,
+      0.3971518987341772,
+      0.41411144081767226
+    ],
+    "fresh": {
+      "cumulative": [
+        2032,
+        3040,
+        4048,
+        5056,
+        6066
+      ],
+      "enroll": 1024,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "queries": [
+        760,
+        760,
+        760,
+        760,
+        760
+      ],
+      "terminal": [
+        248,
+        248,
+        248,
+        248,
+        250
+      ]
+    },
+    "hit_changes_by_table": [
+      250,
+      248,
+      248,
+      250
+    ],
+    "hits_followed_by_changed_reply": 996,
+    "physical_enroll": 2048,
+    "reuse": {
+      "cumulative": [
+        2032,
+        2536,
+        2792,
+        3048,
+        3554
+      ],
+      "enroll": 1024,
+      "hits": [
+        0,
+        504,
+        752,
+        752,
+        504
+      ],
+      "queries": [
+        760,
+        256,
+        8,
+        8,
+        256
+      ],
+      "terminal": [
+        248,
+        248,
+        248,
+        248,
+        250
+      ]
+    },
+    "saved": 2512
+  }
+}
