@@ -1032,8 +1032,8 @@ constructively unbounded local Agents-A1 inference.
   With all eight downstream object-to-query edges cut there was zero
   message dependence. With attention active the effect depended on
   the new query, yet no column changed sign. No blind utility test.
-- [ ] Transfer a verified numerical intermediate to a second independently
-  aligned model on new compositions. Keep the receiver fixed. Compare
+- [ ] [Test a verified intermediate in a second aligned model](tools/qwen35-small-probe/qtape/holo/receiver/PAIRED.md)
+  on fresh compositions. Keep the receiver fixed. Compare
   an explicit observation, a J transfer and a compact solver on an
   evolving world with unpredictable new evidence.
 - [ ] [Test continuation and increasing leverage](lab/CATCAS_KERNEL.md#what-would-prove-infinity)
