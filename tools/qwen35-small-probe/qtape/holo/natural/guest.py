@@ -15,6 +15,9 @@ BASE="1a457de58060a2ede72ba190d6a72b4a7459377a198e34ef0df51d8b67b31062"
 ELF="5fb23772f14678cef8c974067cfcb5c596a26067fcdec0986128697d7c90971f"
 
 
+PILOT_CONTROLLER="6bdabfa9d60796e93322611df7e35ec1b285749afa7317d46cb7588e4c47de21"
+
+
 def inputs():
     path=Path("bin")/("g-ienc-"+ENC[:14])
     if path.is_symlink() or sha256(path.read_bytes()).hexdigest()!=ENC:
@@ -138,11 +141,11 @@ def main(role,controller,*pins):
     encoded,commissioned,owners=pins
     er=receipt("encode",encoded)
     cr=receipt("commission",commissioned)
-    api.need(er["controller"]==ENC and cr["controller"]==controller and er["source"]==src.X and
+    api.need(er["controller"]==ENC and cr["controller"]==PILOT_CONTROLLER and er["source"]==src.X and
              cr["module"]==ELF and cr["attached"]==attached and
              [b["receipt"]["error"] for b in cr["events"]]==[0,0,2,8,3,4,5,6],"study pins")
     layout=np.frombuffer(api.pin("g-ilayout",src.LAYOUT).read_bytes(),"<u4")
-    j=bank("values",er["values"])["j"]
+    j=t.arrays(e,src.ID+"-values",er["values"])["j"]
     api.need(np.array_equal(np.sort(layout),np.arange(src.N*96)) and c.digest(j)==er["projected"],"layout")
     scenes=j[layout].reshape(src.N,3,32,32)
     pads=api.pin("g-iowners",owners).read_bytes()
