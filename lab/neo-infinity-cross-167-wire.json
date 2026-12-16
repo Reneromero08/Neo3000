@@ -1,0 +1,11 @@
+{
+  "design": "96739e426e585b84a09b9dba85be1efbdd34eaae20d7745b849ac0ec85b9bfef",
+  "id": "neo-infinity-cross-167",
+  "live": "04317b887967b809b1756137a4650c844c76963532f741caea51abd2f1f650ff",
+  "live_seal": "48135d793c457c1764f44642ea172389d0be4b20",
+  "packets": {
+    "camera": "db2b46cd55aa0090bb13af951146e54f7e629a86e223ec6617d5e6a4625ae03d",
+    "direct": "f4924c436097c2263d10c2d3ee0ca27619d007dd9e7dffee21793e7c6e9c16ab",
+    "neural": "11d160605db5aef936cfd750b0b2314bafb9b644cf958718065c4ab04f0bc3b6"
+  }
+}
