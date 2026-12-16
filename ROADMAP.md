@@ -32,8 +32,10 @@ arithmetic still won. [Study 184](lab/SWAP184.md)
 found comparable loss on both permutations within each recipient.
 MiniLM retained lower local loss across matched controls. [The architecture review](lab/ARCHITECTURE_REVIEW.md) closes this
 relay as a frontier mechanism. Its payloads are available directly
-from the host. Qualify an internally selected second read against
-a compact table on public examples before any new blind draw.
+from the host. [The hidden chain](lab/HIDDEN_CHAIN.md) now feeds
+the first value into the second read inside one call. Compact tables
+matched all outputs with less data. Retire the fixed graph as a
+resource test. No blind draw or model scaling on this task.
 
 
 [The first V16 result](lab/NATURAL.md) covers continuous address

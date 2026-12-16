@@ -1096,7 +1096,7 @@ constructively unbounded local Agents-A1 inference.
   Its controls pass with arithmetic and every recorded transfer can be
   returned from the host table. Camera localization is optional diagnostic
   work. Do not spend another blind draw on this family.
-- [ ] On public continuous inputs first establish a *capable reference*
+- [x] [Public hidden chain](lab/HIDDEN_CHAIN.md) established a capable reference
   for a hidden two-link chain. Only the initial key and a late cue reach
   a fixed reader. One interior-edge mutation must change the endpoint,
   and a presentation permutation must preserve it. No host-provided
@@ -1104,6 +1104,13 @@ constructively unbounded local Agents-A1 inference.
   Stop before tape or model scaling if the reference fails, the host can
   pick the route, or the scored capability survives deleting the state.
   See [the decision and cost boundary](lab/ARCHITECTURE_REVIEW.md).
+  All four tables tied endpoint accuracy and used less data. Retire
+  fixed finite graph lookup as an advantage test.
+- [ ] Before model contact, identify a specific downstream forward that
+  a changed mechanism can omit on a new input after charging exact caching,
+  updates, misses and reconstruction. Reuse the OP166 LRU and hidden-chain
+  shortcut as controls. Reject any design solved by indexing stored values.
+  No more hops, camera changes or blind draws on the retired task.
 - [ ] Compare the supervised 44-row reader with affine, expanded and full
   kernel fits on identical data with matched supervision. Hold optimizer
   budget fixed for the mixture ablation. Localize errors on spent 176–179,

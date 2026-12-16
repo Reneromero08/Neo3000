@@ -631,6 +631,13 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Public hidden chain](HIDDEN_CHAIN.md).** A native
+two-read circuit used the first value as its second query. Every
+compact table solved all 7,200 comparisons before the circuit was built
+and stored fewer bytes. Close this task at calibration. No model,
+guest or blind claim. The missing result is a useful forward saved
+beyond compact caching.
+
 **2026-12-16 · [CatCAS architecture review](ARCHITECTURE_REVIEW.md).**
 No new trial. The original dependence criterion passes on arithmetic
 alone. Ordinary host tables reproduce all 320 framed outputs. Preserve

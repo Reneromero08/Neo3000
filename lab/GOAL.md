@@ -16,6 +16,13 @@ The verification authority is
 
 ## Catalytic frontier north star [ACTIVE]
 
+**2026-12-16 · [Public hidden chain](HIDDEN_CHAIN.md).** A native
+two-read circuit used the first value as its second query. Every
+compact table solved all 7,200 comparisons before the circuit was built
+and stored fewer bytes. Close this task at calibration. No model,
+guest or blind claim. The missing result is a useful forward saved
+beyond compact caching.
+
 **16 December 2026 · [CatCAS architecture decision](ARCHITECTURE_REVIEW.md).**
 The assigned affine relay is a calibration control. Stop at the first
 mechanism-free counterexample to a proposed frontier claim. Resume
