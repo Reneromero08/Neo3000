@@ -102,15 +102,15 @@ def commission(role,controller):
     deny=["models",s.a.MASK[0],"relay/neo-guarded-j-20261215-parameters.npz"]
     s.a.masked(deny)
     links=attach(s)
-    att=s.api.Attempt(s.rig,p.ID+"-pilot",controller)
+    att=s.api.Attempt(s.rig,p.ID+"-commission",controller)
     events=[]
     for i in range(4):
         record,taps=launch(s,17,sha256(bytes([i])).digest()*256,1,[p.pilot()],i)
         p.check(len(taps)==[15,0,1,0][i],"pilot length")
         if not i:
             packet=p.columns(taps)
-            p.check(packet["need"].tolist()==[255,255,255,0,0,255,0,0,0,0,1,0,0,0]
-                    and not packet["status"].any(),"cache or status")
+            p.check(packet["need"].reshape(5,3).tolist()==[[255]*3,[0,0,255],[0]*3,[0,1,0],[0]*3]
+                    and not packet["status"].any(),str(packet["need"].tolist())+" cache or status")
         events.append(record)
         print("pilot",i,record["receipt"]["error"],flush=True)
     att.finish(events=events,masked=deny,attached=links,wirecode=WIRE,public=s.save("public",**packet))
