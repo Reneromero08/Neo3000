@@ -1,0 +1,15 @@
+{
+  "dataset": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+  "design": "7118d95154cd9a0b52091fe1569d6775aeeba50359ba0fa5d74ed2776ac46179",
+  "images": 480,
+  "key": "66b404ed774433f356fdaee65f23855369c143dce6c18d1b108f1c26f8c922e6",
+  "labels": "f1ef62a354f9f83d12ebe88b3c3ebfb736b62732a8ef786891518bc3bf955a6d",
+  "name": "neo-q38-address-20261215",
+  "numpy": "2.3.5",
+  "shape": [
+    192,
+    9,
+    16
+  ],
+  "source": "f21fa86fdbf198f743a637a827c4f8f72414556143065397580da013a7690461"
+}
