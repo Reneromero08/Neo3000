@@ -73,3 +73,31 @@ neural contribution, including bypassing block five. Report raw parity
 and abstentions separately. No blind escalation based on the first gate
 alone. No power, speed, generality or unbounded-work inference from this
 study. Preserve a failure and identify the next mechanism it justifies.
+
+## Separate diagnostic 173 · information available before attention
+
+On the spent OP166 archive check whether an already observed change
+of coordinates exposes complementary components of the same estimate.
+This analysis does not need the 172 scores and leaves its gates unchanged.
+The primary contrast used by 166 to distinguish the order of two
+actions lies entirely in the subspace reversed by a half turn. Success
+there could conceal loss in the orthogonal subspace.
+
+Use the two final-image views from the late and order tables in the
+reuse arm. Independently verify the integer half turn R of each raw
+4 by 4 image before combining any measurements. Use the previously
+frozen predictions f(x), f(Rx) without adjustment. In the first frame
+compare f(x), R f(Rx), their equal mean, a mean without undoing R, and
+a mean using the following displayed lane's second view. For both
+linear and residual heads measure agreement averaged over isotropic
+late probes, including zero credit on refusals. Report odd and even
+subspace errors, the exact quadratic decomposition and the raw Q24
+oracle. For an incremental precision finding require a positive lower
+paired scene bound for the mean over both individual residual views,
+over incorrect registration and over a substituted second view.
+Resample 32 complete scenes 50,000 times with seed 173019. Check the
+original order decisions separately in both frames. A second view is
+free of extra encoder calls only if independently requested and retained.
+Report that cost, the cold cost and the two-view compact cache. This
+diagnostic cannot count as fresh neural work, a new blind draw or
+improvement over the raw table.
