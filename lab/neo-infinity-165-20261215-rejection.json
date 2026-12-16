@@ -1,0 +1,29 @@
+{
+  "bounds": "9dc42f51c3be26c9dc816b53df0d6f84ae2692bbc42bcc179f98a200be91b35e",
+  "diagnostic": "f4f5e12ce85fef2e766c11719ffa032b46ee9772f9dfe19e4d609fb645bc9e29",
+  "error": "same pre-intervention replies",
+  "id": "neo-infinity-165-20261215",
+  "note": "One first cue reached an edited middle row. All scores are descriptive after opening. No retest.",
+  "seal": "a4bd17ac49ec29736a4f65b5559975d2b74191e4",
+  "source": "evaluate.analyze",
+  "verdict": "reject",
+  "witness": {
+    "lane": 0,
+    "mutation": [
+      12,
+      21,
+      1
+    ],
+    "observed": [
+      12,
+      20,
+      25
+    ],
+    "scene": 11,
+    "wanted": [
+      0,
+      8,
+      16
+    ]
+  }
+}

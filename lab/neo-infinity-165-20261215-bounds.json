@@ -1,0 +1,19 @@
+{
+  "action_bits": 64,
+  "associativity_checks": 512,
+  "blind_forwards": 7168,
+  "enrollment_rows": 1024,
+  "fixed_state_bound": 256,
+  "global_distinct_including_enrollment": 2415,
+  "group_elements": 8,
+  "loan_tables": 192,
+  "matched_endpoints": 1536,
+  "observed_edges": 3072,
+  "per_loan_distinct_inputs_summed": 5690,
+  "per_scene_distinct_inputs_summed": 1391,
+  "per_table_unique_edges_summed": 3055,
+  "products": 64,
+  "transition_table_bits": 160,
+  "usable_coverage": "only edges visited in the logged study, given recorded first routes",
+  "world_rows": 6144
+}

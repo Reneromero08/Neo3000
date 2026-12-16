@@ -1,0 +1,829 @@
+{
+  "arms": {
+    "base": {
+      "changed_from_base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_error": [
+        3,
+        3,
+        3
+      ],
+      "paths": {
+        "ci95": [
+          0.93359375,
+          0.98828125
+        ],
+        "mean": 0.96484375,
+        "n": 256,
+        "points": 247.0
+      },
+      "per_hop": [
+        253,
+        250,
+        247
+      ]
+    },
+    "disabled_g": {
+      "changed_from_base": [
+        0,
+        1,
+        251,
+        253
+      ],
+      "first_error": [
+        3,
+        3,
+        0
+      ],
+      "paths": {
+        "ci95": [
+          0.953125,
+          0.99609375
+        ],
+        "mean": 0.9765625,
+        "n": 256,
+        "points": 250.0
+      },
+      "per_hop": [
+        253,
+        250,
+        250
+      ]
+    },
+    "middle": {
+      "changed_from_base": [
+        0,
+        1,
+        251,
+        253
+      ],
+      "first_error": [
+        3,
+        3,
+        3
+      ],
+      "paths": {
+        "ci95": [
+          0.93359375,
+          0.98828125
+        ],
+        "mean": 0.96484375,
+        "n": 256,
+        "points": 247.0
+      },
+      "per_hop": [
+        253,
+        250,
+        247
+      ]
+    },
+    "order": {
+      "changed_from_base": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "first_error": [
+        3,
+        3,
+        3
+      ],
+      "paths": {
+        "ci95": [
+          0.93359375,
+          0.98828125
+        ],
+        "mean": 0.96484375,
+        "n": 256,
+        "points": 247.0
+      },
+      "per_hop": [
+        253,
+        250,
+        247
+      ]
+    },
+    "presentation": {
+      "changed_from_base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_error": [
+        3,
+        3,
+        3
+      ],
+      "paths": {
+        "ci95": [
+          0.93359375,
+          0.98828125
+        ],
+        "mean": 0.96484375,
+        "n": 256,
+        "points": 247.0
+      },
+      "per_hop": [
+        253,
+        250,
+        247
+      ]
+    },
+    "sketch": {
+      "changed_from_base": [
+        0,
+        4,
+        7,
+        10
+      ],
+      "first_error": [
+        2,
+        0,
+        0
+      ],
+      "paths": {
+        "ci95": [
+          0.98046875,
+          1.0
+        ],
+        "mean": 0.9921875,
+        "n": 256,
+        "points": 254.0
+      },
+      "per_hop": [
+        254,
+        254,
+        254
+      ]
+    }
+  },
+  "checks": {
+    "archive_bytes": 10100002,
+    "closures": 192,
+    "early_failure_count": 1,
+    "exact_coordinates_on_intended_routes": true,
+    "unchanged_presentation": true,
+    "words": 73728
+  },
+  "early": [
+    [
+      11,
+      0
+    ]
+  ],
+  "heads": {
+    "linear": {
+      "disabled_g": {
+        "ci95": [
+          0.48828125,
+          0.5
+        ],
+        "mean": 0.49609375,
+        "n": 256,
+        "points": 127.0
+      },
+      "middle": {
+        "base": {
+          "ci95": [
+            0.8515625,
+            0.93359375
+          ],
+          "mean": 0.89453125,
+          "n": 256,
+          "points": 229.0
+        },
+        "changed": {
+          "ci95": [
+            0.83984375,
+            0.9296875
+          ],
+          "mean": 0.88671875,
+          "n": 256,
+          "points": 227.0
+        },
+        "joint": {
+          "ci95": [
+            0.70703125,
+            0.86328125
+          ],
+          "mean": 0.7890625,
+          "n": 256,
+          "points": 202.0
+        },
+        "negative": 2,
+        "p": 2.823770046234131e-06,
+        "positive": 25,
+        "threshold_only": true,
+        "tied": 5
+      },
+      "order": {
+        "base": {
+          "ci95": [
+            0.8671875,
+            0.93359375
+          ],
+          "mean": 0.90234375,
+          "n": 256,
+          "points": 231.0
+        },
+        "changed": {
+          "ci95": [
+            0.78125,
+            0.88671875
+          ],
+          "mean": 0.8359375,
+          "n": 256,
+          "points": 214.0
+        },
+        "joint": {
+          "ci95": [
+            0.6875,
+            0.80078125
+          ],
+          "mean": 0.74609375,
+          "n": 256,
+          "points": 191.0
+        },
+        "negative": 2,
+        "p": 8.121132850646973e-07,
+        "positive": 27,
+        "threshold_only": false,
+        "tied": 3
+      },
+      "sketch": {
+        "ci95": [
+          0.859375,
+          0.94140625
+        ],
+        "mean": 0.90234375,
+        "n": 256,
+        "points": 231.0
+      },
+      "zero": {
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "mean": 0.5,
+        "n": 256,
+        "points": 128.0
+      }
+    },
+    "residual": {
+      "disabled_g": {
+        "ci95": [
+          0.48046875,
+          0.5
+        ],
+        "mean": 0.4921875,
+        "n": 256,
+        "points": 126.0
+      },
+      "middle": {
+        "base": {
+          "ci95": [
+            0.890625,
+            0.9609375
+          ],
+          "mean": 0.9296875,
+          "n": 256,
+          "points": 238.0
+        },
+        "changed": {
+          "ci95": [
+            0.91015625,
+            0.9765625
+          ],
+          "mean": 0.9453125,
+          "n": 256,
+          "points": 242.0
+        },
+        "joint": {
+          "ci95": [
+            0.8125,
+            0.93359375
+          ],
+          "mean": 0.87890625,
+          "n": 256,
+          "points": 225.0
+        },
+        "negative": 1,
+        "p": 1.4901161193847656e-08,
+        "positive": 30,
+        "threshold_only": true,
+        "tied": 1
+      },
+      "order": {
+        "base": {
+          "ci95": [
+            0.9296875,
+            0.9765625
+          ],
+          "mean": 0.953125,
+          "n": 256,
+          "points": 244.0
+        },
+        "changed": {
+          "ci95": [
+            0.90625,
+            0.97265625
+          ],
+          "mean": 0.94140625,
+          "n": 256,
+          "points": 241.0
+        },
+        "joint": {
+          "ci95": [
+            0.859375,
+            0.94140625
+          ],
+          "mean": 0.90234375,
+          "n": 256,
+          "points": 231.0
+        },
+        "negative": 0,
+        "p": 2.3283064365386963e-10,
+        "positive": 32,
+        "threshold_only": true,
+        "tied": 0
+      },
+      "sketch": {
+        "ci95": [
+          0.93359375,
+          0.98046875
+        ],
+        "mean": 0.95703125,
+        "n": 256,
+        "points": 245.0
+      },
+      "zero": {
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "mean": 0.5,
+        "n": 256,
+        "points": 128.0
+      }
+    }
+  },
+  "id": "neo-infinity-165-20261215",
+  "interpretation": "post-opening decomposition, all 256 paths retained",
+  "misses": [
+    {
+      "base": [
+        4,
+        12,
+        9
+      ],
+      "first_error": 3,
+      "float_J_actual_and_wanted": [
+        0.07347121276735213,
+        0.09763154335509794
+      ],
+      "float_J_first_choice": 9,
+      "lane": 7,
+      "middle": [
+        4,
+        12,
+        21
+      ],
+      "q13_actual_and_wanted": [
+        4931428,
+        6552414
+      ],
+      "scene": 2,
+      "sketch": [
+        4,
+        12,
+        20
+      ],
+      "wanted": [
+        4,
+        12,
+        20
+      ]
+    },
+    {
+      "base": [
+        5,
+        31,
+        7
+      ],
+      "first_error": 2,
+      "float_J_actual_and_wanted": [
+        0.17374823223702057,
+        0.38989956684056426
+      ],
+      "float_J_first_choice": 31,
+      "lane": 0,
+      "middle": [
+        5,
+        31,
+        7
+      ],
+      "q13_actual_and_wanted": [
+        11657498,
+        26164892
+      ],
+      "scene": 4,
+      "sketch": [
+        5,
+        13,
+        21
+      ],
+      "wanted": [
+        5,
+        13,
+        21
+      ]
+    },
+    {
+      "base": [
+        12,
+        20,
+        25
+      ],
+      "first_error": 1,
+      "float_J_actual_and_wanted": [
+        0.09682365543345905,
+        0.10314209170264338
+      ],
+      "float_J_first_choice": 12,
+      "lane": 0,
+      "middle": [
+        12,
+        21,
+        1
+      ],
+      "q13_actual_and_wanted": [
+        6496707,
+        6920963
+      ],
+      "scene": 11,
+      "sketch": [
+        0,
+        8,
+        16
+      ],
+      "wanted": [
+        0,
+        8,
+        16
+      ]
+    },
+    {
+      "base": [
+        29,
+        29,
+        29
+      ],
+      "first_error": 1,
+      "float_J_actual_and_wanted": [
+        0.41896758620025565,
+        0.671379237458669
+      ],
+      "float_J_first_choice": 29,
+      "lane": 2,
+      "middle": [
+        29,
+        29,
+        29
+      ],
+      "q13_actual_and_wanted": [
+        28125579,
+        45059267
+      ],
+      "scene": 17,
+      "sketch": [
+        10,
+        18,
+        6
+      ],
+      "wanted": [
+        5,
+        13,
+        21
+      ]
+    },
+    {
+      "base": [
+        2,
+        10,
+        17
+      ],
+      "first_error": 3,
+      "float_J_actual_and_wanted": [
+        0.028705951549398423,
+        0.03214275446159618
+      ],
+      "float_J_first_choice": 17,
+      "lane": 4,
+      "middle": [
+        2,
+        10,
+        19
+      ],
+      "q13_actual_and_wanted": [
+        1924362,
+        2156191
+      ],
+      "scene": 17,
+      "sketch": [
+        2,
+        10,
+        18
+      ],
+      "wanted": [
+        2,
+        10,
+        18
+      ]
+    },
+    {
+      "base": [
+        7,
+        23,
+        14
+      ],
+      "first_error": 2,
+      "float_J_actual_and_wanted": [
+        0.18122252815004533,
+        0.5307870034028439
+      ],
+      "float_J_first_choice": 23,
+      "lane": 7,
+      "middle": [
+        7,
+        23,
+        14
+      ],
+      "q13_actual_and_wanted": [
+        12158518,
+        35620108
+      ],
+      "scene": 17,
+      "sketch": [
+        7,
+        15,
+        23
+      ],
+      "wanted": [
+        7,
+        15,
+        23
+      ]
+    },
+    {
+      "base": [
+        26,
+        2,
+        10
+      ],
+      "first_error": 1,
+      "float_J_actual_and_wanted": [
+        0.3829512003377517,
+        0.5410215112585297
+      ],
+      "float_J_first_choice": 26,
+      "lane": 0,
+      "middle": [
+        26,
+        2,
+        10
+      ],
+      "q13_actual_and_wanted": [
+        25695793,
+        36309802
+      ],
+      "scene": 25,
+      "sketch": [
+        6,
+        14,
+        22
+      ],
+      "wanted": [
+        6,
+        14,
+        22
+      ]
+    },
+    {
+      "base": [
+        3,
+        25,
+        1
+      ],
+      "first_error": 2,
+      "float_J_actual_and_wanted": [
+        0.4468987309222393,
+        0.46216897331230655
+      ],
+      "float_J_first_choice": 25,
+      "lane": 2,
+      "middle": [
+        3,
+        25,
+        1
+      ],
+      "q13_actual_and_wanted": [
+        29990536,
+        31015498
+      ],
+      "scene": 28,
+      "sketch": [
+        3,
+        11,
+        19
+      ],
+      "wanted": [
+        3,
+        11,
+        19
+      ]
+    },
+    {
+      "base": [
+        5,
+        13,
+        27
+      ],
+      "first_error": 3,
+      "float_J_actual_and_wanted": [
+        0.04799825280085945,
+        0.08009665476329311
+      ],
+      "float_J_first_choice": 27,
+      "lane": 7,
+      "middle": [
+        5,
+        13,
+        20
+      ],
+      "q13_actual_and_wanted": [
+        3223060,
+        5377993
+      ],
+      "scene": 30,
+      "sketch": [
+        5,
+        13,
+        21
+      ],
+      "wanted": [
+        5,
+        13,
+        21
+      ]
+    }
+  ],
+  "raw": {
+    "base": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 256,
+      "points": 256.0
+    },
+    "f": {
+      "ci95": [
+        0.453125,
+        0.55859375
+      ],
+      "mean": 0.5078125,
+      "n": 256,
+      "points": 130.0
+    },
+    "g": {
+      "ci95": [
+        0.453125,
+        0.5390625
+      ],
+      "mean": 0.49609375,
+      "n": 256,
+      "points": 127.0
+    },
+    "h": {
+      "ci95": [
+        0.453125,
+        0.5390625
+      ],
+      "mean": 0.49609375,
+      "n": 256,
+      "points": 127.0
+    },
+    "middle": {
+      "base": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "n": 256,
+        "points": 256.0
+      },
+      "changed": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "n": 256,
+        "points": 256.0
+      },
+      "joint": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "n": 256,
+        "points": 256.0
+      },
+      "negative": 0,
+      "p": 2.3283064365386963e-10,
+      "positive": 32,
+      "tied": 0
+    },
+    "no_f": {
+      "ci95": [
+        0.453125,
+        0.5390625
+      ],
+      "mean": 0.49609375,
+      "n": 256,
+      "points": 127.0
+    },
+    "no_g": {
+      "ci95": [
+        0.453125,
+        0.55859375
+      ],
+      "mean": 0.5078125,
+      "n": 256,
+      "points": 130.0
+    },
+    "no_h": {
+      "ci95": [
+        0.4609375,
+        0.57421875
+      ],
+      "mean": 0.515625,
+      "n": 256,
+      "points": 132.0
+    },
+    "order": {
+      "base": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "n": 256,
+        "points": 256.0
+      },
+      "changed": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "n": 256,
+        "points": 256.0
+      },
+      "joint": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "n": 256,
+        "points": 256.0
+      },
+      "negative": 0,
+      "p": 2.3283064365386963e-10,
+      "positive": 32,
+      "tied": 0
+    }
+  },
+  "registered": "rejected",
+  "seal": "a4bd17ac49ec29736a4f65b5559975d2b74191e4",
+  "sketch_minus_j": {
+    "ci95": [
+      0.00390625,
+      0.05078125
+    ],
+    "mean": 0.02734375,
+    "n": 256,
+    "points": 7.0
+  },
+  "stop": "same pre-intervention replies"
+}
