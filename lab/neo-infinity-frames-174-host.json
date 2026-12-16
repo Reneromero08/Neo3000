@@ -1,0 +1,32 @@
+{
+  "controller": "3520cfe96bc456d289a49e51278ddf20f6ce29a2452b3333e2db8bdcedb3d4d1",
+  "firmware": "d6a307fc37804c4cc62f1f1f15c9da1a932d8efe576a1124e397f46e6346a8d7",
+  "id": "neo-infinity-frames-174-host",
+  "implementation": "2fc4af49400b2957d2e8371dba49aeab3c88e7f16a2e189252b56bd87c59015b",
+  "loans": 64,
+  "owners": 8,
+  "refused": [
+    [
+      "owner",
+      "full serial record, physical or owner hash"
+    ],
+    [
+      "rx",
+      "full serial record, physical or owner hash"
+    ],
+    [
+      "reply",
+      "reply rows"
+    ],
+    [
+      "terminal",
+      "complete camera to J path"
+    ]
+  ],
+  "serial": [
+    1499200,
+    309696
+  ],
+  "source": "014574f25885e3890af1ae5af21b571e9e3dee00e7abd2ff21dfd78fb7c38094",
+  "words": 73728
+}
