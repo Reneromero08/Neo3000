@@ -1,0 +1,13 @@
+{
+  "all_pairs": 256,
+  "both_released": 248,
+  "bytes_per_pair": 50,
+  "certified": 256,
+  "live_certified": 248,
+  "minimum_certified_slack": 0.0006880833258458848,
+  "packet_digest": "010f4da116ed20ac564b2bf66539e1bba0316731d17f2bf272d813375948342d",
+  "registered": "d9fa847ceb3b910b8aa26cc434b437a8702fd3a77366ae7ae2220bef65a04137",
+  "strict_correct": 256,
+  "worst_bound": 3.60168072526803e-07,
+  "worst_error": 1.2909810422586792e-07
+}

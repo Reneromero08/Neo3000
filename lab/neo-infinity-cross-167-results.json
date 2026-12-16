@@ -1,0 +1,960 @@
+{
+  "absolute_criterion": false,
+  "actual_pairs": 248,
+  "controls": {
+    "camera": {
+      "absolute": {
+        "ci95": [
+          0.484375,
+          0.5546875
+        ],
+        "n": 1024,
+        "points": 532.0,
+        "rate": 0.51953125,
+        "scenes": 32
+      },
+      "complete": {
+        "ci95": [
+          0.94140625,
+          0.9921875
+        ],
+        "n": 256,
+        "points": 248.0,
+        "rate": 0.96875,
+        "scenes": 32
+      },
+      "discordant_flips": {
+        "ci95": [
+          0.0,
+          0.013574660633484163
+        ],
+        "n": 234,
+        "points": 1.0,
+        "rate": 0.004273504273504274,
+        "scenes": 32
+      },
+      "discordant_joint": {
+        "ci95": [
+          0.0,
+          0.013574660633484163
+        ],
+        "n": 234,
+        "points": 1.0,
+        "rate": 0.004273504273504274,
+        "scenes": 32
+      },
+      "mixed": {
+        "ci95": [
+          0.4375,
+          0.56640625
+        ],
+        "n": 256,
+        "points": 128.0,
+        "rate": 0.5,
+        "scenes": 32
+      },
+      "mixed_ties": 0,
+      "ranking": {
+        "ci95": [
+          0.451171875,
+          0.53125
+        ],
+        "n": 512,
+        "points": 252.0,
+        "rate": 0.4921875,
+        "scenes": 32
+      },
+      "sign": {
+        "above": 12,
+        "below": 13,
+        "p": 0.6549810171127319,
+        "tied": 7
+      }
+    },
+    "compact": {
+      "absolute": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1024,
+        "points": 1024.0,
+        "rate": 1.0,
+        "scenes": 32
+      },
+      "complete": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 256,
+        "points": 256.0,
+        "rate": 1.0,
+        "scenes": 32
+      },
+      "discordant_flips": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 234,
+        "points": 234.0,
+        "rate": 1.0,
+        "scenes": 32
+      },
+      "discordant_joint": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 234,
+        "points": 234.0,
+        "rate": 1.0,
+        "scenes": 32
+      },
+      "mixed": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 256,
+        "points": 256.0,
+        "rate": 1.0,
+        "scenes": 32
+      },
+      "mixed_ties": 0,
+      "ranking": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 512,
+        "points": 512.0,
+        "rate": 1.0,
+        "scenes": 32
+      },
+      "sign": {
+        "above": 32,
+        "below": 0,
+        "p": 2.3283064365386963e-10,
+        "tied": 0
+      }
+    },
+    "compact_disable_G": {
+      "absolute": {
+        "ci95": [
+          0.7568359375,
+          0.80078125
+        ],
+        "n": 1024,
+        "points": 798.0,
+        "rate": 0.779296875,
+        "scenes": 32
+      },
+      "complete": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 256,
+        "points": 256.0,
+        "rate": 1.0,
+        "scenes": 32
+      },
+      "discordant_flips": {
+        "ci95": [
+          0.4066390041493776,
+          0.5254237288135594
+        ],
+        "n": 234,
+        "points": 109.0,
+        "rate": 0.4658119658119658,
+        "scenes": 32
+      },
+      "discordant_joint": {
+        "ci95": [
+          0.4066390041493776,
+          0.5254237288135594
+        ],
+        "n": 234,
+        "points": 109.0,
+        "rate": 0.4658119658119658,
+        "scenes": 32
+      },
+      "mixed": {
+        "ci95": [
+          0.62109375,
+          0.71484375
+        ],
+        "n": 256,
+        "points": 171.0,
+        "rate": 0.66796875,
+        "scenes": 32
+      },
+      "mixed_ties": 0,
+      "ranking": {
+        "ci95": [
+          0.671875,
+          0.76171875
+        ],
+        "n": 512,
+        "points": 368.0,
+        "rate": 0.71875,
+        "scenes": 32
+      },
+      "sign": {
+        "above": 27,
+        "below": 1,
+        "p": 1.0803341865539551e-07,
+        "tied": 4
+      }
+    },
+    "cut": {
+      "absolute": {
+        "ci95": [
+          0.4306640625,
+          0.49609375
+        ],
+        "n": 1024,
+        "points": 475.0,
+        "rate": 0.4638671875,
+        "scenes": 32
+      },
+      "complete": {
+        "ci95": [
+          0.94140625,
+          0.9921875
+        ],
+        "n": 256,
+        "points": 248.0,
+        "rate": 0.96875,
+        "scenes": 32
+      },
+      "discordant_flips": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 234,
+        "points": 0.0,
+        "rate": 0.0,
+        "scenes": 32
+      },
+      "discordant_joint": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 234,
+        "points": 0.0,
+        "rate": 0.0,
+        "scenes": 32
+      },
+      "mixed": {
+        "ci95": [
+          0.470703125,
+          0.49609375
+        ],
+        "n": 256,
+        "points": 124.0,
+        "rate": 0.484375,
+        "scenes": 32
+      },
+      "mixed_ties": 248,
+      "ranking": {
+        "ci95": [
+          0.470703125,
+          0.49609375
+        ],
+        "n": 512,
+        "points": 248.0,
+        "rate": 0.484375,
+        "scenes": 32
+      },
+      "sign": {
+        "above": 0,
+        "below": 6,
+        "p": 1.0,
+        "tied": 26
+      }
+    },
+    "linear": {
+      "absolute": {
+        "ci95": [
+          0.6279296875,
+          0.6875
+        ],
+        "n": 1024,
+        "points": 673.0,
+        "rate": 0.6572265625,
+        "scenes": 32
+      },
+      "complete": {
+        "ci95": [
+          0.94140625,
+          0.9921875
+        ],
+        "n": 256,
+        "points": 248.0,
+        "rate": 0.96875,
+        "scenes": 32
+      },
+      "discordant_flips": {
+        "ci95": [
+          0.46122448979591835,
+          0.6133333333333333
+        ],
+        "n": 234,
+        "points": 126.0,
+        "rate": 0.5384615384615384,
+        "scenes": 32
+      },
+      "discordant_joint": {
+        "ci95": [
+          0.3257918552036199,
+          0.46153846153846156
+        ],
+        "n": 234,
+        "points": 92.0,
+        "rate": 0.39316239316239315,
+        "scenes": 32
+      },
+      "mixed": {
+        "ci95": [
+          0.57421875,
+          0.6875
+        ],
+        "n": 256,
+        "points": 161.0,
+        "rate": 0.62890625,
+        "scenes": 32
+      },
+      "mixed_ties": 0,
+      "ranking": {
+        "ci95": [
+          0.580078125,
+          0.67578125
+        ],
+        "n": 512,
+        "points": 321.0,
+        "rate": 0.626953125,
+        "scenes": 32
+      },
+      "sign": {
+        "above": 21,
+        "below": 3,
+        "p": 0.0001385807991027832,
+        "tied": 8
+      }
+    },
+    "next_message": {
+      "absolute": {
+        "ci95": [
+          0.48046875,
+          0.552734375
+        ],
+        "n": 1024,
+        "points": 529.0,
+        "rate": 0.5166015625,
+        "scenes": 32
+      },
+      "complete": {
+        "ci95": [
+          0.94140625,
+          0.9921875
+        ],
+        "n": 256,
+        "points": 248.0,
+        "rate": 0.96875,
+        "scenes": 32
+      },
+      "discordant_flips": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 234,
+        "points": 0.0,
+        "rate": 0.0,
+        "scenes": 32
+      },
+      "discordant_joint": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 234,
+        "points": 0.0,
+        "rate": 0.0,
+        "scenes": 32
+      },
+      "mixed": {
+        "ci95": [
+          0.51171875,
+          0.609375
+        ],
+        "n": 256,
+        "points": 144.0,
+        "rate": 0.5625,
+        "scenes": 32
+      },
+      "mixed_ties": 0,
+      "ranking": {
+        "ci95": [
+          0.44140625,
+          0.51953125
+        ],
+        "n": 512,
+        "points": 246.0,
+        "rate": 0.48046875,
+        "scenes": 32
+      },
+      "sign": {
+        "above": 16,
+        "below": 5,
+        "p": 0.013301849365234375,
+        "tied": 11
+      }
+    },
+    "next_query": {
+      "absolute": {
+        "ci95": [
+          0.451171875,
+          0.51953125
+        ],
+        "n": 1024,
+        "points": 497.0,
+        "rate": 0.4853515625,
+        "scenes": 32
+      },
+      "complete": {
+        "ci95": [
+          0.94140625,
+          0.9921875
+        ],
+        "n": 256,
+        "points": 248.0,
+        "rate": 0.96875,
+        "scenes": 32
+      },
+      "discordant_flips": {
+        "ci95": [
+          0.0,
+          0.013157894736842105
+        ],
+        "n": 234,
+        "points": 1.0,
+        "rate": 0.004273504273504274,
+        "scenes": 32
+      },
+      "discordant_joint": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 234,
+        "points": 0.0,
+        "rate": 0.0,
+        "scenes": 32
+      },
+      "mixed": {
+        "ci95": [
+          0.3984375,
+          0.515625
+        ],
+        "n": 256,
+        "points": 117.0,
+        "rate": 0.45703125,
+        "scenes": 32
+      },
+      "mixed_ties": 0,
+      "ranking": {
+        "ci95": [
+          0.42578125,
+          0.51953125
+        ],
+        "n": 512,
+        "points": 242.0,
+        "rate": 0.47265625,
+        "scenes": 32
+      },
+      "sign": {
+        "above": 11,
+        "below": 17,
+        "p": 0.9075333289802074,
+        "tied": 4
+      }
+    },
+    "residual": {
+      "absolute": {
+        "ci95": [
+          0.6806640625,
+          0.7412109375
+        ],
+        "n": 1024,
+        "points": 728.0,
+        "rate": 0.7109375,
+        "scenes": 32
+      },
+      "complete": {
+        "ci95": [
+          0.94140625,
+          0.9921875
+        ],
+        "n": 256,
+        "points": 248.0,
+        "rate": 0.96875,
+        "scenes": 32
+      },
+      "discordant_flips": {
+        "ci95": [
+          0.4605809128630705,
+          0.5990990990990991
+        ],
+        "n": 234,
+        "points": 124.0,
+        "rate": 0.5299145299145299,
+        "scenes": 32
+      },
+      "discordant_joint": {
+        "ci95": [
+          0.3628691983122363,
+          0.4838709677419355
+        ],
+        "n": 234,
+        "points": 99.0,
+        "rate": 0.4230769230769231,
+        "scenes": 32
+      },
+      "mixed": {
+        "ci95": [
+          0.6015625,
+          0.71875
+        ],
+        "n": 256,
+        "points": 169.0,
+        "rate": 0.66015625,
+        "scenes": 32
+      },
+      "mixed_ties": 0,
+      "ranking": {
+        "ci95": [
+          0.623046875,
+          0.7109375
+        ],
+        "n": 512,
+        "points": 342.0,
+        "rate": 0.66796875,
+        "scenes": 32
+      },
+      "sign": {
+        "above": 26,
+        "below": 3,
+        "p": 7.618218660354614e-06,
+        "tied": 3
+      }
+    }
+  },
+  "decision": {
+    "absolute_criterion": false,
+    "base": {
+      "absolute": {
+        "ci95": [
+          0.4833984375,
+          0.5517578125
+        ],
+        "n": 1024,
+        "points": 530.0,
+        "rate": 0.517578125,
+        "scenes": 32
+      },
+      "complete": {
+        "ci95": [
+          0.94140625,
+          0.9921875
+        ],
+        "n": 256,
+        "points": 248.0,
+        "rate": 0.96875,
+        "scenes": 32
+      },
+      "discordant_flips": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 234,
+        "points": 0.0,
+        "rate": 0.0,
+        "scenes": 32
+      },
+      "discordant_joint": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 234,
+        "points": 0.0,
+        "rate": 0.0,
+        "scenes": 32
+      },
+      "mixed": {
+        "ci95": [
+          0.3671875,
+          0.5
+        ],
+        "n": 256,
+        "points": 111.0,
+        "rate": 0.43359375,
+        "scenes": 32
+      },
+      "mixed_ties": 0,
+      "ranking": {
+        "ci95": [
+          0.421875,
+          0.53515625
+        ],
+        "n": 512,
+        "points": 245.0,
+        "rate": 0.478515625,
+        "scenes": 32
+      },
+      "sign": {
+        "above": 9,
+        "below": 17,
+        "p": 0.9622406512498856,
+        "tied": 6
+      }
+    },
+    "comparisons": {
+      "cut": {
+        "gain": {
+          "ci95": [
+            -0.1171875,
+            0.015625
+          ],
+          "n": 256,
+          "points": -13.0,
+          "rate": -0.05078125,
+          "scenes": 32
+        },
+        "sign": {
+          "above": 12,
+          "below": 17,
+          "p": 0.867534551769495,
+          "tied": 3
+        }
+      },
+      "wrong_message": {
+        "gain": {
+          "ci95": [
+            -0.21484375,
+            -0.04296875
+          ],
+          "n": 256,
+          "points": -33.0,
+          "rate": -0.12890625,
+          "scenes": 32
+        },
+        "sign": {
+          "above": 6,
+          "below": 19,
+          "p": 0.9979613423347473,
+          "tied": 7
+        }
+      },
+      "wrong_query": {
+        "gain": {
+          "ci95": [
+            -0.109375,
+            0.06640625
+          ],
+          "n": 256,
+          "points": -6.0,
+          "rate": -0.0234375,
+          "scenes": 32
+        },
+        "sign": {
+          "above": 12,
+          "below": 13,
+          "p": 0.6549810171127319,
+          "tied": 7
+        }
+      }
+    },
+    "primary": false
+  },
+  "distinct_query_states": 496,
+  "edge_cut_identical": 512,
+  "errors": {
+    "camera": [
+      5.820766091346741e-11,
+      3.6637359812630166e-15,
+      3.4416913763379853e-15,
+      1.355147105641663e-10
+    ],
+    "direct": {
+      "linear": 0.0,
+      "residual": 2.220446049250313e-16
+    },
+    "neural": [
+      6.184563972055912e-11,
+      5.218048215738236e-15,
+      3.552713678800501e-15,
+      1.0913936421275139e-10
+    ]
+  },
+  "gates": {
+    "correct_admissions": true,
+    "cut_invariant": true,
+    "exact_completed": true,
+    "fp64": true,
+    "independent_wire": true,
+    "mixed": false,
+    "owner_returns": true,
+    "prefix": true,
+    "presentation": true
+  },
+  "id": "neo-infinity-cross-167",
+  "loans": 64,
+  "mixed_abs_quantiles": [
+    0.8975737123801082,
+    11.511675128096796,
+    66.01488349843612,
+    363.88419449506125,
+    7476.144277181107
+  ],
+  "partial_base": {
+    "F": {
+      "ci95": [
+        0.51953125,
+        0.626953125
+      ],
+      "n": 512,
+      "points": 294.0,
+      "rate": 0.57421875,
+      "scenes": 32
+    },
+    "FG": {
+      "ci95": [
+        0.462890625,
+        0.533203125
+      ],
+      "n": 512,
+      "points": 255.0,
+      "rate": 0.498046875,
+      "scenes": 32
+    },
+    "FH": {
+      "ci95": [
+        0.51953125,
+        0.626953125
+      ],
+      "n": 512,
+      "points": 294.0,
+      "rate": 0.57421875,
+      "scenes": 32
+    },
+    "G": {
+      "ci95": [
+        0.498046875,
+        0.580078125
+      ],
+      "n": 512,
+      "points": 276.0,
+      "rate": 0.5390625,
+      "scenes": 32
+    },
+    "GH": {
+      "ci95": [
+        0.498046875,
+        0.580078125
+      ],
+      "n": 512,
+      "points": 276.0,
+      "rate": 0.5390625,
+      "scenes": 32
+    },
+    "H": {
+      "ci95": [
+        0.498046875,
+        0.580078125
+      ],
+      "n": 512,
+      "points": 276.0,
+      "rate": 0.5390625,
+      "scenes": 32
+    }
+  },
+  "roles": {
+    "camera": {
+      "boots": 0,
+      "elapsed": 492.3143940480004,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 32109379584,
+      "oom": 0,
+      "peak": 459862016,
+      "swap": 0
+    },
+    "direct": {
+      "boots": 0,
+      "elapsed": 0.47975062799741863,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 32271798272,
+      "oom": 0,
+      "peak": 22683648,
+      "swap": 0
+    },
+    "live": {
+      "boots": 18,
+      "elapsed": 284.2843555850013,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 30678839296,
+      "oom": 0,
+      "peak": 1747759104,
+      "swap": 0
+    },
+    "neural": {
+      "boots": 0,
+      "elapsed": 1017.9240299470002,
+      "high_bytes": 6442450944,
+      "max_bytes": 8589934592,
+      "memory_events": {
+        "high": "0",
+        "low": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0"
+      },
+      "minimum_available": 32110972928,
+      "oom": 0,
+      "peak": 462036992,
+      "swap": 0
+    }
+  },
+  "seal": "d4e224c4bc18356886fe9298e9aaecdd14793c79",
+  "sensor": {
+    "admitted": 4550,
+    "calls": {
+      "actual": 4586,
+      "distinct": 2638,
+      "enroll": 1024,
+      "query": [
+        764,
+        256,
+        6,
+        6,
+        256,
+        764
+      ],
+      "reference": 8,
+      "saved": [
+        0,
+        508,
+        758,
+        758,
+        508,
+        0
+      ],
+      "terminal": 1502
+    },
+    "changed": {
+      "1": [
+        0,
+        252,
+        252
+      ],
+      "2": [
+        0,
+        0,
+        250
+      ],
+      "3": [
+        0,
+        0,
+        250
+      ],
+      "4": [
+        0,
+        252,
+        252
+      ]
+    },
+    "compact": {
+      "lru_matched_words": 61440,
+      "lru_queries": [
+        764,
+        4,
+        0,
+        0,
+        32
+      ],
+      "witness_only_complete": [
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "witness_only_wrong": 0
+    },
+    "completed": [
+      250,
+      250,
+      250,
+      250,
+      252,
+      250
+    ],
+    "counts": [
+      4550,
+      0,
+      0,
+      34,
+      0,
+      24
+    ],
+    "gates": {
+      "correct_admissions": true,
+      "exact_completed": true,
+      "prefix": true,
+      "presentation": true
+    },
+    "words": 73728,
+    "wrong": []
+  },
+  "serial": [
+    1499776,
+    309696
+  ],
+  "truth_digest": "b4cccdcc87ea28742e4a2691832f9ae379e7fcab550e468686582b5b1c8ce6f5",
+  "verdict": "reject"
+}
