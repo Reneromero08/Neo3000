@@ -1,5 +1,10 @@
 # NEO ∞ architecture review · 16 December 2026
 
+**NEO ∞ successor decision · 16 December 2026.** [Whole-forward elimination](WHOLE_FORWARD.md)
+governs the next autonomous experiment. Zero qualifying passes so far.
+Earlier next steps below retain their original experimental scope. The
+hidden chain and MPNet projection results do not advance this count.
+
 **Decision.** Retire the 182–184 host-directed affine relay as a candidate for
 autonomous composition. Keep it as a regression for calibration, dependence
 and byte transport. Drop the proposed camera sweep from the frontier queue.

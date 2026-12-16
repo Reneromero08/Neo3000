@@ -1,0 +1,105 @@
+{
+  "by_condition": {
+    "base": [
+      250,
+      250,
+      250
+    ],
+    "disabled": [
+      252,
+      60,
+      0
+    ],
+    "exchange": [
+      250,
+      4,
+      4
+    ],
+    "new_image": [
+      250,
+      250,
+      250
+    ],
+    "permutation": [
+      250,
+      0,
+      0
+    ],
+    "reverse_order": [
+      250,
+      250,
+      0
+    ]
+  },
+  "centered_gram": {
+    "J32": 1.307205906749767,
+    "block4": 1.1599596054189876,
+    "input": 1.8103435237052168e-16
+  },
+  "columns": [
+    "calls",
+    "first_exact",
+    "first_D4_orbit"
+  ],
+  "fits": {
+    "J_to_J": {
+      "all_affine": 0.8616790986526318,
+      "design_rank": 33,
+      "split_affine": 1.0982701569490032,
+      "split_kernel": 1.2186578769373406,
+      "unique_sources": 250
+    },
+    "J_to_h": {
+      "all_affine": 0.8921255402373711,
+      "design_rank": 33,
+      "split_affine": 1.1412792346392022,
+      "split_kernel": 1.301742520644595,
+      "unique_sources": 250
+    },
+    "h_to_h": {
+      "all_affine": 3.900825923616554e-15,
+      "design_rank": 250,
+      "split_affine": 1.0746443851278642,
+      "split_kernel": 0.9827137417111548,
+      "unique_sources": 250
+    },
+    "raw_to_h": {
+      "all_affine": 0.8981596368166964,
+      "design_rank": 17,
+      "split_affine": 1.006516206038209,
+      "split_kernel": 1.1201091919867496,
+      "unique_sources": 250
+    },
+    "raw_to_raw": {
+      "all_affine": 1.3746702948829102e-15,
+      "design_rank": 17,
+      "split_affine": 3.748038697074227e-15,
+      "split_kernel": 0.0818946985562385,
+      "unique_sources": 250
+    }
+  },
+  "full_forward_credits": 0,
+  "live": "04317b887967b809b1756137a4650c844c76963532f741caea51abd2f1f650ff",
+  "model_blocks": 4,
+  "pairs": 250,
+  "totals": [
+    1502,
+    814,
+    504
+  ],
+  "trace_calls": 4578,
+  "train": 125,
+  "unordered_endpoints": {
+    "distinct_inputs": 814,
+    "distinct_orbits": 536,
+    "inputs_absent_from_all_nonterminals": 814,
+    "orbits_absent_from_all_nonterminals": 504
+  },
+  "wrong_h_to_h": {
+    "all_affine": 3.768523197559545e-15,
+    "design_rank": 250,
+    "split_affine": 1.2218868864433081,
+    "split_kernel": 1.0770504313772624,
+    "unique_sources": 250
+  }
+}

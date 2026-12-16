@@ -2,6 +2,10 @@
 
 ## Renewed carrier-causal frontier [CURRENT]
 
+**NEO ∞ priority, 16 December 2026.** [Whole-forward decision](lab/WHOLE_FORWARD.md)
+governs successor selection. Zero verified net catalytic whole passes so far.
+A closed or blocked frontier task never promotes the diagnostic backlog.
+
 **Mode:** autonomous science and engineering toward genuinely catalytic,
 constructively unbounded local Agents-A1 inference.
 
@@ -1110,11 +1114,23 @@ constructively unbounded local Agents-A1 inference.
   in seven paired layers even after exact caching. Retain the failed
   local archive check. The opt-in savings are partial. No whole
   forward has been eliminated.
-- [ ] Before model contact, identify a specific downstream forward that
-  a changed mechanism can omit on a new input after charging exact caching,
-  updates, misses and reconstruction. Reuse the OP166 LRU and hidden-chain
-  shortcut as controls. Reject any design solved by indexing stored values.
-  No more hops, camera changes or blind draws on the retired task.
+- [x] [Audit seven routes to skipping a full forward](lab/WHOLE_FORWARD.md).
+  Cross-167 used only four blocks. The apparent perfect hidden-state map
+  failed on separate scenes. Retire finite orbit lookup as a novelty test.
+- [ ] For an independently needed F(x), derive a bounded update that could
+  replace all 24 blocks of F(x + d) after a late continuous edit. First
+  exhibit its dependency graph, precision bound and priced state on public
+  inputs. Try to defeat it with the identical update on ordinary memory,
+  direct input, exact and symmetry caches, and a compact predictor. Stop
+  if these suffice, the saved state costs a pass, or the update needs the
+  target graph. No new model contact or blind draw at this stage.
+
+### Diagnostic backlog · no automatic successors
+
+These remain separately scoped proposals. Preserve any independently
+authorized work. Requalify against the whole-forward decision before
+selecting one as a frontier successor.
+
 - [ ] Compare the supervised 44-row reader with affine, expanded and full
   kernel fits on identical data with matched supervision. Hold optimizer
   budget fixed for the mixture ablation. Localize errors on spent 176–179,

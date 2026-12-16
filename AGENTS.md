@@ -33,15 +33,48 @@ Every agent must begin by reading:
 7. lab/results.jsonl
 ```
 
-`TASKS.md` is the operational queue. The next unchecked item in its current execution queue is the default next task unless it is blocked by newer executed evidence.
+`TASKS.md` is the operational queue. Only the first eligible unchecked frontier item can be the default next task. Never fall through to a diagnostic backlog when that item fails or closes.
 
 An agent must not rely on chat history when the repository task board says something different. Reconcile the repository state first.
 
 ## Before choosing the next experiment
 
-Read [the architecture review](lab/ARCHITECTURE_REVIEW.md) before
-choosing a scientific successor. This rule takes precedence over the
-task queue and automatic continuation below.
+Read [the whole-forward decision](lab/WHOLE_FORWARD.md) and
+[the architecture review](lab/ARCHITECTURE_REVIEW.md). The following rule
+takes precedence over the queue, historical checkpoints and automatic
+continuation for NEO ∞. Preserve separate bounded results and safety gates.
+
+**The next milestone is one necessary whole model pass eliminated by
+catalytic reuse on a fresh input.** Start every proposed successor and
+handoff with the verified count, the missing evidence and the strongest
+surviving counterexample. Count zero until all of the following hold.
+
+- Before work, name the exact full baseline call, its indispensable later
+  use and the causal change that could remove it. Draw the paths with and
+  without reuse. If complete success would still leave that call necessary,
+  drop the proposal from the frontier. Public falsification of a specific
+  such path is eligible. A measurement, a layer saving, an infrastructure
+  update or a better proxy alone cannot be the next autonomous experiment.
+- Freeze the useful boundary, error limits, blind split, refusal policy and
+  accounting before contact. Show the reference solves the task and that
+  the best direct, cached and ordinary-state alternatives on equal inputs
+  and budgets still need the pass. Include the identical algorithm on
+  conventional storage. Kill, corrupt and rescue the borrowed state before
+  timing. Require a changed useful consequence and exact tape restoration.
+- For each credited event require a baseline miss and zero execution of
+  the target model path by the candidate. Audit data dependencies across
+  host, guest, device and verifier. Charge preprocessing, hidden or shifted
+  work, all updates, fallback, restoration and every failed event. Require
+  a net saving on the full workload at the frozen quality. A certificate
+  field, dispatch count or self-reported score cannot establish this.
+- When a shortcut wins, evidence is missing or the cost bound fails, keep
+  the negative result and replace the queue head with the smallest change
+  that could overturn that specific obstruction. If none is known, record
+  the obstruction and stop that line. Do not substitute another leaderboard,
+  sweep or administrative task. Explicitly requested diagnostics stay
+  diagnostics. This rule never authorizes a draw or a deployment by itself.
+
+Apply the existing safeguards to every eligible proposal.
 
 1. State the intended gain in useful inference or resources. Identify the
    exact operation that becomes unnecessary, or the capability that would

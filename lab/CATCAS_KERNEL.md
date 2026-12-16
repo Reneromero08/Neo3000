@@ -1,5 +1,10 @@
 # CatCAS catalytic kernel roadmap
 
+**NEO ∞ successor decision · 16 December 2026.** [Whole-forward elimination](WHOLE_FORWARD.md)
+governs the next autonomous experiment. Zero qualifying passes so far.
+Earlier next steps below retain their original experimental scope. The
+hidden chain and MPNet projection results do not advance this count.
+
 **Opened 2026-12-14 Arizona · NEO guest research · Qwen3.5-0.8B BF16**
 
 **Current decision.** [The post-184 audit](ARCHITECTURE_REVIEW.md)

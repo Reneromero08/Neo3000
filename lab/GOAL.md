@@ -1,5 +1,10 @@
 # Active Goal
 
+**NEO ∞ successor decision · 16 December 2026.** [Whole-forward elimination](WHOLE_FORWARD.md)
+governs the next autonomous experiment. Zero qualifying passes so far.
+Earlier next steps below retain their original experimental scope. The
+hidden chain and MPNet projection results do not advance this count.
+
 ## Scientific realignment foundation [COMPLETE]
 
 The bounded realignment mission removed the active scientific drift,
