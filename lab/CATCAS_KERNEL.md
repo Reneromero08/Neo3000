@@ -188,7 +188,8 @@ The GPU census verified physical restoration. Exact compact counting
 also recovered every score. Stop scaling this family as evidence of
 declining inference work.
 
-**Paused by request after 175.** On resume isolate image discrimination
+**176.** Test a live frozen decision before return with controlled paid
+observations. Then isolate image discrimination
 before address routing, with a frozen receiver and independent encoder.
 Charge both views, compare matched raw and shallow controls and report
 incremental loss through the route. A useful continuation still has to

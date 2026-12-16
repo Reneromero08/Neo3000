@@ -16,11 +16,11 @@ The verification authority is
 
 ## Catalytic frontier north star [ACTIVE]
 
-**CatCAS execution paused by request on 2026-12-15 Arizona.**
-[Checkpoint 175](FRAMES174.md) closes the paired-view replication
-and GPU audit. The research objective remains open. Do not repeat
-the spent draws. Resume at the next unchecked CatCAS item in TASKS.md
-when the user resumes the goal.
+**16 December 2026 · CatCAS decision study authorized.**
+Preserve the spent [175 checkpoint](FRAMES174.md). The next experiment
+tests whether a frozen shared J read supports useful decisions before
+V16 tape return under an explicit observation budget. See the
+[locked protocol](../tools/qwen35-small-probe/qtape/holo/decision/PROTOCOL.md).
 
 [**NEO ∞ on CatCAS**](CATCAS_KERNEL.md) applies this objective to
 tokenizer-free Qwen3.5-0.8B inference and shared J-space alongside

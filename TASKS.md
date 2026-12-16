@@ -1058,6 +1058,8 @@ constructively unbounded local Agents-A1 inference.
   77.84% versus 71.27% best single, 64/64 loans. The 175 GPU census and
   independent compact recount agree. Raw still wins. Pause requested
   2026-12-15 Arizona. On resume use fresh bindings for the next item.
+- [ ] [Test live shared questions and paid observations](tools/qwen35-small-probe/qtape/holo/decision/PROTOCOL.md)
+  on a new sealed panel with immutable J receiver and exact arithmetic.
 - [ ] Compare isolated image discrimination of the fixed 0.8B path and
   an independently aligned stronger encoder on fresh bindings. Freeze
   the receiver, separate alignment anchors, and preserve FP32 reads.
