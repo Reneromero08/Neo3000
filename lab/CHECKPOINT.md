@@ -631,6 +631,15 @@ GGUF digest before model contact.
 
 ### HOLO continuous transfer on CatCAS
 
+**2026-12-16 · [Coordinate balance and an ordered three-model relay](NEUTRAL182.md).**
+
+Checkpoint 2 retained. Only Qwen passed the calibration and width
+gates individually. No sender established ±5 point equivalence.
+Both orders beat partner substitution and failed the private-only
+margin. Arithmetic scored .010576 MSE against .015156 and .016274.
+All 384 V16 loans and 40 physical tape returns replayed. Study-wide
+intervention, width, dependence and advantage claims rejected.
+
 **2026-12-16 · [Frozen late requests from two J32 senders](QUAL181.md).**
 Study 181 passed both signed-attribute cells on 256 blind pairs.
 Direction / agreement ranks were 215 / 197 for Qwen and 199 / 178

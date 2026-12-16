@@ -23,8 +23,10 @@ and matched training sets before attributing the gain to architecture.
 both rankings without changing the answers. [Study 181](lab/QUAL181.md)
 found concentration in terminal states. A frozen continuous receiver
 passed both late operations on signed attributes from two aligned
-senders. Arithmetic matched it closely. Localize two-stroke projection
-errors before claiming broader transfer.
+senders. Arithmetic matched it closely. [Study 182](lab/NEUTRAL182.md)
+found accurate donor-specific stroke readouts and poor calibration
+through the Qwen decoder. Both relay orders used the message and lost
+to arithmetic. Test shared calibration and ideal-input relays next.
 
 
 [The first V16 result](lab/NATURAL.md) covers continuous address

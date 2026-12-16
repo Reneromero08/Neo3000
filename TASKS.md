@@ -1079,9 +1079,14 @@ constructively unbounded local Agents-A1 inference.
   Full states localized the concentration upstream of Dw. One frozen
   reader passed attributes, failed strokes and essentially matched
   decoded arithmetic. Verified 576 V16 loans and 48 tape returns.
-- [ ] On spent 181 two-stroke scenes localize each axis error across
-  camera, hidden state, alignment and J32 with matched decoder capacity.
-  Require both axes to improve before a fresh blind replication.
+- [x] [Trace spent 181 axes and test neutral calibration, widths,
+  alignment and the ordered three-model relay](lab/NEUTRAL182.md).
+  Qwen regressed on the first half of spent strokes. The distinct blind
+  182 factorial failed all four study gates. No 181 replication or promotion.
+- [ ] On spent 182 inputs compare per-sender and jointly supervised
+  calibration against scale alone at matched capacity. Require both
+  halves to improve in MSE and late signs before a fresh confirmation.
+  Check the relay with ideal inputs and keep exact arithmetic.
 - [ ] Compare the supervised 44-row reader with affine, expanded and full
   kernel fits on identical data with matched supervision. Hold optimizer
   budget fixed for the mixture ablation. Localize errors on spent 176–179,
