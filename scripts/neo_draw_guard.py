@@ -78,7 +78,17 @@ def blocked_paths():
 
 
 STOP = '- [ ] STOP / CAT_CHAT / no automatic successor'
-PRIOR = '591f65a740df6eded5a1b20d641d341a1cb5467998b15123760ba0b3c754c5ed'
+PRIOR = '064dc9a01e4188a6fb6e958d5164f514e288a599e5a776157ecf7702ae1e368f'
+LOOP = '- [ ] CAT_CHAT / OP189 / two full Qwen passes in V16 / placement only'
+LOOP_DIR = 'tools/qwen35-small-probe/qtape/holo/loop/'
+
+
+def loop_contract(c):
+    return (isinstance(c,dict) and c.get('stage')=='OP189' and
+            c.get('claim')=='placement-only' and c.get('mode') in ('bringup','qualify') and
+            c.get('passes')==2 and c.get('layers')==24 and
+            isinstance(c.get('sources'),dict) and isinstance(c.get('binaries'),dict) and
+            set(c['binaries'])=={'guest','native','scalar'})
 
 
 def mission_violation(path, data):
@@ -86,10 +96,12 @@ def mission_violation(path, data):
     p = path.casefold()
     if p == 'tasks.md':
         first = re.search(rb'^\s*[-*+]\s+\[ \].*$', data, re.M)
-        return not first or first.group().strip()!=STOP.encode()
+        return not first or first.group().strip() not in (STOP.encode(),LOOP.encode())
     if p == 'lab/mission.json':
         try:
-            return json.loads(data) != dict(stage='OP188',mode='closed',claim='placement-only')
+            c=json.loads(data)
+            return not (loop_contract(c) or any(c==dict(stage=s,mode='closed',claim='placement-only')
+                                              for s in ('OP188','OP189')))
         except (ValueError, RecursionError):
             return True
     if p.startswith('lab/neo-') and p.endswith(('-design.json','-late.json','-commission.json')):
@@ -113,9 +125,16 @@ def mission_blocks():
             if path in ('TASKS.md','lab/mission.json'):
                 yield path
             continue
-        if path.casefold().endswith(('.md','.json','.py','.sh','.c','.cpp','.h')) and mission_violation(
-                path,git('cat-file','blob',':'+path)):
-            yield path
+        if path.casefold().endswith(('.md','.json','.py','.sh','.c','.cpp','.h')):
+            data=git('cat-file','blob',':'+path)
+            if path in (LOOP_DIR+'guest.c',LOOP_DIR+'catcas.py'):
+                c=json.loads(git('cat-file','blob',':lab/mission.json'))
+                if (loop_contract(c) and c['sources'].get(path)==hashlib.sha256(data).hexdigest()
+                      and LOOP.encode() in git('cat-file','blob',':TASKS.md').splitlines()):
+                    continue
+                yield path
+            elif mission_violation(path,data):
+                yield path
 
 
 def install_or_check(install):
@@ -148,7 +167,7 @@ def install_or_check(install):
         hook.chmod(0o755)
     if not hook.is_file() or hook.read_bytes() != source or not os.access(hook, os.X_OK):
         raise ValueError('Missing, different or inactive pre-commit hook. No existing hook replaced.')
-    print('Neo3000 design guard installed. CAT_CHAT closed. Relay draws closed.')
+    print('Neo3000 design guard installed. OP189 only. Relay draws closed.')
 
 
 def main():
