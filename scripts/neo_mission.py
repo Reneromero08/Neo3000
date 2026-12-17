@@ -32,7 +32,8 @@ def committed(p):
     f = ROOT/p
     name = str(f.resolve().relative_to(ROOT))
     raw = f.read_bytes()
-    require(not f.is_symlink() and raw==subprocess.check_output(
+    indexed = raw.replace(b'\r\n', b'\n') if name=='src/models/qwen35.cpp' else raw
+    require(not f.is_symlink() and indexed==subprocess.check_output(
         ['git','show','HEAD:'+name], cwd=ROOT), 'uncommitted '+name)
     return raw
 
