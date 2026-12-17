@@ -7,6 +7,10 @@ hidden chain and MPNet projection results do not advance this count.
 
 ## Active development
 
+**16 December 2026 · [Incremental embeddings](lab/INCREMENT.md).**
+An exact patch update retained a 1,000-byte state and scored 285/300.
+A conventional kernel scored 286/300. No unique advantage from borrowing.
+
 **16 December 2026 · [Qwen size and perplexity](lab/SCALE.md).**
 The 2B model scored better on four English passages. Tokenizer-free
 measurements were sensitive to the input mapping and preserved no

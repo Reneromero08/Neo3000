@@ -1,0 +1,18 @@
+{
+  "size": 16385,
+  "sha256": "87c06590b98a291272e05c86f8027d4ef14057ec5dcf0ea7740c389def9b9eb1",
+  "local_sha256": "a00f6895e570a0c9eb0ac5dc87c9edcf64f0fcfc6ef314ea2eada644caf43d88",
+  "remote_values": {
+    "962": "0x1.94d3ded293d1ap-1",
+    "1030": "0x1.8e298e52fcce8p-1",
+    "4334": "0x1.637189f2117e2p-2",
+    "5845": "0x1.eb93841800d16p-3",
+    "5868": "0x1.e8d2dafd017cep-3",
+    "7801": "0x1.30edbf1e47aaap-3",
+    "10284": "0x1.4ca0b3d70dce4p-4",
+    "12893": "0x1.5fd9e62c2e830p-5",
+    "13741": "0x1.1e0d8fbc72726p-5",
+    "13836": "0x1.177eaab33850ep-5",
+    "14504": "0x1.dadf2f37ad5d4p-6"
+  }
+}

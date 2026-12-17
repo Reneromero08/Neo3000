@@ -1,5 +1,11 @@
 # Checkpoint Ledger
 
+**16 December 2026 · [Incremental embeddings](INCREMENT.md).** The
+radial update avoided revisiting three unchanged patches. Ordinary
+addition matched all 300 outputs with half the loan work in distance
+evaluations. Dense attention changed even the unedited upper row. Zero catalytic
+forward omissions.
+
 **16 December 2026 · [Qwen size qualification](SCALE.md).** Separate
 text perplexity improved from 25.45 to 18.64. The paired difference
 in tokenizer-free digit identity was +1.83 points with a descriptive

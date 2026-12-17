@@ -1131,6 +1131,9 @@ constructively unbounded local Agents-A1 inference.
   checkpoint lowered text perplexity. Its advantage on digit identity
   reversed across input maps. Neither tested FFN was exactly removable.
   Keep this user-requested diagnostic separate from forward elimination.
+- [x] [Test a late patch in MiniLM and an additive embedding](lab/INCREMENT.md).
+  The additive update was exact on 300/300 edits. Ordinary state gave the
+  identical result with half the loan's distance evaluations. Stop this family.
 - [ ] Structural stop, no automatic experiment. Require a documented
   constraint on a real workload that defeats ordinary admission packing,
   selective compression and direct reuse before further model contact.
