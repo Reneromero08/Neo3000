@@ -1,4 +1,4 @@
-"""Rebuild the exact V16 standard, then link OP187. Never boots QEMU."""
+"""Rebuild the exact V16 standard, then link OP188. Never boots QEMU."""
 import ast
 import json
 import subprocess

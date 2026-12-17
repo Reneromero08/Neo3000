@@ -13,7 +13,7 @@ TASK = '- [ ] CAT_CHAT / OP188 / Qwen3.5 block 0 / public integration only'
 CONTRACT = Path('lab/mission.json')
 FILES = [Path(p) for p in ('AGENTS.md', 'TASKS.md', 'lab/MISSION.md', 'scripts/neo_mission.py',
                            'scripts/neo_draw_guard.py', 'src/models/qwen35.cpp')]
-FILES += [BLOCK/p for p in ('build_cpu.py','build_guest.py','catcas.py','guest.c','math32.h',
+FILES += [BLOCK/p for p in ('build_cpu.py','build_guest.py','catcas.py','verify.py','guest.c','math32.h',
                             '../guarded/word.h','../guarded/worker_build.py','../natural/build16.py',
                             '../natural/natural.c','../latent.cpp','../jspace/build_taps.py')]
 SSH = ['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10','catcas-ts']
@@ -70,6 +70,10 @@ def launch(contract, raw, paths):
         pin = sha(b)
         target = 'bin/g-b188'+k+'-'+pin[:14]
         mode = '0o500' if k in ('native','tail') else '0o400'
+        probe = ('runuser -u neo3000 -- sha256sum /home/neo3000/neo-inference/'+target)
+        existing = subprocess.run([*SSH,probe],capture_output=True)
+        if existing.returncode==0 and existing.stdout.split()[:1]==[pin.encode()]:
+            continue
         code = f"""import sys,hashlib,os,pathlib
 os.chdir("/home/neo3000/neo-inference")
 p=pathlib.Path("{target}")

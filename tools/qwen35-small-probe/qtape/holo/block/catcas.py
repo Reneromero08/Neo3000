@@ -13,7 +13,7 @@ import numpy as np
 RUNTIME = '4f9a34547ba56966eb80b1649f5a653d4ec4409b66aed37ba7e6d263843961fb'
 MODEL = 'cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5'
 PINS = {
-    'guest': 'c755c27d59731f591c0817ebf55eaa8579d8f3bf92396f3d905106cef786f61c',
+    'guest': 'fccc1abae3819cf11095c1cad851137e693fad54687bca3bad694d80121b9e48',
     'native': '2903154db88d1b3a99a922c59f5ec548f6750b27c85461d13d43fbfc2404dfbc',
     'tail': 'd9597f8ff7f3c6c8a4d3e0243faad6d7c7f958984d0d7d995bbbd2a22772265d'}
 ARMS = {'live': (18801, 0), 'erase': (18801, 1), 'invert': (18801, 2), 'rescue': (18802, 0)}
@@ -78,7 +78,7 @@ def trajectory(rig, executable, x, guest=None):
 def arm(rig, tail, weights, x, key):
     seed, fault = ARMS[key]
     rig.room()
-    pad = hashlib.shake_256(struct.pack('<I',seed)).digest(16384)
+    pad = hashlib.shake_256(struct.pack('<I',seed)).digest(8192)
     body = struct.pack('<5I',188,1,1024,3,fault)+weights+pad
     packet = rig.runner['frame'](188,body,digest(body),seed)
     path = Path('runs')/('b188-'+digest(packet).hex()+'.holo')
@@ -94,7 +94,7 @@ def arm(rig, tail, weights, x, key):
            '-no-reboot','-device','isa-debug-exit,iobase=0xf4,iosize=0x04',
            '-kernel',rig.guest,'-initrd',str(path)]
     a = owner(seed)
-    dirty = digest(bytes(i^j for i,j in zip(a,pad)))
+    dirty = digest(bytes(i^j for i,j in zip(a,pad))+a[8192:])
     rig.boots += 1
     with vm['process'](cmd,env=dict(os.environ, LD_LIBRARY_PATH=str(qdir.resolve()))) as p:
         greeting = vm['read'](p,97)

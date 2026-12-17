@@ -1,9 +1,9 @@
-/* OP188. Online Qwen3.5-0.8B layer zero. The live bank holds two GDN rows
- * per head. Walk the other 63 banks in alternating order, exchanging them
+/* OP188. Online Qwen3.5-0.8B layer zero. The live bank holds one GDN row
+ * per head. Walk the other 127 banks in alternating order, exchanging them
  * in place. Only the occupied bank can supply the last tile at the next step. */
 #include "../natural/natural.c"
 #include "math32.h"
-enum { WIDTH=1024, V=2048, FF=3584, H=128, BANK=4096 };
+enum { WIDTH=1024, V=2048, FF=3584, H=128, BANK=2048 };
 typedef struct {
     F pre[WIDTH], a[16], conv[3*V][4], bias[16];
     B alpha[16][WIDTH], beta[16][WIDTH], qkv[3*V][WIDTH], gate[V][WIDTH];
@@ -11,8 +11,8 @@ typedef struct {
     B out[WIDTH][V], down[WIDTH][FF], left[FF][WIDTH], up[FF][WIDTH];
     F post[WIDTH];
 } Weights;
-_Static_assert(sizeof(Weights)==43164288 && HOLO_V11_TAPE_BYTES==BANK*4,"Qwen layout");
-static F backing[BANK], spill[63][BANK], gdn_history[3*V][3];
+_Static_assert(sizeof(Weights)==43164288 && BANK<=HOLO_V11_BUS_BASE,"Qwen layout");
+static F backing[BANK], spill[127][BANK], gdn_history[3*V][3];
 static F x[WIDTH], mix[3*V], y[V], decay[16], rate[16];
 static B u[WIDTH], z[V], hidden[FF];
 static volatile F *loan;
@@ -36,11 +36,11 @@ static F dot(unsigned base,const F *vec) {
     return plus32(plus32(lanes[0],lanes[1]),plus32(lanes[2],lanes[3]));
 }
 static void delta(unsigned pos) {
-    for(unsigned i=0;i<64;i++) {
-        unsigned tile=(pos&1)?63-i:i;
+    for(unsigned i=0;i<128;i++) {
+        unsigned tile=(pos&1)?127-i:i;
         if(i) exchange((pos&1)?tile:tile-1);
-        for(unsigned r=0;r<32;r++) {
-            unsigned h=r/2, b=r*H, v=h*H+2*tile+(r&1);
+        for(unsigned r=0;r<16;r++) {
+            unsigned h=r, b=r*H, v=h*H+tile;
             const F *q=mix+h*H, *k=q+V;
             for(unsigned j=0;j<H;j++) gdn_write_cell(b+j,times32(gdn_read_cell(b+j),decay[h]));
             F d=times32(plus32(mix[2*V+v],dot(b,k)^SIGN),rate[h]);
