@@ -7,7 +7,7 @@
   "claim": "placement-only",
   "controller": "3279087264f75b248db57d8cc41f6d15cd28d08d8da010583871cdc0b7cb2a58",
   "layers": 24,
-  "mode": "bringup",
+  "mode": "qualify",
   "passes": 2,
   "sources": {
     "AGENTS.md": "df0e75b27c1ee0a78fe87abd2e83de9fd691ed444c750120e29755c02bb46d4f",

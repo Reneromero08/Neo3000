@@ -1,0 +1,125 @@
+{
+  "identical_rebuild": [
+    "loop.elf",
+    "worker"
+  ],
+  "inputs": {
+    "guest.o": "ca1ae3bfe3eed030be8ac7dcb419e117846f5d27acbe3dceb934caec997bee6b",
+    "loop.elf": "fc261cbea3c9aacd9fe809291610173cbebb887a8c225c9fa2b6af1e42e04d56",
+    "reg.o": "fb39b560eb63912fe556faa618c0fceaa24d721e32db7cb8e98f7a609fe3a0f7",
+    "rotary.h": "98c27a6fd426d59853e7415c0f70977d696430c3166db0f1f959eef89e818cf7",
+    "scalar": "ee2f5f568686afb71f70ecfa7acdd14a008d255378677727c1ac4235144c050d",
+    "standard.elf": "1a457de58060a2ede72ba190d6a72b4a7459377a198e34ef0df51d8b67b31062",
+    "word_n.h": "219bf7694b11cba4c2cd58b8da819bc2694fe8a1104f515145fe339ef9cab45d"
+  },
+  "inspection": {
+    "direct_closure": [
+      "dot",
+      "execute",
+      "exponential",
+      "finish",
+      "half",
+      "norm",
+      "normalize",
+      "pack32.part.0",
+      "plus32",
+      "project_n",
+      "quotient32",
+      "rotate",
+      "score",
+      "sha256_bytes",
+      "sha256_compress",
+      "silu32.part.0",
+      "single",
+      "times32",
+      "v11_emit_json_begin",
+      "v11_emit_json_end",
+      "v11_get_in_pipeline",
+      "v11_leaf_complete",
+      "v11_serial_put_sha",
+      "v11_serial_put_u32",
+      "v11_serial_putc",
+      "v11_serial_puts",
+      "v11_sha256_bytes",
+      "v11_sha_eq",
+      "v16_write"
+    ],
+    "elf": "fc261cbea3c9aacd9fe809291610173cbebb887a8c225c9fa2b6af1e42e04d56",
+    "io": [
+      [
+        "v11_emit_json_begin",
+        "0x15a235",
+        "in",
+        "0x3fd"
+      ],
+      [
+        "v11_emit_json_begin",
+        "0x15a241",
+        "out",
+        "0x3f8"
+      ],
+      [
+        "v11_emit_json_end",
+        "0x15a295",
+        "in",
+        "0x3fd"
+      ],
+      [
+        "v11_emit_json_end",
+        "0x15a2a1",
+        "out",
+        "0x3f8"
+      ],
+      [
+        "v11_serial_putc",
+        "0x15a190",
+        "in",
+        "0x3fd"
+      ],
+      [
+        "v11_serial_putc",
+        "0x15a19c",
+        "out",
+        "0x3f8"
+      ],
+      [
+        "v16_write",
+        "0x10e5f5",
+        "in",
+        "0x3fd"
+      ],
+      [
+        "v16_write",
+        "0x10e5fd",
+        "outsb",
+        "0x3f8"
+      ],
+      [
+        "v16_write",
+        "0x10e635",
+        "in",
+        "0x3fd"
+      ],
+      [
+        "v16_write",
+        "0x10e63e",
+        "out",
+        "0x3f8"
+      ]
+    ]
+  },
+  "reference": {
+    "artifacts": {
+      "graph.o": "782723e3ae53eed4014d8143f5c4e5735021507a9cfd520558a7d3f295516c17",
+      "libggml-base.a": "19e8889ac61c3027cc2c5009c3df551aedd8a031192433ed23a2c937b757d39b",
+      "libggml-cpu.a": "7de7303e947375873c0a5e1518fe11eb02a2091b88cc367ff8ea698d238e2280",
+      "libggml.a": "c72a96e313a845761792f666c55419a5883264f4f6736f4e27bf5d5805186307",
+      "libllama.a": "8488c4306438c0bb86a8a45319d3254e0ebe03d716559be47db2207efded7482",
+      "worker": "22cd74aa1dd95d5bfba78bf91d8b301ed7c6de42650e3e594754b239729d8d64",
+      "worker.o": "ff9bbf4937ae16de2ae25156c403d33012b35a6ed11f347a674ab1b8c5e2f388"
+    },
+    "builder": "8293279065e2950c103b1b907e6a6aa8b6b9313232166cd3ae57b840adfb1c8e",
+    "graph": "024a3713a086fdda88c666ca03a73f4167f4b4a18863facbfd3af123949db78d",
+    "input": "ed33ba709daf63201c32ad70453b02191096017c23cb40b69bde0925d9c360c3"
+  }
+}

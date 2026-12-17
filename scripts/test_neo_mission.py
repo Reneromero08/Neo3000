@@ -60,11 +60,32 @@ class MissionTests(unittest.TestCase):
         self.assertFalse(hook.mission_violation('src/llama-graph.cpp',b'catcas-ts'))
 
     def test_terminal_gate(self):
-        with patch.object(mission,'committed',side_effect=lambda p:(ROOT/p).read_bytes()), \
+        closed=b'{"mode":"closed","stage":"OP189","claim":"placement-only"}'
+        with patch.object(mission,'committed',return_value=closed), \
              self.assertRaisesRegex(ValueError,r'STOP.*CAT_CHAT.*lab/MISSION.md#next-architecture-review'):
             mission.preflight()
+        self.assertFalse(hook.mission_violation('lab/mission.json',closed))
         for p in ('TASKS.md','lab/mission.json'):
             self.assertFalse(hook.mission_violation(p,(ROOT/p).read_bytes()))
+
+    def test_loop_boundaries(self):
+        def get(path):
+            p = (ROOT/path).resolve().relative_to(ROOT)
+            raw = subprocess.check_output(['git','show','a98f157e515a3dad1d596afcf3e493e3b5baaee2:'+str(p)],cwd=ROOT)
+            return raw.replace(b'\n',b'\r\n') if str(p)=='src/models/qwen35.cpp' else raw
+        files={p:get(p) for p in mission.LOOP_FILES}
+        c=json.loads(get(mission.CONTRACT))
+        mission.validate_loop(c,files,'live')
+        for delta in (dict(layers=23),dict(passes=1),dict(mode='closed'),dict(claim='reasoning'),
+                      dict(controller='0'*64),dict(binaries={}),dict(stage='OP188')):
+            with self.subTest(delta=delta), self.assertRaises(ValueError):
+                mission.validate_loop(c|delta,files,'live')
+        for name in ('guest.c','loop.h','attention.h','catcas.py','reference.py'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                mission.validate_loop(c,files|{mission.LOOP/name:b'substituted'},'live')
+        for arm in ('rescue','arbitrary'):
+            with self.assertRaises(ValueError):
+                mission.validate_loop(c,files,arm)
 
     def test_closed_session_handoff(self):
         anchor = 'lab/MISSION.md#next-architecture-review'
