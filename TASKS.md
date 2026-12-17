@@ -5,7 +5,7 @@
 - [x] [OP188](lab/BLOCK188.md) put Qwen block 0 and its recurrent updates
   on V16. Both boundaries matched native across three feedback positions.
   Erasure and inversion each changed the next hidden vector. No pass saved.
-- [ ] STOP / CAT_CHAT / no automatic successor
+- [ ] CAT_CHAT / OP189 / two full Qwen passes in V16 / placement only
 
 [Mission gate](lab/MISSION.md) governs all selection. Stop at this item.
 The [next architecture review](lab/MISSION.md#next-architecture-review)

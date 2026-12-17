@@ -1,9 +1,10 @@
 # CAT_CHAT controls experiment selection
 
-**Closed at [OP188](BLOCK188.md).** One of 24 decoder blocks ran in
+**OP189 is authorized only for [two complete passes](LOOP189.md).**
+The preceding [OP188](BLOCK188.md) moved one of 24 decoder blocks into
 the guest. The CPU still computes the other 23 and bridges positions.
 The running model cannot yet decide and continue wholly within the guest.
-Carry that gap into the next architecture review. No new run is scheduled.
+The only authorized change closes that gap.
 
 ## Next architecture review
 

@@ -54,31 +54,54 @@ def validate(contract, files):
             'binary substitution')
 
 
-def preflight():
+LOOP=BLOCK.parent/'loop'
+LOOP_TASK='- [ ] CAT_CHAT / OP189 / two full Qwen passes in V16 / placement only'
+LOOP_FILES=FILES+[Path('lab/LOOP189.md')]+[LOOP/p for p in (
+    'reference.py','build.py','catcas.py','model.h','loop.h','attention.h','guest.c','scalar.c',
+    '../block/math32.h')]
+
+
+def validate_loop(c, files, arm):
+    require(c['stage']=='OP189' and c['mode'] in ('bringup','qualify') and
+            c['claim']=='placement-only' and c['layers']==24 and c['passes']==2,'scope')
+    tasks=files[Path('TASKS.md')].decode().splitlines()
+    require(next((s for s in tasks if re.match(r'^\s*[-*+]\s+\[ \]',s)),None)==LOOP_TASK
+            and tasks.count(LOOP_TASK)==1,'wrong cursor')
+    require(c['sources']=={str(p):sha(files[p]) for p in LOOP_FILES},'loop source drift')
+    source=files[LOOP/'catcas.py']
+    require(c['controller']==sha(source) and set(c['binaries'])=={'native','scalar','guest'}
+            and all(re.fullmatch('[0-9a-f]{64}',h) and (k+"='"+h+"'").encode() in source
+                    for k,h in c['binaries'].items()),'unreviewed artifact')
+    require(arm=='live' or (c['mode']=='qualify' and arm in ('keys','recurrent','feedback','rescue')),
+            'unapproved intervention')
+
+
+def preflight(arm="live"):
     raw = committed(CONTRACT)
     contract = json.loads(raw)
     require(contract['mode']!='closed',
             'STOP. Mission closed. No automatic successor. '
             'CAT_CHAT review only. OP188 left 23 blocks and feedback on the host. '
             'See lab/MISSION.md#next-architecture-review.')
-    validate(contract, {p:committed(p) for p in FILES})
+    validate_loop(contract,{p:committed(p) for p in LOOP_FILES},arm)
     if contract['mode']=='qualify':
-        data = gzip.decompress(committed(Path('lab/neo-block-188-explicit.json.gz')))
-        require(sha(data)=='fae63c10320a15017b0917db07fef02e51d3c4f655b1e46801596f9b3e7dc3b8'
-                and json.loads(data)['artifacts']==contract['binaries']
-                and json.loads(data)['controller']==contract['controller'],'bring-up changed')
+        result=json.loads(committed(Path('lab/neo-loop-189-bringup.json')))
+        require(result['mode']=='bringup' and result['binaries']==contract['binaries']
+                and result['controller']==contract['controller'] and
+                result['scalar']==result['reference']==result['vm']['trace']
+                and result['reference_final']==result['vm']['final'],'bring-up required')
     subprocess.run([sys.executable,'-IB','scripts/neo_draw_guard.py','--status'],cwd=ROOT,check=True)
     return contract,raw
 
 
-def launch(contract, raw, paths):
-    artifacts = {k:p.read_bytes() for k,p in zip(('guest','native','tail'),paths,strict=True)}
+def launch(contract, raw, paths, arm):
+    artifacts = {k:p.read_bytes() for k,p in zip(('guest','native','scalar'),paths,strict=True)}
     require({k:sha(b) for k,b in artifacts.items()}==contract['binaries'],'build drift')
-    artifacts.update(controller=committed(BLOCK/'catcas.py'), contract=raw)
+    artifacts.update(controller=committed(LOOP/'catcas.py'), contract=raw)
     for k,b in artifacts.items():
         pin = sha(b)
-        target = 'bin/g-b188'+k+'-'+pin[:14]
-        mode = '0o500' if k in ('native','tail') else '0o400'
+        target = 'bin/g-l189'+k+'-'+pin[:14]
+        mode = '0o500' if k in ('native','scalar') else '0o400'
         probe = ('runuser -u neo3000 -- sha256sum /home/neo3000/neo-inference/'+target)
         existing = subprocess.run([*SSH,probe],capture_output=True)
         if existing.returncode==0 and existing.stdout.split()[:1]==[pin.encode()]:
@@ -99,21 +122,22 @@ assert p.read_bytes()==b"""
                   'Nice=12 IOSchedulingClass=idle MemoryMax=8G MemoryHigh=6G MemorySwapMax=0 '
                   'TasksMax=48 NoNewPrivileges=yes PrivateNetwork=yes PrivateDevices=yes '
                   'ProtectSystem=strict ReadWritePaths=/home/neo3000/neo-inference/runs RuntimeMaxSec=1100')
-    subprocess.run([*SSH,'systemd-run','--quiet','--wait','--pipe','--unit=neo-catcas-b188-'+sha(raw)[:14],
+    subprocess.run([*SSH,'systemd-run','--quiet','--wait','--pipe','--unit=neo-catcas-l189-'+arm+'-'+sha(raw)[:14],
                     *('--property='+p for p in properties.split()),'--setenv=OPENBLAS_NUM_THREADS=1',
                     '--setenv=OMP_NUM_THREADS=1','/usr/bin/python3','-IB',
-                    'bin/g-b188controller-'+contract['controller'][:14],contract['mode'],sha(raw)],check=True)
+                    'bin/g-l189controller-'+contract['controller'][:14],contract['mode'],sha(raw),arm],check=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['status','launch'])
-    parser.add_argument('paths', type=Path, nargs='*', help='guest ELF, native worker, tail worker')
+    parser.add_argument('paths', type=Path, nargs='*', help='guest ELF, native worker, scalar bring-up worker')
+    parser.add_argument('--arm',default='live')
     args=parser.parse_args()
     try:
-        c,data=preflight()
+        c,data=preflight(args.arm)
         print(c['stage'],c['mode'],sha(data),flush=True)
         if args.action=='launch':
-            launch(c,data,args.paths)
+            launch(c,data,args.paths,args.arm)
     except (OSError,KeyError,ValueError,subprocess.CalledProcessError) as exc:
         sys.exit('Blocked. '+str(exc))

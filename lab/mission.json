@@ -1,1 +1,43 @@
-{"claim":"placement-only","mode":"closed","stage":"OP188"}
+{
+  "binaries": {
+    "guest": "fc261cbea3c9aacd9fe809291610173cbebb887a8c225c9fa2b6af1e42e04d56",
+    "native": "22cd74aa1dd95d5bfba78bf91d8b301ed7c6de42650e3e594754b239729d8d64",
+    "scalar": "ee2f5f568686afb71f70ecfa7acdd14a008d255378677727c1ac4235144c050d"
+  },
+  "claim": "placement-only",
+  "controller": "3279087264f75b248db57d8cc41f6d15cd28d08d8da010583871cdc0b7cb2a58",
+  "layers": 24,
+  "mode": "bringup",
+  "passes": 2,
+  "sources": {
+    "AGENTS.md": "df0e75b27c1ee0a78fe87abd2e83de9fd691ed444c750120e29755c02bb46d4f",
+    "TASKS.md": "abcaf77d1ffd7ab3b34aa8ffa8eb4cedd49953a01c5e068461e3f7de06994626",
+    "lab/LOOP189.md": "007629f7d36b437b5e0202bf21af4c1f084f59261cf1f564eec4eff24f845dbf",
+    "lab/MISSION.md": "bc20c1c88f86bb6823c8bdc9bc4c663c21f4a4ac685c3d847f0762d3018190cb",
+    "scripts/neo_draw_guard.py": "f994b8c1a799061df4843e19502172b2820f9a0922e3107afbedb54e92d22dea",
+    "scripts/neo_mission.py": "99020c3de1dd5e5155b2a1d3a9109e6aa3ae28317bd82b8a276e62c8e18f423a",
+    "src/models/qwen35.cpp": "78202869eadf3dc2509c4bf6db9eaaf735e6bc526727534eb75fb1425758fc02",
+    "tools/qwen35-small-probe/qtape/holo/block/../guarded/word.h": "27ae2c4b16def5bd61e0ab2fce91098d9d4f606c9345812d34d0366a69441c61",
+    "tools/qwen35-small-probe/qtape/holo/block/../guarded/worker_build.py": "8293279065e2950c103b1b907e6a6aa8b6b9313232166cd3ae57b840adfb1c8e",
+    "tools/qwen35-small-probe/qtape/holo/block/../jspace/build_taps.py": "cde238a1e545744428cb2463238d6379af6a1759af59649ac5a7695db9ef945b",
+    "tools/qwen35-small-probe/qtape/holo/block/../latent.cpp": "00e8691b0aa1f9a6f92591a0e4570fd6621953aa5d2003b4fe24d7cf5ca3db2e",
+    "tools/qwen35-small-probe/qtape/holo/block/../natural/build16.py": "5726ab54ef131aef8e9caa5e6a833bbea2375e3c4d81cbf9f3ac4a89ea42972c",
+    "tools/qwen35-small-probe/qtape/holo/block/../natural/natural.c": "c62e84ff7e4bdde076e986a6cebf0e4360e7615389491cc9b7acad895be40317",
+    "tools/qwen35-small-probe/qtape/holo/block/build_cpu.py": "af3ee180a5bdccccf2b7f0019a1fa9c9f0ab7828c2b29b5f4bd25e6d4dfc62c8",
+    "tools/qwen35-small-probe/qtape/holo/block/build_guest.py": "a7ec938bc98d1b1a471cb8850595c87798d8e768f9170beb84d2542560978ea7",
+    "tools/qwen35-small-probe/qtape/holo/block/catcas.py": "98098e0d9617c0e51827cd472de20833de22f3f7f4051f420919c5815ebe7b32",
+    "tools/qwen35-small-probe/qtape/holo/block/guest.c": "acf8cf1367998f2a470ebf174d909b7fd533307545fce7bc5640c83215dd4765",
+    "tools/qwen35-small-probe/qtape/holo/block/math32.h": "4df0b758a0ff12b518ea33d32fc0d34d09b364cb45722370eb17512d874e0c3a",
+    "tools/qwen35-small-probe/qtape/holo/block/verify.py": "a0b0f600cd75c953200cb75e2acd107ec0b4924fd4cc679d9d501df82af40f41",
+    "tools/qwen35-small-probe/qtape/holo/loop/../block/math32.h": "4df0b758a0ff12b518ea33d32fc0d34d09b364cb45722370eb17512d874e0c3a",
+    "tools/qwen35-small-probe/qtape/holo/loop/attention.h": "635da16dedcb3caf56e2024c2afb0189c106fc878db42663a80fdcc2014e83aa",
+    "tools/qwen35-small-probe/qtape/holo/loop/build.py": "cdbee53db278f96f5c727a91106b0c975cf0aaee91e54ca6aba62e59eb1203d8",
+    "tools/qwen35-small-probe/qtape/holo/loop/catcas.py": "3279087264f75b248db57d8cc41f6d15cd28d08d8da010583871cdc0b7cb2a58",
+    "tools/qwen35-small-probe/qtape/holo/loop/guest.c": "f518aa1d6c4fed40ba508c25d31debd8f4e2f62d18e8cccaab3362fd3b263500",
+    "tools/qwen35-small-probe/qtape/holo/loop/loop.h": "7fa84f8e8b29c8742cd02777e7000488716cd6fefc5c3a8ebf9481b4f0657716",
+    "tools/qwen35-small-probe/qtape/holo/loop/model.h": "ab1f59dc646747569838471b3500f05a9dd331553999495f46e35c00427c766c",
+    "tools/qwen35-small-probe/qtape/holo/loop/reference.py": "490015e1ae189cd2bebe4b5cb1f5bff1a303d07f1439acc405becd70d8bff193",
+    "tools/qwen35-small-probe/qtape/holo/loop/scalar.c": "c73e5db47cb4d754f4331483b074d65434ac84a9c5d2b7d1bbeeb584416bc692"
+  },
+  "stage": "OP189"
+}
