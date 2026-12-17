@@ -25,12 +25,12 @@ def build(out):
            '-Isrc','-Isrc/models','-Iinclude','-Iggml/include','-Ivendor','-I'+str(HERE)]
     objects=[]
     for name,body in [('graph',graph),('worker',worker)]:
-        o=out/(name+'.o')
+        o=out/(name+'-position.o')
         subprocess.run(flags+['-x','c++','-c','-','-o',o],input=body.encode(),cwd=ROOT,check=True)
         objects.append(o)
     lib=ROOT/'build/catcas-cpu/neo'
     libs=[lib/'src/libllama.a',*(lib/'ggml/src'/('lib'+k+'.a') for k in ('ggml','ggml-cpu','ggml-base'))]
-    target=out/'parking'
+    target=out/'parking-position'
     subprocess.run(flags+['-static-libstdc++','-static-libgcc','-Wl,--wrap=sqrtf',*objects,*libs,
                           '-ldl','-pthread','-lm','-lcrypto','-lz','-o',target],cwd=ROOT,check=True)
     print(json.dumps({p.name:sha(p.read_bytes()) for p in [target,*libs,HERE/'pack.h',HERE/'probe.inc',HERE/'build.py']},sort_keys=True))

@@ -13,7 +13,7 @@ def panel(digits):
     data=digits.read_bytes()
     if sha(data)!='09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22':
         raise ValueError('dataset')
-    pix=np.loadtxt(gzip.decompress(data).splitlines(),delimiter=',')[:139,:64]
+    pix=np.loadtxt(gzip.decompress(data).splitlines(),delimiter=',')[139:278,:64]
     mask=np.random.default_rng(1708).choice([-1,1],size=(64,1024))
     x=((pix-5)@mask/2048).astype('<f4')
     if x.shape!=(139,1024) or len(np.unique(x,axis=0))!=139:
@@ -38,7 +38,7 @@ RUN="""import sys,os,hashlib,json,pathlib,subprocess
 p=pathlib.Path
 assert os.uname().nodename=='catcas' and os.getuid()==1000
 cg=p('/sys/fs/cgroup')/p('/proc/self/cgroup').read_text().strip().split('::')[-1].lstrip('/')
-assert cg.name=='neo-catcas-parking-v1.service'
+assert cg.name=='neo-catcas-parking-position.service'
 read=lambda k:int((cg/k).read_text())
 assert read('memory.max')==5*2**30 and read('memory.swap.max')==0
 assert int(p('/proc/meminfo').read_text().split('MemAvailable:')[1].split()[0])>10*2**20
@@ -58,26 +58,26 @@ assert not (r.returncode or events['oom'] or events['oom_kill'] or read('memory.
 
 def main(digits):
     tmp=Path(os.environ['AGS_LAB_SCRATCH'])
-    if (ROOT/'lab/neo-parking-v1.txt').exists(): raise ValueError('consumed')
+    if (ROOT/'lab/neo-parking-position.txt').exists(): raise ValueError('consumed')
     for name in ('build.py','contact.py','pack.h','probe.inc','PLAN.md','build.json'):
         f=HERE/name
         if subprocess.check_output(['git','show','HEAD:'+str(f.relative_to(ROOT))],cwd=ROOT)!=f.read_bytes():
             raise ValueError(name)
     data=panel(digits)
-    raw=(tmp/'parking').read_bytes()
+    raw=(tmp/'parking-position').read_bytes()
     h=sha(raw)
     frozen=json.loads((HERE/'build.json').read_bytes())
-    if h!=frozen['parking'] or sha(data)!=frozen['inputs']: raise ValueError('identity')
+    if h!=frozen['parking-position'] or sha(data)!=frozen['inputs']: raise ValueError('identity')
     args=['runuser','-u','neo3000','--','python3','-IB','-c',UPLOAD,h]
     subprocess.run(SSH+[BASE+shlex.join(args)],input=raw,check=True)
     opts=['PrivateNetwork=yes','NoNewPrivileges=yes','ProtectSystem=strict','PrivateDevices=yes',
           'MemoryMax=5G','MemoryHigh=4G','MemorySwapMax=0','RuntimeMaxSec=360','Nice=12',
           'IOSchedulingClass=idle','CPUAffinity=0-5','LimitCORE=0','UMask=0077','TasksMax=80']
-    args=['systemd-run','--unit=neo-catcas-parking-v1','--wait','--collect','--pipe','--quiet',
+    args=['systemd-run','--unit=neo-catcas-parking-position','--wait','--collect','--pipe','--quiet',
           '--uid=neo3000','--gid=neo3000']+['-p'+k for k in opts]
     command=BASE+shlex.join(args)+' --working-directory="$PWD" '+shlex.join(
         ['/usr/bin/python3','-IB','-c',RUN,h,MODEL,sha(data)])
-    with (tmp/'contact.txt').open('xb') as f:
+    with (tmp/'position.txt').open('xb') as f:
         result=subprocess.run(SSH+[command],input=data,stdout=f,timeout=390)
         f.flush()
         os.fsync(f.fileno())

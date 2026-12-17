@@ -15,11 +15,19 @@
         return str;
     };
     auto * c=ctx.get();
+    require(model->hparams.n_pos_per_embd()==4,"expected four position planes");
     auto mem=llama_get_memory(c);
     size_t calls=0;
     auto step=[&](size_t at,size_t len,int pos){
         if (!pos) llama_memory_clear(mem,true);
         llama_batch b{};
+        require(len>0 && len<=n && at+len<=input.size(),"block");
+        // The continuous-input path consumes four planes, even for a
+        // one-dimensional observation stream. Do not rely on null positions.
+        std::array<llama_pos,4*n> positions{};
+        for(size_t axis=0;axis<3;++axis) for(size_t j=0;j<len;++j)
+            positions[axis*len+j]=pos+int(j);
+        b.pos=positions.data();
         b.n_tokens=len;
         b.embd=input.at(at).data();
         std::array<int8_t,n> emit{};
@@ -61,6 +69,13 @@
             if (compact) codec.append(bank.get(),target,size);
         }
     };
+    // Preflight on the new panel, including different previous batch sizes.
+    auto check_a=step(a,n,0);
+    auto check_b=step(b,1,0);
+    auto check_again=step(a,n,0);
+    printf("position %s %s %s\n",check_a.c_str(),check_b.c_str(),check_again.c_str());
+    fflush(stdout);
+    require(check_a==check_again && check_a!=check_b,"explicit position replay");
     fill(false);
     original=hash(bank.get(),capacity);
     printf("bank %zu %zu %zu %s\n",size,capacity,sizeof(codec),original.c_str());
@@ -76,25 +91,34 @@
         auto start=calls;
         auto pre=step(a,n,0);
         if(!t) first=pre;
-        require(first==pre,"A parity");
-        if (t==1) for(size_t i=0;i<owners;++i) codec.append(bank.get(),i*size,size);
-        size_t occupied=t?codec.end:capacity;
+        require(first==pre && check_a==pre,"A parity");
+        // Reclaim a contiguous gap before an untouched suffix. Stop as
+        // soon as there is room for one state, on the loan path.
+        size_t touched=t==2 ? owners : 0;
+        if (t==1) {
+            while(touched<owners && touched*size-codec.end<size){
+                codec.append(bank.get(),touched*size,size);
+                ++touched;
+            }
+        }
+        size_t occupied=codec.end+(owners-touched)*size;
+        size_t place=codec.end;
         bool admitted=occupied<=capacity-size;
         if(admitted){
-            save(bank.get()+occupied);
-            auto h=hash(bank.get()+occupied,size);
+            save(bank.get()+place);
+            auto h=hash(bank.get()+place,size);
             if(a_state.empty()) a_state=h;
             require(a_state==h,"A save parity");
         }
         auto other=step(b,1,0);
         if(!t) interruption=other;
-        require(interruption==other && other!=pre,"B parity");
+        require(interruption==other && other==check_b && other!=pre,"B parity");
         if (admitted) {
-            load(bank.get()+occupied);
-            save(bank.get()+occupied);
-            require(hash(bank.get()+occupied,size)==a_state,"roundtrip");
+            load(bank.get()+place);
+            save(bank.get()+place);
+            require(hash(bank.get()+place,size)==a_state,"roundtrip");
         } else require(step(a,n,0)==first,"replay");
-        if (t) codec.restore(bank.get(),size,owners);
+        if (t) codec.restore(bank.get(),size,touched);
         require(hash(bank.get(),capacity)==original,"owner return");
         auto p=step(b+1,1,n), q=step(b+2,1,n+1);
         if(!t){later=p;last=q;}
@@ -105,7 +129,7 @@
         auto u=step(b+1,1,n);
         if(!t) unrelated=u;
         require(unrelated==u && u!=p,"owner reuse");
-        printf("arm %zu %zu %d %zu %lld %s %s %s %s %s\n",t,occupied,int(admitted),count,(long long)elapsed,
+        printf("arm %zu %zu %zu %d %zu %lld %s %s %s %s %s\n",t,occupied,touched,int(admitted),count,(long long)elapsed,
                pre.c_str(),other.c_str(),p.c_str(),q.c_str(),u.c_str());
         fflush(stdout);
     }
