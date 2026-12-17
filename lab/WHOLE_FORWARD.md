@@ -2,6 +2,10 @@
 
 16 December 2026 · decision after [the MPNet key rewrite](KEY_DELTA.md)
 
+This decision governs **efficiency credit**. For the model behavior NEO is
+trying to preserve, see [CAT_CHAT](CAT_CHAT.md). A saved pass alone cannot
+establish reasoning in persistent latent state.
+
 **[Preempted session result](PARKING.md).** An entire replay disappeared
 against native snapshots. Ordinary admission packing tied the loan.
 The capacity proof rules out a strict win for this codec family.

@@ -1,5 +1,7 @@
 # Neo3000
 
+[**Start with CAT_CHAT**](lab/CAT_CHAT.md) · Why the model should keep reasoning in vector space, what gets restored and where to find the original notes.
+
 [**NEO Relay replication and challenge data**](lab/RELAY.md) · Blinded bearings, three Qwen → MiniLM image panels, model bypasses and V14.
 
 [**NEO Relay technical report**](NEO_RELAY.md) · Frozen Qwen direction transfer, reversible arithmetic, adversarial controls and replication protocol.
@@ -12,17 +14,9 @@ The immediate objective is simple: replace the current LM Studio path with a fas
 
 ## Start here
 
-Agents and contributors should read:
-
-```text
-AGENTS.md
-TASKS.md
-ROADMAP.md
-lab/GOAL.md
-lab/CHECKPOINT.md
-```
-
-`TASKS.md` is the executable queue. `ROADMAP.md` explains the longer architecture and checkpoint sequence.
+Follow the [mandatory entry sequence](AGENTS.md#mandatory-entry-sequence).
+The [task board](TASKS.md) holds the executable queue. The [roadmap](ROADMAP.md)
+explains the longer architecture and checkpoint sequence.
 
 The [adaptive inference prototype](tools/qwen35-small-probe/ADAPTIVE.md)
 uses Neo's CPU hybrid cache to retain a four-item relation through later

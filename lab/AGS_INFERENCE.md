@@ -1,5 +1,9 @@
 # Catalytic inference in the AGS Lab
 
+**16 December 2026 clarification.** The CAT_CHAT row below inventories the
+context implementation. Read [the original CAT_CHAT intent and sources](CAT_CHAT.md)
+for the larger goal of a model that continues computing in vector space.
+
 **Source review · 2026-12-14 Arizona · AGS `e2fc501fa` with Reader 56 at `8723935cf` · NEO baseline `c5af8d5`**
 
 NEO now combines the original Qwen projection rows, paired differences
@@ -226,7 +230,7 @@ for that address range. The new seal offset is 192 and the record is
 | `EIGEN_HOLO/eigen_buddy/core` | `engine_v2.py`, `attention_v2.py` and `catalytic_core_v2.py` hold complex and reversible components. In `forward_adapter_v2.py` (126–163), the quantized delta touches tape while the update consumes the separate gradient. Disable the writes and compare the update. `catalytic_inference.py` ranks Feral vectors. |
 | `EIGEN_HOLO/eigen_buddy` | `distill/inference.py` has a generation path. `cybernetic_truth/_inference_full.py` uses adapter hooks. `_lib/alignment/eigen_compress.py` supplies the projector used in NEO. Inspect the R3 rollout and controls in `benchmarks/frontier_r1_r2_r5`. |
 | `CAT_CAS/active/birth_of_a_compass/self_expanding_compass` | `learning_what_to_remember/inference.py` learns which histories may share a response. `questioning_the_clock/REPORT.md` tests hidden alternatives. Reader 56's `combining_contradictions/exposure56.py` constructs rival futures from observed signs. Use this as a diagnostic for ambiguous inputs. The board reports rivals for 220 correct forecasts too (`COMPASS-20261215054729`). |
-| `AGENTS/cat_chat/catalytic_chat` | `planner.py`, `adaptive_budget.py`, `message_cassette.py`, `session_capsule.py`, `bundle.py` and `llm_client.py` cover bounded context, evidence and model calls. Charge the classical state they retain. |
+| [CAT_CHAT implementation](../../agent-governance-system/THOUGHT/LAB/AGENTS/cat_chat/PROJECT_CARD.json) | In `AGENTS/cat_chat/catalytic_chat`, `planner.py`, `adaptive_budget.py`, `message_cassette.py`, `session_capsule.py`, `bundle.py` and `llm_client.py` cover bounded context, evidence and model calls. Charge the classical state they retain. See [CAT_CHAT](CAT_CHAT.md) for the separate test of what the model does with that state. |
 | `CAT_CAS/_lib` and `CAT_CAS/primitives/p03_holo_runtime` | `catalytic_tape.py` records undo data. `holo_schema.py` covers Lab geometry. The older runtime includes `eigenbasis/src/holo_mini_model.c` and `holo_runtime/HOLO_SCHEMA.md`. A shared suffix does not make these files compatible with a flat weight container. |
 
 ## NEO result and recheck

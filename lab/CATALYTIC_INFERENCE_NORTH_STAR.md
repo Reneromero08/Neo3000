@@ -1,5 +1,9 @@
 # Catalytic Inference North Star
 
+Read [CAT_CHAT and its primary sources](CAT_CHAT.md) first. A useful recurrence
+lets earlier model output change later computation within the latent space,
+even when new evidence arrives after the first operation.
+
 **NEO ∞ successor decision · 16 December 2026.** [Whole-forward elimination](WHOLE_FORWARD.md)
 governs the next autonomous experiment. Zero qualifying passes so far.
 Earlier next steps below retain their original experimental scope. The

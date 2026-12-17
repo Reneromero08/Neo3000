@@ -1,5 +1,9 @@
 # Neo3000 Catalytic Chat Architecture
 
+Read [the original CAT_CHAT intent](lab/CAT_CHAT.md) first. The runtime
+below describes how to manage and account for state. The model must still
+show it can use that state to reason across successive operations.
+
 ## Status and authority
 
 This document defines the target architecture and experiment law for making

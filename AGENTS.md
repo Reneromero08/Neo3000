@@ -2,6 +2,13 @@
 
 ## Mission
 
+**Start with [CAT_CHAT](lab/CAT_CHAT.md).** The model should keep reasoning
+in persistent vector state across operations and turns. It should be able
+to revise an idea, generate a new answer and use tools. Translate at the
+external boundary. Restore borrowed bytes while retaining declared updates.
+Read the linked original sources before reinterpreting that intent or
+asking the user to reconstruct it.
+
 Build Neo3000 into the fastest trustworthy daily-driver runtime for Agents-A1 while pursuing infinite, unbounded catalytic compute for local LLM inference: a holographic runtime in which quality-accepted useful inference can grow without a fixed cumulative ceiling because restorable relational carriers are retained, projected, and recursively reused under bounded active local residency.
 
 ## North-star contract
@@ -25,12 +32,13 @@ Every agent must begin by reading:
 
 ```text
 1. AGENTS.md
-2. TASKS.md
-3. ROADMAP.md
-4. lab/GOAL.md
-5. lab/CHECKPOINT.md
-6. lab/BASELINE_PROTOCOL.md
-7. lab/results.jsonl
+2. lab/CAT_CHAT.md
+3. TASKS.md
+4. ROADMAP.md
+5. lab/GOAL.md
+6. lab/CHECKPOINT.md
+7. lab/BASELINE_PROTOCOL.md
+8. lab/results.jsonl
 ```
 
 `TASKS.md` is the operational queue. Only the first eligible unchecked frontier item can be the default next task. Never fall through to a diagnostic backlog when that item fails or closes.
@@ -44,10 +52,18 @@ Read [the whole-forward decision](lab/WHOLE_FORWARD.md) and
 takes precedence over the queue, historical checkpoints and automatic
 continuation for NEO ∞. Preserve separate bounded results and safety gates.
 
-**The next milestone is one necessary whole model pass eliminated by
-catalytic reuse on a fresh input.** Start every proposed successor and
+**The next efficiency milestone is one necessary whole model pass eliminated
+by catalytic reuse on a fresh input.** Start every proposed successor and
 handoff with the verified count, the missing evidence and the strongest
-surviving counterexample. Count zero until all of the following hold.
+surviving counterexample.
+
+Also trace the [CAT_CHAT computation](lab/CAT_CHAT.md#follow-one-decision).
+Name what the model writes, how that state changes its next operation,
+what crosses the boundary and what gets restored. If a cache, lookup or
+host decision accounts for the result, label it accordingly. Report latent
+reasoning and net work saved separately. Neither establishes the other.
+
+Count zero until all of the following hold.
 
 - Before work, name the exact full baseline call, its indispensable later
   use and the causal change that could remove it. Draw the paths with and

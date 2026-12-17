@@ -1,5 +1,8 @@
 # Neo3000 Roadmap
 
+**Architecture.** [CAT_CHAT](lab/CAT_CHAT.md) connects the original vector-space
+reasoning goal to the runtime, the evidence and the open questions.
+
 **NEO ∞ successor decision · 16 December 2026.** [Whole-forward elimination](lab/WHOLE_FORWARD.md)
 governs the next autonomous experiment. Zero qualifying passes so far.
 Earlier next steps below retain their original experimental scope. The
