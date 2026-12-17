@@ -78,8 +78,58 @@ def blocked_paths():
 
 
 STOP = '- [ ] STOP / CAT_CHAT / no automatic successor'
-PRIOR = '771ab1f2840dd67661762d7ae650561347bd2bce04ed0e40fe867735807a05ea'
+PRIOR = '13120855df8c5f59e7873fa5d4440f054d26217c32af8725b8283e308ca2a388'
 REVISION = '- [ ] CAT_CHAT / OP190 / native qualification then blind revision in V16'
+DISCOVERY = '- [ ] CAT_CHAT / OP195 / exact V16 public parity / live'
+PIN = 'ddc4e22e968e44c331bf5695fc5ef2eba89609d94416265eb82adb547ff09e96'
+
+
+def admitted(path, data):
+    """Stage one public CPU parity contract, never a draw. No imports from the index."""
+    live = 'tools/qwen35-small-probe/qtape/holo/catinf/live.py'
+    required = {'TASKS.md', 'scripts/neo_mission.py', 'lab/MISSION.md',
+                'lab/neo-loop-189-live.json', live}
+    try:
+        raw = git('cat-file', 'blob', ':lab/mission.json')
+        if hashlib.sha256(raw).hexdigest() != PIN:
+            return False
+        c = json.loads(raw)
+        if set(c) != {'stage', 'mode', 'arm', 'controller', 'binaries', 'sources'}:
+            return False
+        if (c['stage'], c['mode'], c['arm']) != ('OP195', 'qualify', 'live'):
+            return False
+        if c['binaries'] != {
+            'guest': 'c4076b4d795d5b604a9f93651925e8410fb57374f7cbd008cf2dbd304cf55df2',
+            'native': '22cd74aa1dd95d5bfba78bf91d8b301ed7c6de42650e3e594754b239729d8d64',
+        }:
+            return False
+        sources = c['sources']
+        if not isinstance(sources, dict) or not required <= set(sources):
+            return False
+        if 'scripts/neo_draw_guard.py' in sources:
+            return False
+        staged = {}
+        for name, digest in sources.items():
+            if (not isinstance(name, str) or not name or name.startswith(('/', ':'))
+                    or '..' in name.split('/') or name.casefold() == 'agents.md'):
+                return False
+            blob = git('cat-file', 'blob', ':' + name)
+            if hashlib.sha256(blob).hexdigest() != digest:
+                return False
+            staged[name] = blob
+        if c['controller'] != sources[live]:
+            return False
+        tasks = staged['TASKS.md']
+        first = re.search(rb'^\s*[-*+]\s+\[ \].*$', tasks, re.M)
+        if (first is None or first.group().strip() != DISCOVERY.encode()
+                or tasks.splitlines().count(DISCOVERY.encode()) != 1):
+            return False
+        if path == 'lab/mission.json':
+            return data == raw
+        return path in sources and data == staged[path]
+    except (KeyError, TypeError, ValueError, RecursionError,
+            subprocess.CalledProcessError):
+        return False
 
 
 def mission_violation(path, data):
@@ -91,7 +141,7 @@ def mission_violation(path, data):
     if p == 'lab/mission.json':
         try:
             c=json.loads(data)
-            return c!=dict(stage='OP190',mode='closed',claim='bounded-policy')
+            return c!=dict(stage='OP190',mode='closed',claim='bounded-policy') and c!=dict(stage='OP195',mode='closed',claim='parity-only')
         except (ValueError, RecursionError):
             return True
     if p.startswith('lab/neo-') and p.endswith(('-design.json','-late.json','-commission.json')):
@@ -117,7 +167,7 @@ def mission_blocks():
             continue
         if path.casefold().endswith(('.md','.json','.py','.sh','.c','.cpp','.h')):
             data=git('cat-file','blob',':'+path)
-            if mission_violation(path,data):
+            if mission_violation(path,data) and not admitted(path,data):
                 yield path
 
 
@@ -151,7 +201,7 @@ def install_or_check(install):
         hook.chmod(0o755)
     if not hook.is_file() or hook.read_bytes() != source or not os.access(hook, os.X_OK):
         raise ValueError('Missing, different or inactive pre-commit hook. No existing hook replaced.')
-    print('Neo3000 design guard installed. CAT_CHAT stopped after OP190. Relay draws closed.')
+    print('Neo3000 design guard installed. OP195 public parity only. Blind draws closed.')
 
 
 def main():
