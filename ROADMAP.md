@@ -7,6 +7,11 @@ hidden chain and MPNet projection results do not advance this count.
 
 ## Active development
 
+**16 December 2026 · [Qwen size and perplexity](lab/SCALE.md).**
+The 2B model scored better on four English passages. Tokenizer-free
+measurements were sensitive to the input mapping and preserved no
+exact outputs after either FFN removal. Retain the structural stop.
+
 **16 December 2026 · [Preempted Qwen sessions](lab/PARKING.md).**
 Temporary packing saved one eight-position replay. Ordinary packing
 on admission always frees at least as much space under these rules.

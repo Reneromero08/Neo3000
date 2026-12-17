@@ -1127,6 +1127,10 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Test a preempted Qwen session](lab/PARKING.md) with a full
   checkpoint bank. Borrowing saved one replay against native storage.
   Admission packing ties or beats its capacity for every such bank.
+- [x] [Qualify two BF16 Qwen sizes](lab/SCALE.md). The larger
+  checkpoint lowered text perplexity. Its advantage on digit identity
+  reversed across input maps. Neither tested FFN was exactly removable.
+  Keep this user-requested diagnostic separate from forward elimination.
 - [ ] Structural stop, no automatic experiment. Require a documented
   constraint on a real workload that defeats ordinary admission packing,
   selective compression and direct reuse before further model contact.
