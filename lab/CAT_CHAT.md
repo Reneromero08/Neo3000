@@ -1,5 +1,9 @@
 # CAT_CHAT and the purpose of NEO
 
+**[OP189](FULL_QWEN.md)** removed the host model and feedback bridge.
+Qwen completed two guest passes with a predetermined feedback rule.
+The open question is whether retained evidence changes a useful decision.
+
 **[OP188 evidence](BLOCK188.md)** shows which Qwen computation has moved
 into V16, the remaining CPU path and the controls that changed the result.
 

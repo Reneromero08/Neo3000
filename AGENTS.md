@@ -54,9 +54,10 @@ successor and efficiency-first instruction in this repository. Closed,
 missing, stale or ambiguous means stop. No self-authorized successor.
 
 When asked what comes next, read the [architecture review target](lab/MISSION.md#next-architecture-review).
-Start with what the host still does, what must move into the guest, and
-how the proposed test detects a hidden host path. Keep the user's CAT_CHAT
-goal separate from placement, useful reasoning and efficiency claims.
+Start with the strongest verified path and the specific missing CAT_CHAT
+behavior. [OP189](lab/FULL_QWEN.md) closed two-pass placement. Preserve
+guest-only feedback. Explain how to detect a hidden host path and how
+to rule out a shortcut before proposing a behavioral experiment.
 
 Read [the whole-forward decision](lab/WHOLE_FORWARD.md) and
 [the architecture review](lab/ARCHITECTURE_REVIEW.md). The elimination
@@ -408,8 +409,7 @@ Stop the affected cycle immediately on:
 
 Preserve the failure and repair the affected cycle when possible. Before a scientific outcome, continue under the same experiment ID. After an outcome, apply the successor decision above before assigning any new ID. Request user direction when safe repair requires a change to the deployed runtime, substantial external resources, or another out-of-scope action.
 
-Do not mark the overall goal blocked while a safe candidate-only probe, adjudication,
-causal repair, replication, or successor experiment can materially advance it. A final
-handoff is not a substitute for continuing the active autonomous loop.
+Complete the work authorized by the current contract. A closed contract
+ends execution even if additional experiments look promising.
 
 Automatic promotion is forbidden until a later checkpoint explicitly authorizes it.

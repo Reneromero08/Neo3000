@@ -1,5 +1,9 @@
 # Neo3000 Roadmap
 
+**[OP189](lab/FULL_QWEN.md) completed the two-pass V16 path.** The
+next review concerns a model changing a useful decision after new evidence.
+The experiment queue is closed.
+
 > [Mission gate](lab/MISSION.md) overrides all successor instructions below.
 > Check the queue before work. Whole-forward savings are a separate metric.
 

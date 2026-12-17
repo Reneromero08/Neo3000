@@ -1,6 +1,5 @@
 """Fail closed before deploying the single reviewed CAT_CHAT integration."""
 import argparse
-import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -81,7 +80,7 @@ def preflight(arm="live"):
     contract = json.loads(raw)
     require(contract['mode']!='closed',
             'STOP. Mission closed. No automatic successor. '
-            'CAT_CHAT review only. OP188 left 23 blocks and feedback on the host. '
+            'CAT_CHAT review only. OP189 ran both passes in V16. Useful reasoning remains open. '
             'See lab/MISSION.md#next-architecture-review.')
     validate_loop(contract,{p:committed(p) for p in LOOP_FILES},arm)
     if contract['mode']=='qualify':

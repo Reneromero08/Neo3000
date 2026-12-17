@@ -123,6 +123,7 @@ def load(kind):
 
 
 if __name__=='__main__':
-    for rev in sys.argv[1:]:
+    for rev in sys.argv[1:] or ['a98f157e515a3dad1d596afcf3e493e3b5baaee2',
+                               'f95a5940f93c508d342ba7a4bf1ad9ebd1bbc2bf']:
         raw=frozen(rev)
         print(json.dumps(verify(raw,load(json.loads(raw)['mode'])),sort_keys=True))

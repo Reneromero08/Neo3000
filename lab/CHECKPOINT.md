@@ -1,5 +1,10 @@
 # Checkpoint Ledger
 
+**[OP189](FULL_QWEN.md) · 16 December 2026, Arizona.** Two full Qwen
+passes in one V16 guest matched native. Three isolated cuts diverged
+at the three predicted layers. All five qualification loans closed.
+No pass saved. Stop here.
+
 **[OP188](BLOCK188.md) · 16 December 2026, Arizona.** Public integration
 passed. Forward elimination remains zero. The mission cursor is stopped.
 

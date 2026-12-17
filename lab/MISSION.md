@@ -1,12 +1,22 @@
 # CAT_CHAT controls experiment selection
 
-**OP189 is authorized only for [two complete passes](LOOP189.md).**
-The preceding [OP188](BLOCK188.md) moved one of 24 decoder blocks into
-the guest. The CPU still computes the other 23 and bridges positions.
-The running model cannot yet decide and continue wholly within the guest.
-The only authorized change closes that gap.
+**Closed after [OP189](FULL_QWEN.md).** The V16 guest executed both
+complete Qwen hidden-state passes and their feedback. The CPU continuation
+and host feedback bridge from [OP188](BLOCK188.md) are gone on this path.
+The host still stages weights and starts the VM. All studies are stopped.
 
 ## Next architecture review
+
+**The remaining CAT_CHAT gap is useful revision after new evidence.**
+Use [one actual decision](CAT_CHAT.md#follow-one-decision). Identify
+the hypotheses retained, a late observation that distinguishes them and
+the model-chosen action that should change. Precommit an achievable native
+reference, strongest shortcut and matched conventional state before contact.
+Hold the new observation fixed while intervening on the earlier state.
+A new loop count, model size, classifier or divergence score cannot answer
+that question. This review gives no automatic launch authority.
+
+## Completed OP189 architecture review
 
 **One seed in, two full Qwen passes inside the guest, one result out.**
 This is the proposed acceptance test for removing the host feedback loop.

@@ -1,8 +1,8 @@
 # Active Goal
 
-**Closed after [OP188](BLOCK188.md).** Historical authorizations below
-are inactive. The remaining dependency is the CPU continuation and host
-feedback bridge. Changing tasks or readouts cannot move this boundary.
+**Closed after [OP189](FULL_QWEN.md).** Historical authorizations below
+are inactive. Full-stack placement and feedback passed on CatCAS.
+Useful revision after late evidence remains open.
 
 > [Mission gate](MISSION.md) overrides all successor instructions below.
 > Check the queue before work. Whole-forward savings are a separate metric.

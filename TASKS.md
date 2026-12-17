@@ -5,11 +5,14 @@
 - [x] [OP188](lab/BLOCK188.md) put Qwen block 0 and its recurrent updates
   on V16. Both boundaries matched native across three feedback positions.
   Erasure and inversion each changed the next hidden vector. No pass saved.
-- [ ] CAT_CHAT / OP189 / two full Qwen passes in V16 / placement only
+- [x] [OP189](lab/FULL_QWEN.md) completed two full 24-block guest passes.
+  Independent owner replay matched native. First divergence under each
+  intervention matched the prediction. All five owner returns passed.
+- [ ] STOP / CAT_CHAT / no automatic successor
 
 [Mission gate](lab/MISSION.md) governs all selection. Stop at this item.
 The [next architecture review](lab/MISSION.md#next-architecture-review)
-targets both the CPU continuation and the host feedback bridge.
+concerns a useful decision revised after late evidence.
 Everything below is history or parked, including unchecked items.
 
 ## Renewed carrier-causal frontier [historical]

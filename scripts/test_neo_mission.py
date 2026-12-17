@@ -76,6 +76,9 @@ class MissionTests(unittest.TestCase):
         files={p:get(p) for p in mission.LOOP_FILES}
         c=json.loads(get(mission.CONTRACT))
         mission.validate_loop(c,files,'live')
+        self.assertTrue(hook.mission_violation('lab/mission.json',get(mission.CONTRACT)))
+        self.assertTrue(hook.mission_violation('TASKS.md',files[Path('TASKS.md')]))
+        self.assertTrue(hook.mission_violation(str(mission.LOOP/'guest.c'),files[mission.LOOP/'guest.c']))
         for delta in (dict(layers=23),dict(passes=1),dict(mode='closed'),dict(claim='reasoning'),
                       dict(controller='0'*64),dict(binaries={}),dict(stage='OP188')):
             with self.subTest(delta=delta), self.assertRaises(ValueError):
