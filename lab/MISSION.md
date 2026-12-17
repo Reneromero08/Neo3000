@@ -1,9 +1,12 @@
 # CAT_CHAT controls experiment selection
 
-**Closed after [OP189](FULL_QWEN.md).** The V16 guest executed both
+**Active only for [OP190](REVISION190.md).** Native qualification gates
+one sealed panel. No efficiency, semantic reasoning or successor authority.
+
+**Prior [OP189](FULL_QWEN.md).** The V16 guest executed both
 complete Qwen hidden-state passes and their feedback. The CPU continuation
 and host feedback bridge from [OP188](BLOCK188.md) are gone on this path.
-The host still stages weights and starts the VM. All studies are stopped.
+The host still stages weights and starts the VM.
 
 ## Next architecture review
 

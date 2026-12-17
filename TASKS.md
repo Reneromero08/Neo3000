@@ -8,7 +8,7 @@
 - [x] [OP189](lab/FULL_QWEN.md) completed two full 24-block guest passes.
   Independent owner replay matched native. First divergence under each
   intervention matched the prediction. All five owner returns passed.
-- [ ] STOP / CAT_CHAT / no automatic successor
+- [ ] CAT_CHAT / OP190 / native qualification then blind revision in V16
 
 [Mission gate](lab/MISSION.md) governs all selection. Stop at this item.
 The [next architecture review](lab/MISSION.md#next-architecture-review)

@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
 BLOCK = Path('tools/qwen35-small-probe/qtape/holo/block')
 TASK = '- [ ] CAT_CHAT / OP188 / Qwen3.5 block 0 / public integration only'
 CONTRACT = Path('lab/mission.json')
@@ -82,6 +83,11 @@ def preflight(arm="live"):
             'STOP. Mission closed. No automatic successor. '
             'CAT_CHAT review only. OP189 ran both passes in V16. Useful reasoning remains open. '
             'See lab/MISSION.md#next-architecture-review.')
+    if contract['stage']=='OP190':
+        import neo_op190
+        neo_op190.validate(contract,arm)
+        subprocess.run([sys.executable,'-IB','scripts/neo_draw_guard.py','--status'],cwd=ROOT,check=True)
+        return contract,raw
     validate_loop(contract,{p:committed(p) for p in LOOP_FILES},arm)
     if contract['mode']=='qualify':
         result=json.loads(committed(Path('lab/neo-loop-189-bringup.json')))
@@ -137,6 +143,10 @@ if __name__=='__main__':
         c,data=preflight(args.arm)
         print(c['stage'],c['mode'],sha(data),flush=True)
         if args.action=='launch':
-            launch(c,data,args.paths,args.arm)
+            if c['stage']=='OP190':
+                import neo_op190
+                neo_op190.launch(c,data,args.paths,args.arm)
+            else:
+                launch(c,data,args.paths,args.arm)
     except (OSError,KeyError,ValueError,subprocess.CalledProcessError) as exc:
         sys.exit('Blocked. '+str(exc))
