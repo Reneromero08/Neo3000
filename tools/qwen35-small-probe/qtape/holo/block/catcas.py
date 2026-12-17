@@ -14,8 +14,8 @@ RUNTIME = '4f9a34547ba56966eb80b1649f5a653d4ec4409b66aed37ba7e6d263843961fb'
 MODEL = 'cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5'
 PINS = {
     'guest': 'fccc1abae3819cf11095c1cad851137e693fad54687bca3bad694d80121b9e48',
-    'native': '2903154db88d1b3a99a922c59f5ec548f6750b27c85461d13d43fbfc2404dfbc',
-    'tail': 'd9597f8ff7f3c6c8a4d3e0243faad6d7c7f958984d0d7d995bbbd2a22772265d'}
+    'native': '42b429f41b6d3676a67ab7d518e0ece82e775f2f6d0b2faf20f4842584545bee',
+    'tail': '74326e202988b037d7b982b1e2a951c6630b569fa1e679c8cab2e9f98c24bf66'}
 ARMS = {'live': (18801, 0), 'erase': (18801, 1), 'invert': (18801, 2), 'rescue': (18802, 0)}
 
 

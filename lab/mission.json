@@ -1,11 +1,11 @@
 {
   "binaries": {
     "guest": "fccc1abae3819cf11095c1cad851137e693fad54687bca3bad694d80121b9e48",
-    "native": "2903154db88d1b3a99a922c59f5ec548f6750b27c85461d13d43fbfc2404dfbc",
-    "tail": "d9597f8ff7f3c6c8a4d3e0243faad6d7c7f958984d0d7d995bbbd2a22772265d"
+    "native": "42b429f41b6d3676a67ab7d518e0ece82e775f2f6d0b2faf20f4842584545bee",
+    "tail": "74326e202988b037d7b982b1e2a951c6630b569fa1e679c8cab2e9f98c24bf66"
   },
   "claim": "placement-only",
-  "controller": "73a8eb4f3c36dca50fd65d29c7ec32002a3867e029dd2cc60326911897715c44",
+  "controller": "98098e0d9617c0e51827cd472de20833de22f3f7f4051f420919c5815ebe7b32",
   "mode": "bringup",
   "sources": {
     "AGENTS.md": "d6d65d86af7ac9fb0c07f617aad9819ba536b8312a3ae4f53c5495d5eea96a10",
@@ -20,9 +20,9 @@
     "tools/qwen35-small-probe/qtape/holo/block/../latent.cpp": "00e8691b0aa1f9a6f92591a0e4570fd6621953aa5d2003b4fe24d7cf5ca3db2e",
     "tools/qwen35-small-probe/qtape/holo/block/../natural/build16.py": "5726ab54ef131aef8e9caa5e6a833bbea2375e3c4d81cbf9f3ac4a89ea42972c",
     "tools/qwen35-small-probe/qtape/holo/block/../natural/natural.c": "c62e84ff7e4bdde076e986a6cebf0e4360e7615389491cc9b7acad895be40317",
-    "tools/qwen35-small-probe/qtape/holo/block/build_cpu.py": "e4d11752520de984a3f6f1e79bbb6d5186a517d0c6daad533e7ecf4c5dcd8a64",
+    "tools/qwen35-small-probe/qtape/holo/block/build_cpu.py": "af3ee180a5bdccccf2b7f0019a1fa9c9f0ab7828c2b29b5f4bd25e6d4dfc62c8",
     "tools/qwen35-small-probe/qtape/holo/block/build_guest.py": "a7ec938bc98d1b1a471cb8850595c87798d8e768f9170beb84d2542560978ea7",
-    "tools/qwen35-small-probe/qtape/holo/block/catcas.py": "73a8eb4f3c36dca50fd65d29c7ec32002a3867e029dd2cc60326911897715c44",
+    "tools/qwen35-small-probe/qtape/holo/block/catcas.py": "98098e0d9617c0e51827cd472de20833de22f3f7f4051f420919c5815ebe7b32",
     "tools/qwen35-small-probe/qtape/holo/block/guest.c": "acf8cf1367998f2a470ebf174d909b7fd533307545fce7bc5640c83215dd4765",
     "tools/qwen35-small-probe/qtape/holo/block/math32.h": "4df0b758a0ff12b518ea33d32fc0d34d09b364cb45722370eb17512d874e0c3a",
     "tools/qwen35-small-probe/qtape/holo/block/verify.py": "a0b0f600cd75c953200cb75e2acd107ec0b4924fd4cc679d9d501df82af40f41"

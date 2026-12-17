@@ -39,6 +39,12 @@ def graph_pair(start):
         else require(llama_memory_seq_pos_max(llama_get_memory(ctx.get()),0)==int(step)-1,"position");""")
     worker = once(worker, "llama_memory_seq_pos_max(llama_get_memory(ctx.get()),0)==0,",
                   "llama_memory_seq_pos_max(llama_get_memory(ctx.get()),0)==int(step),")
+    # Embeddings have no token-triggered broadcast. Supply all four M-RoPE
+    # components explicitly, including the unused fourth coordinate.
+    worker = once(worker, "batch.embd=x.data();", """batch.embd=x.data();
+        llama_pos s=static_cast<llama_pos>(step);
+        llama_pos axes[4]={s,s,s,0};
+        batch.pos=axes;""")
     out = '        require(fwrite(h,4,width,stdout)==width && !fflush(stdout),"reply");'
     check = '        require(!boundary,"unexpected layer 0");\n' if start else """
         require(boundary && boundary->data && ggml_is_contiguous(boundary)
