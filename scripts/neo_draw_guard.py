@@ -78,10 +78,10 @@ def blocked_paths():
 
 
 STOP = '- [ ] STOP / CAT_CHAT / no automatic successor'
-PRIOR = '13120855df8c5f59e7873fa5d4440f054d26217c32af8725b8283e308ca2a388'
+PRIOR = '7fbed5cbfcc62a87dfc50f7b071d26bc10b9d8ca4d8adefd9a59aa4fa47a6052'
 REVISION = '- [ ] CAT_CHAT / OP190 / native qualification then blind revision in V16'
 DISCOVERY = '- [ ] CAT_CHAT / OP195 / exact V16 public parity / live'
-PIN = 'ddc4e22e968e44c331bf5695fc5ef2eba89609d94416265eb82adb547ff09e96'
+PIN = None
 
 
 def admitted(path, data):
@@ -201,7 +201,7 @@ def install_or_check(install):
         hook.chmod(0o755)
     if not hook.is_file() or hook.read_bytes() != source or not os.access(hook, os.X_OK):
         raise ValueError('Missing, different or inactive pre-commit hook. No existing hook replaced.')
-    print('Neo3000 design guard installed. OP195 public parity only. Blind draws closed.')
+    print('Neo3000 design guard installed. OP195 closed. Blind draws closed.')
 
 
 def main():

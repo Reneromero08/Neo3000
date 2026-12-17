@@ -4,7 +4,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path.insert(0, str(HERE))
 import audit195
-AUDIT, OLD, MISSION = HERE / "audit195.py", ROOT / "lab/neo-loop-189-live.json", ROOT / "lab/mission.json"
+AUDIT, OLD, MISSION = HERE / "replay195.py", ROOT / "lab/neo-loop-189-live.json", ROOT / "lab/op195-contract.json"
 TMP = Path(os.environ["TMPDIR"])
 
 def wire(vm):
@@ -42,7 +42,7 @@ class Audit195Test(unittest.TestCase):
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "w") as f:
             json.dump(rec, f)
-        return subprocess.run([sys.executable, "-IB", str(AUDIT), str(path), str(OLD), str(MISSION)],
+        return subprocess.run([sys.executable, "-IB", str(AUDIT), str(path)],
                               cwd=ROOT, capture_output=True, text=True)
 
     def test_valid(self):

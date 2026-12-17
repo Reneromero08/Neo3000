@@ -11,7 +11,8 @@
 - [x] [OP190](lab/OP190.md) tested two model-selected actions on V16.
   Keep the original numerical failures separate from corrected runs.
   The two-site instrument is retired. Zero passes eliminated.
-- [ ] CAT_CHAT / OP195 / exact V16 public parity / live
+- [x] CAT_CHAT / OP195 / exact V16 public parity / live — completed attempt: [lab/OP195.md](lab/OP195.md)
+- [ ] STOP / CAT_CHAT / no automatic successor
 
 [Mission gate](lab/MISSION.md) governs all selection. Stop after this item.
 The [next architecture review](lab/MISSION.md#next-architecture-review)

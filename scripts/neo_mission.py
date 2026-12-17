@@ -82,7 +82,7 @@ def preflight(arm="live"):
     require(isinstance(contract, dict), 'mission contract')
     require(contract['mode'] != 'closed',
             'STOP. Mission closed. No automatic successor. '
-            'CAT_CHAT review only. OP190 closed. A single coordinate suffices on public cases. '
+            'CAT_CHAT review only. OP195 consumed. '
             'See lab/MISSION.md#next-architecture-review.')
     require(contract['stage'] == 'OP195', 'OP195 required')
     require(contract['mode'] == 'qualify' and contract['arm'] == arm == 'live',

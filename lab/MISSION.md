@@ -1,6 +1,6 @@
 # Mission
 
-## OP195 — full guest CatCAS parity gate
+## OP195 — full guest CatCAS parity gate — closed ([OP195.md](OP195.md))
 
 OP195 is a public-only, single-arm `live` qualification gate. It runs `tools/qwen35-small-probe/qtape/holo/catinf/live.py` (adapted from `loop/catcas.py`) with pinned guest `c4076b4d795d5b604a9f93651925e8410fb57374f7cbd008cf2dbd304cf55df2` and native `22cd74aa1dd95d5bfba78bf91d8b301ed7c6de42650e3e594754b239729d8d64`. OP191 is paused. No server. The single live arm is consumed on launch and must never be retried.
 
