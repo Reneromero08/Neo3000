@@ -78,25 +78,8 @@ def blocked_paths():
 
 
 STOP = '- [ ] STOP / CAT_CHAT / no automatic successor'
-PRIOR = 'ecc30a0d1891988ac2a2fc684fc4c8a7afd6f7ed73d1960ab0753480cd9c19d0'
+PRIOR = '771ab1f2840dd67661762d7ae650561347bd2bce04ed0e40fe867735807a05ea'
 REVISION = '- [ ] CAT_CHAT / OP190 / native qualification then blind revision in V16'
-REV_DIR = 'tools/qwen35-small-probe/qtape/holo/revision/'
-
-
-def admitted(path, data):
-    if path not in ('TASKS.md','lab/mission.json',REV_DIR+'catcas.py',REV_DIR+'guest.c'):
-        return False
-    try:
-        c=json.loads(git('cat-file','blob',':lab/mission.json'))
-        tasks=git('cat-file','blob',':TASKS.md')
-        first=re.search(rb'^\s*[-*+]\s+\[ \].*$',tasks,re.M)
-        return (c['stage']=='OP190' and c['claim']=='bounded-policy'
-                and c['mode'] in ('native','blind') and first is not None
-                and first.group().strip()==REVISION.encode()
-                and c['sources']['TASKS.md']==hashlib.sha256(tasks).hexdigest()
-                and (path=='lab/mission.json' or c['sources'][path]==hashlib.sha256(data).hexdigest()))
-    except (KeyError,TypeError,ValueError,RecursionError,subprocess.CalledProcessError):
-        return False
 
 
 def mission_violation(path, data):
@@ -108,7 +91,7 @@ def mission_violation(path, data):
     if p == 'lab/mission.json':
         try:
             c=json.loads(data)
-            return c!=dict(stage='OP189',mode='closed',claim='placement-only')
+            return c!=dict(stage='OP190',mode='closed',claim='bounded-policy')
         except (ValueError, RecursionError):
             return True
     if p.startswith('lab/neo-') and p.endswith(('-design.json','-late.json','-commission.json')):
@@ -134,7 +117,7 @@ def mission_blocks():
             continue
         if path.casefold().endswith(('.md','.json','.py','.sh','.c','.cpp','.h')):
             data=git('cat-file','blob',':'+path)
-            if mission_violation(path,data) and not admitted(path,data):
+            if mission_violation(path,data):
                 yield path
 
 
@@ -168,7 +151,7 @@ def install_or_check(install):
         hook.chmod(0o755)
     if not hook.is_file() or hook.read_bytes() != source or not os.access(hook, os.X_OK):
         raise ValueError('Missing, different or inactive pre-commit hook. No existing hook replaced.')
-    print('Neo3000 design guard installed. CAT_CHAT stopped after OP189. Relay draws closed.')
+    print('Neo3000 design guard installed. CAT_CHAT stopped after OP190. Relay draws closed.')
 
 
 def main():
