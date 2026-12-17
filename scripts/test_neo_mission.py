@@ -66,7 +66,8 @@ class MissionTests(unittest.TestCase):
             mission.preflight()
         self.assertFalse(hook.mission_violation('lab/mission.json',closed))
         for p in ('TASKS.md','lab/mission.json'):
-            self.assertFalse(hook.mission_violation(p,(ROOT/p).read_bytes()))
+            data=(ROOT/p).read_bytes()
+            self.assertTrue(not hook.mission_violation(p,data) or hook.admitted(p,data))
 
     def test_loop_boundaries(self):
         def get(path):

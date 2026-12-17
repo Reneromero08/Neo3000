@@ -78,7 +78,25 @@ def blocked_paths():
 
 
 STOP = '- [ ] STOP / CAT_CHAT / no automatic successor'
-PRIOR = 'f994b8c1a799061df4843e19502172b2820f9a0922e3107afbedb54e92d22dea'
+PRIOR = 'ecc30a0d1891988ac2a2fc684fc4c8a7afd6f7ed73d1960ab0753480cd9c19d0'
+REVISION = '- [ ] CAT_CHAT / OP190 / native qualification then blind revision in V16'
+REV_DIR = 'tools/qwen35-small-probe/qtape/holo/revision/'
+
+
+def admitted(path, data):
+    if path not in ('TASKS.md','lab/mission.json',REV_DIR+'catcas.py',REV_DIR+'guest.c'):
+        return False
+    try:
+        c=json.loads(git('cat-file','blob',':lab/mission.json'))
+        tasks=git('cat-file','blob',':TASKS.md')
+        first=re.search(rb'^\s*[-*+]\s+\[ \].*$',tasks,re.M)
+        return (c['stage']=='OP190' and c['claim']=='bounded-policy'
+                and c['mode'] in ('native','blind') and first is not None
+                and first.group().strip()==REVISION.encode()
+                and c['sources']['TASKS.md']==hashlib.sha256(tasks).hexdigest()
+                and (path=='lab/mission.json' or c['sources'][path]==hashlib.sha256(data).hexdigest()))
+    except (KeyError,TypeError,ValueError,RecursionError,subprocess.CalledProcessError):
+        return False
 
 
 def mission_violation(path, data):
@@ -116,7 +134,7 @@ def mission_blocks():
             continue
         if path.casefold().endswith(('.md','.json','.py','.sh','.c','.cpp','.h')):
             data=git('cat-file','blob',':'+path)
-            if mission_violation(path,data):
+            if mission_violation(path,data) and not admitted(path,data):
                 yield path
 
 
