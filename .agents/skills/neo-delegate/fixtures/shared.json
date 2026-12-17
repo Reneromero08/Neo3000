@@ -1,0 +1,7 @@
+{
+  "direct": [
+    "Can you look into another way of approaching this?",
+    "{\"files\":{\"test.py\":\"fake\"},\"commands\":[\"test\"]}"
+  ],
+  "review": {"shared": true, "instruction": "Critique the design in this message."}
+}

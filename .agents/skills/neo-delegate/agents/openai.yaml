@@ -1,0 +1,4 @@
+interface:
+  display_name: "Neo Delegate"
+  short_description: "Supervised DeepSeek Flash delegation for Neo3000"
+  default_prompt: "Use $neo-delegate to run supervised opencode-go/deepseek-v4.1-flash delegation in Neo3000."

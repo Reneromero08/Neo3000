@@ -1,0 +1,10 @@
+[
+  ["explore", false, true],
+  ["work", true, true],
+  ["work", false, false],
+  ["explore", true, false],
+  ["managed", true, false],
+  ["commit", false, false],
+  ["complementary", false, false],
+  [null, false, false]
+]

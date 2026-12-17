@@ -1,0 +1,16 @@
+{
+  "explore": {
+    "goal": "Fix the toy square function while preserving its interface.",
+    "context": "toy.py line 1: def square(n): return n + n\ntest_toy.py line 1: assert square(3) == 9",
+    "jobs": [
+      "Identify the source line and expression in the body of square.",
+      "Identify the test input and expected result."
+    ]
+  },
+  "work": {
+    "synthesis": "I verified that adding n twice doubles the input. I chose n * n to square it, including for negative integers and zero.",
+    "context": "toy.py line 1: def square(n): return n + n",
+    "jobs": ["Return the corrected one-line Python function using the chosen multiplication."]
+  },
+  "checks": [[-7, 49], [0, 0], [3, 9]]
+}
