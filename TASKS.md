@@ -8,11 +8,14 @@
 - [x] [OP189](lab/FULL_QWEN.md) completed two full 24-block guest passes.
   Independent owner replay matched native. First divergence under each
   intervention matched the prediction. All five owner returns passed.
-- [ ] CAT_CHAT / OP190 / native qualification then blind revision in V16
+- [x] [OP190](lab/OP190.md) tested two model-selected actions on V16.
+  Keep the original numerical failures separate from corrected runs.
+  The two-site instrument is retired. Zero passes eliminated.
+- [ ] STOP / CAT_CHAT / no automatic successor
 
 [Mission gate](lab/MISSION.md) governs all selection. Stop at this item.
 The [next architecture review](lab/MISSION.md#next-architecture-review)
-concerns a useful decision revised after late evidence.
+concerns a useful probe choice where joint evidence changes the decision.
 Everything below is history or parked, including unchecked items.
 
 ## Renewed carrier-causal frontier [historical]

@@ -1,7 +1,7 @@
 # CAT_CHAT controls experiment selection
 
-**Active only for [OP190](REVISION190.md).** Native qualification gates
-one sealed panel. No efficiency, semantic reasoning or successor authority.
+**Closed after [OP190](OP190.md).** The two-site instrument admits a
+single-coordinate solution. Retire this task. No automatic successor.
 
 **Prior [OP189](FULL_QWEN.md).** The V16 guest executed both
 complete Qwen hidden-state passes and their feedback. The CPU continuation
@@ -10,7 +10,17 @@ The host still stages weights and starts the VM.
 
 ## Next architecture review
 
-**The remaining CAT_CHAT gap is useful revision after new evidence.**
+**The remaining CAT_CHAT gap is choosing which evidence to acquire.**
+OP190 built the informative route into the prior sign. A useful follow-up
+must explain how the model could distinguish cases with identical single
+sensor summaries and opposite optimal probes. Define an external payoff,
+show which joint information makes the choice possible, then compare
+against a compact joint table and ordinary memory. If one scalar already
+solves it or the model cannot observe the distinction, stop before contact.
+Any such experiment needs a separate review and user authorization.
+
+## Completed OP190 architecture review
+
 Use [one actual decision](CAT_CHAT.md#follow-one-decision). Identify
 the hypotheses retained, a late observation that distinguishes them and
 the model-chosen action that should change. Precommit an achievable native

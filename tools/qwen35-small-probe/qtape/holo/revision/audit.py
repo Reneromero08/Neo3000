@@ -15,7 +15,7 @@ from verify import P, ROOT, check, accounting, qualify, validate_rows
 
 PUBLIC='9f161c7203dd301564ef3a7a47e1dd96877aebe4'
 BLIND='958eec64dc4c27910ce20cab5f6c647daa999728'
-SEAL='HEAD'  # Resolve to this exact commit at reveal.
+SEAL='c35ae584cb52e3483d945ee29394100a8147af9f'
 BANK='b08fe5f7dc82800eae7bab552b6975c2da3cf4ceb1be9d7df1c6b0850bad6bcd'
 LAB=ROOT/'lab'
 ARMS=['cpu']+[str(i) for i in range(11)]

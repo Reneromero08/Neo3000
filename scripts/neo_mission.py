@@ -81,13 +81,9 @@ def preflight(arm="live"):
     contract = json.loads(raw)
     require(contract['mode']!='closed',
             'STOP. Mission closed. No automatic successor. '
-            'CAT_CHAT review only. OP189 ran both passes in V16. Useful reasoning remains open. '
+            'CAT_CHAT review only. OP190 closed. A single coordinate suffices on public cases. '
             'See lab/MISSION.md#next-architecture-review.')
-    if contract['stage']=='OP190':
-        import neo_op190
-        neo_op190.validate(contract,arm)
-        subprocess.run([sys.executable,'-IB','scripts/neo_draw_guard.py','--status'],cwd=ROOT,check=True)
-        return contract,raw
+    require(contract['stage']!='OP190','STOP. OP190 contacts are closed.')
     validate_loop(contract,{p:committed(p) for p in LOOP_FILES},arm)
     if contract['mode']=='qualify':
         result=json.loads(committed(Path('lab/neo-loop-189-bringup.json')))
@@ -143,10 +139,6 @@ if __name__=='__main__':
         c,data=preflight(args.arm)
         print(c['stage'],c['mode'],sha(data),flush=True)
         if args.action=='launch':
-            if c['stage']=='OP190':
-                import neo_op190
-                neo_op190.launch(c,data,args.paths,args.arm)
-            else:
-                launch(c,data,args.paths,args.arm)
+            launch(c,data,args.paths,args.arm)
     except (OSError,KeyError,ValueError,subprocess.CalledProcessError) as exc:
         sys.exit('Blocked. '+str(exc))

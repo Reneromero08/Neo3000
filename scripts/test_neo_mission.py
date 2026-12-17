@@ -60,14 +60,21 @@ class MissionTests(unittest.TestCase):
         self.assertFalse(hook.mission_violation('src/llama-graph.cpp',b'catcas-ts'))
 
     def test_terminal_gate(self):
-        closed=b'{"mode":"closed","stage":"OP189","claim":"placement-only"}'
+        closed=b'{"mode":"closed","stage":"OP190","claim":"bounded-policy"}'
         with patch.object(mission,'committed',return_value=closed), \
              self.assertRaisesRegex(ValueError,r'STOP.*CAT_CHAT.*lab/MISSION.md#next-architecture-review'):
             mission.preflight()
         self.assertFalse(hook.mission_violation('lab/mission.json',closed))
         for p in ('TASKS.md','lab/mission.json'):
-            data=(ROOT/p).read_bytes()
-            self.assertTrue(not hook.mission_violation(p,data) or hook.admitted(p,data))
+            self.assertFalse(hook.mission_violation(p,(ROOT/p).read_bytes()))
+
+    def test_no_revision_retry(self):
+        self.assertTrue(hook.mission_violation('TASKS.md',hook.REVISION.encode()))
+        for rev in ('9f161c7','958eec6','8713e51','48be5f6'):
+            c=subprocess.check_output(['git','show',rev+':lab/mission.json'],cwd=ROOT)
+            self.assertTrue(hook.mission_violation('lab/mission.json',c))
+            with patch.object(mission,'committed',return_value=c),self.assertRaises(ValueError):
+                mission.preflight('r2')
 
     def test_loop_boundaries(self):
         def get(path):
