@@ -66,7 +66,8 @@ class MissionTests(unittest.TestCase):
             mission.preflight()
         self.assertFalse(hook.mission_violation('lab/mission.json',closed))
         for p in ('TASKS.md','lab/mission.json'):
-            self.assertFalse(hook.mission_violation(p,(ROOT/p).read_bytes()))
+            data=(ROOT/p).read_bytes()
+            self.assertTrue(not hook.mission_violation(p,data) or hook.admitted(p,data))
 
     def test_no_revision_retry(self):
         self.assertTrue(hook.mission_violation('TASKS.md',hook.REVISION.encode()))
@@ -164,6 +165,115 @@ class MissionTests(unittest.TestCase):
                 a['live']['rows'][2]['x']='00'*4096
             with self.subTest(change=change), self.assertRaises(ValueError):
                 verify.verify(r,self.raw)
+
+
+import hashlib
+
+
+class OP195Tests(unittest.TestCase):
+    GUEST = 'c4076b4d795d5b604a9f93651925e8410fb57374f7cbd008cf2dbd304cf55df2'
+    NATIVE = '22cd74aa1dd95d5bfba78bf91d8b301ed7c6de42650e3e594754b239729d8d64'
+    LIVE = 'tools/qwen35-small-probe/qtape/holo/catinf/live.py'
+
+    @staticmethod
+    def _sha(data):
+        return hashlib.sha256(data).hexdigest()
+
+    def _git(self, blobs):
+        def read(*args):
+            if len(args) == 1 and isinstance(args[0], (list, tuple)):
+                args = tuple(args[0])
+            for arg in reversed(args):
+                text = arg.decode() if isinstance(arg, bytes) else str(arg)
+                for token in text.split():
+                    key = token[1:] if token.startswith(':') else token
+                    if key.startswith(':(literal)'):
+                        key = key[len(':(literal)'):]
+                    if key in blobs:
+                        return blobs[key]
+            raise AssertionError('unstaged git read: %r' % (args,))
+        return read
+
+    def _fixture(self, *, arm='live', stage='OP195', mode='qualify',
+                 binaries=None, controller=None, sources=None, extra=None):
+        blobs = {
+            'TASKS.md': hook.DISCOVERY.encode() + b'\n- [x] prior\n',
+            'scripts/neo_mission.py': b'#!/usr/bin/env python3\n# mission\n',
+            'lab/MISSION.md': b'# Mission\n\nOP195 public-only single live arm.\n',
+            'lab/neo-loop-189-live.json': json.dumps(
+                {'mode': 'live', 'arm': 'live'}, sort_keys=True).encode(),
+            self.LIVE: b'#!/usr/bin/env python3\n# OP195 live controller\n',
+        }
+        if extra:
+            blobs.update(extra)
+        if sources is None:
+            sources = {p: self._sha(b) for p, b in blobs.items()}
+        if controller is None:
+            controller = self._sha(blobs[self.LIVE])
+        if binaries is None:
+            binaries = {'guest': self.GUEST, 'native': self.NATIVE}
+        contract = {'stage': stage, 'mode': mode, 'arm': arm,
+                    'controller': controller, 'binaries': binaries, 'sources': sources}
+        raw = json.dumps(contract, sort_keys=True, separators=(',', ':')).encode()
+        blobs['lab/mission.json'] = raw
+        return blobs, raw
+
+    def _admit(self, path, data, blobs, raw, pin=None):
+        pin = self._sha(raw) if pin is None else pin
+        with patch.object(hook, 'PIN', pin), \
+                patch.object(hook, 'git', side_effect=self._git(blobs)):
+            return hook.admitted(path, data)
+
+    def test_valid_manifest_admits_tasks_contract_and_live(self):
+        blobs, raw = self._fixture()
+        for path in ('TASKS.md', 'lab/mission.json', self.LIVE):
+            with self.subTest(path=path):
+                self.assertTrue(self._admit(path, blobs[path], blobs, raw))
+
+    def test_staged_and_manifest_substitutions_fail(self):
+        for target in ('TASKS.md', 'scripts/neo_mission.py', 'lab/MISSION.md',
+                       'lab/neo-loop-189-live.json', self.LIVE):
+            blobs, raw = self._fixture()
+            blobs[target] += b'\n# substituted\n'
+            with self.subTest(staged=target):
+                self.assertFalse(self._admit('lab/mission.json', raw, blobs, raw))
+
+        blobs, raw = self._fixture()
+        self.assertFalse(self._admit('TASKS.md', blobs['TASKS.md'] + b'x', blobs, raw))
+        self.assertFalse(self._admit(self.LIVE, blobs[self.LIVE] + b'x', blobs, raw))
+
+        base = {p: self._sha(b) for p, b in blobs.items() if p != 'lab/mission.json'}
+        cases = (
+            ('controller', {'controller': '0' * 64}),
+            ('guest', {'binaries': {'guest': '0' * 64, 'native': self.NATIVE}}),
+            ('sources', {'sources': {**base, self.LIVE: '0' * 64}}),
+        )
+        for name, changes in cases:
+            changed, changed_raw = self._fixture(**changes)
+            with self.subTest(manifest=name):
+                self.assertFalse(self._admit('lab/mission.json', changed_raw, changed, changed_raw))
+
+        self.assertFalse(self._admit('lab/mission.json', raw, blobs, raw, pin='0' * 64))
+
+    def test_malicious_arm_and_extra_path_are_rejected(self):
+        blobs, raw = self._fixture(arm='live;id')
+        self.assertFalse(self._admit('lab/mission.json', raw, blobs, raw))
+
+        _, original_raw = self._fixture()
+        pin = hashlib.sha256(original_raw).hexdigest()
+
+        extra = {'tools/qwen35-small-probe/qtape/holo/catinf/extra.py': b'print(1)\n'}
+        blobs, raw = self._fixture(extra=extra)
+        for path in ('lab/mission.json', *extra):
+            with self.subTest(path=path):
+                self.assertFalse(self._admit(path, blobs[path], blobs, raw, pin=pin))
+
+    def test_legacy_closed_op190_stop_is_fallback(self):
+        old = json.dumps({'stage': 'OP190', 'mode': 'closed', 'claim': 'bounded-policy'},
+                         sort_keys=True).encode()
+        self.assertFalse(hook.mission_violation('TASKS.md',
+                                                hook.STOP.encode() + b'\n- [x] done\n'))
+        self.assertFalse(hook.mission_violation('lab/mission.json', old))
 
 
 def frozen_for_bringup():

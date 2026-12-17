@@ -1,1 +1,35 @@
-{"claim":"bounded-policy","mode":"closed","stage":"OP190"}
+{
+  "arm": "live",
+  "binaries": {
+    "guest": "c4076b4d795d5b604a9f93651925e8410fb57374f7cbd008cf2dbd304cf55df2",
+    "native": "22cd74aa1dd95d5bfba78bf91d8b301ed7c6de42650e3e594754b239729d8d64"
+  },
+  "controller": "523b90217e965bc9201d05ecb3052e441d964fad2c6703b5c2b6c39e1b8cb7f5",
+  "mode": "qualify",
+  "sources": {
+    "TASKS.md": "193c52b2a2cb3529e978b5253370a3e4211c35a78b3b5a8604f871af0e548c1c",
+    "lab/MISSION.md": "ff0014cf4800ca1fd8b0831b1e5161ec88a1bdecc476acad8eae4be440cbef53",
+    "lab/neo-loop-189-live.json": "53bf3d7759082b406b281bf72036b98c6d37c9c2f197003170b7a36bf4ef3940",
+    "scripts/neo_mission.py": "ac76e861e6dccf0226ee561259f5d41b2ff232753afe1f839b75df630a3316e5",
+    "tools/qwen35-small-probe/qtape/holo/block/math32.h": "af86cdf2f46427d31497a11c8136115520cf6e51efa0058e431fd59adfc349cd",
+    "tools/qwen35-small-probe/qtape/holo/catinf/audit195.py": "12dd2d0b424a24c0d4ceea5ec1b973fb16dcf14af383d23720dbf5280489201e",
+    "tools/qwen35-small-probe/qtape/holo/catinf/build.py": "58076cea586cbefeacd6d930d10fde155a8d4061e257811ed4b4ea7c6abb326d",
+    "tools/qwen35-small-probe/qtape/holo/catinf/build_exact.py": "34099ed31ad1507e6a39881362e5d9b41f9c3effe9fbef1a2d0b87feac116fef",
+    "tools/qwen35-small-probe/qtape/holo/catinf/catcas.py": "a09977a016ebeafbfc9c47d594b93ca0446e24bc7ac47d7c45f3cefa527f4263",
+    "tools/qwen35-small-probe/qtape/holo/catinf/exact.py": "dd980467605b29ab64312a90dade9d28909aca2afe3925e0ab87bee83c69f9bf",
+    "tools/qwen35-small-probe/qtape/holo/catinf/exact_test.c": "e4ccfaf7d11301245c89949c66e5d2ae35bb09d6ea676a01507a8eb07b71e7bc",
+    "tools/qwen35-small-probe/qtape/holo/catinf/fixed_test.c": "956687f119f9ed7edcf57c1901ec13845700de472e85689c38f7a8f72fd14faa",
+    "tools/qwen35-small-probe/qtape/holo/catinf/guest.c": "85b7c8817ce013812c5ab55634b8a09aaff2c7a1aa582016aa6ac0ff4686158d",
+    "tools/qwen35-small-probe/qtape/holo/catinf/live.py": "523b90217e965bc9201d05ecb3052e441d964fad2c6703b5c2b6c39e1b8cb7f5",
+    "tools/qwen35-small-probe/qtape/holo/catinf/model.h": "69f5280e31090acd0b8f350b734487117ab0874daf3bfb5bf3e584e801461664",
+    "tools/qwen35-small-probe/qtape/holo/guarded/runtime.py": "4f9a34547ba56966eb80b1649f5a653d4ec4409b66aed37ba7e6d263843961fb",
+    "tools/qwen35-small-probe/qtape/holo/guarded/word.h": "27ae2c4b16def5bd61e0ab2fce91098d9d4f606c9345812d34d0366a69441c61",
+    "tools/qwen35-small-probe/qtape/holo/loop/attention.h": "635da16dedcb3caf56e2024c2afb0189c106fc878db42663a80fdcc2014e83aa",
+    "tools/qwen35-small-probe/qtape/holo/loop/guest.c": "f518aa1d6c4fed40ba508c25d31debd8f4e2f62d18e8cccaab3362fd3b263500",
+    "tools/qwen35-small-probe/qtape/holo/loop/loop.h": "7fa84f8e8b29c8742cd02777e7000488716cd6fefc5c3a8ebf9481b4f0657716",
+    "tools/qwen35-small-probe/qtape/holo/loop/model.h": "ab1f59dc646747569838471b3500f05a9dd331553999495f46e35c00427c766c",
+    "tools/qwen35-small-probe/qtape/holo/natural/build16.py": "5726ab54ef131aef8e9caa5e6a833bbea2375e3c4d81cbf9f3ac4a89ea42972c",
+    "tools/qwen35-small-probe/qtape/holo/natural/natural.c": "c62e84ff7e4bdde076e986a6cebf0e4360e7615389491cc9b7acad895be40317"
+  },
+  "stage": "OP195"
+}

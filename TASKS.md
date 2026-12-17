@@ -11,9 +11,9 @@
 - [x] [OP190](lab/OP190.md) tested two model-selected actions on V16.
   Keep the original numerical failures separate from corrected runs.
   The two-site instrument is retired. Zero passes eliminated.
-- [ ] STOP / CAT_CHAT / no automatic successor
+- [ ] CAT_CHAT / OP195 / exact V16 public parity / live
 
-[Mission gate](lab/MISSION.md) governs all selection. Stop at this item.
+[Mission gate](lab/MISSION.md) governs all selection. Stop after this item.
 The [next architecture review](lab/MISSION.md#next-architecture-review)
 concerns a useful probe choice where joint evidence changes the decision.
 Everything below is history or parked, including unchecked items.

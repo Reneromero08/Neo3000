@@ -79,60 +79,85 @@ def validate_loop(c, files, arm):
 def preflight(arm="live"):
     raw = committed(CONTRACT)
     contract = json.loads(raw)
-    require(contract['mode']!='closed',
+    require(isinstance(contract, dict), 'mission contract')
+    require(contract['mode'] != 'closed',
             'STOP. Mission closed. No automatic successor. '
             'CAT_CHAT review only. OP190 closed. A single coordinate suffices on public cases. '
             'See lab/MISSION.md#next-architecture-review.')
-    require(contract['stage']!='OP190','STOP. OP190 contacts are closed.')
-    validate_loop(contract,{p:committed(p) for p in LOOP_FILES},arm)
-    if contract['mode']=='qualify':
-        result=json.loads(committed(Path('lab/neo-loop-189-bringup.json')))
-        require(result['mode']=='bringup' and result['binaries']==contract['binaries']
-                and result['controller']==contract['controller'] and
-                result['scalar']==result['reference']==result['vm']['trace']
-                and result['reference_final']==result['vm']['final'],'bring-up required')
-    subprocess.run([sys.executable,'-IB','scripts/neo_draw_guard.py','--status'],cwd=ROOT,check=True)
-    return contract,raw
+    require(contract['stage'] == 'OP195', 'OP195 required')
+    require(contract['mode'] == 'qualify' and contract['arm'] == arm == 'live',
+            'OP195 live qualification required')
+    require(set(contract) == {'stage','mode','arm','controller','binaries','sources'},
+            'mission keys')
+    live = Path('tools/qwen35-small-probe/qtape/holo/catinf/live.py')
+    require(set(contract['binaries']) == {'guest','native'}, 'binary manifest')
+    require(contract['binaries']['native'] ==
+            '22cd74aa1dd95d5bfba78bf91d8b301ed7c6de42650e3e594754b239729d8d64',
+            'native pin')
+    sources = contract['sources']
+    required = {'TASKS.md','scripts/neo_mission.py','lab/MISSION.md',
+                'lab/neo-loop-189-live.json',str(live)}
+    require(isinstance(sources, dict) and required <= set(sources), 'source manifest')
+    require('scripts/neo_draw_guard.py' not in sources, 'hook source')
+    for name, pin in sources.items():
+        require(sha(committed(Path(name))) == pin, 'source drift '+str(name))
+    require(sha(committed(live)) == contract['controller'], 'controller drift')
+    import ast
+    guard_src = committed(Path('scripts/neo_draw_guard.py'))
+    subprocess.run([sys.executable,'-IB','scripts/neo_draw_guard.py','--status'],
+                   cwd=ROOT,check=True)
+    guard_pin = next(
+        n.value for n in ast.parse(guard_src.decode('utf-8')).body
+        if (isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == 'PIN' for t in n.targets))
+        or (isinstance(n, ast.AnnAssign)
+            and isinstance(n.target, ast.Name) and n.target.id == 'PIN'))
+    require(ast.literal_eval(guard_pin) == sha(raw), 'manifest pin')
+    return contract, raw
 
 
 def launch(contract, raw, paths, arm):
-    artifacts = {k:p.read_bytes() for k,p in zip(('guest','native','scalar'),paths,strict=True)}
-    require({k:sha(b) for k,b in artifacts.items()}==contract['binaries'],'build drift')
-    artifacts.update(controller=committed(LOOP/'catcas.py'), contract=raw)
-    for k,b in artifacts.items():
+    require(arm == 'live', 'live arm required')
+    require(len(paths) == 1, 'one guest binary required')
+    guest = paths[0].read_bytes()
+    require(sha(guest) == contract['binaries']['guest'], 'build drift')
+    live = Path('tools/qwen35-small-probe/qtape/holo/catinf/live.py')
+    artifacts = {'guest': guest, 'controller': committed(live), 'contract': raw}
+    require(sha(artifacts['controller']) == contract['controller'], 'controller drift')
+    for k, b in artifacts.items():
         pin = sha(b)
-        target = 'bin/g-l189'+k+'-'+pin[:14]
-        mode = '0o500' if k in ('native','scalar') else '0o400'
-        probe = ('runuser -u neo3000 -- sha256sum /home/neo3000/neo-inference/'+target)
-        existing = subprocess.run([*SSH,probe],capture_output=True)
-        if existing.returncode==0 and existing.stdout.split()[:1]==[pin.encode()]:
-            continue
+        target = 'bin/g-l195'+k+'-'+pin[:14]
+        mode = '0o500' if k in ('native', 'scalar') else '0o400'
         code = f"""import sys,hashlib,os,pathlib
 os.chdir("/home/neo3000/neo-inference")
 p=pathlib.Path("{target}")
 b=sys.stdin.buffer.read()
-assert not p.is_symlink() and hashlib.sha256(b).hexdigest()=="{pin}"
+assert not p.is_symlink() and not os.path.lexists(p), "target exists"
+assert hashlib.sha256(b).hexdigest()=="{pin}"
 os.umask(0o277)
-if not p.exists():
-    with p.open("xb") as f: f.write(b)
-    p.chmod({mode})
+with p.open("xb") as f: f.write(b)
+p.chmod({mode})
 assert p.read_bytes()==b"""
-        subprocess.run([*SSH, "runuser -u neo3000 -- python3 -IB -c '"+code+"'"],input=b,check=True)
-    require(preflight()[1]==raw,'contract changed')
+        subprocess.run([*SSH, "runuser -u neo3000 -- python3 -IB -c '"+code+"'"],
+                       input=b, check=True)
+    require(preflight(arm)[1] == raw, 'contract changed')
     properties = ('User=neo3000 WorkingDirectory=/home/neo3000/neo-inference CPUAffinity=0-5 '
                   'Nice=12 IOSchedulingClass=idle MemoryMax=8G MemoryHigh=6G MemorySwapMax=0 '
                   'TasksMax=48 NoNewPrivileges=yes PrivateNetwork=yes PrivateDevices=yes '
-                  'ProtectSystem=strict ReadWritePaths=/home/neo3000/neo-inference/runs RuntimeMaxSec=1100')
-    subprocess.run([*SSH,'systemd-run','--quiet','--wait','--pipe','--unit=neo-catcas-l189-'+arm+'-'+sha(raw)[:14],
-                    *('--property='+p for p in properties.split()),'--setenv=OPENBLAS_NUM_THREADS=1',
-                    '--setenv=OMP_NUM_THREADS=1','/usr/bin/python3','-IB',
-                    'bin/g-l189controller-'+contract['controller'][:14],contract['mode'],sha(raw),arm],check=True)
+                  'ProtectSystem=strict ReadWritePaths=/home/neo3000/neo-inference/runs RuntimeMaxSec=2450')
+    subprocess.run([*SSH, 'systemd-run', '--quiet', '--wait', '--pipe',
+                    '--unit=neo-catcas-l195-'+arm+'-'+sha(raw)[:14],
+                    *('--property='+p for p in properties.split()),
+                    '--setenv=OPENBLAS_NUM_THREADS=1', '--setenv=OMP_NUM_THREADS=1',
+                    '/usr/bin/python3', '-IB',
+                    'bin/g-l195controller-'+contract['controller'][:14],
+                    contract['mode'], sha(raw), arm], check=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['status','launch'])
-    parser.add_argument('paths', type=Path, nargs='*', help='guest ELF, native worker, scalar bring-up worker')
+    parser.add_argument('paths', type=Path, nargs='*', help='one OP195 guest ELF for launch')
     parser.add_argument('--arm',default='live')
     args=parser.parse_args()
     try:

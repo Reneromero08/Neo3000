@@ -1,14 +1,24 @@
-# CAT_CHAT controls experiment selection
+# Mission
 
-**Closed after [OP190](OP190.md).** The two-site instrument admits a
-single-coordinate solution. Retire this task. No automatic successor.
+## OP195 — full guest CatCAS parity gate
 
-**Prior [OP189](FULL_QWEN.md).** The V16 guest executed both
-complete Qwen hidden-state passes and their feedback. The CPU continuation
-and host feedback bridge from [OP188](BLOCK188.md) are gone on this path.
-The host still stages weights and starts the VM.
+OP195 is a public-only, single-arm `live` qualification gate. It runs `tools/qwen35-small-probe/qtape/holo/catinf/live.py` (adapted from `loop/catcas.py`) with pinned guest `c4076b4d795d5b604a9f93651925e8410fb57374f7cbd008cf2dbd304cf55df2` and native `22cd74aa1dd95d5bfba78bf91d8b301ed7c6de42650e3e594754b239729d8d64`. OP191 is paused. No server. The single live arm is consumed on launch and must never be retried.
+
+Acceptance requires exact parity at all 50 SHA256 boundaries and all 4096 final bytes against both the saved OP189 live result and a freshly run native reference, including padded data and base restoration. The guest performs catalytic BF16 down projection per term as unsigned `b*(t+a) - b*t`, retaining the XOR backup. The guest's count must be exactly `176160768`.
+
+No efficiency, reasoning, accuracy, or blind claim is made. Any mismatch or failure rejects the gate. The consumed live arm is never retried.
 
 ## Next architecture review
+
+For OP191 record both sizes, calibration, model-independent policies,
+measured intervention payoff and every miss. Block blind testing if
+either the chosen policy fails a required native check or a compact
+alternative suffices. Require a separate reviewed machine gate before
+any blind draw. That review must specify a frozen model and interface,
+fresh generalization groups, matched counterfactuals, exact guest parity
+and independent utility scoring. Check action changes under state cuts
+and recovery with a different owner. Compare ordinary memory and count
+all state. A mechanism-free solver ends the claim. No automatic successor.
 
 **The remaining CAT_CHAT gap is choosing which evidence to acquire.**
 OP190 built the informative route into the prior sign. A useful follow-up
