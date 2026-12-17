@@ -8,11 +8,21 @@ static B bf(F x) {
     if(!admissible(x)) return invalid();
     return (B)((x+0x7fffU+((x>>16)&1U))>>16);
 }
+/* Nonzero finite magnitude = normalized significand * 2^(e-23).
+ * Renormalize a subnormal without changing its numerical value. */
+static F normalized_sig(F a,int *e) {
+    F m=sig32(a);
+    *e=exp32(a)-127;
+    if(!m) return invalid();
+    while(m<HIDDEN) { m<<=1; --*e; }
+    return m;
+}
 static F root(F a) {
     if(!a) return 0;
-    if((a&SIGN)||!(a>>23)||!admissible(a)) return invalid();
-    int e=exp32(a)-127;
-    U m=(U)sig32(a)<<(23+(e&1));
+    if((a&SIGN)||!admissible(a)) return invalid();
+    int e;
+    F significand=normalized_sig(a,&e);
+    U m=(U)significand<<(23+(e&1));
     F r=0;
     for(F k=HIDDEN;k;k>>=1) if((U)(r+k)*(r+k)<=m) r+=k;
     return pack32(0,r+(m-(U)r*r>r),(e-(e&1))/2-23,0);
@@ -24,9 +34,8 @@ static F norm(const F *x,unsigned n,int rms) {
     for(unsigned i=0;i<n;i++) {
         F z=times32(x[i],x[i]);
         if(!z) continue;
-        if(!(z>>23)) return invalid();
-        int e=exp32(z)-127;
-        U b=(U)sig32(z)<<29;
+        int e;
+        U b=(U)normalized_sig(z,&e)<<29;
         if(!a) { a=b; p=e; continue; }
         if(e>p) { U t=b; b=a; a=t; int j=p; p=e; e=j; }
         unsigned d=p-e;

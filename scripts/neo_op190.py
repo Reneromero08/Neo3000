@@ -11,7 +11,8 @@ DIR=LOOP.parent/'revision'
 FILES=LOOP_FILES+[Path('lab/REVISION190.md'),Path('scripts/neo_op190.py')]+[
     DIR/p for p in ('build.py','policy.py','catcas.py','guest.c')]
 SEED='38025157e2b4d7013f7287f804594275b3c8ec44de18c6173ee9199ed161bec0'
-GUEST='eed83db1c6c23cc169f230280442b5495ac2771b839b84efcf5f2d70fb0ee3cf'
+GUEST='5cb6afc9a43c336b59063ed4d92b0d0aacc80371cc1737d3f44fd8d8a72b72ab'
+ORIGINAL='b65b753fabb0f0d2973e245cbe144d270bcb6f81ecb9c6175a826224832fc02b'
 
 
 def manifest(read,mode='native'):
@@ -24,17 +25,21 @@ def validate(c,arm):
     tasks=committed(Path('TASKS.md')).decode().splitlines()
     require(next(s for s in tasks if re.match(r'^\s*[-*+]\s+\[ \]',s))==REVISION
             and tasks.count(REVISION)==1,'wrong cursor')
-    native=manifest(committed)
-    if c['mode']=='native':
-        require(c==native and arm in ('native','live'),'native scope')
-    else:
-        q=committed(Path('lab/op190-native.json'))
-        record=json.loads(q)
-        require(c==dict(native,mode='blind',qualification=sha(q))
-                and record['contract']==sha((json.dumps(native,sort_keys=True)+'\n').encode())
-                and record['pick'] in ('isolated','supervised')
-                and record['public'][record['pick']]['eligible']
-                and arm in ['live','cpu']+[str(i) for i in range(11)],'blind scope')
+    old=subprocess.check_output(['git','show','958eec64dc4c27910ce20cab5f6c647daa999728:lab/mission.json'])
+    q=committed(Path('lab/op190-native.json'))
+    original=json.loads(old)
+    require(sha(old)==ORIGINAL and original['qualification']==sha(q)
+            and json.loads(q)['pick']=='isolated','original qualification')
+    update=manifest(committed,'blind')
+    allowed={'scripts/neo_op190.py',str(DIR/'catcas.py')}
+    for path,h in original['sources'].items():
+        if path not in allowed and not path.endswith('/block/math32.h'):
+            require(update['sources'][path]==h,'changed '+path)
+    faults=c['aborts']
+    require(c==dict(update,original=ORIGINAL,qualification=sha(q),aborts=faults)
+            and faults and all(k in map(str,range(11)) and v['error']==11
+            and v['opcode']==190 and v['before']==v['after'] for k,v in faults.items())
+            and arm in ['live']+['r'+k for k in faults],'numerical repair only')
 
 
 def launch(c, raw, paths, arm):

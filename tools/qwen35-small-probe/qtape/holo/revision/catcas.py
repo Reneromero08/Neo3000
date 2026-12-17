@@ -14,7 +14,8 @@ import numpy as np
 
 RUNTIME='4f9a34547ba56966eb80b1649f5a653d4ec4409b66aed37ba7e6d263843961fb'
 BASE='3279087264f75b248db57d8cc41f6d15cd28d08d8da010583871cdc0b7cb2a58'
-GUEST='eed83db1c6c23cc169f230280442b5495ac2771b839b84efcf5f2d70fb0ee3cf'
+GUEST='5cb6afc9a43c336b59063ed4d92b0d0aacc80371cc1737d3f44fd8d8a72b72ab'
+ORIGINAL='b65b753fabb0f0d2973e245cbe144d270bcb6f81ecb9c6175a826224832fc02b'
 NATIVE='22cd74aa1dd95d5bfba78bf91d8b301ed7c6de42650e3e594754b239729d8d64'
 OUT=Path('runs')
 SECRET=OUT/'op190.seed'
@@ -117,8 +118,11 @@ def main(mode,commitment,arm):
           and c['mode']==mode and c['stage']=='OP190' and c['guest']==GUEST
           and NATIVE==prior.PINS['native'],'identity')
     P=api.load('g-r190policy',c['policy'])
-    check((mode=='native' and arm=='native') or
-          (mode=='blind' and arm in ['cpu']+[str(i) for i in range(11)]),'arm')
+    check(mode=='blind' and c['original']==ORIGINAL and arm.startswith('r')
+          and arm[1:] in c['aborts'],'only failed packets')
+    original=OUT/('op190-'+arm[1:])
+    check(original.with_suffix('.started').read_text()==ORIGINAL
+          and not original.with_suffix('.json').exists(),'original completion')
     seed=SECRET.read_bytes()
     check(len(seed)==32 and sha(seed)==c['seed'],'seed')
     name=OUT/('op190-'+arm)
@@ -142,9 +146,12 @@ def main(mode,commitment,arm):
                 for fault,key in enumerate(('live','erased','wrong')):
                     result[key]=[P.predict(step,x,w,fault) for x in cases]
         else:
-            i=int(arm)
+            i=int(arm[1:])
             index,fault=(i,0) if i<8 else [(3,1),(1,2),(1,0)][i-8]
             req,b,d=P.packet(cases[index],w,19010+i,fault,prior)
+            old=OUT/('op190-'+sha(req)+'.holo')
+            check(not old.is_symlink() and old.read_bytes()==req,'original packet bytes')
+            check(c['aborts'][str(i)]==dict(opcode=190,before=b,after=b,error=11),'fault receipt')
             rig.guest=str(api.pin('g-r190guest',GUEST))
             listing,_=rig.call(42,b'',17,42)
             check([m['op'] for m in listing['modules']].count(190)==1,'registry')
