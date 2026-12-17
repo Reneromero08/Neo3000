@@ -1,0 +1,43 @@
+{
+  "sha256": "247d1974773673f0ceba29f252655ee78b2c0f4eb00f6f6376266e86b17e76fa",
+  "state_bytes": 20300556,
+  "cap": 324808896,
+  "codec_bytes": 695424,
+  "arms": [
+    {
+      "name": "native",
+      "used": 324808896,
+      "touched": 0,
+      "headroom": 0,
+      "admitted": 0,
+      "full_calls": 5,
+      "positions": 19,
+      "observed_us": 3734104
+    },
+    {
+      "name": "loan",
+      "used": 303722680,
+      "touched": 8,
+      "headroom": 21086216,
+      "admitted": 1,
+      "full_calls": 4,
+      "positions": 11,
+      "observed_us": 8426474
+    },
+    {
+      "name": "admission",
+      "used": 282617853,
+      "touched": 16,
+      "headroom": 42191043,
+      "admitted": 1,
+      "full_calls": 4,
+      "positions": 11,
+      "observed_us": 4302340
+    }
+  ],
+  "total_calls": 51,
+  "service_peak": 1966362624,
+  "saved_vs_native": 1,
+  "saved_vs_admission": 0,
+  "fresh_inference_credit": 0
+}

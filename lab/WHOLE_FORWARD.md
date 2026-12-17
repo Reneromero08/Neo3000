@@ -2,6 +2,10 @@
 
 16 December 2026 · decision after [the MPNet key rewrite](KEY_DELTA.md)
 
+**[Preempted session result](PARKING.md).** An entire replay disappeared
+against native snapshots. Ordinary admission packing tied the loan.
+The capacity proof rules out a strict win for this codec family.
+
 **[The nonlinear four-switch test](JOINT.md) also failed.** Proper-subset
 responses missed every held state. Ordinary memory can execute the same
 forecast without a loan. No eligible automatic successor.

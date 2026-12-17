@@ -1124,12 +1124,15 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Reject proper-subset nonlinear reuse](lab/JOINT.md). The
   CW-06 port needs the joint term. Direct XOR exactly matched the
   answer-free prediction without touching any owner bytes. No pass saved.
-- [ ] Structural stop, no automatic experiment. Identify a useful workload
-  with a binding clean-space or I/O cap where borrowing occupied state
-  could remove a necessary entire forward. Specify what the strongest
-  owner-preserving direct program can access. Equal permissions allow
-  identical execution. Require a concrete counterexample to the direct
-  baseline before further contact. No model-size, rank or sensor sweep.
+- [x] [Test a preempted Qwen session](lab/PARKING.md) with a full
+  checkpoint bank. Borrowing saved one replay against native storage.
+  Admission packing ties or beats its capacity for every such bank.
+- [ ] Structural stop, no automatic experiment. Require a documented
+  constraint on a real workload that defeats ordinary admission packing,
+  selective compression and direct reuse before further model contact.
+  Account for initial representation, interruption, deadline and owner
+  return. Equal permissions still allow identical execution. A replay
+  saving cannot count as a fresh omission. No model or codec sweep.
 
 ### Diagnostic backlog · no automatic successors
 

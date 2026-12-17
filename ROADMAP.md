@@ -7,6 +7,11 @@ hidden chain and MPNet projection results do not advance this count.
 
 ## Active development
 
+**16 December 2026 · [Preempted Qwen sessions](lab/PARKING.md).**
+Temporary packing saved one eight-position replay. Ordinary packing
+on admission always frees at least as much space under these rules.
+Zero extra passes saved. Close this family.
+
 **16 December 2026 · [Nonlinear joint test](lab/JOINT.md).** Four-way
 effects survived final rounding. Direct XOR matched every answer-free
 forecast without borrowed space. Zero qualifying omissions.
