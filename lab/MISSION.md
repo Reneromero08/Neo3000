@@ -1,5 +1,18 @@
 # CAT_CHAT controls experiment selection
 
+**Closed at [OP188](BLOCK188.md).** One of 24 decoder blocks ran in
+the guest. The CPU still computes the other 23 and bridges positions.
+The running model cannot yet decide and continue wholly within the guest.
+Carry that gap into the next architecture review. No new run is scheduled.
+
+The local pre-commit hook enforces the stopped cursor, closed manifest,
+NEO design receipts and recognized Qtape registration or launch code.
+It retains the older relay guard. Run `python3 -IB scripts/neo_draw_guard.py
+--status` to verify installation. The gate covers this workflow. Arbitrary
+shell commands, other machines and unrelated tools are outside its reach.
+On a future explicit mission, review and test a narrowly scoped change
+to admission before committing new experiments. Never disable the hook.
+
 The deliverable is Qwen computing and continuing in persistent vector
 state. Read [the original intent](CAT_CHAT.md) and the first unchecked
 [task](../TASKS.md). Prior whole-pass tests constrain resource claims.

@@ -1,0 +1,132 @@
+"""Run from the repository root. No model, key, VM or network."""
+import copy
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import neo_draw_guard as hook
+import neo_mission as mission
+
+ROOT = mission.ROOT
+sys.path.insert(0,str(ROOT/mission.BLOCK))
+import verify
+
+FROZEN = '7b89d01f12c57b7f0210464b55054dd38545f437'
+
+
+def frozen(p):
+    name = (ROOT/p).resolve().relative_to(ROOT)
+    raw = subprocess.check_output(['git','show',FROZEN+':'+str(name)],cwd=ROOT)
+    return raw.replace(b'\n',b'\r\n') if str(name)=='src/models/qwen35.cpp' else raw
+
+
+class MissionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = frozen(mission.CONTRACT)
+        cls.contract = json.loads(cls.raw)
+        cls.files = {p:frozen(p) for p in mission.FILES}
+
+    def test_frozen_launch(self):
+        mission.validate(self.contract,self.files)
+
+    def test_queue_and_source(self):
+        for path in ('TASKS.md','AGENTS.md',mission.BLOCK/'guest.c',mission.BLOCK/'build_cpu.py',
+                     mission.BLOCK/'catcas.py',mission.BLOCK/'verify.py'):
+            altered = dict(self.files)
+            altered[Path(path)] = b'- [ ] win a classifier benchmark\n'+altered[Path(path)]
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                mission.validate(self.contract,altered)
+
+    def test_relabel_and_swap(self):
+        for change in [dict(stage='OP189'),dict(mode='closed'),dict(claim='reasoning'),
+                       dict(controller='0'*64),dict(binaries={})]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                mission.validate(self.contract|change,self.files)
+
+    def test_index_boundaries(self):
+        self.assertTrue(hook.mission_violation('TASKS.md',self.files[Path('TASKS.md')]))
+        self.assertTrue(hook.mission_violation('lab/mission.json',self.raw))
+        self.assertTrue(hook.mission_violation('lab/neo-renamed-design.json',b'{}'))
+        self.assertTrue(hook.mission_violation(str(mission.BLOCK/'x.py'),b'foo.Rig()'))
+        self.assertFalse(hook.mission_violation('TASKS.md',hook.STOP.encode()))
+        self.assertFalse(hook.mission_violation('lab/neo-report.json',b'{}'))
+        self.assertFalse(hook.mission_violation('src/llama-graph.cpp',b'catcas-ts'))
+
+    def test_terminal_gate(self):
+        with patch.object(mission,'committed',side_effect=lambda p:(ROOT/p).read_bytes()), \
+             self.assertRaisesRegex(ValueError,'STOP'):
+            mission.preflight()
+        for p in ('TASKS.md','lab/mission.json'):
+            self.assertFalse(hook.mission_violation(p,(ROOT/p).read_bytes()))
+
+    def test_index_snapshot(self):
+        staged={'TASKS.md':b'- [ ] another proxy','lab/mission.json':self.raw,
+                'lab/neo-repacked-design.json':b'{}',str(mission.BLOCK/'new.py'):b'api.Rig()'}
+        def index(*args):
+            if args[0]=='diff':
+                self.assertIn('--cached',args)
+                return b'\0'.join(p.encode() for p in staged)+b'\0'
+            if args[0]=='ls-files':
+                return b'tracked'
+            if args[0]=='cat-file':
+                return staged[args[-1][1:]]
+            self.fail(args)
+        with patch.object(hook,'git',side_effect=index):
+            self.assertEqual(list(hook.mission_blocks()),list(staged))
+
+    def test_bringup_records(self):
+        for name,pin,expected in [
+              ('implicit','379505a1e11155c5e87d518d33981ce31a835ed2584053d36f2cc4595a2788f9',False),
+              ('explicit','fae63c10320a15017b0917db07fef02e51d3c4f655b1e46801596f9b3e7dc3b8',True)]:
+            data=gzip.decompress((ROOT/f'lab/neo-block-188-{name}.json.gz').read_bytes())
+            self.assertEqual(hashlib.sha256(data).hexdigest(),pin)
+            r=json.loads(data)
+            a,b=r['arms']['live']['rows'],r['native']
+            self.assertEqual(a[1]['block'],b[1]['block'])
+            self.assertEqual(a[1]['hidden']==b[1]['hidden'],expected)
+            if expected:
+                verify.verify(r,frozen_for_bringup())
+
+    def test_causal_receipt(self):
+        data = gzip.decompress((ROOT/'lab/neo-block-188-qualify.json.gz').read_bytes())
+        self.assertEqual(hashlib.sha256(data).hexdigest(),'28905360b19b5dad910f55c69234b1c9c4320f30ee393481158cf3042ccbcec6')
+        record = json.loads(data)
+        verify.verify(record,self.raw)
+        for change in ('drop','dead','native','restore','interruption','confound','reseed','feedback'):
+            r = copy.deepcopy(record)
+            a = r['arms']
+            if change=='drop':
+                del a['invert']
+            elif change=='dead':
+                for j in (1,2):
+                    for k in ('x','block','hidden'):
+                        a['erase']['rows'][j][k]=a['live']['rows'][j][k]
+            elif change=='native':
+                r['native'][2]['hidden']='00'*4096
+            elif change=='restore':
+                a['live']['restored']='00'*32
+            elif change=='interruption':
+                a['live']['rows'][2]['tape']='00'*64
+            elif change=='confound':
+                a['erase']['rows'][0]['block']='00'*4096
+            elif change=='reseed':
+                a['rescue']=a['live']
+            else:
+                a['live']['rows'][2]['x']='00'*4096
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify.verify(r,self.raw)
+
+
+def frozen_for_bringup():
+    return subprocess.check_output(['git','show',FROZEN+'^:lab/mission.json'],cwd=ROOT)
+
+
+if __name__=='__main__':
+    unittest.main()

@@ -1,5 +1,8 @@
 # CAT_CHAT and the purpose of NEO
 
+**[OP188 evidence](BLOCK188.md)** shows which Qwen computation has moved
+into V16, the remaining CPU path and the controls that changed the result.
+
 > [Mission gate](MISSION.md) overrides all successor instructions below.
 > Check the queue before work. Whole-forward savings are a separate metric.
 

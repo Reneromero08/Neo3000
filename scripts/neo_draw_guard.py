@@ -8,9 +8,11 @@ check, not access control. Use only the effective Git index, never import
 or execute a proposed experiment.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -75,6 +77,47 @@ def blocked_paths():
                     yield path
 
 
+STOP = '- [ ] STOP / CAT_CHAT / no automatic successor'
+PRIOR = '591f65a740df6eded5a1b20d641d341a1cb5467998b15123760ba0b3c754c5ed'
+
+
+def mission_violation(path, data):
+    """Closed queue. Inspect staged bytes only. Never run proposed code."""
+    p = path.casefold()
+    if p == 'tasks.md':
+        first = re.search(rb'^\s*[-*+]\s+\[ \].*$', data, re.M)
+        return not first or first.group().strip()!=STOP.encode()
+    if p == 'lab/mission.json':
+        try:
+            return json.loads(data) != dict(stage='OP188',mode='closed',claim='placement-only')
+        except (ValueError, RecursionError):
+            return True
+    if p.startswith('lab/neo-') and p.endswith(('-design.json','-late.json','-commission.json')):
+        return True
+    if p.startswith('tools/qwen35-small-probe/qtape/') and p.endswith(('.py','.sh','.c','.cpp','.h')):
+        return any(marker in data for marker in (b'v11_register_payload_module(', b'catcas-ts',
+                    b'neo-catcas-', b'.Rig()', b"vm['process']", b'vm["process"]'))
+    return False
+
+
+def mission_blocks():
+    changed = git('diff','--cached','--no-ext-diff','--name-only','--no-renames','-z','--')
+    for raw in changed.split(b'\0'):
+        if not raw:
+            continue
+        path = os.fsdecode(raw)
+        if not path.casefold().startswith(('tasks.md','lab/mission.json','lab/neo-',
+                                           'tools/qwen35-small-probe/qtape/')):
+            continue
+        if not git('ls-files','--stage','-z','--',':(literal)'+path):
+            if path in ('TASKS.md','lab/mission.json'):
+                yield path
+            continue
+        if path.casefold().endswith(('.md','.json','.py','.sh','.c','.cpp','.h')) and mission_violation(
+                path,git('cat-file','blob',':'+path)):
+            yield path
+
+
 def install_or_check(install):
     root = Path(git('rev-parse', '--show-toplevel').decode().strip())
     if not (root / 'lab/CATCAS_KERNEL.md').is_file() or not (root / 'tools/qwen35-small-probe').is_dir():
@@ -86,6 +129,17 @@ def install_or_check(install):
     source = (root / 'scripts/neo_draw_guard.py').read_bytes()
     if hook.is_symlink():
         raise ValueError('Existing hook is a symlink. Left alone.')
+    if install and hook.is_file() and hashlib.sha256(hook.read_bytes()).hexdigest()==PRIOR:
+        if git('show','HEAD:scripts/neo_draw_guard.py')!=source:
+            raise ValueError('Commit the reviewed upgrade first')
+        with hook.open('r+b') as f:
+            if hashlib.sha256(f.read()).hexdigest()!=PRIOR:
+                raise ValueError('Hook changed')
+            f.seek(0)
+            f.write(source)
+            f.truncate()
+            f.flush()
+            os.fsync(f.fileno())
     if install and not hook.exists():
         if git('show', 'HEAD:scripts/neo_draw_guard.py') != source:
             raise ValueError('Commit the reviewed guard before installation')
@@ -94,7 +148,7 @@ def install_or_check(install):
         hook.chmod(0o755)
     if not hook.is_file() or hook.read_bytes() != source or not os.access(hook, os.X_OK):
         raise ValueError('Missing, different or inactive pre-commit hook. No existing hook replaced.')
-    print('Neo3000 CatCAS design guard installed and current. Relay draws closed.')
+    print('Neo3000 design guard installed. CAT_CHAT closed. Relay draws closed.')
 
 
 def main():
@@ -109,6 +163,11 @@ def main():
     paths = [] if args.preflight else list(blocked_paths())
     if args.preflight or paths:
         print(CLOSED, *paths, sep='\n', file=sys.stderr)
+        return 1
+    blocked = list(mission_blocks())
+    if blocked:
+        print('CAT_CHAT closed. Review a new model capability before changing the gate.',
+              *blocked,sep='\n',file=sys.stderr)
         return 1
     return 0
 

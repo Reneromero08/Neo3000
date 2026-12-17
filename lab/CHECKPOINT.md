@@ -1,5 +1,8 @@
 # Checkpoint Ledger
 
+**[OP188](BLOCK188.md) · 16 December 2026, Arizona.** Public integration
+passed. Forward elimination remains zero. The mission cursor is stopped.
+
 > [Mission gate](MISSION.md) overrides all successor instructions below.
 > Check the queue before work. Whole-forward savings are a separate metric.
 

@@ -1,5 +1,9 @@
 # Active Goal
 
+**Closed after [OP188](BLOCK188.md).** Historical authorizations below
+are inactive. The remaining dependency is the CPU continuation and host
+feedback bridge. Changing tasks or readouts cannot move this boundary.
+
 > [Mission gate](MISSION.md) overrides all successor instructions below.
 > Check the queue before work. Whole-forward savings are a separate metric.
 
