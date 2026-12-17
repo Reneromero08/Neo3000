@@ -1,5 +1,8 @@
 # NEO ∞ architecture review · 16 December 2026
 
+> [Mission gate](MISSION.md) overrides all successor instructions below.
+> Check the queue before work. Whole-forward savings are a separate metric.
+
 **Later diagnostic.** [OP187](RESIDENT.md) feeds one guest result back into
 the same Qwen sequence before selecting a second read. The two questions
 and their ordering are supplied. A two-bit solver suffices.

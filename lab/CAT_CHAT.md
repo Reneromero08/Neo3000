@@ -1,5 +1,8 @@
 # CAT_CHAT and the purpose of NEO
 
+> [Mission gate](MISSION.md) overrides all successor instructions below.
+> Check the queue before work. Whole-forward savings are a separate metric.
+
 > Let them compute in there and when they have the answer they can come out.
 >
 > — Project owner, *Vector Brain*, line 516. [Original notes](#original-notes)

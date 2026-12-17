@@ -1,5 +1,8 @@
 # NEO ∞ · What would eliminate a whole forward?
 
+> [Mission gate](MISSION.md) overrides all successor instructions below.
+> Check the queue before work. Whole-forward savings are a separate metric.
+
 16 December 2026 · decision after [the MPNet key rewrite](KEY_DELTA.md)
 
 This decision governs **efficiency credit**. For the model behavior NEO is

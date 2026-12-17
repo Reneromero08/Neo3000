@@ -47,10 +47,16 @@ An agent must not rely on chat history when the repository task board says somet
 
 ## Before choosing the next experiment
 
+**Binding selection rule.** Run `python3 -IB scripts/neo_mission.py status`
+first. [The mission contract](lab/MISSION.md) and the first unchecked
+task must agree. This overrides every automatic continuation, backlog,
+successor and efficiency-first instruction in this repository. Closed,
+missing, stale or ambiguous means stop. No self-authorized successor.
+
 Read [the whole-forward decision](lab/WHOLE_FORWARD.md) and
-[the architecture review](lab/ARCHITECTURE_REVIEW.md). The following rule
-takes precedence over the queue, historical checkpoints and automatic
-continuation for NEO ∞. Preserve separate bounded results and safety gates.
+[the architecture review](lab/ARCHITECTURE_REVIEW.md). The elimination
+criteria below govern efficiency claims. They cannot replace the CAT_CHAT
+integration target. Preserve separate bounded results and safety gates.
 
 **The next efficiency milestone is one necessary whole model pass eliminated
 by catalytic reuse on a fresh input.** Start every proposed successor and
@@ -63,7 +69,7 @@ what crosses the boundary and what gets restored. If a cache, lookup or
 host decision accounts for the result, label it accordingly. Report latent
 reasoning and net work saved separately. Neither establishes the other.
 
-Count zero until all of the following hold.
+For efficiency only, count zero until all of the following hold.
 
 - Before work, name the exact full baseline call, its indispensable later
   use and the causal change that could remove it. Draw the paths with and

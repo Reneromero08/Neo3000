@@ -1,5 +1,8 @@
 # Catalytic Inference North Star
 
+> [Mission gate](MISSION.md) overrides all successor instructions below.
+> Check the queue before work. Whole-forward savings are a separate metric.
+
 Read [CAT_CHAT and its primary sources](CAT_CHAT.md) first. A useful recurrence
 lets earlier model output change later computation within the latent space,
 even when new evidence arrives after the first operation.

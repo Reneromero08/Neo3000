@@ -1,5 +1,8 @@
 # Checkpoint Ledger
 
+> [Mission gate](MISSION.md) overrides all successor instructions below.
+> Check the queue before work. Whole-forward savings are a separate metric.
+
 **16 December 2026 · [Resident OP187](RESIDENT.md).** Frozen Qwen with
 trained readouts got 63/64 complete paths, 64/64 final values and 384/384
 occupied-bank returns. The one wrong second read was hidden by equal

@@ -1,11 +1,14 @@
 # Active Goal
 
+> [Mission gate](MISSION.md) overrides all successor instructions below.
+> Check the queue before work. Whole-forward savings are a separate metric.
+
 **[CAT_CHAT](CAT_CHAT.md) is the architectural goal.** Keep a model reasoning
 in persistent vector state, translating only at external boundaries. Measure
 whether the state carries useful reasoning separately from the cost saved.
 
 **NEO ∞ successor decision · 16 December 2026.** [Whole-forward elimination](WHOLE_FORWARD.md)
-governs the next autonomous experiment. Zero qualifying passes so far.
+governs efficiency claims. Zero qualifying passes so far.
 Earlier next steps below retain their original experimental scope. The
 hidden chain and MPNet projection results do not advance this count.
 

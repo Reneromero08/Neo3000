@@ -1,0 +1,105 @@
+"""Fail closed before deploying the single reviewed CAT_CHAT integration."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+BLOCK = Path('tools/qwen35-small-probe/qtape/holo/block')
+TASK = '- [ ] CAT_CHAT / OP188 / Qwen3.5 block 0 / public integration only'
+CONTRACT = Path('lab/mission.json')
+FILES = [Path(p) for p in ('AGENTS.md', 'TASKS.md', 'lab/MISSION.md', 'scripts/neo_mission.py',
+                           'scripts/neo_draw_guard.py', 'src/models/qwen35.cpp')]
+FILES += [BLOCK/p for p in ('build_cpu.py','build_guest.py','catcas.py','guest.c','math32.h',
+                            '../guarded/word.h','../guarded/worker_build.py','../natural/build16.py',
+                            '../natural/natural.c','../latent.cpp','../jspace/build_taps.py')]
+SSH = ['ssh','-o','BatchMode=yes','-o','ConnectTimeout=10','catcas-ts']
+
+
+def require(ok, name):
+    if not ok:
+        raise ValueError(name)
+
+
+def sha(data):
+    return sha256(data).hexdigest()
+
+
+def committed(p):
+    f = ROOT/p
+    name = str(f.resolve().relative_to(ROOT))
+    raw = f.read_bytes()
+    require(not f.is_symlink() and raw==subprocess.check_output(
+        ['git','show','HEAD:'+name], cwd=ROOT), 'uncommitted '+name)
+    return raw
+
+
+def validate(contract, files):
+    tasks = files[Path('TASKS.md')].decode().splitlines()
+    first = next((s for s in tasks if re.match(r'^\s*[-*+]\s+\[ \]',s)),None)
+    require(first==TASK and tasks.count(TASK)==1,'STOP. No eligible CAT_CHAT integration')
+    require(contract['stage']=='OP188' and contract['mode'] in ('bringup','qualify')
+            and contract['claim']=='placement-only','closed or unapproved scope')
+    require(contract['sources']=={str(p):sha(files[p]) for p in FILES},'source drift')
+    require(contract['controller']==sha(files[BLOCK/'catcas.py']),'controller mismatch')
+    require(set(contract['binaries'])=={'guest','native','tail'} and
+            len(set(contract['binaries'].values()))==3 and all(
+            re.fullmatch('[0-9a-f]{64}',h) for h in contract['binaries'].values()),'binary pins')
+    require(all(h.encode() in files[BLOCK/'catcas.py'] for h in contract['binaries'].values()),
+            'binary substitution')
+
+
+def preflight():
+    raw = committed(CONTRACT)
+    contract = json.loads(raw)
+    require(contract['mode']!='closed','STOP. Mission closed. No automatic successor.')
+    validate(contract, {p:committed(p) for p in FILES})
+    subprocess.run([sys.executable,'-IB','scripts/neo_draw_guard.py','--status'],cwd=ROOT,check=True)
+    return contract,raw
+
+
+def launch(contract, raw, paths):
+    artifacts = {k:p.read_bytes() for k,p in zip(('guest','native','tail'),paths,strict=True)}
+    require({k:sha(b) for k,b in artifacts.items()}==contract['binaries'],'build drift')
+    artifacts.update(controller=committed(BLOCK/'catcas.py'), contract=raw)
+    for k,b in artifacts.items():
+        pin = sha(b)
+        target = 'bin/g-b188'+k+'-'+pin[:14]
+        mode = '0o500' if k in ('native','tail') else '0o400'
+        code = f"""import sys,hashlib,os,pathlib
+os.chdir("/home/neo3000/neo-inference")
+p=pathlib.Path("{target}")
+b=sys.stdin.buffer.read()
+assert not p.is_symlink() and hashlib.sha256(b).hexdigest()=="{pin}"
+os.umask(0o277)
+if not p.exists():
+    with p.open("xb") as f: f.write(b)
+    p.chmod({mode})
+assert p.read_bytes()==b"""
+        subprocess.run([*SSH, "runuser -u neo3000 -- python3 -IB -c '"+code+"'"],input=b,check=True)
+    require(preflight()[1]==raw,'contract changed')
+    properties = ('User=neo3000 WorkingDirectory=/home/neo3000/neo-inference CPUAffinity=0-5 '
+                  'Nice=12 IOSchedulingClass=idle MemoryMax=8G MemoryHigh=6G MemorySwapMax=0 '
+                  'TasksMax=48 NoNewPrivileges=yes PrivateNetwork=yes PrivateDevices=yes '
+                  'ProtectSystem=strict ReadWritePaths=/home/neo3000/neo-inference/runs RuntimeMaxSec=1100')
+    subprocess.run([*SSH,'systemd-run','--quiet','--wait','--pipe','--unit=neo-catcas-b188-'+sha(raw)[:14],
+                    *('--property='+p for p in properties.split()),'--setenv=OPENBLAS_NUM_THREADS=1',
+                    '--setenv=OMP_NUM_THREADS=1','/usr/bin/python3','-IB',
+                    'bin/g-b188controller-'+contract['controller'][:14],contract['mode'],sha(raw)],check=True)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['status','launch'])
+    parser.add_argument('paths', type=Path, nargs='*', help='guest ELF, native worker, tail worker')
+    args=parser.parse_args()
+    try:
+        c,data=preflight()
+        print(c['stage'],c['mode'],sha(data),flush=True)
+        if args.action=='launch':
+            launch(c,data,args.paths)
+    except (OSError,KeyError,ValueError,subprocess.CalledProcessError) as exc:
+        sys.exit('Blocked. '+str(exc))

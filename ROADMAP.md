@@ -1,5 +1,8 @@
 # Neo3000 Roadmap
 
+> [Mission gate](lab/MISSION.md) overrides all successor instructions below.
+> Check the queue before work. Whole-forward savings are a separate metric.
+
 **Architecture.** [CAT_CHAT](lab/CAT_CHAT.md) connects the original vector-space
 reasoning goal to the runtime, the evidence and the open questions.
 

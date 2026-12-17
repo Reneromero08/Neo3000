@@ -1,12 +1,19 @@
 # Neo3000 Task Board
 
-## Renewed carrier-causal frontier [CURRENT]
+## Only active cursor
+
+- [ ] CAT_CHAT / OP188 / Qwen3.5 block 0 / public integration only
+
+[Mission gate](lab/MISSION.md) governs all selection. Stop at this item.
+Everything below is history or parked, including unchecked items.
+
+## Renewed carrier-causal frontier [historical]
 
 Before proposing a successor, trace [one CAT_CHAT decision](lab/CAT_CHAT.md#follow-one-decision)
 from model output to the next model operation. Respect the first unchecked item.
 
 **NEO ∞ priority, 16 December 2026.** [Whole-forward decision](lab/WHOLE_FORWARD.md)
-governs successor selection. Zero verified net catalytic whole passes so far.
+governs efficiency claims. Zero verified net catalytic whole passes so far.
 A closed or blocked frontier task never promotes the diagnostic backlog.
 
 **Mode:** autonomous science and engineering toward genuinely catalytic,
