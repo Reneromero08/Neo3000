@@ -111,8 +111,8 @@ Apply the existing safeguards to every eligible proposal.
    No camera, seed, width, head, model, scale, metric or study-ID change
    resets the failure. Honor an explicit user request for a diagnostic as
    a diagnostic. Do not make it the default next frontier step.
-3. Continue autonomously on the smallest structural change that could
-   defeat the counterexample. No new blind data for that family until
+3. Within the active contract only, identify the smallest structural
+   change that could defeat the counterexample. No new blind data for that family until
    the reference demonstrably solves the task, the shortcut fails the
    specific claim and the changed mechanism survives that test on spent
    data. Keep calibration, necessity, resource advantage and scaling as
@@ -129,11 +129,9 @@ Apply the existing safeguards to every eligible proposal.
 
 Checkpoint 0 is closed. Checkpoint 2 remains the active architectural checkpoint.
 
-The current user-authorized catalytic-inference goal has reactivated bounded
-carrier-causal scientific contact in the assigned Neo checkout. Select each
-successor from executed evidence and continue without per-cycle permission.
-`neo-exp-0102` remains unconsumed, frozen under its reclassified calibration
-claim, and outside the active successor path.
+Current authority ends at the reviewed CAT_CHAT cursor. A historical
+goal or user enthusiasm cannot activate another run. Keep neo-exp-0102
+and all consumed studies frozen.
 
 The strongest accepted fanout claim remains
 `PROCESS_LOCAL_RUNTIME_NATIVE_CARRIER_FANOUT_AMORTIZATION_SUPPORTED_TO_N8`.
@@ -146,25 +144,10 @@ The complete `neo-exp-0102` split-decode path is built and statically bound in
 the server, but it has not been server-integration tested or model-facing
 executed after realignment.
 
-Bounded autonomous catalytic-frontier successor mode is active under the
-current goal.
-
-When the user activates frontier research in this checkout, an agent may continue without per-cycle human
-authorization to:
-
-- choose the smallest evidence-driven causal hypothesis
-- create a new experiment or attempt ID and preregister its gates
-- modify candidate/frontier mechanisms while preserving stable isolation
-- build and execute bounded candidate experiments against identical direct controls
-- append one compact result, update the active control documents, and make meaningful local commits
-- continue into the next bounded successor cycle when the result and safety gates identify a lawful next action
-
-Continuous authorization includes retiring an exhausted mechanism. After
-adjudication, advance the cursor to the most informative lawful action.
-A decisive counterexample ends that family. Continue with public feasibility
-work or another mechanism within scope. A fresh ID is appropriate only
-after the preceding decision rule, never because a run terminated.
-"Exactly once" and "no retry" constrain only the named experiment identity.
+Complete the authorized integration through verification and reporting.
+Closing it leaves a stop at the head of TASKS.md. Never fall through to
+an older unchecked item. Reopening requires a concrete user-directed
+change in model capability and a separately reviewed machine contract.
 
 `No retry` is scoped to a consumed experiment or attempt identity and its immutable evidence. It forbids rerunning, overwriting, answer-replacing, or outcome-shopping that consumed operation.
 An experiment identity is consumed only after an outcome-bearing scientific boundary is
@@ -174,9 +157,8 @@ defect before that boundary does not consume the experiment ID. Record the faile
 an engineering incident, repair the defect, and continue the same preregistered experiment;
 do not mint a successor experiment merely to work around a launch defect.
 
-A new successor is not a retry when it has a new ID, an evidence-motivated hypothesis, a declared causal intervention, fresh preregistration, complete accounting, and preserved predecessor evidence. Replication is also allowed when declared prospectively under a new ID.
-
-Historical no-authority and no-follow-on statements remain binding only on the historical operation they close; they do not override this active frontier authority.
+A new ID, metric, baseline, model size or seed confers no authority.
+Replays of existing bytes are offline. Keep historical stops intact.
 
 Autonomy does not authorize:
 
@@ -394,7 +376,7 @@ These additional scaling and bridge fields apply to future claim-bearing catalyt
 
 ## Self-improvement loop
 
-Once Checkpoint 0 and the benchmark harness are complete, a bounded Agents-A1 loop may:
+Only within an explicitly activated Agents-A1 task, a bounded loop may:
 
 1. read `TASKS.md`
 2. read `lab/GOAL.md`

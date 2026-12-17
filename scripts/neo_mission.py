@@ -1,5 +1,6 @@
 """Fail closed before deploying the single reviewed CAT_CHAT integration."""
 import argparse
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -58,6 +59,11 @@ def preflight():
     contract = json.loads(raw)
     require(contract['mode']!='closed','STOP. Mission closed. No automatic successor.')
     validate(contract, {p:committed(p) for p in FILES})
+    if contract['mode']=='qualify':
+        data = gzip.decompress(committed(Path('lab/neo-block-188-explicit.json.gz')))
+        require(sha(data)=='fae63c10320a15017b0917db07fef02e51d3c4f655b1e46801596f9b3e7dc3b8'
+                and json.loads(data)['artifacts']==contract['binaries']
+                and json.loads(data)['controller']==contract['controller'],'bring-up changed')
     subprocess.run([sys.executable,'-IB','scripts/neo_draw_guard.py','--status'],cwd=ROOT,check=True)
     return contract,raw
 
