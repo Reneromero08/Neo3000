@@ -57,7 +57,10 @@ def validate(contract, files):
 def preflight():
     raw = committed(CONTRACT)
     contract = json.loads(raw)
-    require(contract['mode']!='closed','STOP. Mission closed. No automatic successor.')
+    require(contract['mode']!='closed',
+            'STOP. Mission closed. No automatic successor. '
+            'CAT_CHAT review only. OP188 left 23 blocks and feedback on the host. '
+            'See lab/MISSION.md#next-architecture-review.')
     validate(contract, {p:committed(p) for p in FILES})
     if contract['mode']=='qualify':
         data = gzip.decompress(committed(Path('lab/neo-block-188-explicit.json.gz')))

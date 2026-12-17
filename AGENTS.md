@@ -53,6 +53,11 @@ task must agree. This overrides every automatic continuation, backlog,
 successor and efficiency-first instruction in this repository. Closed,
 missing, stale or ambiguous means stop. No self-authorized successor.
 
+When asked what comes next, read the [architecture review target](lab/MISSION.md#next-architecture-review).
+Start with what the host still does, what must move into the guest, and
+how the proposed test detects a hidden host path. Keep the user's CAT_CHAT
+goal separate from placement, useful reasoning and efficiency claims.
+
 Read [the whole-forward decision](lab/WHOLE_FORWARD.md) and
 [the architecture review](lab/ARCHITECTURE_REVIEW.md). The elimination
 criteria below govern efficiency claims. They cannot replace the CAT_CHAT

@@ -8,6 +8,8 @@
 - [ ] STOP / CAT_CHAT / no automatic successor
 
 [Mission gate](lab/MISSION.md) governs all selection. Stop at this item.
+The [next architecture review](lab/MISSION.md#next-architecture-review)
+targets both the CPU continuation and the host feedback bridge.
 Everything below is history or parked, including unchecked items.
 
 ## Renewed carrier-causal frontier [historical]

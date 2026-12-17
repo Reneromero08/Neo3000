@@ -5,6 +5,40 @@ the guest. The CPU still computes the other 23 and bridges positions.
 The running model cannot yet decide and continue wholly within the guest.
 Carry that gap into the next architecture review. No new run is scheduled.
 
+## Next architecture review
+
+**One seed in, two full Qwen passes inside the guest, one result out.**
+This is the proposed acceptance test for removing the host feedback loop.
+It grants no launch authority. Every proposal must identify the host
+dependency it removes and the check that would catch it creeping back in.
+
+Start by tracing the model's actual recurrent and full-attention layer
+map. Budget immutable weights, working memory, KV and recurrent state,
+clean backups and restoration against the guest limits. Establish how
+the guest reads verified weight pages without asking the host to compute
+activations. Stop and report any infeasible bound. The first integration
+check should cross the first full-attention layer with real KV reuse and
+explicit four-axis positions. Use that path for the full stack. A partial
+stack is a debugging checkpoint and cannot close the objective.
+
+For acceptance, freeze Qwen3.5-0.8B and the tokenizer-free OP188 feedback
+rule. In one boot run all 24 blocks, final normalization and scaling, then
+all 24 blocks again on that latent result. Keep the update and feedback in
+the guest. Permit only immutable weight reads during the loop. Audit the
+boundary for host inference, intermediate vectors, route choices, teacher
+values and fallback. Compare sealed per-layer traces and final bytes with
+an independent native reference after completion. Require bit equality,
+isolated tape interventions, different-owner recovery and byte-exact
+return. Account separately for state on tape and state in ordinary RAM.
+
+This tests **where computation happens**. The behavioral question remains
+[whether new evidence changes a decision](CAT_CHAT.md#follow-one-decision).
+For example, can Qwen retain two build-failure hypotheses and switch its
+next diagnostic when a new log rules one out? A fixed feedback loop cannot
+establish that. A clean-memory implementation remains the control for
+any claim of computational advantage. No layer count, score or throughput
+measurement substitutes for these distinctions.
+
 The local pre-commit hook enforces the stopped cursor, closed manifest,
 NEO design receipts and recognized Qtape registration or launch code.
 It retains the older relay guard. Run `python3 -IB scripts/neo_draw_guard.py

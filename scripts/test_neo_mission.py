@@ -61,10 +61,20 @@ class MissionTests(unittest.TestCase):
 
     def test_terminal_gate(self):
         with patch.object(mission,'committed',side_effect=lambda p:(ROOT/p).read_bytes()), \
-             self.assertRaisesRegex(ValueError,'STOP'):
+             self.assertRaisesRegex(ValueError,r'STOP.*CAT_CHAT.*lab/MISSION.md#next-architecture-review'):
             mission.preflight()
         for p in ('TASKS.md','lab/mission.json'):
             self.assertFalse(hook.mission_violation(p,(ROOT/p).read_bytes()))
+
+    def test_closed_session_handoff(self):
+        anchor = 'lab/MISSION.md#next-architecture-review'
+        for p in ('AGENTS.md','TASKS.md'):
+            self.assertIn(anchor,(ROOT/p).read_text())
+        self.assertIn('## Next architecture review',(ROOT/'lab/MISSION.md').read_text())
+        for p in ('ROADMAP.md','lab/GOAL.md','lab/ARCHITECTURE_REVIEW.md',
+                  'lab/CHECKPOINT.md','lab/CATALYTIC_INFERENCE_NORTH_STAR.md'):
+            with self.subTest(path=p):
+                self.assertNotIn('governs the next autonomous experiment',(ROOT/p).read_text())
 
     def test_index_snapshot(self):
         staged={'TASKS.md':b'- [ ] another proxy','lab/mission.json':self.raw,

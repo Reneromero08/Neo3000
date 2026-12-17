@@ -21,8 +21,8 @@ hidden chain and MPNet projection results do not advance this count.
 The bounded realignment mission removed the active scientific drift,
 preserved historical evidence, repaired lifecycle and controller foundations,
 validated the native Linux/CUDA build without model-facing contact, and reached
-the renewed-goal readiness boundary. A new user-authorized long-term
-catalytic-inference goal is now active below.
+the renewed-goal readiness boundary. The following records describe
+prior work. Only the [mission gate](MISSION.md) controls present execution.
 
 `neo-exp-0102` remains unconsumed and frozen; it is not the active successor.
 Its split-decode server path is built and statically bound, but has not been
@@ -30,7 +30,7 @@ server-integration tested or model-facing executed after realignment.
 The verification authority is
 `lab/realignment-2026-07-29-verification.json`.
 
-## Catalytic frontier north star [ACTIVE]
+## Catalytic frontier north star [historical]
 
 **16 December 2026 · [MPNet key projection](KEY_DELTA.md).** Compute the
 two-slot key difference before projection in blocks 5–11. Both cached
@@ -167,30 +167,10 @@ Allowed future bounded claims are limited to open intermediate executable bounda
 
 The `QUALIFY_TWO_STRONG_DIRECT_N16_PANELS` operation is closed at this mixed accepted/rejected evidence boundary. The long-term catalytic objective and claim ceiling are unchanged, and its accepted cold-chain and rejected datacenter evidence remain immutable.
 
-Bounded autonomous non-retry successor mode is active from this checkpoint.
-
-**Current exact action:** follow the single active cursor at the top of `TASKS.md`: `DESIGN_AND_PREREGISTER_NEO_EXP_0086_R2_UNIQUE_DESCENDANT_SUCCESSOR_TERMINAL_PIPELINE`. Every later next-action statement in this file is a historical boundary record and has no current authority.
-
-**Navigation authority:** after this point, words such as `active`, `current`, `authorized`, `next action`, and `next task` inside preserved experiment narratives describe their historical boundary only. They cannot override the frontier objective or the `TASKS.md` cursor.
-
-`No retry` means no rerun, overwrite, answer replacement, or outcome-conditioned repair of a consumed experiment ID. It does not prohibit a new panel, carrier evaluation, scaling run, causal discriminator, prospective replication, or mechanism under a new ID and preregistered contract.
-
-The agent may autonomously select, prepare, execute, adjudicate, record, and locally commit successive candidate-only experiments while stable remains protected and every result updates the N/T/R/B evidence map.
-
-This authority is continuous until the frontier objective is achieved or a genuine
-out-of-scope boundary is reached. A completed, rejected, inconclusive, or failed attempt
-must update the evidence cursor and feed the next lawful successor; it must not produce a
-routine handoff, permission request, or blocked-goal status. Run-local one-shot and
-no-retry laws preserve evidence identities only.
-A scientific experiment identity is not consumed by a preflight, controller, path-lock,
-readiness, or launch defect that occurs before the first model-facing request or
-outcome-bearing scientific artifact. Preserve that defect as an engineering incident,
-repair it, and continue the same preregistered experiment. Do not create a new experiment
-ID unless the scientific boundary was crossed or the hypothesis/intervention changes.
-
-Every cycle must preserve predecessor evidence, make one causal intervention, count all costs, enforce quality/restoration gates, and leave the next exact action truthful.
-
-Historical no-follow-on statements are local closures for their named operations and do not suspend this active frontier authority.
+The former authority for automatic successors, including the EXP-0086
+cursor, has expired. Preserve consumed evidence and failed launches. The
+[current queue](../TASKS.md) controls any future work. Later instructions
+in this ledger describe their historical checkpoints only.
 
 ## Checkpoint 2: Multi-branch runtime-native carrier terminal evidence bound
 

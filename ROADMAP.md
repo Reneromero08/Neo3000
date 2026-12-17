@@ -7,7 +7,7 @@
 reasoning goal to the runtime, the evidence and the open questions.
 
 **NEO ∞ successor decision · 16 December 2026.** [Whole-forward elimination](lab/WHOLE_FORWARD.md)
-governs the next autonomous experiment. Zero qualifying passes so far.
+governs efficiency claims only. Zero qualifying passes so far.
 Earlier next steps below retain their original experimental scope. The
 hidden chain and MPNet projection results do not advance this count.
 
