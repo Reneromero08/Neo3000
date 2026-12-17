@@ -1,0 +1,21 @@
+{
+  "models": {
+    "08": [
+      "Qwen3.5-0.8B-BF16.gguf",
+      1024,
+      "cedf89af31c9041b601fa58303285bc46d99c51baee1b13f5e919626ca526ee5"
+    ],
+    "2": [
+      "Qwen3.5-2B-BF16.gguf",
+      2048,
+      "dc11be2ca4519954a3e4b013ef59497b5522209987d67891851113eda89619f1"
+    ]
+  },
+  "numpy": "2.3.5",
+  "key": "1d339b481045ce8db4f8f334fc302ae7b7b48477eb4fc50d8e07bef87ea6cd8f",
+  "frames": {
+    "08": "8ae5c6e55f71ff914fe9ba86b03c7f7a06674bfe9579be8f143918b130592316",
+    "2": "777b04c195c11a8862dca643f4bc66583b8b769b6a53d85584fe0be83e06dff3"
+  },
+  "text": "4a18e9c16c0fd3284b5efbc7bc373a3f278efcb0bad67379fbd52f7e7116cc9c"
+}
