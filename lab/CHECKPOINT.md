@@ -1,5 +1,11 @@
 # Checkpoint Ledger
 
+**16 December 2026 · [Resident OP187](RESIDENT.md).** Frozen Qwen with
+trained readouts got 63/64 complete paths, 64/64 final values and 384/384
+occupied-bank returns. The one wrong second read was hidden by equal
+terminal values. One calibration sign and a direct rule solved 64/64.
+No fresh forward saving or autonomous reasoning claim.
+
 **16 December 2026 · [Incremental embeddings](INCREMENT.md).** The
 radial update avoided revisiting three unchanged patches. Ordinary
 addition matched all 300 outputs with half the loan work in distance

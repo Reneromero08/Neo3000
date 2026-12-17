@@ -1,5 +1,9 @@
 # NEO ∞ architecture review · 16 December 2026
 
+**Later diagnostic.** [OP187](RESIDENT.md) feeds one guest result back into
+the same Qwen sequence before selecting a second read. The two questions
+and their ordering are supplied. A two-bit solver suffices.
+
 **NEO ∞ successor decision · 16 December 2026.** [Whole-forward elimination](WHOLE_FORWARD.md)
 governs the next autonomous experiment. Zero qualifying passes so far.
 Earlier next steps below retain their original experimental scope. The

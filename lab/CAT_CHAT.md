@@ -22,6 +22,10 @@ store, retrieval, translation and working memory.
 
 ## Follow one decision
 
+See [the OP187 resident pilot](RESIDENT.md) for a concrete implementation
+of feedback, conditional reads, structured output and exact owner return.
+Its two-bit solver sets a strict limit on the conclusions.
+
 Imagine the model has two plausible explanations for a failed build. It
 requests a log. A line in the reply rules out its favorite explanation.
 Can it use the alternative it kept alive, choose the next check and explain

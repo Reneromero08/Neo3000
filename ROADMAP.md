@@ -10,6 +10,11 @@ hidden chain and MPNet projection results do not advance this count.
 
 ## Active development
 
+**16 December 2026 · [CAT_CHAT resident pilot](lab/RESIDENT.md).**
+One sequence consumed guest feedback and selected another measurement.
+Ordinary memory matched all trajectories. A scalar rule beat the trained
+path. Require an external decision that needs more than a sign relay.
+
 **16 December 2026 · [Incremental embeddings](lab/INCREMENT.md).**
 An exact patch update retained a 1,000-byte state and scored 285/300.
 A conventional kernel scored 286/300. No unique advantage from borrowing.

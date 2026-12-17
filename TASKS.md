@@ -1137,6 +1137,9 @@ constructively unbounded local Agents-A1 inference.
 - [x] [Test a late patch in MiniLM and an additive embedding](lab/INCREMENT.md).
   The additive update was exact on 300/300 edits. Ordinary state gave the
   identical result with half the loan's distance evaluations. Stop this family.
+- [x] [Run the public CAT_CHAT pilot](lab/RESIDENT.md). Two neural
+  readouts and V16 feedback gave 63/64 paths. An ordinary two-bit
+  solver got 64/64. Close this fixture as a calibration diagnostic.
 - [ ] Structural stop, no automatic experiment. Require a documented
   constraint on a real workload that defeats ordinary admission packing,
   selective compression and direct reuse before further model contact.
