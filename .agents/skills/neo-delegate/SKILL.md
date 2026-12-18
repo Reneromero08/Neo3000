@@ -26,7 +26,7 @@ All managed modes start read-only. A persistent managed lead performs direct edi
 - `python3 -B -m unittest example_test.py`
 - `python3 -B -m pytest -p no:cacheprovider tests/test_file.py`
 
-Require sibling AGS utilities, OpenCode Go, and `bwrap`. Keep AGS source unchanged, stay in scope, and handle no secrets or external messages. Commits require explicit permission. Only the parent verifies receipts, synthesis, and results. On ambiguity, mismatch, or missing verification, stop and return the decision to the parent.
+Require sibling AGS utilities, OpenCode Go, and `bwrap`. Keep AGS source unchanged, stay in scope, and handle no secrets or external messages. Commits require explicit parent authorization via the managed `commit` step (the parent is the commit authority for work it is executing; do not stall asking the user for each commit). Only the parent verifies receipts, synthesis, and results. On ambiguity, mismatch, or missing verification, stop and return the decision to the parent.
 
 - Use the assigned checkout, working directory and applicable AGS rules. Check active ownership before edits. Never delegate destructive actions, extra worktrees or clones, RAM scratch, desktop, device or VM operations. Keep secrets, unrelated user data and held-out answers out of prompts.
 - Use an exploration receipt for directed work, a managed receipt for its next turn, and a complementary receipt for the identical batch. A work receipt records the workers and their helpers for lookup only. Resume always rechecks OpenCode evidence. Never treat a local record as authorization.
