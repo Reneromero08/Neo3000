@@ -132,6 +132,44 @@ Models and runtime live on CatCAS; never search the workstation for models.
 - A real-text CAT_CHAT task with Qwen-vs-itself (text round-trip) controls.
 - Net resource accounting against the strongest conventional implementation.
 
+### Optional experiment for review only — can Qwen give up the XOR backup?
+
+This suggestion has no assigned priority or approval to run. [OP195](OP195.md)
+remains closed. Consider it only if the backup limits a concrete
+[CAT_CHAT](CAT_CHAT.md) workload. If another constraint matters more, set it aside.
+
+1. First test unchanged OP195 on CatCAS V16 across diverse hidden continuous
+   inputs and dirty tape contents. Keep Qwen tokenizer-free. Freeze the cases
+   and comparison rules before testing. If baseline parity fails, report it
+   separately and stop the comparison.
+2. Remove the XOR backup and repeat the same tests. Keep cases and native
+   outputs hidden from the implementer until both builds are frozen.
+3. For each case require bitwise parity with native Qwen at every recorded
+   boundary and exact restoration of every borrowed byte. Report all failures.
+   Account for peak clean bytes in both builds, including host buffers, stack,
+   scratch, private guest state (e.g., `state[USED]`), and recovery data.
+   Check for a displaced copy and count recomputation.
+
+Parity alone establishes correctness on the tested cases. A resource claim
+requires a measured net benefit against the strongest conventional baseline.
+Neither result demonstrates persistent reasoning across turns.
+
+### Optional experiment for review only — can Qwen reason in persistent latent state on real text?
+
+This suggestion also has no assigned priority or approval to run.
+
+1. Start from the unread `latent_feasibility.md`, `task_design.md`, and
+   `adversary.md` reports in `lab/delegate-reports/2026-12-17/catalytic-latent-reasoning/`
+   plus `pinned-paper-session/op191-paper-review.md`.
+2. Keep Qwen on real text at the external boundary (no synthetic 64-slot count
+   vectors or fitted linear action heads).
+3. Compare Qwen continuing in latent state against the same Qwen doing text
+   chain-of-thought and transcript replay, on an external task where
+   non-language compact solvers fail the shortcut audit.
+4. Cut, corrupt, swap, and rescue the latent state while holding new evidence
+   fixed, and require the downstream decision (not just hidden-vector digests)
+   to change and recover.
+
 ## 7. PROTECT
 
 Concurrent dirty work not owned by OP work:
