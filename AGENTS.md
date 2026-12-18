@@ -28,18 +28,17 @@ No finite experiment proves the unbounded endpoint by size alone. Any unbounded 
 
 ## Mandatory entry sequence
 
-Every agent must begin by reading:
+Every agent must begin with this fast path:
 
 ```text
-1. AGENTS.md
-2. lab/CAT_CHAT.md
-3. TASKS.md
-4. ROADMAP.md
-5. lab/GOAL.md
-6. lab/CHECKPOINT.md
-7. lab/BASELINE_PROTOCOL.md
-8. lab/results.jsonl
+1. python3 -IB scripts/neo_mission.py status
+2. AGENTS.md
+3. lab/ONBOARDING.md
+4. lab/CLAIMS.md
+5. lab/CAT_CHAT.md
 ```
+
+Reference-only (consult only when a specific historical check or claim requires it; do not load in full on turn 1): `TASKS.md`, `ROADMAP.md`, `lab/GOAL.md`, `lab/CHECKPOINT.md`, `lab/BASELINE_PROTOCOL.md`, `lab/results.jsonl`.
 
 `TASKS.md` is the operational queue. Only the first eligible unchecked frontier item can be the default next task. Never fall through to a diagnostic backlog when that item fails or closes.
 
